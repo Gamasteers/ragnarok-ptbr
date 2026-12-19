@@ -44,7 +44,7 @@ sub load {
 	readIds('smartloot_heal.txt', sub { $heal{$_[0]} = 1 });
 	return unless $config{smartLoot};
 	$pickupitems{$_} = 1 for keys %tbl, keys %heal;
-	$pickupitems{$_} = 1 for keys %own if $config{smartLoot_owner};
+	if ($config{smartLoot_owner}) { $pickupitems{$_} = 1 for keys %own; }
 	message sprintf("[smartloot] proprios %d, dono %d, cura %d\n", scalar(keys %tbl), scalar(keys %own), scalar(keys %heal));
 }
 
