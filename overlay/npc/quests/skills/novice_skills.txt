@@ -1,0 +1,481 @@
+//===== rAthena Script ======================================= 
+//= Novice Skills Quests
+//===== By: ================================================== 
+//= kobra_k88
+//===== Current Version: ===================================== 
+//= 1.8
+//===== Compatible With: ===================================== 
+//= rAthena Project
+//===== Description: ========================================= 
+//= Quest for skills: First Aid, Trick Dead
+//===== Additional Comments: ================================= 
+//= 1.5 Rescripted to Aegis 10.3 stadards. [L0ne_W0lf]
+//= 1.6 Corrected NPC names to fall within proper restrictions. [L0ne_W0lf]
+//= 1.7 Updated to latest available official file. [Masao]
+//= 1.8 Added Baby support. [Zopokx]
+//============================================================ 
+
+prt_in,234,133,4	script	Nami	66,{
+	if ((Class == Job_Novice || Class == Job_Baby) && (JobLevel > 3 || BaseLevel > 11) && (skill_nov < 3)) {
+		mes "[Nami]";
+		mes "Olá!";
+		mes "Quero tanto ser enfermeira!";
+		mes "Estou sempre tentando aprender mais.";
+		mes "Na verdade, eu sou muito boa.";
+		mes "Quer que eu treine em você? ? ? . .";
+		next;
+		switch (select("Continuar conversa:Sair de fininho. . . .")) {
+		case 1:
+			if ((skill_nov >= 0) && (skill_nov <= 2)) {
+				switch (skill_nov) {
+				case 0:
+					mes "[Nami]";
+					mes "Obrigada por me dar esta chance!";
+					mes "Vou dar o meu melhor.";
+					mes "Quando cuido das pessoas, nunca";
+					mes "faço pela metade. -";
+					next;
+					mes "[Nami]";
+					mes "Deixe-me te explicar";
+					mes "esta habilidade que uso, ^3355FF' First Aid '^000000 ";
+					mes "Ela não precisa de nenhum";
+					mes "equipamento ou item especial . .";
+					mes "Usando só um pano velho, restos de poções";
+					mes "e alguns outros materiais simples,";
+					next;
+					mes "[Nami]";
+					mes "você pode fazer primeiros socorros. -";
+					mes "É uma habilidade simples que você pode usar";
+					mes "para recuperar um pouco de HP.";
+					mes "Eu não me importaria de te ensinar. . .";
+					mes "Se quiser aprender essa habilidade,";
+					mes "não é preciso muito para aprender. . .";
+					next;
+					mes "[Nami]";
+					mes "Os primeiros socorros precisam";
+					mes "de uns pequenos preparativos. . .";
+					mes "Alguns itens simples que você deve ter à mão são";
+					mes "^3355FF' 3 Red Herb '^000000 ";
+					mes "^3355FF' 3 Clover '^000000 ";
+					mes "^3355FF' 1 Sterilized Bandages '^000000 ";
+					next;
+					mes "[Nami]";
+					mes "Você encontra esses itens";
+					mes "com os monstros aqui perto ou";
+					mes "pode até comprar de um mercador.";
+					mes "Não deve ser difícil preparar";
+					mes "esses itens para a sua habilidade de primeiros socorros.";
+					next;
+					mes "[Nami]";
+					mes "O único item para o qual você precisa";
+					mes "fazer uma viagem especial é a bandagem.";
+					mes "No segundo andar, no lado leste ";
+					mes "do castelo de Prontera, você encontra";
+					mes "uma enfermeira que vai te dar esse";
+					mes "item na hora. Procure ela para conseguir o item";
+					next;
+					mes "[Nami]";
+					mes "Se for buscar esses itens, ";
+					mes "vou ficar feliz em te ensinar essa habilidade.";
+					mes "Bem, vou ficar esperando você voltar.";
+					set skill_nov,1;
+					close;
+				case 1:
+					mes "[Nami]";
+					mes "Os primeiros socorros precisam";
+					mes "de uns pequenos preparativos. . .";
+					mes "Alguns itens simples que você deve ter à mão são";
+					mes "^3355FF' 3 Red Herb '^000000 ";
+					mes "^3355FF' 3 Clover '^000000 ";
+					mes "^3355FF' 1 Sterilized Bandages '^000000 ";
+					next;
+					mes "[Nami]";
+					mes "Você encontra esses itens";
+					mes "com os monstros aqui perto ou";
+					mes "pode até comprar de um mercador.";
+					mes "Não deve ser difícil preparar";
+					mes "esses itens para a sua habilidade de primeiros socorros.";
+					next;
+					mes "[Nami]";
+					mes "O único item para o qual você precisa";
+					mes "fazer uma viagem especial é a bandagem.";
+					mes "Dois mapas a leste daqui você encontra";
+					mes "uma enfermeira que vai te dar esse";
+					mes "item na hora. Procure ela para";
+					mes "conseguir o item. . . ";
+					close;
+				case 2:
+					if ((countitem(507) > 2) && (countitem(705) > 2)) {
+						delitem 507,3; //Red_Herb
+						delitem 705,3; //Clover
+						mes "[Nami]";
+						mes "Olá, bem-vindo de volta!";
+						mes "Você se saiu bem em encontrar";
+						mes "os itens necessários.";
+						mes "Eu sei que a Enfermeira é meio";
+						mes "estranha, com certeza foi meio confuso. . .";
+						mes "hi hi hi . . . . .";
+						next;
+						mes "[Nami]";
+						mes "Bem, vamos começar o treinamento.";
+						mes "Ao usar a habilidade de primeiros socorros,";
+						mes "você gasta uns 3 de SP e transforma";
+						mes "essa energia em uns 5 de HP.";
+						mes "Isso é feito com a sua habilidade de primeiros socorros";
+						mes "e os suprimentos.";
+						next;
+						mes "[Nami]";
+						mes "Você pega isto e coloca aqui. . .";
+						mes "Aí você consegue estancar o sangramento. . .";
+						mes "Depois disso, você aplica isto. . .";
+						mes "Pronto!!! Não é fácil? ! ? !";
+						next;
+						mes "[Nami]";
+						mes ". . Basicamente.";
+						mes "Você pega um pouco de ervas";
+						mes "e itens comuns que sobraram";
+						mes "e junta tudo e. . .";
+						mes "Voilà !!";
+						next;
+						skill "NV_FIRSTAID",1,SKILL_PERM;
+						set skill_nov,3;
+						mes "[Nami]";
+						mes "Isso, isso, isso mesmo!";
+						mes "Agora que você tem esta";
+						mes "habilidade, espero que ela te ajude";
+						mes "no futuro.";
+						mes "Obrigada e tenha um ótimo dia !~~~";
+						close;
+					}
+					mes "[Nami]";
+					mes "Os primeiros socorros precisam";
+					mes "de uns pequenos preparativos. . .";
+					mes "Alguns itens simples que você deve ter à mão são";
+					mes "^3355FF' 3 Red_Herb '^000000 ";
+					mes "^3355FF' 3 Clover '^000000 ";
+					mes "^3355FF' 1 Sterilized Bandages '^000000 ";
+					close;
+				}
+			}
+			mes "[Nami]";
+			mes ". . . . . Z z z";
+			mes "Desculpa mesmo!!!...Eu sei que fiz errado...!!";
+			mes "Buááá ..";
+			mes "!! *suspiro* !!";
+			mes "- *revira os olhos* -";
+			close;
+		case 2:
+			mes "[Nami]";
+			mes "Ei! .. Aonde você vai? !";
+			mes "Vem cá tomar uma injeção !";
+			mes "Uma picadinha e pronto !!";
+			mes "Segurem esse paciente! ! !";
+			close;
+		}
+	}
+	mes "[Nami]";
+	mes "Estou me esforçando para conseguir";
+	mes "minha licença de enfermeira . . .";
+	mes "Não acho que me falte nada";
+	mes "para virar enfermeira . .";
+	mes "Deve ser por falta de experiência ?";
+	next;
+	mes "[Nami]";
+	mes "Se pelo menos você tivesse";
+	mes "uma classe 1 . .";
+	mes "ou estivesse acima do ^3355FF nível de classe 4 de Aprendiz^000000";
+	mes "eu poderia conversar";
+	mes "um pouco mais com você. . . . . . .";
+	close;
+}
+
+prt_in,73,87,4	script	Chivalry Member	65,{
+	if ((Class == Job_Novice || Class == Job_Baby) && (JobLevel > 6) && ((skill_nov >= 3) && (skill_nov <= 5))) {
+		mes "[Bulma]";
+		mes "É. . . Estou ótimo. . .";
+		mes "Sou um cavaleiro da guilda dos";
+		mes "cavaleiros de Prontera! Kuhahhahhahah !!";
+		mes "Não faz muito tempo que virei";
+		mes " cavaleiro, mas estou ótimo, né?";
+		mes "O que você acha? ? ?";
+		next;
+		switch (skill_nov) {
+		case 3:
+			mes "[Bulma]";
+			mes "Olá, meu jovem amigo -";
+			mes "Você me lembra de mim mesmo quando era um jovem";
+			mes "espadachim. . . ";
+			mes "Kekekkek, Ah, que saudade daqueles tempos . .";
+			mes "Olha eu falando como um velho.";
+			mes "Heh heh Desculpa...";
+			next;
+			mes "[Bulma]";
+			mes "Ainda sou jovem!!! Não sou???";
+			mes "Se você se esforçar e tiver paciência,";
+			mes "logo vai conseguir a classe que deseja também.";
+			mes "Precisa de paciência, mas esta é";
+			mes "uma boa vida kekkeke";
+			mes "Hmm, eu gostaria de te ajudar . .";
+			next;
+			mes "[Bulma]";
+			mes ". . . . . Não sei por que você está me olhando";
+			mes "desse jeito. Garanto que isto";
+			mes "pode parecer meio estranho no começo, mas";
+			mes "o que vou te dizer provavelmente vai te ajudar muito..";
+			next;
+			mes "[Bulma]";
+			mes "Ha ha... Parece que você está ficando";
+			mes "meio interessado no que tenho a dizer.";
+			mes "Posso te ensinar uma habilidade muito útil!";
+			mes "Essa habilidade é fingir que está morto! '";
+			mes "Não, não, é mais do que fingir, você ";
+			mes "realmente parece morto!!! ..";
+			next;
+			mes "[Bulma]";
+			mes "O nome da habilidade é ^3355FF' Play Dead '^000000";
+			mes "É uma habilidade que eu usava como aprendiz.";
+			mes "Mas não pense pouco dela só porque";
+			mes "é habilidade de aprendiz. Na verdade, ela exige";
+			mes "uma concentração e uma habilidade extremas";
+			mes "para ficar convincente.";
+			next;
+			mes "[Bulma]";
+			mes "Por exemplo,";
+			mes "e se você for atacado por um monstro";
+			mes "forte e não conseguir sobreviver?";
+			mes "Você tem que se fingir de morto!";
+			mes "Mas, se o monstro te fizesse cócegas,";
+			mes "você conseguiria se controlar?";
+			next;
+			mes "[Bulma]";
+			mes "A habilidade vai te ajudar a lidar com";
+			mes "muitas situações como essa.";
+			mes "É de verdade uma habilidade para quem tem mente forte.";
+			mes "O objetivo da habilidade é parecer";
+			mes "perfeitamente morto. . .";
+			next;
+			mes "[Bulma]";
+			mes "Acho que já expliquei o suficiente.";
+			mes "Dá para ver pelo seu olhar";
+			mes "que você está pronto para o treinamento.";
+			mes "Não vamos perder tempo!";
+			mes "Ok, tome esta pílula primeiro. . .";
+			mes "Vamos ver no que dá. . .";
+			next;
+			mes "[Bulma]";
+			mes "Em até 10 minutos, você precisa";
+			mes "ir ao 2º andar da ala Leste";
+			mes "do Castelo de Prontera. A ^3355FF' Newbie Tag '^000000 é";
+			mes "o item que você procura. ! . .";
+			next;
+			mes "^3355FF- *Glup* (Você engoliu a pílula) -^000000";
+			next;
+			mes "[Bulma]";
+			mes "A pílula que você acabou de tomar";
+			mes "vai dificultar sua respiração. . .";
+			mes "Kekekk . .AH HA - Brincadeira !";
+			mes "Na verdade é uma pílula que te dá";
+			mes "calma mental para você ter paciência.";
+			mes "Acho que não há treinamento melhor";
+			next;
+			mes "[Bulma]";
+			mes "do que correr.";
+			mes "Certo? VAI! ! ! ! ~~~~~";
+			mes "Se atrasar, vai ter que fazer de novo! !";
+			mes "Agora VAI ! VAI ! VAI !";
+			mes "Corre ~~~~~!!!!";
+			set skill_nov, 4;
+			close;
+		case 4:
+			mes "[Bulma]";
+			mes "EI! O que está fazendo aqui ? !";
+			mes "Você deve ser muito irresponsável para";
+			mes "estar aqui com o tempo acabando.";
+			mes "Corre Corre Corre! - - - - -";
+			next;
+			mes "[Bulma]";
+			mes "No 2º andar da ala leste!";
+			mes "Fica no castelo de Prontera!";
+			mes "Tchauuuuu~~~!! *acena*";
+			close;
+		case 5:
+			if (countitem(7039) > 0) {
+				mes "[Bulma]";
+				mes "Ei... Vejo que você -";
+				mes "terminou sua missão! ! ! . .";
+				mes "Se você aguenta tudo isso,";
+				mes "não deve ter problema em usar";
+				mes "esta habilidade. Você leva jeito!";
+				next;
+				mes "[Bulma]";
+				mes "Agora, se algum dia se sentir ameaçado,";
+				mes "use esta habilidade como achar melhor.";
+				mes " ' Play Dead ' ";
+				mes "Certo, certo, até mais ! ! !";
+				set skill_nov,6;
+				delitem 7039,1; //Novice_Nametag
+				skill "NV_TRICKDEAD",1,SKILL_PERM;
+				close;
+			}
+			mes "[Bulma]";
+			mes "O quê? -";
+			mes "Por que você não terminou a missão?";
+			mes " *Tsc* *Tsc* Você deve ter perdido o passe . . .";
+			mes "Uma irresponsabilidade dessas não é aceitável.";
+			mes "Não posso te aceitar no treinamento até";
+			mes "saber que você é capaz. Vá e tente de novo.";
+			next;
+			mes "[Bulma]";
+			mes "Não me leve na brincadeira. . .";
+			mes "Se eu digo para voltar em 10 minutos,";
+			mes "espero isso de você.";
+			mes "Para ter outra chance,";
+			mes "você precisa começar do início. . .";
+			mes "Faça direito desta vez ! ! ! !";
+			set skill_nov,4;
+			close;
+		}
+	}
+	mes "[Bulma]";
+	mes "É... Lembro de muito tempo atrás !";
+	mes "Principalmente daqueles anos vergonhosos de Aprendiz.";
+	mes "Nossa... É engraçado pensar naqueles anos agora.";
+	mes "Aqueles anos foram difíceis. . .";
+	mes "Ainda bem que dá para usar a habilidade";
+	mes "First Aid ao chegar no nível de classe 7 de aprendiz.";
+	next;
+	mes "[Bulma]";
+	mes "Ela me salvou muitas vezes no passado. . .";
+	mes "Tenho certeza de que vai te ajudar muito também.";
+	mes "Tomara que seja algo que você use bem . .";
+	next;
+	mes "[Bulma]";
+	mes "Se tiver amigos que sejam aprendizes,";
+	mes "fale de mim para eles.";
+	mes "Se eu puder, vou ajudá-los";
+	mes "o melhor que puder . . . .";
+	close;
+}
+
+prt_castle,175,146,4	script	Nursing Instructor	50,{
+	mes "[Dread Lord]";
+	mes ". . . . . . . . . .";
+	mes ". . . . . . . . . .";
+	mes "Pare de me encher! ! !";
+	mes "Estou muito ocupada ! ! !";
+	mes "Dá para sumir daqui ? ! ? !";
+	close2;
+	if ((skill_nov >= 0) && (skill_nov <= 5)) {
+		switch (skill_nov) {
+		case 0:
+			mes "[Dread Lord]";
+			mes "As pessoas que trabalham aqui na";
+			mes "clínica de Prontera lutam entre a vida";
+			mes "e a morte todos os dias.";
+			mes "Exige muita paciência e ";
+			mes "nos deixa muito tensas.";
+			mes "Desculpe se parecemos meio nervosas. . .";
+			next;
+			mes "[Dread Lord]";
+			mes "Sou a diretora de Enfermagem.";
+			mes "Tenho muitas coisas para fazer.";
+			mes "Se já resolveu o que queria, por favor, saia.";
+			close;
+		case 1:
+			mes "[Dread Lord]";
+			mes "Ahhh . .";
+			mes "Você veio buscar bandagens ?";
+			mes "Você sabe como conseguimos essas";
+			mes "bandagens preciosas ?";
+			mes "Elas vêm de um monstro poderoso";
+			mes "que vive nas pirâmides de Morocc.";
+			next;
+			mes "[Dread Lord]";
+			mes "O monstro é uma espécie de múmia.";
+			mes "Pegamos as bandagens podres do";
+			mes "corpo doente dele e esterilizamos. . .";
+			mes "Acredita em mim ? . .";
+			mes "Heh heh... Tem até veneno";
+			mes "nas bandagens.";
+			next;
+			mes "[Dread Lord]";
+			mes "Ainda bem que o veneno mata outros venenos";
+			mes "e não faz mal ao paciente . .";
+			mes "É preciso destruir veneno com veneno. . .";
+			mes "Acho que já ouvi algo parecido com isso. . .";
+			mes ". . . . . Enfim, normalmente eu te daria";
+			mes "uma bronca por levar essas bandagens na brincadeira,";
+			next;
+			mes "[Dread Lord]";
+			mes "mas hoje estou cansada demais para";
+			mes "te dar trabalho. . .";
+			mes "Se algum dia ficar bom em medicina e primeiros socorros,";
+			mes "pense em entrar para a nossa clínica.";
+			mes "Agora não vá pegar essas bandagens e depois";
+			mes "sair por aí e morrer, tome cuidado. -";
+			next;
+			mes "^3355FF- Recebeu 1 Sterilized Bandages -^000000";
+			set skill_nov,2;
+			close;
+		case 2:
+			mes "[Dread Lord]";
+			mes "Olha, se já resolveu o que queria,";
+			mes "suma da minha frente! ! !";
+			mes "Não tenho tempo para essa bobagem ..";
+			mes ". . . . .";
+			mes "- Toc Toc *Vai embora* . . . . . -";
+			close;
+		case 4:
+			if (countitem(7039) == 0) {
+				mes "[Dread Lord]";
+				mes "Olha só esse aí!";
+				mes "Acorda e olha por onde anda.";
+				mes "O que pensa que está fazendo, correndo pela nossa clínica!";
+				mes "Correndo ?!?!";
+				mes "*Suspiro* . . ";
+				mes "O que você quer? ! ? !";
+				next;
+				mes "[Dread Lord]";
+				mes "Entendo. . . .";
+				mes ". . . . . o quê ?";
+				mes "Você quer uma bandagem para aprender primeiros socorros?";
+				mes " *Argh* Toma, pega !";
+				mes "-vush - *sai pisando duro*";
+				next;
+				mes "^3355FF- Recebeu 1 Newbie Tag -^000000";
+				set skill_nov,5;
+				getitem 7039,1; //Novice_Nametag
+				close;
+			}
+			mes "[Dread Lord]";
+			mes "O quê ! !";
+			mes "Só vou te dar um!";
+			mes "Você não precisa de mais para o teste !";
+			mes "Quer ficar Aprendiz para sempre???";
+			mes "Eu ficaria feliz em providenciar isso !";
+			close;
+		case 5:
+			mes "[Dread Lord]";
+			mes "O que mais você quer !";
+			mes "Fora daqui !";
+			mes "FORA !";
+			close;
+		}
+	}
+	mes "[Dread Lord]";
+	mes "Argh, sai daqui !!";
+	mes "Não gosto de gritar, mas ..";
+	mes "SAI DAQUI! ! ! ! ! !";
+	close;
+}
+
+//============================================================ 
+// Old changelog
+//============================================================ 
+//= Fully working
+//= 1.2 Added Baby Class Support [Lupus]
+//= 1.3 Fixed a Zeny exploit, made more variables clear
+//= on finishing quests. [Lupus]
+//= 1.4 Fixed exploits [Lupus]
+//= 1.4a Fixed some typos [IVBela]
+//============================================================ 
