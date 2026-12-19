@@ -1,0 +1,116 @@
+//===== rAthena Script =======================================
+//= Rachel Guide
+//===== By: ==================================================
+//= L0ne_W0lf
+//===== Current Version: =====================================
+//= 1.2b
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= [Official Conversion]
+//= Rachel City guide
+//===== Additional Comments: =================================
+//= 1.0 First version. [L0ne_W0lf]
+//= 1.1 Change the while loops a bit. [L0ne_W0lf]
+//= 1.2 Deleted an Unnecessary "next;" [Samuray22]
+//	-Thanks to $ephiroth.
+//= 1.2a Fixed some errors with the loop[Samuray22]
+//	-Thanks to $ephiroth.
+//= 1.2b Deleted a unnecessary "end". [Samuray22]
+//============================================================
+
+rachel,138,146,5	script	Rachel Guide	934,{
+	mes "[Guia de Rachel]";
+	mes "Bem-vindo à capital de";
+	mes "Arunafeltz, Rachel, onde chega o";
+	mes "sopro quente da deusa Freya.";
+	mes "Se é a primeira vez que você";
+	mes "usa o serviço de guia, por que";
+	mes "não confere primeiro a opção ''Aviso''?";
+	set .@loop1,1;
+	while(.@loop1) {
+		next;
+		switch(select("Guia da Vila:Remover Marcas do Minimapa:Aviso:Cancelar")) {
+		case 1:
+			mes "[Guia de Rachel]";
+			mes "Posso te dizer onde fica qualquer prédio, desde que seja em Rachel.";
+			mes "Então, aonde você quer ir?";
+			if (.@compass_check == 0) {
+				mes "Quer que eu";
+				mes "marque os locais";
+				mes "no seu Minimapa?";
+				next;
+				if (select("Sim:Não") == 1) set .@compass_check,1;
+			}
+			set .@loop2,1;
+			while(.@loop2) {
+				if (.@wait_button_chk == 0) set .@wait_button_chk,1;
+				else next;
+
+				switch(select("Cheshrumnir:Pousada:Loja de Armas:Loja de Ferramentas:Aeroporto:Cancelar")) {
+				case 1:
+					mes "[Guia de Rachel]";
+					mes "Cheshrumnir é o solo sagrado onde vive o papa, a encarnação da deusa Freya.";
+					mes "Siga a estrada para o norte para achar o prédio.";
+					if (.@compass_check == 1) viewpoint 1,150,249,1,0xFF0000;
+					break;
+				case 2:
+					mes "[Guia de Rachel]";
+					mes "Você pode descansar do cansaço da viagem na Pousada.";
+					mes "O prédio à esquerda, ao meu lado, é a Pousada de Rachel.";
+					if (.@compass_check == 1) viewpoint 1,115,149,2,0xFF00FF;
+					break;
+				case 3:
+					mes "[Guia de Rachel]";
+					mes "Quer conferir as armas vendidas em Rachel?";
+					mes "A loja de armas fica perto do portão oeste.";
+					if (.@compass_check == 1) viewpoint 1,42,87,3,0x99FFFF;
+					break;
+				case 4:
+					mes "[Guia de Rachel]";
+					mes "A loja de ferramentas de Rachel vende as poções de melhor qualidade.";
+					mes "Ela fica perto do portão oeste.";
+					if (.@compass_check == 1) viewpoint 1,83,78,4,0x0000FF;
+					break;
+				case 5:
+					mes "[Guia de Rachel]";
+					mes "O Aeroporto fica do lado de fora do portão leste.";
+					if (.@compass_check == 1) viewpoint 1,273,125,5,0x00FF00;
+					break;
+				case 6:
+					mes "[Guia de Rachel]";
+					mes "Se quiser apagar todas as marcas de locais do seu Minimapa,";
+					mes "é só me perguntar de novo e escolher a opção ''Remover Marcas do Minimapa''.";
+					set .@loop2,0;
+					break;
+				}
+			}
+			break;
+
+		case 2:
+			viewpoint 2,150,249,1,0xFF0000;
+			viewpoint 2,115,149,2,0xFF00FF;
+			viewpoint 2,42,87,3,0x99FFFF;
+			viewpoint 2,83,78,4,0x0000FF;
+			viewpoint 2,273,125,5,0x00FF00;
+			mes "[Guia de Rachel]";
+			mes "Pronto, sumiram. Se quiser saber de mais lugares, é só me avisar.";
+			break;
+		case 3:
+			mes "[Guia de Rachel]";
+			mes "Quando usar a opção ''Guia da Vila'',";
+			mes "os prédios serão marcados no minimapa, no canto superior direito da tela.";
+			mes "Se não estiver vendo o minimapa, use o atalho ''ctrl+tab'' ou aperte o botão ''Map'' na janela de informações básicas, certo?";
+			mes "Você também pode diminuir o zoom do minimapa com o botão ''-'' caso não consiga ver o mapa inteiro da vila.";
+			break;
+		case 4:
+			mes "[Guia de Rachel]";
+			mes "Espero que você faça uma viagem maravilhosa";
+			mes "em Arunafeltz.";
+			close2;
+			set .@loop1,0;
+			break;
+		}
+	}
+	close;
+}

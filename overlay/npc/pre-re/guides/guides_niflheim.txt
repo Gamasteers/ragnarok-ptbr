@@ -1,0 +1,134 @@
+//===== rAthena Script =======================================
+//= Niflheim Guide
+//===== By: ==================================================
+//= L0ne_W0lf
+//===== Current Version: =====================================
+//= 1.3
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= [Official Conversion]
+//= Guides for the City of Niflheim
+//===== Additional Comments: =================================
+//= 1.1 Fixed location command format [Lupus]
+//= 1.2 Optimized, updated common guide names [Lupus]
+//= 1.3 Rescripted to official 10.3 standards. [L0ne_W0lf]
+//============================================================
+
+niflheim,107,156,6	script	Roaming Man#nif	798,{
+	mes "[Ricael]";
+	mes "Você deve estar perdido...";
+	mes "Por que alguém viria";
+	mes "de propósito a este lugar";
+	mes "horrível e medonho...??";
+	next;
+	mes "[Ricael]";
+	mes "Desde que tropecei e caí nesta árvore gigante, sofro sem parar aqui. Perdi anos na tristeza, sem conseguir fugir de Niflheim.";
+	next;
+	mes "[Ricael]";
+	mes "Mas, procurando uma";
+	mes "rota de fuga, devo conhecer";
+	mes "esta cidade melhor que";
+	mes "ninguém. Acho que conhecer o";
+	mes "mapa ajudaria você a fugir,";
+	mes "se não fosse tão inútil.";
+	next;
+	switch(select("Perguntar localização dos prédios.:Remover marcas do minimapa.:Cancelar.")) {
+	case 1:
+		mes "[Ricael]";
+		mes "Então, hã, sobre qual lugar você quer saber?";
+		next;
+		switch(select("Castelo da bruxa:Loja de ferramentas:Loja de armas:Taverna:Cancelar")) {
+		case 1:
+			mes "[Ricael]";
+			mes "Pronto. Fiz uma marca ^FF3355+^000000";
+			mes "no seu minimapa para você";
+			mes "ir até o castelo onde mora";
+			mes "aquela bruxa assustadora.";
+			next;
+			mes "[Ricael]";
+			mes "Eu fui lá uma vez, mas aí";
+			mes "fugi e decidi que";
+			mes "deveria tentar não morrer";
+			mes "o máximo possível. Esse é basicamente";
+			mes "o objetivo da minha vida aqui em";
+			mes "Niflheim.";
+			viewpoint 1,253,191,2,0xFF3355;
+			break;
+		case 2:
+			mes "[Ricael]";
+			mes "A Loja de ferramentas fica";
+			mes "na marca ^CE6300+^000000 que eu fiz";
+			mes "no seu minimapa.";
+			next;
+			mes "[Ricael]";
+			mes "Eles vendem alguns itens únicos que";
+			mes "você não encontra fora desta";
+			mes "cidade. Claro, eles perderam a graça";
+			mes "quando percebi que nenhuma";
+			mes "Poção alivia a dor que eu sinto.";
+			mes "...Queria estar na prisão.";
+			emotion ET_KEK;
+			viewpoint 1,217,196,3,0xCE6300;
+			break;
+		case 3:
+			mes "[Ricael]";
+			mes "A Loja de armas fica";
+			mes "na marca ^55FF33+^000000 que eu fiz";
+			mes "no seu minimapa.";
+			next;
+			mes "[Ricael]";
+			mes "Eles vendem alguns itens únicos que";
+			mes "você não encontra fora desta";
+			mes "cidade... Claro, lutar com";
+			mes "os monstros daqui só vai";
+			mes "deixá-los mais furiosos. Dá na mesma";
+			mes "deixar que te devorem.";
+			emotion ET_KEK;
+			viewpoint 1,216,171,4,0x55FF33;
+			break;
+		case 4:
+			mes "[Ricael]";
+			mes "A Taverna fica";
+			mes "na marca ^3355FF+^000000 que eu fiz";
+			mes "no seu minimapa.";
+			next;
+			mes "[Ricael]";
+			mes "Às vezes vejo mortos na";
+			mes "Taverna se divertindo,";
+			mes "passando bem. Eu já soube";
+			mes "me divertir um dia, mas agora só sinto";
+			mes "o frio formigar da solidão";
+			mes "e do desespero... a cada momento.";
+			viewpoint 1,189,207,5,0x3355FF;
+			break;
+		case 5:
+			mes "[Ricael]";
+			mes "Se quiser remover as marcas";
+			mes "de locais do seu minimapa, escolha";
+			mes "'Remover marcas do";
+			mes "minimapa' no menu.";
+		}
+		break;
+	case 2:
+		viewpoint 2,253,191,2,0xFF3355;
+		viewpoint 2,217,196,3,0xCE6300;
+		viewpoint 2,216,171,4,0x55FF33;
+		viewpoint 2,189,207,5,0x3355FF;
+		mes "[Ricael]";
+		mes "Removi as marcas de locais do";
+		mes "seu minimapa. Pode me";
+		mes "perguntar se quiser marcar os";
+		mes "prédios de novo. Isso";
+		mes "me ajuda a ignorar a depressão";
+		mes "que me consome o tempo todo.";
+		break;
+	case 3:
+		mes "[Ricael]";
+		mes "Não é uma boa ideia explorar";
+		mes "Niflheim sozinho...";
+		mes "Pelo menos tente tomar cuidado.";
+		break;
+	}
+	close;
+}

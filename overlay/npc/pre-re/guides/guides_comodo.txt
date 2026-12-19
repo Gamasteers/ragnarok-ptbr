@@ -1,0 +1,128 @@
+//===== rAthena Script =======================================
+//= Comodo Guides
+//===== By: ==================================================
+//= kobra_k88; L0ne_W0lf
+//===== Current Version: =====================================
+//= 1.5
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= [Official Conversion]
+//= Guides for the City of Comodo
+//===== Additional Comments: =================================
+//= Fully working
+//= 1.1 Now using duplicate command.
+//= 1.2 Optimized, updated common guide names [Lupus]
+//= 1.3 Updated the guide according to how it is on iRO, thanks
+//=     to Muad_Dib [MasterOfMuppets]
+//= 1.4 Removed 3 guides, and converted to use functions.
+//= 1.5 Rescripted to official 10.3 standards. [L0ne_W0lf]
+//============================================================
+
+comodo,322,178,4	script	Comodo Guide#cmd::CmdGuide	700,{
+	callfunc "F_CmdGuide","Native Kokomo";
+}
+
+comodo,176,350,4	script	Comodo Guide#2cmd	700,{
+	callfunc "F_CmdGuide","Native Nutcoco";
+}
+
+comodo,37,219,4	script	Guide#2cmd	700,{
+	callfunc "F_CmdGuide","Native Papaya";
+}
+
+function	script	F_CmdGuide	{
+	mes "["+getarg(0)+"]";
+	mes "Bem-vindo a Comodo, a";
+	mes "cidade dos sonhos e da fantasia,";
+	mes "onde a vida noturna nunca acaba!";
+	mes "Conheço muito bem esta região,";
+	mes "então me avise se precisar";
+	mes "de informações para chegar a algum lugar.";
+	next;
+	switch(select("Cassino:Palco de Dança Hula ^3355FF(Mudança para Odalisca)^000000:Loja de Armas e Armaduras:Loja de Ferramentas:Loja de Turismo:Filial Oeste da Kafra:Casa do Chefe:Taverna:Acampamento:Encerrar Conversa")) {
+	case 1:
+		viewpoint 1,140,98,0,0xFF6633;
+		mes "Siga a cruz,";
+		mes "^FF6633+^000000, no seu Minimapa para encontrar o";
+		mes "Cassino, um refúgio de descanso para";
+		mes "viajantes cansados e o coração";
+		mes "da vida noturna de Comodo.";
+		close;
+	case 2:
+		viewpoint 1,188,168,1,0x0000FF;
+		mes "Siga a cruz,";
+		mes "^0000FF+^000000, no seu Minimapa para encontrar o";
+		mes "Palco de Dança Hula, o lugar";
+		mes "onde as Arqueiras podem";
+		mes "mudar de classe para Odalisca.";
+		close;
+	case 3:
+		viewpoint 1,266,70,2,0x00FFFF;
+		mes "Siga a cruz,";
+		mes "^00FFFF+^000000, no seu Minimapa para encontrar a";
+		mes "Loja de Armas e Armaduras. Não";
+		mes "deixe de conferir essa loja atrás de";
+		mes "itens especiais que só";
+		mes "existem em Comodo!";
+		close;
+	case 4:
+		viewpoint 1,86,128,3,0x515151;
+		mes "Siga a cruz,";
+		mes "^515151+^000000, no seu Minimapa para encontrar a";
+		mes "Loja de Ferramentas. Se nunca foi";
+		mes "lá, sugiro que";
+		mes "dê uma olhada e se abasteça";
+		mes "de itens que talvez precise depois.";
+		close;
+	case 5:
+		viewpoint 1,298,124,4,0x3355FF;
+		mes "Siga a cruz,";
+		mes "^3355FF+^000000, no seu Minimapa para encontrar a";
+		mes "Loja de Turismo, onde você pode ";
+		mes "comprar presentes que só existem na região de Comodo~";
+		close;
+	case 6:
+		viewpoint 1,136,202,5,0xFF5555;
+		mes "Siga a cruz,";
+		mes "^FF5555+^000000, no seu Minimapa para encontrar a";
+		mes "filial Oeste da Corporação";
+		mes "Kafra. Eles oferecem alguns";
+		mes "serviços bem importantes que você talvez queira conferir depois.";
+		close;
+	case 7:
+		viewpoint 1,114,294,5,0xFF5555;
+		mes "Siga a cruz,";
+		mes "^FF5555+^000000, no seu Minimapa para encontrar a";
+		mes "Casa do Chefe. Pode";
+		mes "visitá-lo, ele costuma";
+		mes "gostar de receber visitas.";
+		close;
+	case 8:
+		viewpoint 1,166,298,5,0xFF5555;
+		mes "Siga a cruz,";
+		mes "^FF5555+^000000, no seu Minimapa para encontrar a";
+		mes "Taverna. Lá você pode conhecer outros";
+		mes "turistas, relaxar e fazer amizades";
+		mes "em um ambiente agradável~";
+		close;
+	case 9:
+		viewpoint 1,210,308,5,0xFF5555;
+		mes "Siga a cruz,";
+		mes "^FF5555+^000000, no seu Minimapa para encontrar a";
+		mes "Acampamento. Reúna sua";
+		mes "família e amigos e aproveite";
+		mes "o churrasco especial do";
+		mes "acampamento de Comodo~";
+		close;
+	case 10:
+		mes "["+getarg(0)+"]";
+		mes "Na verdade, Comodo sempre parece";
+		mes "estar de noite";
+		mes "porque foi construída dentro de uma enorme";
+		mes "caverna. Não recebemos luz do sol";
+		mes "aqui, mas a escuridão daqui é";
+		mes "mais animada do que triste~";
+		close;
+	}
+}

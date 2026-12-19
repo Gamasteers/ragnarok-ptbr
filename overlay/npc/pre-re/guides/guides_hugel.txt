@@ -1,0 +1,156 @@
+//===== rAthena Script =======================================
+//= Hugel Guides
+//===== By: ==================================================
+//= erKURITA; L0ne_W0lf
+//===== Current Version: =====================================
+//= 1.2
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= [Official COnversion]
+//= Guides for the City of Hugel.
+//===== Additional Comments: =================================
+//= 1.0 Started the script. [erKURITA]
+//= 1.1 Removed Duplicates [Silent]
+//= 1.2 Rescripted to official 10.3 standards. [L0ne_W0lf]
+//============================================================
+
+hugel,98,56,3	script	Hugel Guide Granny#huge	863,0,0,{
+	mes "[Vovó Guia de Hugel]";
+	mes "Oh, olá~ você é um aventureiro cheio de energia.";
+	mes "Bem-vindo a Hugel. É uma honra guiar você por esta linda vila.";
+	mes "Se é a primeira vez que usa o serviço de guia, por que não confere primeiro a opção ''Aviso''?";
+	while(1) {
+		next;
+		switch(select("Guia da Vila:Remover Marcas do Minimapa:Aviso:Cancelar")) {
+		case 1:
+			mes "[Vovó Guia de Hugel]";
+			mes "Posso te dizer onde fica qualquer prédio, desde que seja em Hugel.";
+			mes "Então, aonde você quer ir?";
+			if (.@compass_check == 0) {
+				mes "Quer que eu";
+				mes "marque os locais";
+				mes "no seu Minimapa?";
+				next;
+				if (select("Sim.:Não.") == 1) set .@compass_check,1;
+			}
+			set .@loop,1;
+			while(.@loop) {
+				if (.@wait_button_chk == 0) set .@wait_button_chk,1;
+				else next;
+				switch(select("Igreja:Pousada:Taverna:Aeroporto:Loja de Armas:Loja de Ferramentas:Loja de Artigos de Festa:^3131FFMudança para Caçador^000000:^3131FFLocal da Expedição do Santuário^000000:Arena de Corrida de Monstros:Sala de Bingo:Cancelar")) {
+				case 1:
+					mes "[Vovó Guia de Hugel]";
+					mes "Bem, para mim, esta Igreja é mais um lugar para velhinhos como eu, sabe...";
+					if (.@compass_check)
+						viewpoint 1,156,116,2,0xFF0000;
+					break;
+				case 2:
+					mes "[Vovó Guia de Hugel]";
+					mes "Pudim em vez de louvor.";
+					mes "É melhor desfazer as malas primeiro antes de começar a passear pela vila.";
+					mes "É o prédio bem ao meu lado.";
+					if (.@compass_check)
+						viewpoint 1,104,79,3,0xFF00FF;
+					break;
+				case 3:
+					mes "[Vovó Guia de Hugel]";
+					mes "Sim, quando você viaja, gosta de passar numa taverna e fazer novos amigos.";
+					mes "Siga para o leste daqui e você chega à taverna.";
+					if (.@compass_check)
+						viewpoint 1,129,66,4,0x99FFFF;
+					break;
+				case 4:
+					mes "[Vovó Guia de Hugel]";
+					mes "Um tempo atrás, uns estranhos vieram para a vila e construíram aquele tal aeroporto esquisito...";
+					mes "Como é que chamam mesmo? Aeronave?";
+					if (.@compass_check)
+						viewpoint 1,178,146,5,0x0000FF;
+					break;
+				case 5:
+					mes "[Vovó Guia de Hugel]";
+					mes "Bem, temos uma loja de armas no centro da vila.";
+					mes "Mas não sei se tem alguma arma que você ache útil.";
+					if (.@compass_check)
+						viewpoint 1,70,158,6,0x00FF00;
+					break;
+				case 6:
+					mes "[Vovó Guia de Hugel]";
+					mes "Sim, eu adoro as Red Potions da marca Hugel. Ainda não provei Red Potion de nenhuma outra marca... hohoho. ";
+					mes "A loja de ferramentas fica no centro da vila.";
+					if (.@compass_check)
+						viewpoint 1,93,167,7,0x00FF00;
+					break;
+				case 7:
+					mes "[Vovó Guia de Hugel]";
+					mes "A loja de artigos de festa fica perto do centro da vila.";
+					mes "Não vá usar fogos de artifício perto de outras pessoas, porque é perigoso, sabe?";
+					if (.@compass_check)
+						viewpoint 1,91,105,8,0xFF99FF;
+					break;
+				case 8:
+					mes "[Vovó Guia de Hugel]";
+					mes "Oh, você quer ser Caçador?";
+					mes "Então siga para o nordeste pela praia, e você vai encontrar o local de mudança para Caçador.";
+					if (.@compass_check)
+						viewpoint 1,206,228,9,0xFF9900;
+					break;
+				case 9:
+					mes "[Vovó Guia de Hugel]";
+					mes "Ouvi dizer que a expedição do santuário está hospedada numa casa a oeste.";
+					mes "Eles colocaram uma espécie de placa no meio da vila, então acho que estão contratando gente para alguma coisa...";
+					mes "Fico imaginando o que estão fazendo aqui... hmmm.";
+					if (.@compass_check)
+						viewpoint 1,52,91,10,0xFFFFFF;
+					break;
+				case 10:
+					mes "[Vovó Guia de Hugel]";
+					mes "Eu também gosto de jogar a Corrida de Monstros. É bem divertido, sabe?";
+					mes "Oh, você ainda não experimentou? Não~ você precisa experimentar. Confie em mim, vai gostar.";
+					if (.@compass_check)
+						viewpoint 1,58,72,11,0xFF9900;
+					break;
+				case 11:
+					mes "[Vovó Guia de Hugel]";
+					mes "Você gosta de bingo? Se gostar, visite a Sala de Bingo do Euklan.";
+					if (.@compass_check)
+						viewpoint 1,55,209,12,0x66FFFF;
+					break;
+				case 12:
+					mes "[Vovó Guia de Hugel]";
+					mes "Se quiser apagar todas as marcas de locais do seu Minimapa,";
+					mes "é só me perguntar de novo e escolher a opção ''Remover Marcas do Minimapa''.";
+					set .@loop,0;
+				}
+			}
+			break;
+		case 2:
+			viewpoint 2,156,116,2,0xFF0000;
+			viewpoint 2,104,79,3,0xFF00FF;
+			viewpoint 2,129,66,4,0x99FFFF;
+			viewpoint 2,178,146,5,0x0000FF;
+			viewpoint 2,70,158,6,0x00FF00;
+			viewpoint 2,93,167,7,0x00FF00;
+			viewpoint 2,91,105,8,0xFF99FF;
+			viewpoint 2,206,228,9,0xFF9900;
+			viewpoint 2,52,91,10,0xFFFFFF;
+			viewpoint 2,58,72,11,0xFF9900;
+			viewpoint 2,55,209,12,0x66FFFF;
+			set .@compass_check,0;
+			mes "[Vovó Guia de Hugel]";
+			mes "Pronto, sumiram. Se quiser saber de mais lugares, é só me avisar.";
+			break;
+		case 3:
+			mes "[Vovó Guia de Hugel]";
+			mes "Quando usar a opção ''Guia da Vila'', ";
+			mes "os prédios serão marcados no minimapa, no canto superior direito da tela.";
+			mes "Se não estiver vendo o minimapa, use o atalho ''ctrl+tab'' ou aperte o botão ''Map'' na janela de informações básicas, certo?";
+			mes "Você também pode diminuir o zoom do minimapa com o botão ''-'' caso não consiga ver o mapa inteiro da vila.";
+			break;
+		case 4:
+			mes "[Vovó Guia de Hugel]";
+			mes "Este trabalho de guia é bem empolgante. Hohoho~";
+			close;
+		}
+	}
+}

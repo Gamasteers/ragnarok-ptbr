@@ -1,0 +1,111 @@
+//===== rAthena Script =======================================
+//= Ayothaya Guides
+//===== By: ==================================================
+//= MasterOfMuppets
+//===== Current Version: =====================================
+//= 1.0
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= [Official Conversion]
+//= Guides for the City of Ayothaya
+//===== Additional Comments: =================================
+//= 1.0 First version [L0ne_W0lf]
+//============================================================
+
+ayothaya,203,169,3	script	Noi#ayo	839,{
+	mes "[Noi]";
+	mes "Bem-vindo a Ayothaya.";
+	mes "Nossa linda vila foi construída";
+	mes "sobre a água, cercada";
+	mes "por uma floresta densa.";
+	next;
+	mes "[Noi]";
+	mes "Há muitas atrações turísticas nesta vila que você não vai encontrar em nenhum outro lugar. Nossos mercados de peixe e a arquitetura única dos nossos prédios já são motivo suficiente para visitar Ayothaya.";
+	next;
+	mes "[Noi]";
+	mes "Fique à vontade";
+	mes "para dar uma olhada por aí.";
+	next;
+	switch(select("Localização dos Prédios.:Remover marcas do minimapa.:Cancelar.")) {
+	case 1:
+		mes "[Noi]";
+		mes "Aonde você";
+		mes "gostaria de ir?";
+		next;
+		switch(select("Loja de Armas:Loja de Ferramentas:Taverna:Santuário:Ponto de Pesca:Cancelar")) {
+		case 1:
+			mes "[Noi]";
+			mes "Na nossa Loja de Armas,";
+			mes "você encontra ótimas armas";
+			mes "preferidas pelos bravos marinheiros de Ayothaya.";
+			next;
+			mes "[Noi]";
+			mes "Nossa Loja de Armas";
+			mes "fica no ^55FF33+^000000.";
+			viewpoint 1,165,90,2,0x55FF33;
+			close;
+		case 2:
+			mes "[Noi]";
+			mes "Nós, de Ayothaya, sempre garantimos que temos tudo o que precisamos antes de viajar. Estar preparado nunca faz mal, não é?";
+			next;
+			mes "[Noi]";
+			mes "Nossa Loja de Ferramentas";
+			mes "fica no ^3355FF+^000000.";
+			viewpoint 1,129,86,3,0x3355FF;
+			close;
+		case 3:
+			mes "[Noi]";
+			mes "Um dos princípios da aventura é colher informações, ou pelo menos é o que dizem. Na Taverna você conhece gente de todo tipo de lugar. Tenho certeza de que vai aprender algo útil lá.";
+			next;
+			mes "[Noi]";
+			mes "Claro, você precisa";
+			mes "passar na nossa Taverna.";
+			mes "Ela fica no ^00FF00+^000000.";
+			viewpoint 1,232,76,4,0x00FF00;
+			close;
+		case 4:
+			mes "[Noi]";
+			mes "Se quiser rezar a Deus ou encontrar paz de espírito, por que não visita nosso Santuário? Mesmo que seja só para conhecer, todos são";
+			mes "bem-vindos lá.";
+			next;
+			mes "[Noi]";
+			mes "Nosso Santuário";
+			mes "fica no ^00FF00+^000000.";
+			viewpoint 1,208,283,5,0x00FF00;
+			close;
+		case 5:
+			mes "[Noi]";
+			mes "Como Ayothaya foi construída sobre a água e perto de uma praia, sempre foi um lugar preferido dos pescadores. Por que não pesca alguns peixes para o jantar no Ponto de Pesca?";
+			next;
+			mes "[Noi]";
+			mes "Nosso famoso";
+			mes "Ponto de Pesca";
+			mes "fica no ^00FF00+^000000";
+			viewpoint 1,253,99,6,0x00FF00;
+			close;
+		case 6:
+			mes "[Noi]";
+			mes "Se quiser remover as marcas do seu minimapa, escolha a opção 'Remover marcas do minimapa' no menu.";
+			close;
+		}
+	case 2:
+		viewpoint 2,165,90,2,0x55FF33;
+		viewpoint 2,129,86,3,0x3355FF;
+		viewpoint 2,232,76,4,0x00FF00;
+		viewpoint 2,208,283,5,0x00FF00;
+		viewpoint 2,253,99,6,0x00FF00;
+		mes "[Noi]";
+		mes "Pronto...";
+		mes "Removi todas as";
+		mes "marcas de locais do";
+		mes "seu minimapa.";
+		mes "Obrigado.";
+		close;
+	case 3:
+		mes "[Noi]";
+		mes "Aproveite";
+		mes "sua viagem.";
+		close;
+	}
+}

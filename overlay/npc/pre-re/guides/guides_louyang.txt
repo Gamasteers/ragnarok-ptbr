@@ -1,0 +1,233 @@
+//===== rAthena Script =======================================
+//= Luoyang Guides
+//===== By: ==================================================
+//= jAthena/Tsuyuki; L0ne_W0lf
+//===== Current Version: =====================================
+//= 1.2
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= Guides for the City of Luoyang
+//===== Additional Comments: =================================
+//= 0.5 Added first, Japanese version [Tsuyuki]
+//= 1.0 Translated to English from iRO NPC Dialogue (100% Official) [Tsuyuki]
+//= 1.1 Rescripted official 10.3 standards. [L0ne_W0lf]
+//= 1.2 Corrected NPC names to fall within proper restrictions. [L0ne_W0lf]
+//============================================================
+
+louyang,213,213,3	script	Soldier#BA::LouGuide	825,{
+	mes "[Soldado]";
+	mes "Bem-vindo a Luoyang,";
+	mes "uma cidade com uma longa";
+	mes "e colorida história.";
+	next;
+	mes "[Soldado]";
+	mes "Recentemente abrimos";
+	mes "uma rota marítima para permitir";
+	mes "um bom intercâmbio com";
+	mes "nações estrangeiras.";
+	next;
+	mes "[Soldado]";
+	mes "Luoyang é conhecida por várias especialidades, além da sua rica história. Aqui você encontra muitas coisas únicas da nossa terra.";
+	next;
+	mes "[Soldado]";
+	mes "Não tenha pressa,";
+	mes "e convidamos você a aproveitar";
+	mes "sua viagem aqui em Luoyang.";
+	next;
+	switch(select("Perguntar Localização dos Prédios.:Remover todas as marcas do minimapa.:Cancelar.")) {
+	case 1:
+		mes "[Soldado]";
+		mes "Aonde você gostaria de ir?";
+		next;
+		switch(select("Castelo do Dragão:Consultório Médico:Prefeitura:Loja de Armas:Loja de Ferramentas:Taverna:Cancelar")) {
+		case 1:
+			mes "[Soldado]";
+			mes "O Castelo do Dragão fica no ^FF3355+^000000. É onde vivem todos os nobres, incluindo nosso senhor.";
+			next;
+			mes "[Soldado]";
+			mes "Como você é de fora, acho que seria apropriado visitar nosso senhor primeiro.";
+			viewpoint 1,218,255,2,0xFF3355;
+			break;
+		case 2:
+			mes "[Soldado]";
+			mes "Temos uma médica muito habilidosa.";
+			mes "Você encontra o consultório dela no ^CE6300+^000000.";
+			next;
+			mes "[Soldado]";
+			mes "Dizem que não existe";
+			mes "doença que ela não cure. Bem, não posso garantir se é verdade ou não.";
+			viewpoint 1,263,94,3,0xCE6300;
+			break;
+		case 3:
+			mes "[Soldado]";
+			mes "Temos uma Prefeitura onde funciona o governo federal.";
+			mes "Ela fica no ^A5BAAD+^000000.";
+			next;
+			mes "[Soldado]";
+			mes "Se tiver algum problema,";
+			mes "você deve falar com os";
+			mes "funcionários da Prefeitura.";
+			viewpoint 1,309,80,4,0xA5BAAD;
+			break;
+		case 4:
+			mes "[Soldado]";
+			mes "A Loja de Armas fica no ^55FF33+^000000.";
+			next;
+			mes "[Soldado]";
+			mes "Você vai ver";
+			mes "armas maravilhosas forjadas";
+			mes "pelos experientes";
+			mes "ferreiros de Luoyang.";
+			viewpoint 1,145,174,5,0x55FF33;
+			break;
+		case 5:
+			mes "[Soldado]";
+			mes "A Loja de Ferramentas fica no ^3355FF+^000000.";
+			next;
+			mes "[Soldado]";
+			mes "Conhecer o inimigo";
+			mes "é metade da batalha!";
+			mes "Também é mais seguro se preparar do que se arrepender depois. Por que não vai conferir os suprimentos deles?";
+			viewpoint 1,135,98,6,0x3355FF;
+			break;
+		case 6:
+			mes "[Soldado]";
+			mes "Quando se cansar durante a viagem, sugiro visitar a Taverna. Ela fica no ^00FF00+^000000.";
+			next;
+			mes "[Soldado]";
+			mes "A Taverna é um bom lugar";
+			mes "para conhecer outros turistas e também ouvir notícias que podem ser úteis.";
+			viewpoint 1,280,167,7,0x00FF00;
+			break;
+		case 7:
+			mes "[Soldado]";
+			mes "Se quiser remover todas as marcas";
+			mes "do seu minimapa, escolha 'Remover todas as marcas do minimapa.' no menu.";
+		}
+		break;
+	case 2:
+		viewpoint 2,218,255,2,0xFF00FF;
+		viewpoint 2,263,94,3,0xFF00FF;
+		viewpoint 2,309,80,4,0xFF00FF;
+		viewpoint 2,145,174,5,0xFF00FF;
+		viewpoint 2,135,98,6,0xFF00FF;
+		viewpoint 2,280,167,7,0xFF00FF;
+		mes "[Soldado]";
+		mes "Pronto, apaguei todas as marcas do seu minimapa. Fique à vontade para me perguntar sobre os prédios sempre que precisar.";
+		break;
+	case 3:
+		mes "[Soldado]";
+		mes "Acho que às vezes";
+		mes "é divertido sair explorando";
+		mes "por conta própria. Cuide-se.";
+	}
+	close;
+}
+
+louyang,160,175,3	duplicate(LouGuide)	Soldier#BB	825
+
+louyang,224,104,3	script	Representative#lou	818,{
+	mes "[Representante]";
+	mes "Bem-vindo a Luoyang,";
+	mes "uma terra antiga com";
+	mes "uma história cheia de contos";
+	mes "de bravura.";
+	next;
+	mes "[Representante]";
+	mes "Agora oferecemos uma rota marítima para receber viajantes estrangeiros e promover um intercâmbio cultural que beneficia a todos.";
+	next;
+	mes "[Representante]";
+	mes "Luoyang é famosa pela";
+	mes "sua rica história e por especialidades únicas desta nação. Não tenha pressa e aproveite sua estadia.";
+	next;
+	switch(select("Perguntar Localização dos Prédios.:Remover todas as marcas do minimapa.:Cancelar.")) {
+	case 1:
+		set .@compass_check,1;
+		mes "[Representante]";
+		mes "Aonde você gostaria de ir?";
+		next;
+		switch(select("Castelo do Dragão:Consultório Médico:Prefeitura:Loja de Armas:Loja de Ferramentas:Taverna:Cancelar")) {
+		case 1:
+			mes "[Representante]";
+			mes "O Castelo do Dragão fica no ^FF3355+^000000. É onde vivem todos os nobres, incluindo nosso senhor.";
+			next;
+			mes "[Representante]";
+			mes "Como você é de fora, acho que seria apropriado visitar nosso senhor primeiro.";
+			viewpoint 1,218,255,2,0xFFFF33;
+			break;
+		case 2:
+			mes "[Representante]";
+			mes "Temos uma médica muito habilidosa.";
+			mes "Você encontra o consultório dela no ^CE6300+^000000.";
+			next;
+			mes "[Representante]";
+			mes "Dizem que não existe";
+			mes "doença que ela não cure. Bem, não posso garantir se é verdade ou não.";
+			viewpoint 1,263,94,3,0xFFCE63;
+			break;
+		case 3:
+			mes "[Representante]";
+			mes "Temos uma Prefeitura onde funciona o governo federal.";
+			mes "Ela fica no ^A5BAAD+^000000.";
+			next;
+			mes "[Representante]";
+			mes "Se tiver algum problema,";
+			mes "você deve falar com os";
+			mes "funcionários da Prefeitura.";
+			viewpoint 1,309,80,4,0xFF00FF;
+			break;
+		case 4:
+			mes "[Representante]";
+			mes "A Loja de Armas fica no ^55FF33+^000000.";
+			next;
+			mes "[Representante]";
+			mes "Você vai ver";
+			mes "armas maravilhosas forjadas";
+			mes "pelos experientes";
+			mes "ferreiros de Luoyang.";
+			viewpoint 1,145,174,5,0xFF55FF;
+			break;
+		case 5:
+			mes "[Representante]";
+			mes "A Loja de Ferramentas fica no ^3355FF+^000000.";
+			next;
+			mes "[Representante]";
+			mes "Conhecer o inimigo";
+			mes "é metade da batalha!";
+			mes "Também é mais seguro se preparar do que se arrepender depois. Por que não vai conferir os suprimentos deles?";
+			viewpoint 1,135,98,6,0xFF3355;
+			break;
+		case 6:
+			mes "[Representante]";
+			mes "Quando se cansar durante a viagem, sugiro visitar a Taverna. Ela fica no ^00FF00+^000000.";
+			next;
+			mes "[Soldado]";
+			mes "A Taverna é um bom lugar";
+			mes "para conhecer outros turistas e também ouvir notícias que podem ser úteis.";
+			viewpoint 1,280,167,7,0xFF00FF;
+			break;
+		case 7:
+			mes "[Representante]";
+			mes "Se quiser remover todas as marcas";
+			mes "do seu minimapa, escolha 'Remover todas as marcas do minimapa.' no menu.";
+		}
+		break;
+	case 2:
+		viewpoint 2,218,255,2,0xFF00FF;
+		viewpoint 2,263,94,3,0xFF00FF;
+		viewpoint 2,309,80,4,0xFF00FF;
+		viewpoint 2,145,174,5,0xFF00FF;
+		viewpoint 2,135,98,6,0xFF00FF;
+		viewpoint 2,280,167,7,0xFF00FF;
+		mes "[Representante]";
+		mes "Pronto! Todas as marcas do seu minimapa foram apagadas. Fique à vontade para me perguntar sobre os prédios sempre que precisar.";
+		break;
+	case 3:
+		mes "[Representante]";
+		mes "Entendo que você queira explorar Luoyang e conhecer os";
+		mes "lugares por conta própria. Muito bem, então, cuide-se!";
+		break;
+	}
+	close;
+}

@@ -1,0 +1,408 @@
+//===== rAthena Script =======================================
+//= Alberta Town
+//===== By: ==================================================
+//= DZeroX
+//===== Current Version: =====================================
+//= 1.6
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= Town-specific Alberta NPCs
+//===== Additional Comments: =================================
+//= 1.0 Converted from Aegis 10.4 [DZeroX]
+//= 1.1 Optimized, missing next, REMOVED .GATs! again [Lupus]
+//= 1.2 Implemented progression fixes provided by $ephiroth. [L0ne_W0lf]
+//= 1.2b More pregression clean up provided by Barron-Monster. [L0ne_W0lf]
+//= 1.3 Removed npc "Tourist#al" as it's a quest NPC. [L0ne_W0lf]
+//= 1.4 Removed "Fastidious Old Man" duplicate. [L0ne_W0lf]
+//= 1.5 Updated to match AEGIS script. [Kisuka]
+//= 1.6 Added Izlude RE coordinates. [Euphy]
+//= 1.7 Bug fixes and syntax. [Capuche]
+//============================================================
+
+alberta,97,51,0	script	Fabian	84,{
+	mes "[Fabian]";
+	mes "Puxa... Quando você viaja pelo mundo todo, ouve cada coisa maluca.";
+	next;
+	mes "[Fabian]";
+	mes "Uma vez ouvi dizer que existem Cartas que contêm o poder dos monstros. Se alguém conseguir uma carta, vai poder usar o poder daquele monstro.";
+	next;
+	mes "[Fabian]";
+	mes "Acho que é alguma moda ou golpe, em que fazem você colecionar todas as cartas ou sei lá. Quer dizer, como uma carta pode guardar o poder de um monstro?!";
+	next;
+	mes "[Fabian]";
+	mes "Sério...";
+	close;
+}
+
+alberta,53,39,0	script	Steiner	100,{
+	mes "[Steiner]";
+	mes "Oh...!";
+	mes "Bem-vindo a Alberta,";
+	mes "jovem aventureiro!";
+	next;
+	mes "[Steiner]";
+	mes "Desculpe se pareço distraído. Estou andando de um lado para o outro tentando fazer um plano. Sabe, ouvi dizer que tem uma loja em Geffen que vende armaduras resistentes à magia.";
+	next;
+	mes "[Steiner]";
+	mes "Se eu comprar um monte delas no atacado e depois revender aqui por um preço mais alto...";
+	close;
+}
+
+alberta_in,20,183,0	script	Chad	1_M_03,{
+	mes "[Chad]";
+	mes "Dizem que a lendária arma Gungnir nunca erra o alvo. Será que é verdade...";
+	next;
+	mes "[Chad]";
+	mes "Também dizem que os bebês são montados pelas cegonhas antes da entrega, que as garotas gostam de caras que agem como idiotas e que o Papai Noel existe! Mas só em Lutie.";
+	next;
+	mes "[Chad]";
+	mes "Fico pensando...";
+	mes "Se alguma dessas coisas";
+	mes "pode ser";
+	mes "verdade...";
+	close;
+}
+
+alberta,131,139,2	script	Drunken Old Man	1_M_JOBGUIDER,{
+	mes "[Deagle]";
+	mes "^666666*Hic*^000000";
+	mes "O-o que você está";
+	mes "olhando? Some daqui!!";
+	next;
+	switch(select("Não dizer nada.","Deixá-lo em paz.")) {
+	case 1:
+		mes "[Deagle]";
+		mes "Hahahaha ^666666*hic*^000000... Você tem coragem. Posso parecer um imprestável agora, mas eu era marinheiro do 'Going Mary.'";
+		next;
+		switch(select("Nunca ouvi falar.","Sério? Não acredito!")) {
+		case 1:
+			mes "[Deagle]";
+			mes "Nunca ouviu falar?! Todo mundo conhece o famigerado navio pirata 'Going Mary!' ^666666*Hic~*^000000";
+			next;
+			mes "[Deagle]";
+			mes "Ah~ Os bons tempos. Se ao menos... Se ao menos não tivéssemos pego aquela TEMPESTADE...^666666*hic*^000000";
+			next;
+			mes "[Deagle]";
+			mes "AH~ Capitão. Sinto mais falta do nosso capitão do que de qualquer coisa... Nenhum inimigo sobrevivia à espada do capitão.";
+			close;
+		case 2:
+			mes "[Deagle]";
+			mes "Isso mesmo! NINGUÉM mexe com a tripulação do 'Going Mary!' E ninguém vence o capitão numa luta de espadas!";
+			next;
+			mes "[Deagle]";
+			mes "CAPITÃÃO~!!! ^666666*HIC~*^000000 Ele girava a espada assim, aí... AÍ!!";
+			next;
+			mes "[Deagle]";
+			mes "O desgraçado que o capitão enfrentava, e todos os amigos dele por perto, ficavam cercados de chamas!";
+			next;
+			mes "[Deagle]";
+			mes "Puxa, aquela espada devia ter algum poder misterioso, ou o capitão era bom assim mesmo...!";
+			next;
+			mes "[Deagle]";
+			mes "Ufa~~ ^666666*Snif* *Snif...*^000000 Deus, que saudade de todo mundo! Agora fiquei deprimido! Por favor, vá embora.";
+			close;
+		}
+	case 2:
+		mes "[Deagle]";
+		mes "Isso mesmo!";
+		mes "VÁ EMBORA~";
+		close;
+	}
+}
+
+alberta,58,80,2	script	Shakir	99,{
+	mes "[Shakir]";
+	if (rand(2)) {
+		mes "Nós, Mercadores, temos nossa própria habilidade de negociação ao vender mercadorias. Essa habilidade nos faz ganhar mais dinheiro do que outras pessoas vendendo.";
+		next;
+		mes "[Shakir]";
+		mes "É mais do que só gritar 'Você vai ter que pagar mais, por favor!' É preciso ter carisma e dominar a retórica!";
+		next;
+		mes "[Shakir]";
+		mes "Conseguimos até 24% mais zeny com essa habilidade incrível. Mas lembre-se de treinar bastante para aprendê-la!!";
+	} else {
+		mes "Nós, Mercadores, podemos";
+		mes "abrir bancas na rua";
+		mes "para fazer negócios.";
+		next;
+		mes "[Shakir]";
+		mes "Com a habilidade Discount, compramos mercadorias bem baratas nas lojas das cidades e as colocamos no carrinho que alugamos.";
+		next;
+		mes "[Shakir]";
+		mes "Depois, podemos viajar para qualquer lugar e vender nossas mercadorias com lucro!";
+		next;
+		mes "[Shakir]";
+		mes "Assim, os negócios ficam mais práticos e seguros. Só não vá dormir, apesar de ser muito fácil.";
+	}
+	close;
+}
+
+alberta,62,156,2	script	Sonya	102,{
+	mes "[Sonya]";
+	switch(rand(3)){
+	case 0:
+		mes "Ei, sabe, uma vez eu estava andando pela floresta e vi um raminho verde se mexendo.";
+		next;
+		mes "[Sonya]";
+		mes "Fui ver o que era e, quando fui tocar, o raminho deu um tapa na minha mão!";
+		next;
+		mes "[Sonya]";
+		mes "Levei um susto, pulei para trás e aí percebi que não era um raminho, mas um animal bem pequeno.";
+		next;
+		mes "[Sonya]";
+		mes "Tive sorte de não irritá-lo. Até o menor animal pode ser perigoso quando fica bravo.";
+		close;
+	case 1:
+		mes "Sabe aqueles ursos com cara de preguiçosos que vivem na floresta no caminho para Payon?";
+		next;
+		mes "[Sonya]";
+		mes "Só de brincadeira, joguei uma pedra num deles e de repente ele veio correndo para cima de mim! Fiquei com tããão medo que saí correndo, e aí PAFT!!!";
+		next;
+		mes "[Sonya]";
+		mes "Ele bateu num galho baixo e desmaiou! Juro, nunca mais provoco um animal de brincadeira!";
+		close;
+	case 2:
+		mes "Uma vez vi uma matilha de lobos enfrentar um daqueles ursos enormes e preguiçosos!";
+		next;
+		mes "[Sonya]";
+		mes "Os lobos são muito mais unidos do que parecem. Se um deles é atacado, os lobos por perto correm para ajudar.";
+		next;
+		mes "[Sonya]";
+		mes "Eu pensaria duas vezes antes de enfrentar um quando houver outros por perto. Cuidado: não deixe que te cerquem!";
+		close;
+	}
+}
+
+alberta,93,174,2	script	Grandmother Alma	103,{
+	mes "[Vovó Alma]";
+	mes "Algum tempo atrás,";
+	mes "um navio abandonado";
+	mes "chegou à deriva";
+	mes "ao porto de Alberta.";
+	next;
+	mes "[Vovó Alma]";
+	mes "Na esperança de salvar algum sobrevivente, alguns moradores entraram no navio. Mas todos saíram correndo apavorados, dizendo que havia cadáveres andando lá dentro.";
+	next;
+	mes "[Vovó Alma]";
+	mes "O navio também estava cheio de criaturas marinhas perigosas, e eles não conseguiam entrar, mesmo que quisessem.";
+	next;
+	mes "[Vovó Alma]";
+	mes "Não pudemos fazer nada com aquele navio sinistro e o deixamos como estava. Hoje em dia, equipes de exploração tentam entrar nele e acabar com os monstros.";
+	next;
+	mes "[Vovó Alma]";
+	mes "Então pode ser uma boa experiência para um jovem como você se alistar. Mas não vale arriscar a vida se você não for forte o bastante.";
+	close;
+}
+
+alberta,189,151,5	script	Fisk	4W_SAILOR,{
+	mes "[Fisk]";
+	mes "Ahoy, marujo,";
+	mes "para onde";
+	mes "quer ir?";
+	next;
+	switch(select("Navio Fantasma -> 250 zeny.","Marina de Izlude -> 500 zeny.","Deixa pra lá.")) {
+	case 1:
+		if (Zeny < 250) {
+			mes "[Fisk]";
+			mes "Ei, não tente me enganar! Eu disse 250 zeny!";
+			close;
+		}
+		Zeny = Zeny - 250;
+		warp "alb2trea",43,53;
+		end;
+	case 2:
+		if (Zeny < 500) {
+			mes "[Fisk]";
+			mes "Você não vai chegar lá sem pagar os 500 zeny primeiro!";
+			close;
+		}
+		Zeny = Zeny - 500;
+		if (checkre(0))
+			warp "izlude",195,212;
+		else
+			warp "izlude",176,182;
+		end;
+	case 3:
+		mes "[Fisk]";
+		mes "Pronto...";
+		mes "Marinheiro de primeira viagem.";
+		close;
+	}
+}
+
+alb2trea,39,50,6	script	Fisk#a2t	4W_SAILOR,{
+	mes "[Fisk]";
+	mes "Então você quer voltar para o continente, em Alberta, é?";
+	next;
+	if (select("Sim, por favor.","Mudei de ideia.") == 1)
+		warp "alberta",192,169;
+	close;
+}
+
+alberta,195,151,2	script	Paul	4_M_04,{
+	mes "[Paul]";
+	mes "Bom dia~";
+	mes "Você gostaria";
+	mes "de entrar na";
+	mes "equipe de exploração";
+	mes "do Navio Fantasma?";
+	next;
+	mes "[Paul]";
+	mes "Oh! Antes de entrar, preciso te avisar. Se você não for muito forte, talvez seja melhor não ir.";
+	next;
+	mes "[Paul]";
+	mes "Então, quer";
+	mes "se inscrever?";
+	mes "A taxa de";
+	mes "inscrição é de apenas";
+	mes "200 Zeny.";
+	next;
+	switch(select("Pode me inscrever!","Hã, não, obrigado.")) {
+	case 1:
+		if (Zeny < 200) {
+			mes "[Paul]";
+			mes "Parece que você não tem o dinheiro, meu amigo. Mas volte quando puder pagar.";
+			close;
+		}
+		Zeny = Zeny - 200;
+		warp "alb2trea",62,69;
+		close;
+	case 2:
+		mes "[Paul]";
+		mes "Tudo bem, então...";
+		mes "Vou estar por aqui";
+		mes "se você mudar";
+		mes "de ideia.";
+		close;
+	}
+}
+
+alberta,190,173,4	script	Phelix	4_M_03,{
+	mes "[Phelix]";
+	if ((MaxWeight - Weight) < 10000) {
+		mes "Espere um momento!!";
+		mes "Você trouxe coisas demais!";
+		mes "Você não pode receber mais itens!";
+		mes "Por favor, diminua a quantidade de itens";
+		mes "e venha falar comigo de novo.";
+		close;
+	}
+	if (@event_zelopy == 0) {
+		mes "Que diabos você está fazendo aqui?";
+		mes "Não tem nada de graça neste navio, se quer alguma coisa, trabalhe para isso!!";
+		next;
+		mes "[Phelix]";
+		mes "Hmm, então por que não me traz 10 Jellopies e eu te dou 1 poção? Que tal?";
+		mes "Ou, se isso for difícil demais para um molenga como você, 3 Jellopies por 1 Carrot.";
+		next;
+		mes "[Phelix]";
+		mes "Se tiver interesse na minha oferta, me traga o que eu disse.";
+		@event_zelopy = 1;
+		close;
+	}
+	mes "Hmm.. quer trocar Jellopies por Red Potions ou Carrots, é? Bem.. qual?";
+	next;
+	switch(select("Red Potions, por favor.","Carrots, por favor.")) {
+	case 1:
+		mes "[Phelix]";
+		mes "Pronto...";
+		mes "Vamos ver";
+		mes "o que você tem...";
+		next;
+		mes "[Phelix]";
+		if (countitem(909) < 10) {
+			mes "Ei! Não estava ouvindo? Eu disse 10 Jellopies por 1 Red Potion.. você é surdo?";
+			close;
+		} else {
+			.@max = countitem(909)/10;
+			mes "Hmm, nada mal...";
+			mes "Quantas poções";
+			mes "você quer?";
+			next;
+			switch(select("O máximo que eu puder, por favor.","Quero esta quantidade.","Deixa pra lá, gosto dos meus jellopies.")) {
+			case 1:
+				delitem 909,.@max*10;// Jellopy
+				getitem 501,.@max;// Red_Potion
+				break;
+			case 2:
+				mes "[Phelix]";
+				mes "Não vou te dar mais de 100 de uma vez, então nem insista, certo? Se não quiser nenhuma, é só dizer '0'.";
+				mes "Agora, o máximo que você pode pegar é " + .@max + " mas lembre-se, no máximo 100, quer quebrar minhas costas?.";
+				input .@amount;
+				next;
+				mes "[Phelix]";
+				if (.@amount <= 0) {
+					mes "Muito obrigado, volte quando quiser.";
+					close;
+				}
+				if (.@amount > 100) {
+					mes "Ei, o que eu disse? No máximo 100 de uma vez, você quer me matar, é?";
+					close;
+				}
+				if (countitem(909) < .@amount*10) {
+					mes "Hmm, parece que você não tem o suficiente. Vá buscar mais Jellopies se quiser mais alguma coisa de mim.";
+					close;
+				}
+				delitem 909,.@amount*10;// Jellopy
+				getitem 501,.@amount;// Red_Potion
+				break;
+			case 3:
+				mes "[Phelix]";
+				mes "Sem problemas,";
+				mes "até a próxima.";
+				close;
+			}
+			mes "[Phelix]";
+			mes "Aqui está! Como prometi. Não vá tomar todas de uma vez.";
+			close;
+		}
+	case 2:
+		mes "[Phelix]";
+		mes "Muito bem, vamos ver o que você tem...";
+		next;
+		mes "[Phelix]";
+		if (countitem(909) < 3) {
+			mes "Hmm, escuta, molenga, eu disse 3 Jellopies por 1 Carrot.. entendeu?";
+			close;
+		}
+		.@max = countitem(909)/3;
+		mes "Nada mal, molenga...";
+		mes "Quantas você quer?";
+		next;
+		switch(select("O máximo que eu puder, por favor","Quero esta quantidade.","Deixa pra lá, gosto dos meus jellopies.")) {
+		case 1:
+			delitem 909,.@max*3;// Jellopy
+			getitem 515,.@max;// Carrot
+			break;
+		case 2:
+			mes "[Phelix]";
+			mes "Certo, não vou te dar mais de 100 de uma vez, então nem insista, ok? Se não quiser nenhuma, é só dizer '0'.";
+			input .@amount;
+			next;
+			mes "[Phelix]";
+			if (.@amount == 0) {
+				mes "Tudo bem, então, até a próxima.";
+				close;
+			}
+			if (.@amount > 100) {
+				mes "Ei, molenga, eu disse no máximo 100, nem um a mais! Não vou quebrar minhas costas por alguém como você!";
+				close;
+			}
+			if (countitem(909) < .@amount*3) {
+				mes "Parece que você não tem o suficiente. Vá buscar mais se quiser mais alguma coisa.";
+				close;
+			}
+			delitem 909,.@amount*3;// Jellopy
+			getitem 515,.@amount;// Carrot
+			break;
+		case 3:
+			mes "[Phelix]";
+			mes "Até mais.";
+			close;
+		}
+		mes "[Phelix]";
+		mes "Aqui está~! Como prometi. Tente não se empanturrar.";
+		close;
+	}
+}

@@ -1,0 +1,518 @@
+//===== rAthena Script =======================================
+//= Izlude Town
+//===== By: ==================================================
+//= kobra_k88
+//= L0ne_W0lf
+//===== Current Version: =====================================
+//= 1.9a
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= [Official Conversion]
+//= Izlude town NPCs
+//===== Additional Comments: =================================
+//= Fully working
+//= 1.1 fixed 2 zeny bugs/checks [Lupus]
+//= 1.2 Fixed a lot of typos [Nexon]
+//= 1.3 Removed callfunc Is_####_Class in favor of baseClass [Silentdragon]
+//= 1.4 Added a Jawaii related npc. 1.4a Fixed a small bug to
+//=     the Jawaii warper, thanks to reddozen and Silent [MasterOfMuppets]
+//= 1.5 Replaced iz_move_alberta with MISC_QUEST & 16 [Lupus]
+//= 1.6 Removed Duplicates [Silent]
+//= 1.7 Split quest to quests/quests_izlude.txt [Evera]
+//= 1.71 Optimized. Also thanks to CAHTEXHuK [Lupus]
+//= 1.72 Small bugfix [Paradox924X]
+//= 1.8 Rescripted to Aegis 10.3 standard. [L0ne_W0lf]
+//=     Removed Honeymoon Helper, as she is a Jawaii NPC.
+//=     Moved Signs to the msg_boards file.
+//= 1.8a Made Red/Cebalis as a single NPC + duplicate [Lupus]
+//= 1.9 Fixed a small problem with Dega. (Ne default case) [L0ne_W0lf]
+//=     Re-added NPC dialog for Cebalis. The dialog differs
+//=     (even if slightly,) after the five or so lines.
+//= 1.9a A part of Kylick's dialogue is Pre-Renewal only. [Euphy]
+//============================================================
+
+// Izlude
+//============================================================
+-	script	::Sailor_izlude	-1,{
+	mes "[Marinheiro]";
+	mes "Ei, pessoal!";
+	mes "Atenção, atenção!";
+	mes "Venham navegar ao vento";
+	mes "num Navio fascinante!";
+	mes "Rápido, rápido!";
+	next;
+	switch(select("Ilha de Byalan -> 150 Zeny.:Marina de Alberta  -> 500 Zeny.:Cancelar.")) {
+	case 1:
+		if (Zeny < 150) {
+			mes "[Marinheiro]";
+			mes "150 Zeny!";
+			mes "Só 150 Zeny pela viagem!";
+			close;
+		}
+		set Zeny, Zeny - 150;
+		warp "izlu2dun",107,50;
+		end;
+	case 2:
+		if (Zeny < 500) {
+			mes "[Marinheiro]";
+			mes "500 Zeny!";
+			mes "Só 500 Zeny pela viagem!";
+			close;
+		}
+		set Zeny, Zeny - 500;
+		warp "alberta",188,169;
+		end;
+	case 3:
+		close;
+	}
+}
+
+-	script	::Bonne_izlude	-1,{
+	mes "[Bonne]";
+	mes "Saudações!";
+	mes "Izlude dá as boas-vindas.";
+	next;
+	mes "[Bonne]";
+	mes "Izlude é a cidade-satélite de Prontera, capital do reino de Rune-Midgarts.";
+	next;
+	mes "[Bonne]";
+	mes "Izlude é fundamental para o nosso reino por causa da Associação dos Espadachins, que fica aqui, e porque Izlude é responsável por proteger o litoral de Rune-Midgarts.";
+	next;
+	mes "[Bonne]";
+	mes "Eu sei, esta ponte pode parecer fraca e frágil, mas na verdade é de última geração, construída com a tecnologia mais sofisticada.";
+	next;
+	mes "[Bonne]";
+	mes "Por mais fortes que sejam as tempestades, ou quantas pessoas estejam em cima dela, esta ponte NUUUUNCA vai desabar.";
+	next;
+	mes "[Bonne]";
+	mes "Aproveite";
+	mes "sua visita";
+	mes "aqui em Izlude.";
+	close;
+}
+
+-	script	::Charfri_izlude	-1,{
+	mes "[Charfri]";
+	switch(rand(2)) {
+	case 1:
+		mes "Algumas pessoas acham que Izlude é só uma cidade-satélite de Prontera, sem muita importância...";
+		next;
+		mes "[Charfri]";
+		mes "Mas Izlude é uma cidade linda à beira-mar, além da bela Ilha de Byalan.";
+		next;
+		mes "[Charfri]";
+		mes "Você precisa pegar um navio no porto para chegar à Ilha de Byalan. Há masmorras perigosas naquela ilha, então não saia bisbilhotando em qualquer lugar.";
+		close;
+	default:
+		mes "Apesar de ser muito bonita, a Ilha de Byalan tem uma masmorra misteriosa que se estende bem fundo sob o mar.";
+		next;
+		mes "[Charfri]";
+		mes "Quem já esteve lá diz que, se você descer o bastante, a masmorra chega a ficar debaixo d'água.";
+		next;
+		mes "[Charfri]";
+		mes "Surpreendentemente, debaixo d'água dá para respirar como um peixe. Talvez seja algum tipo de força sobrenatural.";
+		next;
+		mes "[Charfri]";
+		mes "Ah...";
+		mes "Quem viu a paisagem submarina diz que é tão fantástica que não parou de sonhar com ela desde então.";
+		next;
+		mes "[Charfri]";
+		mes "Mas, infelizmente, os monstros são fortes demais para pessoas comuns irem só passear lá. Mesmo assim, só uma vez, eu queria descer até lá...";
+		close;
+	}
+}
+
+-	script	::Cuskoal_izlude	-1,{
+	mes "[Cuskoal]";
+	switch(rand(2)) {
+	case 1:
+		mes "A Arena daqui é O lugar para os jovens talentosos de todo o Reino de Rune-Midgarts se desafiarem e testarem suas habilidades.";
+		next;
+		mes "[Cuskoal]";
+		mes "Você pode lutar com monstros de vários níveis. Então, o número de fases que você sobreviver vai provar a sua habilidade em combate.";
+		next;
+		mes "[Cuskoal]";
+		mes "E aí, o que me diz?";
+		close;
+	default:
+		mes "As tavernas de Prontera estão sempre cheias de gente daqui e de fora. Elas ficam bem movimentadas.";
+		next;
+		mes "[Cuskoal]";
+		mes "É um ótimo lugar para parar e conseguir informações gerais e ouvir boatos.";
+		next;
+		mes "[Cuskoal]";
+		mes "Então, se você prestar atenção, pode ter sorte e descobrir informações muito úteis.";
+		close;
+	}
+}
+
+-	script	::Dega_izlude	-1,{
+	mes "[Dega]";
+	switch(rand(3)) {
+	case 1:
+		mes "O Monte Mjolnir, ao norte de Prontera, é uma subida difícil";
+		mes "e íngreme.";
+		next;
+		mes "[Dega]";
+		mes "Além dos perigos da própria montanha, insetos absurdamente ferozes vivem lá também. Quer dizer, eles atacam você sem motivo nenhum.";
+		next;
+		mes "[Dega]";
+		mes "Se algum dia quiser ir além do Monte Mjolnir, prepare-se para o desafio. Ou você pode dar a volta.";
+		close;
+	case 2:
+		mes "Alguns monstros do mundo têm a capacidade única de sentir energia mística e conseguem perceber magias antes de serem lançadas.";
+		next;
+		mes "[Dega]";
+		mes "O Golem do deserto é um deles. Não o subestime por ser lento...";
+		next;
+		mes "[Dega]";
+		mes "Se você tentar lançar uma magia perto dele, ele vai perceber e vir sem pressa te esmagar. Então, cuidado com o Golem.";
+		close;
+	default:
+		mes "Tem um lugar muito agradável onde dá para encontrar todo";
+		mes "tipo de Poring.";
+		next;
+		mes "[Dega]";
+		mes "Fica perto da ponte que liga a floresta ao deserto, no caminho para a cidade de Payon, a sudeste daqui.";
+		next;
+		mes "[Dega]";
+		mes "Não tem só Porings cor-de-rosa, mas também Drops, que ficam no deserto, e o Poporing verde.";
+		next;
+		mes "[Dega]";
+		mes "Mas cuidado, antes que perceba você pode dar de cara com o Ghostring, um Poring mortal que flutua no ar como um fantasma.";
+		next;
+		mes "[Dega]";
+		mes "Bem, claro, todos são muito fofos, mas o Ghostring é uma EXCEÇÃO. Ele é muito, muito perigoso.";
+		next;
+		mes "[Dega]";
+		mes "Se tiver sorte, pode até esbarrar no Angeling, o Poring com asas de Anjo.";
+		next;
+		while(1) {
+			switch(select("Ghostring?:Angeling?:Encerrar Conversa.")) {
+			case 1:
+				mes "[Dega]";
+				mes "O Ghostring é um Poring acinzentado que flutua no ar como um fantasma. Como outros fantasmas, ataques físicos não causam dano nele.";
+				next;
+				mes "[Dega]";
+				mes "Quem ataca principalmente com golpes físicos, como Espadachins e Arqueiros, talvez tenha que correr para salvar a vida diante de um Ghostring.";
+				next;
+				mes "[Dega]";
+				mes "Mas não vá embora ainda~! Tenho uma ótima notícia para essas classes. O segredo é ter uma arma com alguma propriedade elemental.";
+				next;
+				mes "[Dega]";
+				mes "Assim, até um Espadachim ou um Arqueiro consegue causar dano nos Ghostrings, como a Magia faz.";
+				next;
+				break;
+			case 2:
+				mes "[Dega]";
+				mes "Os Angelings são imunes a ataques Mágicos. Se quem só ataca com Magia encontrar um Angeling, é hora";
+				mes "de correr.";
+				next;
+				mes "[Dega]";
+				mes "Se você tiver uma faca ou espada sobrando, pode tentar. Mas sozinho vai ser bem difícil, não acha?";
+				next;
+				break;
+			case 3:
+				mes "[Dega]";
+				mes "Boa sorte~";
+				close;
+			}
+		}
+	}
+}
+
+-	script	::Kylick_izlude	-1,{
+	if (!checkre(0) && rand(2)) {
+		mes "[Kylick]";
+		mes "Eu estava pensando, mesmo o povo de Izlude vivendo tão perto do mar...";
+		next;
+		mes "[Kylick]";
+		mes "Existem outras culturas que se desenvolveram totalmente vivendo do mar. Claro, estou falando de Amatsu.";
+		next;
+		mes "[Kylick]";
+		mes "Ouvi dizer que a comida lá é muito boa! Apesar de a ideia de comer peixe cru ser nova para mim, adoraria ir lá e provar, nem que fosse uma vez!";
+		close;
+	} else {
+		mes "[Kylick]";
+		mes "Você não acha que os Binóculos";
+		mes "são muito LEGAIS?! Dá para";
+		mes "ver todo tipo de lugar...!";
+		next;
+		mes "[Kylick]";
+		mes "Aqui em Izlude, somos responsáveis por manter a paz não só em terra, mas também no mar. Por isso esta cidade tem um telescópio enorme.";
+		next;
+		mes "[Kylick]";
+		mes "Este telescópio vigia o mar o tempo todo, para podermos evitar qualquer problema sério. Sabe como é...";
+		next;
+		mes "[Kylick]";
+		mes "Mais vale";
+		mes "prevenir";
+		mes "do que remediar,";
+		mes "não é?";
+		close;
+	}
+}
+
+-	script	::Red_izlude	-1,{
+	mes "[Red]";
+	mes "A única habilidade de que um Espadachim precisa é ^FF2400Bash^000000! Bash, Bash e SÓ ^FF2400Bash^000000! Não precisa perder tempo e esforço com habilidades menores! O resto é para covardes e medrosos!";
+	next;
+	mes "[Cebalis]";
+	mes "Do que você está falando!? O Espadachim ideal fica firme sozinho, cercado por inúmeros inimigos, e esmaga todos com um ataque incrível.";
+	next;
+	mes "[Cebalis]";
+	mes "^EE0000MAGNUM BREAK!^000000";
+	mes "Isso mesmo, Magnum Break";
+	mes "é a habilidade que";
+	mes "resolve tudo~!!";
+	next;
+	mes "[Cebalis]";
+	mes "Bem... Às vezes o dano da explosão acerta sem querer uns monstros que estão passando, e eles acabam vindo atrás de você, mas esse é um risco que um Espadachim deve estar disposto a correr!!";
+	next;
+	mes "[Red]";
+	mes "É exatamente por isso que você é burro, seu idiota! E que história é essa de 'Espadachim ideal'? Ainda lembro da última vez que você usou Magnum Break...";
+	next;
+	mes "[Red]";
+	mes "Você acabou fugindo de todos aqueles monstros que acertou com aquela habilidade idiota! Fracote! Todos os Porings em volta foram atingidos e tentaram te matar. ";
+	next;
+	mes "[Cebalis]";
+	mes "Hunf. Pelo que me lembro, você também estava fugindo, ocupado demais para usar o seu precioso Bash. De qualquer forma, Magnum Break é A habilidade do Espadachim~!!";
+	next;
+	mes "[Cebalis]";
+	mes "Uma coisa simplória como Bash";
+	mes "é só um dos passinhos rumo ao Magnum Break.";
+	next;
+	mes "[Red]";
+	mes "Puxa vida~";
+	mes "Ei, eu sei que você";
+	mes "ouviu tudo.";
+	mes "Então, o que acha?";
+	next;
+	mes "[Red]";
+	mes "Qual você acha melhor? A habilidade de dano crítico, ^FF2400Bash^000000, ou a de dano em área, ^EE0000Magnum Break^000000?";
+	next;
+	if (select("Bash:Magnum Break") == 1)  {
+		if (BaseClass == Job_Swordman) {
+			mes "[Red]";
+			mes "Hahahaha!!! Eu sabia que você ia concordar comigo!! Você É um cara incrível!! Sem dúvida, só o ^FF2400Bash^000000 combina com um Espadachim. Por favor, diga isso a esse CABEÇA-DURA aqui~ Hahaha!";
+			next;
+			mes "[Red]";
+			mes "Hmm, deixe-me te dar um conselho. Depois do nível 5 de 'Bash', o SP gasto pela habilidade aumenta muito, então fique de olho no seu SP.";
+			close;
+		}
+		mes "[Red]";
+		mes "Hahahaha!! Viu!? Até alguém que segue outra classe concorda comigo~! Você é mesmo um cara incrível! Hahaha!! Sem dúvida, só o ^FF2400Bash^000000 combina com um Espadachim. Por favor, diga isso a esse PATETA aqui~ Hahaha!";
+		close;
+	}
+	if (BaseClass == Job_Swordman) {
+		mes "[Cebalis]";
+		mes "Isso aí!! ^EE0000Magnum Break^000000 é O MELHOR!! Agora sim~!! Você entende do assunto~ HaHaHa!";
+		next;
+		mes "[Cebalis]";
+		mes "Quer saber uma informação útil? Tá bom, tá bom, deixa eu te contar! O Magnum Break tem a propriedade Fogo.";
+		next;
+		mes "[Cebalis]";
+		mes "Então ele não é muito eficaz contra monstros de propriedade Água, mas é A habilidade para usar contra monstros Mortos-Vivos e de propriedade Terra!";
+		next;
+		mes "[Cebalis]";
+		mes "E, mais importante, olhe em volta antes de usar. Senão você vai ter um GRANDE problema~ ";
+		close;
+	}
+	mes "[Cebalis]";
+	mes "Não é?! ^EE0000Magnum Break^000000 é O MELHOR!!! Você sabe do que está falando, hein? Não sei por que esse chato é tããão teimoso.";
+	close;
+}
+
+-	script	::Cebalis_izlude	-1,{
+	mes "[Red]";
+	mes "A única habilidade de que um Espadachim precisa é ^FF2400Bash^000000! Bash, Bash e SÓ ^FF2400Bash^000000! Não precisa perder tempo e esforço com habilidades menores~~ O resto é para covardes e medrosos!";
+	next;
+	mes "[Cebalis]";
+	mes "Do que você está falando!? O Espadachim ideal fica firme sozinho, cercado por inúmeros inimigos, e esmaga todos com um ataque incrível...";
+	next;
+	mes "[Cebalis]";
+	mes "^EE0000MAGNUM BREAK!^000000";
+	mes "Isso mesmo, Magnum Break";
+	mes "é a habilidade";
+	mes "perfeita do Espadachim.";
+	next;
+	mes "[Cebalis]";
+	mes "Bem...";
+	mes "Às vezes a explosão acerta sem querer uns monstros que só estão passando.";
+	next;
+	mes "[Cebalis]";
+	mes "Aí todos acabam vindo atrás de você, mas esse é um risco que um verdadeiro Espadachim deve estar disposto a correr.";
+	next;
+	mes "[Red]";
+	mes "É exatamente por isso que você é burro, seu idiota! E que história era aquela de 'Espadachim ideal'? Lembra da última vez que você usou Magnum Break?!";
+	next;
+	mes "[Red]";
+	mes "Você teve que fugir de todos aqueles Porings atingidos por aquela habilidade idiota! Fracote! Todos os Porings que você acertou tentaram te matar! ";
+	next;
+	mes "[Cebalis]";
+	mes "Ah, cala a boca. E eram Poporings. Pelo que me lembro, você também estava fugindo, ocupado demais para usar o seu precioso Bash.";
+	next;
+	mes "[Cebalis]";
+	mes "De qualquer forma, Magnum Break é A habilidade do Espadachim~!! Uma coisa simplória como Bash é só um daqueles passinhos rumo ao Magnum Break.";
+	next;
+	mes "[Red]";
+	mes "Puxa vida~";
+	mes "Ei, eu sei que você";
+	mes "ouviu tudo.";
+	mes "Então, o que acha?";
+	next;
+	mes "[Red]";
+	mes "Qual você acha melhor? A habilidade de dano crítico, ^FF2400Bash^000000, ou a de dano em área, ^EE0000Magnum Break^000000?";
+	next;
+	if (select("Bash:Magnum Break") == 1) {
+		if (BaseClass == Job_Swordman) {
+			mes "[Red]";
+			mes "Hahahaha!!! Eu sabia que você ia concordar comigo!! Você É um cara incrível!! Sem dúvida, só o ^FF2400Bash^000000 combina com um Espadachim. Por favor, diga isso a esse PALHAÇO aqui!! Hahaha.";
+			next;
+			mes "[Red]";
+			mes "Hmm, deixe-me te dar um conselho. Depois do nível 5 de Bash, o SP gasto pela habilidade aumenta muito, então fique de olho no seu SP.";
+			close;
+		}
+		mes "[Red]";
+		mes "Hahahaha!!";
+		mes "Viu!? Até alguém que segue outra classe concorda comigo~! Você é mesmo um cara incrível! Hahaha!!";
+		next;
+		mes "[Red]";
+		mes "Sem dúvida, só o ^FF2400Bash^000000 combina com um Espadachim. Por favor, diga isso a esse IMBECIL aqui!! Hahaha~";
+		close;
+	}
+	if (BaseClass == Job_Swordman) {
+		mes "[Cebalis]";
+		mes " Isso aí!! ^EE0000Magnum Break^000000 é O MELHOR!! Agora sim~!! Você entende do assunto, garoto. HaHaHa~!";
+		next;
+		mes "[Cebalis]";
+		mes "Quer saber uma informação útil? Tá bom, tá bom, deixa eu te contar! A explosão do 'Magnum Break' tem a propriedade Fogo.";
+		next;
+		mes "[Cebalis]";
+		mes "Então ela não é muito eficaz contra monstros de propriedade Água, mas é A habilidade para usar contra monstros Mortos-Vivos e de propriedade Terra!";
+		next;
+		mes "[Cebalis]";
+		mes "E, mais importante, olhe em volta antes de usar. Senão você vai ter um GRANDE problema~ ";
+		close;
+	}
+	mes "[Cebalis]";
+	mes "Eu tenho razão, não tenho?! ^EE0000Magnum Break^000000 é O MELHOR!!! Você sabe do que está falando, hein? Não sei por que esse BALOFO é tããão teimoso.";
+	close;
+}
+
+-	script	::Soldier_izlude	-1,{
+	mes "[Soldado]";
+	mes "HeHeHeHe..HaHaHaHa ";
+	mes "Hã? Por que estou tão feliz?";
+	mes "Quer saber?";
+	next;
+	if (select("Claro, por quê?:Não muito, nem ligo.") == 1) {
+		mes "[Soldado]";
+		mes "Ah~~ Não temos muito o que fazer ultimamente. Sabe, os Mercadores compram os itens que os monstros deixam cair. Mas você sabia disso, né? ";
+		next;
+		if (select("Claro:Hã? Sério?") == 1) {
+			mes "[Soldado]";
+			mes "HaHa~ Na verdade, isso fazia parte do nosso trabalho. Mas foram aparecendo cada vez mais caçadores querendo receber, e ficou demais para dar conta.";
+			next;
+			mes "[Soldado]";
+			mes "Tínhamos que fazer hora extra todo dia. Ah, era um pesadelo...! Enfim, o governo acabou tomando a sábia decisão de criar o Sistema de Registro.";
+			next;
+			mes "[Soldado]";
+			mes "O Escritório de Pagamento de Prêmios só paga quem tem o Registro. Claro, você teria que ser mercador e ficar no mesmo lugar o dia todo.";
+			next;
+			mes "[Soldado]";
+			mes "O Escritório dá o registro a qualquer mercador que cumpra esses requisitos. Então, hoje em dia, os caçadores vendem seus produtos aos mercadores registrados.";
+			next;
+			mes "[Soldado]";
+			mes "Então, hoje em dia, os caçadores vendem seus produtos aos mercadores registrados. Pouca gente vem mais até nós para isso.";
+			next;
+			mes "[Soldado]";
+			mes "Quer dizer, ainda estamos ocupados, mas não é nada perto de como era antes. Quem já sofreu sabe valorizar até o menor conforto.";
+			close;
+		}
+		mes "[Soldado]";
+		mes "O quê?! Como assim você não sabia?! Bem, você sabe que dá para conseguir itens matando monstros. Se levar e vender para um mercador, você ganha algum dinheiro. ";
+		next;
+		mes "[Soldado]";
+		mes "HaHa, na verdade, isso fazia parte do nosso trabalho. Mas foram aparecendo cada vez mais caçadores querendo receber, então ficou demais para dar conta.";
+		next;
+		mes "[Soldado]";
+		mes "Tínhamos que fazer hora extra todo dia. Ah, era um pesadelo...! Enfim, o governo acabou tomando a sábia decisão de criar o Sistema de Registro.";
+		next;
+		mes "[Soldado]";
+		mes "O Escritório de Pagamento de Prêmios só paga quem tem o Registro. Claro, você teria que ser mercador e ficar no mesmo lugar o dia todo.";
+		next;
+		mes "[Soldado]";
+		mes "O Escritório dá o registro a qualquer mercador que cumpra esses requisitos. Então, hoje em dia, os caçadores vendem seus produtos aos mercadores registrados.";
+		next;
+		mes "[Soldado]";
+		mes "Então, hoje em dia, os caçadores vendem seus produtos aos mercadores registrados. Pouca gente vem mais até nós para isso.";
+		next;
+		mes "[Soldado]";
+		mes "Quer dizer, ainda estamos ocupados, mas não é nada perto de como era antes. Quem já sofreu sabe valorizar até o menor conforto.";
+		close;
+	}
+	mes "[Soldado]";
+	mes "Tá bom, tchau~~";
+	close;
+}
+
+// Inside Izlude
+//============================================================
+izlude_in,125,164,2	script	Aaron#izlude	65,{
+	mes "[Aaron]";
+	mes "Você não acha que uma VIT alta e o treino de uma técnica de respiração especial, que recupera HP rápido, são as maiores vantagens de um Espadachim?";
+	next;
+	mes "[Aaron]";
+	mes "Se treinar bastante suas habilidades, dá até para ver seu HP se recuperando. A quantidade";
+	mes "recuperada depende da";
+	mes "vitalidade, ou VIT.";
+	next;
+	mes "[Aaron]";
+	mes "Então, se você investir mais seus atributos em VIT, vai recuperar mais HP ao descansar.";
+	next;
+	mes "[Aaron]";
+	mes "Mas, claro, seria bom ter um Ataque alto, não seria? Você pode conseguir uma boa arma ou aumentar sua STR para reforçar o Ataque.";
+	next;
+	mes "[Aaron]";
+	mes "Você vai precisar de força de qualquer jeito para manejar boas armas com facilidade.";
+	next;
+	mes "[Aaron]";
+	mes "Outra coisa importante é a precisão com que você acerta os oponentes. A DEX é a chave aqui. Treinando DEX, a diferença entre o dano MÍN e MÁX também diminui.";
+	next;
+	mes "[Aaron]";
+	mes "Hm...";
+	mes "Você está entediado com toda essa conversa? Ou quer que eu continue?";
+	next;
+	if (select("Conte mais, por favor.:Encerrar conversa.") == 1) {
+		mes "[Aaron]";
+		mes "Hmm...";
+		mes "Nesse caso, vou te explicar rapidinho os outros atributos. Para atacar e esquivar rápido, você precisa prestar atenção na AGI. ";
+		next;
+		mes "[Aaron]";
+		mes "Se quiser acertar mais golpes críticos, é uma boa ideia investir em LUK. A INT também aumenta o SP Máx, necessário para usar várias habilidades... Mas a escolha é sua.";
+		close;
+	}
+	mes "[Aaron]";
+	mes "Muito bem, então,";
+	mes "treine bastante~~";
+	close;
+}
+
+// Izlude Dungeon
+//============================================================
+izlu2dun,108,27,0	script	Sailor#2izlude	100,{
+	mes "[Marinheiro]";
+	mes "Quer";
+	mes "voltar?";
+	next;
+	if (select("É, estou morto de cansaço.:Não, eu adoro este lugar!") == 1) {
+		if(checkre(0))
+			warp "izlude",197,210;
+		else
+			warp "izlude",176,182;
+		end;
+	}
+	close;
+}

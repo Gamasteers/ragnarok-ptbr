@@ -1,0 +1,92 @@
+//===== rAthena Script =======================================
+//= Moscovia Guides
+//===== By: ==================================================
+//= Kisuka
+//===== Current Version: =====================================
+//= 1.0
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= [Official Conversion]
+//= Guides for the town of Moscovia.
+//===== Additional Comments: =================================
+//= 1.0 First Version. [Kisuka]
+//============================================================
+
+moscovia,161,76,4	script	Moscovia Guide#mosk	959,{
+	mes "[Guia de Moscovia]";
+	mes "Bem-vindo a Moscovia";
+	mes "Este é o paraíso que se estende pelos";
+	mes "mares sem fim";
+	mes "Você vai adorar a bela";
+	mes "paisagem e o sol!";
+	next;
+	mes "[Guia de Moscovia]";
+	mes "Fui enviada pelo Palácio de Moscovia";
+	mes "para guiar os turistas e dar";
+	mes "informações sobre esta cidade.";
+	mes "Se tiver alguma dúvida, pode perguntar.";
+	next;
+	switch(select("Perguntar aonde ir.:Apagar todas as marcas do minimapa.:Cancelar.")) {
+		case 1:
+			mes "[Guia de Moscovia]";
+			mes "Aonde você gostaria de ir?";
+			next;
+			switch(select("O Palácio:Loja de Armaduras:Loja de Ferramentas:Pousada:Cancelar")) {
+				case 1:
+					mes "[Guia de Moscovia]";
+					mes "O Palácio fica no ^ff0000+^000000, no";
+					mes "fim do mar do Norte de";
+					mes "Rune-Midgarts.";
+					mes "Lá vivem nosso senhor, o Czar de";
+					mes "Moscovia, e seus servos.";
+					close2;
+					viewpoint 1,257,138,1,0xFF0000;
+					end;
+				case 2:
+					viewpoint 1,185,187,2,0x00FF00;
+					mes "[Guia de Moscovia]";
+					mes "A Loja de Armaduras fica no";
+					mes "canto sudoeste da cidade..";
+					mes "Lá você pode comprar armaduras feitas pelos melhores";
+					mes "artesãos de Moscovia.";
+					close;
+				case 3:
+					mes "[Guia de Moscovia]";
+					mes "A Loja de Ferramentas fica logo ao sul";
+					mes "do centro da cidade.";
+					mes "Você encontra todo tipo de coisa";
+					mes "de que precisa para viajar.";
+					close2;
+					viewpoint 1,223,174,3,0x00FF00;
+					end;
+				case 4:
+					mes "[Guia de Moscovia]";
+					mes "A Pousada 'Árvore de Erva Grudenta' fica logo";
+					mes "ao norte do centro da cidade.";
+					mes "Se precisar descansar, não há";
+					mes "lugar melhor para ficar.";
+					close2;
+					viewpoint 1,229,208,4,0x3355FF;
+					end;
+				case 5:
+					close;
+			}
+		case 2:
+			mes "[Guia de Moscovia]";
+			mes "Apaguei todas as marcas do minimapa.";
+			mes "Sempre que quiser colocar marcas";
+			mes "de novo, é só me pedir.";
+			viewpoint 2,257,138,1,0xFF0000;
+			viewpoint 2,185,187,2,0x00FF00;
+			viewpoint 2,223,174,3,0x00FF00;
+			viewpoint 2,229,208,4,0x3355FF;
+			close;
+		
+		case 3:
+			mes "[Guia de Moscovia]";
+			mes "Seria ótimo passear sozinho.";
+			mes "Cuide-se.";
+			close;
+	}
+}
