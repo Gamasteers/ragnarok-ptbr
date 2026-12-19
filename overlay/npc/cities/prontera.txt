@@ -1,0 +1,730 @@
+//===== rAthena Script =======================================
+//= Prontera Town
+//===== Description: =========================================
+//= NPCs in Prontera
+//===== Changelogs: ==========================================
+//= 1.0 Initial release [kobra_k88]
+//= 1.2 added baby novice check [Lupus]
+//= 1.3 Spellchecked [massdriller]
+//= 1.4 Optimized. Novices > 20 BaseJob can go to Culvert, too [Lupus]
+//= 1.5 Added a Jawaii related npc [MasterOfMuppets]
+//= 1.6 Replaced sewer_prt with (MISC_QUEST & 8) [Lupus]
+//= 1.7 Removed Duplicates [Silent]
+//= 1.8 Moved Culvert to quests/quests_prontera.txt
+//= 1.9 Rescripted to Aegis 10.3 standards. [L0ne_W0lf]
+//= 2.0 Removed "Hans Solo", as he is a Jawaii NPC. [L0ne_W0lf]
+//= 2.1 Disabled the Library Curator (bugreport:4105) [L0ne_W0lf]
+//============================================================
+
+// Prontera
+//============================================================
+-	script	Guard#pront::prtguard	105,{
+	mes "[Guarda de Prontera]";
+	mes "Bem-vindo a Prontera.";
+	close;
+}
+prontera,223,99,1	duplicate(prtguard)	Guard#2pront	105
+prontera,229,104,5	duplicate(prtguard)	Guard#3pront	105
+prontera,47,339,5	duplicate(prtguard)	Guard#4pront	105
+
+prontera,101,288,3	script	Shuger#pront	98,{
+	mes "[Shuger]";
+	mes "Fora da segurança da cidade, existe uma fera cor-de-rosa conhecida como ^000077Poring^000000.";
+	next;
+	mes "[Shuger]";
+	mes "Apesar de ter uma aparência fofa e não atacar as pessoas, o Poring costuma absorver para dentro do próprio corpo os itens que estão no chão.";
+	next;
+	mes "[Shuger]";
+	mes "Então, se tiver algo no chão que você queira pegar, tome cuidado para que não seja engolido por um Poring. Mas, pensando bem... os Porings são bem fracos...";
+	next;
+	mes "[Shuger]";
+	mes "O ^000077Poporing^000000 verde é mais resistente que o Poring. Os novatos costumam cometer o erro de atacá-lo sem conhecer a força dele... Então, cuidado!";
+	close;
+}
+
+prontera,54,240,6	script	Tono#pront	97,{
+	mes "[Tono]";
+	mes "Você sabia?";
+	next;
+	mes "[Tono]";
+	mes "A larva do Creamy é o Fabre. Ou seja, aquelas minhoquinhas verdes são na verdade os filhotes daquelas borboletas rosa-arroxeadas que você vê por aí.";
+	next;
+	mes "[Tono]";
+	mes "Mas, antes de os Fabres virarem Creamys, eles passam pela fase de pupa. Quando isso acontece, eles viram aqueles casulos roxo-escuros que chamamos de Pupa. Simples, né?";
+	next;
+	mes "[Tono]";
+	mes "Tem outro monstro que passa por uma mudança enorme... os Pickys.";
+	next;
+	mes "[Tono]";
+	mes "Os Pickys são tão fofos quando são pequenos, mas, quando crescem, viram aqueles Peco Pecos grandões e desengonçados. Que adolescência complicada.";
+	close;
+}
+
+prontera,106,116,6	script	Merideth#pront	91,{
+	mes "[Merideth]";
+	mes "O tempo estava bom na minha folga, então eu e minha família fomos fazer um piquenique. Escolhemos um lugar um pouco afastado, onde eu vi uma coisa muito interessante...";
+	next;
+	mes "[Merideth]";
+	mes "Era um grupo enorme de Giant Hornets! O mais estranho é que todos eram controlados por uma única Queen Bee, seguindo cada ordem dela.";
+	next;
+	mes "[Merideth]";
+	mes "Podem ser só insetos, mas acho que eles estão certos. Os homens deviam mesmo receber ordens de nós, mulheres... Nós fazemos as coisas direito!";
+	close;
+}
+
+prontera,160,133,2	script	YuPi#pront	102,{
+	mes "[YuPi]";
+	mes "Muitos monstros podem parecer iguais, mas cuidado! Existem variações entre monstros que têm a mesma forma básica.";
+	next;
+	mes "[YuPi]";
+	mes "Um monstro que parece igualzinho a um outro pacífico e fraco que você já encontrou pode, na verdade, ser selvagem e feroz!";
+	next;
+	mes "[YuPi]";
+	mes "Dá para diferenciar esses monstros pela cor do corpo. Os mais selvagens e poderosos têm cores com cara de mais perigosas.";
+	close;
+}
+
+prontera,149,202,2	script	YuNa#pront	700,{
+	mes "[YuNa]";
+	mes "Contemple...";
+	mes "O poderoso Odin!";
+	mes "Deus da sabedoria!";
+	mes "Deus da guerra!";
+	next;
+	mes "[YuNa]";
+	mes "Aqui, em Rune-Midgarts, servimos a Odin, o temível deus que sacrificou um de seus olhos para obter sabedoria.";
+	next;
+	mes "[YuNa]";
+	mes "A estátua que você vê atrás de mim é uma escultura do poderoso Odin. Mas é uma pena, porque ela não se parece nada com ele.";
+	next;
+	mes "[YuNa]";
+	mes "Quer dizer, esta estátua é totalmente diferente da imagem que temos de Odin. Acho que o escultor tomou liberdades artísticas demais.";
+	next;
+	mes "[YuNa]";
+	mes "Aposto que, a primeira vez que você viu esta estátua, pensou: '^3355FFNossa, que homem musculoso bonito em cima de um cavalo^000000.'";
+	next;
+	mes "[YuNA]";
+	mes "Mas esta estátua obviamente não é musculosa o suficiente, nem divina o suficiente para representar um deus de verdade! Quem sabe se ele tivesse uma auréola?";
+	close;
+}
+
+prontera,216,70,2	script	Strife#pront	48,{
+	if (Class == Job_Novice) {
+		if (event_prt_nov_dreamtalk == 0) {
+			mes "[Strife]";
+			mes "Ufa!";
+			mes "Puxa vida...";
+			mes "Eu vou ser um";
+			mes "Cavaleiro incrível!";
+			next;
+			mes "[Strife]";
+			mes "Eu sei, eu sei...";
+			mes "Primeiro eu preciso ser Espadachim. Mas, se eu continuar treinando, posso virar um Espadachim incrível. E depois disso...";
+			next;
+			mes "[Strife]";
+			mes "Eu vou ser o";
+			mes "Cavaleiro mais incrível de todos!";
+			mes "É... É o meu sonho mais precioso.";
+			next;
+			mes "[Strife]";
+			mes "MAGNUM BREAK!";
+			next;
+			if (select("Eu também quero ser forte!:Hum... Dê o seu melhor.") == 1) {
+				set event_prt_nov_dreamtalk,1;
+				mes "[Strife]";
+				mes "Uau...!";
+				mes "Que demais!";
+				mes "Nós dois temos o";
+				mes "mesmo sonho!";
+				next;
+				mes "[Strife]";
+				mes "Ei, se você quer virar Espadachim, tem que ir para Izlude. Lá você pode fazer o teste para Espadachim. Na primeira vez eu, hã, fracassei feio. Mas não vou fracassar de novo!";
+				next;
+				mes "[Strife]";
+				mes "Treinar! Treinar! Tenho que continuar treinando! Você também precisa ficar forte! Quando nós dois estivermos mais fortes, a gente se encontra de novo!";
+				close;
+			}
+			mes "[Strife]";
+			mes "Hehe! Com certeza vou! 'Strife, o Cavaleiro corajoso.' Soa legal, né?";
+			close;
+		}
+		else {
+			mes "[Strife]";
+			mes "Luta...!";
+			mes "Luta, luta, LUTA!";
+			close;
+		}
+	}
+	else if (Class != Job_Novice) {
+		if (event_prt_nov_dreamtalk == 1) {
+			mes "[Strife]";
+			mes "Ei...!";
+			mes "Você está diferente agora. *Suspiro* Você ficou... ^993333mais forte^000000. Uau, que legaaaal!";
+			next;
+			mes "[Strife]";
+			mes "Que inveja!";
+			mes "Acho que isso quer dizer";
+			mes "que agora eu tenho que";
+			mes "treinar ainda mais!";
+			next;
+			set event_prt_nov_dreamtalk,2;
+			getitem 2501,1; //Hood
+			mes "[Strife]";
+			mes "Isto aqui é, bem, para te ajudar a ficar ainda mais forte. Acho que quero te agradecer por ser um exemplo tão bom.";
+			close;
+		}
+		else if (event_prt_nov_dreamtalk == 2) {
+			mes "[Strife]";
+			mes "Luta! Luta!";
+			close;
+		}
+		mes "[Strife]";
+		mes "Ufa!";
+		mes "Puxa vida...";
+		mes "Eu vou ser um";
+		mes "Cavaleiro incrível!";
+		next;
+		mes "[Strife]";
+		mes "Eu sei, eu sei...";
+		mes "Primeiro eu preciso ser Espadachim. Mas, se eu continuar treinando, posso virar um Espadachim incrível. E depois disso...";
+		next;
+		mes "[Strife]";
+		mes "Eu vou ser o";
+		mes "Cavaleiro mais incrível de todos!";
+		mes "É... É o meu sonho mais precioso.";
+		next;
+		if (select("Dê o seu melhor.:Para com isso, garoto.") == 1) {
+			mes "[Strife]";
+			mes "Sim, sim, claro! Um dia eu vou ser tão forte quanto você! Quando esse dia chegar, espero que a gente possa treinar junto!";
+			close;
+		}
+		mes "[Strife]";
+		mes "O quê--?";
+		mes "Tá bom! Mas eu vou continuar treinando, e vamos ver quem ri por último!";
+		close;
+	}
+}
+
+prontera,78,150,3	script	Dairenne#pront	90,{
+	mes "[Moça da Cidade Dairenne]";
+	mes "Ahh...";
+	mes "As ruas andam muito cheias ultimamente. *Cof cof* Olha só essa poeira, nem tudo é bom em morar na capital. Enfim, posso ajudar?";
+	next;
+	if (select("Conversar:Cancelar") == 1) {
+		mes "[Moça da Cidade Dairenne]";
+		mes "Será que você se interessa por festas ou vestidos? Hehehe. Hoje em dia, o assunto do momento são com certeza os vestidos coloridos, extravagantes e magníficos que dá para usar.";
+		next;
+		mes "[Moça da Cidade Dairenne]";
+		mes "Para conseguir cores tão deslumbrantes, ouvi dizer que é preciso usar uma tinta que só existe em Morocc. Mas também ouvi dizer que o preço é inimaginável.";
+		next;
+		mes "[Moça da Cidade Dairenne]";
+		mes "Aahhhh~ Como eu queria usar um vestido assim. Nem que fosse só uma vez...";
+		close;
+	}
+	mes "[Moça da Cidade Dairenne]";
+	mes "Hã~? Por que veio falar comigo, então? Que pessoa estranha.";
+	close;
+}
+
+// inside Prontera
+//============================================================
+/*
+//This NPC has been disabled officially.
+prt_in,178,92,0	script	Curator of Library#pront	57,{
+	mes "[Curador Guiss]";
+	mes "Aqui, na ala Oeste da Biblioteca de Prontera, ";
+	mes "guardamos registros dos monstros encontrados nas várias masmorras espalhadas pelo Reino de Rune-Midgarts.";
+	next;
+	mes "[Curador Guiss]";
+	mes "Você vai perceber que estas Enciclopédias de Monstros são muito práticas,";
+	mes "pois as criaturas estão organizadas pela masmorra onde vivem.";
+	next;
+	mes "[Curador Guiss]";
+	mes "Devo dizer que esta é uma referência muito útil para vocês, aventureiros. Ao lidar com feras, é bom estar informado e saber o que vai enfrentar.";
+	mes "Se quiser consultar os registros de monstros organizados por propriedade, visite a ala Leste da nossa biblioteca.";
+	close;
+}
+*/
+
+prt_in,175,50,0	script	Library Girl#pront	71,{
+	mes "[Bibliotecária Ellen]";
+	mes "Aqui na ala Leste da Biblioteca de Prontera, oferecemos Enciclopédias de Monstros com as criaturas organizadas por propriedade. Também temos livros sobre as habilidades de Mercador e Ferreiro.";
+	mes "Ooh~! A outra ala da nossa biblioteca também tem muita coisa interessante para ler! Então, se tiver a chance, vale a pena visitar.";
+	close;
+}
+
+prt_in,47,141,0	script	An Old Man#pront	56,{
+	mes "[Velho]";
+	mes "O Esgoto de Prontera ficou abandonado por muito tempo. Agora aquele lugar está infestado de ^000077Thief Bugs^000000!";
+	next;
+	mes "[Velho]";
+	mes "Esses Thief Bugs parecem pegar rapidinho os itens que caem no chão e depois fugir com eles... São ainda mais irritantes que baratas!!";
+	close;
+}
+
+prt_in,26,31,0	script	An Old Man#2pront	54,{
+	mes "[Velho]";
+	mes "Não sei se você vai acreditar, mas eu vi a coisa mais estranha lá no ^000077Esgoto^000000...";
+	next;
+	mes "[Velho]";
+	mes "Eu treinei tanto no 3º nível que não existe nada naquela área que eu não conheça. Mas, quando finalmente fui para o 4º nível...";
+	next;
+	mes "[Velho]";
+	mes "Lá eu vi uma luz cintilante. Fiquei completamente fascinado e fui me aproximar. Devia ser algum tipo de fada linda...";
+	next;
+	mes "[Velho]";
+	mes "Mas, quando cheguei";
+	mes "perto o bastante,";
+	mes "vi que era";
+	mes "um ^000077Thief Bug^000000!";
+	next;
+	mes "[Velho]";
+	mes "Nunca tinha visto um Thief Bug brilhando antes! Puxa, justo quando você acha que já viu de tudo...";
+	close;
+}
+
+prt_in,180,20,2	script	Bartender#pront	61,{
+	mes "[Taberneiro]";
+	mes "Suspiro... com cada vez mais gente vindo para Prontera,";
+	mes "meus negócios andam cada vez melhores. Mas...";
+	mes "Bem, está difícil manter um bom estoque de ingredientes.";
+	next;
+	mes "[Taberneiro]";
+	mes "Como você vê, o número de monstros fora da cidade aumentou muito, e eles estão atrapalhando meus fornecedores de entregar as mercadorias na hora certa.";
+	mes "Não dá para fazer meus pratos maravilhosos com ingredientes comuns, porque eles são superespeciais!";
+	next;
+	mes "[Taberneiro]";
+	mes "Então ando contratando caçadores campeões de primeira para conseguir ingredientes frescos e especiais.";
+	mes "Mas a procura anda maior que a oferta ultimamente.";
+	next;
+	mes "[Taberneiro]";
+	mes "Não consigo manter o movimento sem meus pratos especiais 'Crocante Azedinho' e 'Delícia Saborosa'... *Suspiro*";
+	while(1) {
+		next;
+		switch(select("'Crocante Azedinho'?:'Delícia Saborosa'?:Cancelar.")) {
+		case 1:
+			mes "[Taberneiro]";
+			mes "O ingrediente básico do meu Crocante Azedinho são as formigas que andam pelo Formigueiro Infernal, no deserto.";
+			mes "Dizem que o número de formigas aumentou muito e que elas ficaram mais violentas, então ninguém quer entrar lá.";
+			next;
+			mes "[Taberneiro]";
+			mes "*Suspiro*... Acho que meus dias de negócio estão contados.";
+			continue;
+		case 2:
+			mes "[Taberneiro]";
+			mes "O ingrediente básico da Delícia Saborosa são os gafanhotos que pulam por um lugar na floresta a oeste. Sim, é o prato mais vendido de todos.";
+			mes "Dizem que eles ficaram muito violentos e que as abelhas fizeram ninho lá, então ninguém quer entrar.";
+			next;
+			mes "[Taberneiro]";
+			mes "*Suspiro*... Acho que meus dias de negócio estão contados.";
+			continue;
+		case 3:
+			mes "[Taberneiro]";
+			mes "Cuide-se~.";
+			close;
+		}
+	}
+	end;
+
+}
+
+prt_in,173,24,2	script	Shevild#pront	85,{
+	mes "[Shevild]";
+	mes "Ei, vem cá beber comigo! Tenho um monte de histórias interessantes para contar!";
+	mes "Sei muita coisa sobre Prontera. Já vi muitas paisagens bonitas e também explorei alguns covis de monstros ao redor desta cidade.";
+	next;
+	if (select("Como você entrou nos covis de monstros?:Cancelar") == 1) {
+		mes "[Shevild]";
+		mes "Posso parecer um bêbado, mas sou mais do que aparento.";
+		mes "Bem, acabei entrando nesses lugares carregando armas para caçadores ou fazendo entregas e coisas do tipo.";
+		mes "Você pode me achar só um entregador,";
+		next;
+		mes "[Shevild]";
+		mes "Mas tenho muito orgulho do meu trabalho. Você sabe como o mundo ficou difícil?";
+		mes "Por mais pesado que seja o trabalho, não tenho medo de fazer.";
+		next;
+		mes "[Shevild]";
+		mes "Enfim, foi assim que explorei alguns lugares estranhos, como os covis de monstros...";
+		mes "Esse também é um motivo para eu continuar no meu trabalho.";
+		mes "Ah, acabei de me lembrar de quando estive dentro do labirinto e da floresta assombrada!";
+		next;
+		switch(select("O Labirinto?:A Floresta Assombrada?:Cancelar")) {
+		case 1:
+			mes "[Shevild]";
+			mes "Sim. Alguns dias atrás, entrei em um labirinto misterioso seguindo um grupo de caçadores ao norte de Prontera.";
+			next;
+			mes "[Shevild]";
+			mes "Eles disseram que dava para conseguir muitos itens raros no labirinto, mesmo ele estando cheio de monstros terrivelmente fortes.";
+			mes "Então fomos lá, mas assim que entramos ficamos presos dentro do labirinto, sabe.";
+			next;
+			mes "[Shevild]";
+			mes "Ficamos andando em círculos e aí decidimos ir embora. Que labirinto infernal.";
+			mes "Mas decidi que um dia vou explorar aquele labirinto com sucesso.";
+			next;
+			if (select("Como chego lá?:Cancelar") == 1) {
+				mes "[Shevild]";
+				mes "Hã? Você ainda não conheceu os arredores de Prontera?";
+				mes "O labirinto fica dentro de uma floresta ao norte de Prontera. Dê uma olhada no lado noroeste da floresta.";
+				close;
+			}
+			mes "[Shevild]";
+			mes "Isso, tome cuidado quando for se aventurar sozinho~";
+			close;
+
+		case 2:
+			mes "[Shevild]";
+			mes "Saindo de Prontera em direção ao nordeste, você chega às ruínas tranquilas. Estive lá um tempo atrás, para entregar uma coisa a um sacerdote.";
+			mes "Tive que atravessar uma floresta no caminho para as ruínas, e ela estava cheia de macacos e guaxinins.";
+			next;
+			mes "[Shevild]";
+			mes "Fique avisado de que aquela floresta não é lugar para piquenique. Se você deixar algo cair no chão, os macacos aparecem do nada e levam tudo o que é seu.";
+			next;
+			if (select("Como chego lá?:Cancelar") == 1) {
+				mes "[Shevild]";
+				mes "Não tem nenhuma estrada que leve direto às ruínas. Mas, se você for para o norte e continuar seguindo para o leste, vai chegar lá.";
+				mes "Ah, tome cuidado no caminho para as ruínas, porque tem umas plantas esquisitas que atacam quem passa sem motivo nenhum.";
+				close;
+			}
+			mes "[Shevild]";
+			mes "Isso, tome cuidado quando for se aventurar sozinho~";
+			close;
+
+		case 3:
+			mes "[Shevild]";
+			mes "Isso, tome cuidado quando for se aventurar sozinho~";
+			close;
+		}
+	}
+	mes "[Shevild]";
+	mes "Volte quando quiser~";
+	close;
+}
+
+prt_in,177,20,2	script	TenSue#pront	97,{
+	switch(rand(3)) {
+	case 1:
+		mes "[TenSue]";
+		mes "O quê...?";
+		mes "Já cansou de matar monstros nos campos e nas masmorras? Ah, qual é...";
+		next;
+		mes "[TenSue]";
+		mes "Hahaha, parece que você confia bastante na sua força, hein? Hmm... Por que não entra em um clã? Quer dizer, todos os durões estão fazendo isso.";
+		next;
+		mes "[TenSue]";
+		mes "Pessoalmente, não conheço nenhum clã, então você vai ter que perguntar por aí. Faça contatos, conexões, sabe, uma rede de amizades.";
+		next;
+		mes "[TenSue]";
+		mes "Não sei se você não gosta de receber ordens, mas, se for o caso, por que não cria o seu próprio clã?";
+		close;
+
+	case 2:
+		mes "[TenSue]";
+		mes "Uma vez eu fui a pé até Al de Baran, em vez de pegar um teleporte. Foi bem perigoso com todos aqueles monstros!";
+		next;
+		mes "[TenSue]";
+		mes "Quase morri! Alguns daqueles monstros ficavam me seguindo e tentando me matar, mesmo eu não tendo feito nada a eles! Foi uma loucura.";
+		next;
+		mes "[TenSue]";
+		mes "Bem, mesmo assim, acho que pegar o caminho mais bonito valeu a pena. Tinha umas paisagens bem magníficas pelo caminho.";
+		next;
+		mes "[TenSue]";
+		mes "Até a cidade de Al de Baran é um espetáculo para os olhos, com sua arquitetura elegante e seu canal romântico.";
+		next;
+		mes "[TenSue]";
+		mes "A sede da Corporação Kafra também fica em Al de Baran. Você deveria mesmo passar lá para conhecer.";
+		close;
+	Default:
+		mes "[TenSue]";
+		mes "O reino de";
+		mes "Rune-Midgarts é governado";
+		mes "pelo bondoso e benevolente";
+		mes "Rei Tristram III.";
+		next;
+		mes "[TenSue]";
+		mes "Devemos de verdade a prosperidade de Rune-Midgarts a ele. Ele conseguiu convencer o povo a receber estrangeiros em Prontera, além de abrir comércio com terras distantes, como Amatsu e Kunlun.";
+		next;
+		mes "[TenSue]";
+		mes "Mas às vezes...";
+		mes "É difícil acreditar que ele seja um líder tão brilhante e capaz.";
+		next;
+		mes "[TenSue]";
+		mes "Afinal, a única vez que eu o vejo é quando ele está celebrando casamentos. Mesmo quando não tem casamento, ele fica meio que zanzando pela igreja de Prontera!";
+		next;
+		mes "[TenSue]";
+		mes "Mas...";
+		mes "Acho que dá para fazer muita coisa quando se é senhor e governante de uma nação inteira.";
+		close;
+	}
+}
+
+prt_in,177,18,2	script	Marvin#pront	80,{
+	mes "[Marvin]";
+	mes "Seja para flertar com alguém do sexo oposto ou para enfrentar monstros, tenho que dizer: tudo depende de ^333399habilidade^000000.";
+	next;
+	mes "[Marvin]";
+	if (Sex == SEX_MALE)
+		mes "Não posso te ajudar muito quando o assunto é conversar com mulheres atraentes como eu, mas posso te contar um pouco mais sobre as habilidades que ajudam em combate.";
+	else
+		mes "Não tenho muitas dicas de habilidades para conversar com um rapaz bonito, mas posso te contar o que sei sobre as habilidades que ajudam em combate.";
+	next;
+	mes "[Marvin]";
+	mes "Na maioria das habilidades, o nível máximo é 10. É fácil ficar estressado, já que são precisos muitos pontos para dominar uma habilidade por completo. Quais habilidades escolher?!";
+	next;
+	mes "[Marvin]";
+	mes "Afinal, se você gastar pontos demais em uma habilidade, pode acabar não conseguindo aprender outra. Isso mesmo, existe um limite para o total de pontos de habilidade que você pode ganhar.";
+	next;
+	mes "[Marvin]";
+	mes "Mas sabe de uma coisa? Nem toda habilidade é dominada no nível 10. Algumas você domina já no nível 5. E melhor ainda, algumas já estão dominadas no nível 1 ou 2.";
+	next;
+	mes "[Marvin]";
+	mes "Então relaxe e planeje com antecedência, para dominar as habilidades que você mais quer. E não coloque pontos de habilidade em qualquer coisa. Lembre-se de usar seus pontos com sabedoria.";
+	close;
+}
+
+prt_in,284,168,3	script	Ginedin Rephere#pront	55,{
+	mes "[Alfaiate Ginedin Rephere]";
+	mes "11...";
+	mes "12...";
+	mes "Hmm, bom. Acho que vou conseguir terminar antes da festa de hoje à noite.";
+	next;
+	mes "[Alfaiate Ginedin Rephere]";
+	mes "Oh! Não percebi que tinha visita. Como posso ajudar?";
+	next;
+	switch(select("Conversar:Tingir Roupa:Cancelar")) {
+	case 1:
+		mes "[Alfaiate Ginedin Rephere]";
+		mes "A vida pode ter melhorado um pouco, mas receber todas essas encomendas? *Ufa!* As moças de hoje devem estar bem de vida, então meus serviços talvez não sejam mais um luxo.";
+		next;
+		mes "[Alfaiate Ginedin Rephere]";
+		mes "Bem, pessoas como elas provavelmente impulsionam a busca pela beleza e pela moda. Mas, claro, essa é só a minha opinião.";
+		next;
+		mes "[Alfaiate Ginedin Rephere]";
+		mes "Acredito que, para nós humanos, as roupas são uma das poucas formas de mostrar nossa personalidade, estilo e beleza.";
+		next;
+		mes "[Alfaiate Ginedin Rephere]";
+		mes "Pensando nisso, acho que meu trabalho é muito útil e até bem chique. Só isso já faz tudo valer a pena. Um tecido grosso e um couro áspero explodem de energia e vida quando ganham cor...";
+		next;
+		mes "[Alfaiate Ginedin Rephere]";
+		mes "É um processo muito difícil e cansativo, mas a felicidade e a alegria que você sente quando as roupas ficam prontas compensam todo o trabalho.";
+		close;
+	case 2:
+		mes "[Alfaiate Ginedin Rephere]";
+		mes "Ah...!";
+		mes "Você também veio";
+		mes "tingir suas roupas.";
+		next;
+		mes "[Alfaiate Ginedin Rephere]";
+		mes "Mas... sinto muito.";
+		mes "Não tenho tempo para tingir suas roupas agora. Tenho muitas encomendas ainda esperando para serem feitas.";
+		next;
+		mes "[Alfaiate Ginedin Rephere]";
+		mes "Desculpe o transtorno, mas pode voltar outra hora?";
+		close;
+	case 3:
+		mes "[Alfaiate Ginedin Rephere]";
+		mes "Fique à vontade para descansar aqui. Peço desculpas por não ter nada para te servir, porém.";
+		close;
+	}
+}
+
+// Prontera Church
+//============================================================
+prt_church,103,76,0	script	Garnet#pront	67,{
+	mes "[Garnet]";
+	mes "Olá~";
+	mes "Você tem interesse em aprender mais sobre ajudar e apoiar outras pessoas?";
+	next;
+	mes "[Garnet]";
+	mes "Os Noviços e Sacerdotes treinados nesta igreja podem curar as pessoas, livrá-las de certas condições e até despertar o potencial de combate de outros aventureiros.";
+	next;
+	mes "[Garnet]";
+	mes "Pode perguntar se tiver alguma dúvida sobre as habilidades de Noviço e Sacerdote.";
+	while(1) {
+		next;
+		switch(select("Sobre Heal:Sobre Cure:Sobre Increase AGI:Sobre Angelus:Sobre Blessing:Sobre Warp Portal:Encerrar Conversa")) {
+		case 1:
+			mes "[Garnet]";
+			mes "Você pode recuperar o seu HP com a habilidade ^6666CCHeal^000000. Curar é uma das formas mais importantes de ajudar seus amigos em combate.";
+			next;
+			mes "[Garnet]";
+			mes "Mesmo que nossos poderes sejam usados normalmente para curar os outros, você pode usar a habilidade ^6666CCHeal^000000 para ferir monstros Mortos-Vivos.";
+			next;
+			mes "[Garnet]";
+			mes "Só lembre de segurar a tecla ^6666CCShift^000000 quando usar Cure ou Heal em monstros Mortos-Vivos. Mas tenha certeza de ferir os monstros, e não de ajudá-los.";
+			next;
+			mes "[Garnet]";
+			mes "Depois, se tiver aprendido ^6666CCHeal^000000 como Noviço, você pode aprender ^6666CCSanctuary^000000 ao virar Sacerdote.";
+			next;
+			mes "[Garnet]";
+			mes "Os Sacerdotes usam ^6666CCSantuary^000000 para criar uma área que recupera o HP seu e dos seus amigos enquanto vocês ficam dentro dela.";
+			continue;
+		case 2:
+			mes "[Garnet]";
+			mes "Quando chegar a ^6666CCHeal nível 2^000000 como Noviço, você pode aprender ^6666CCCure^000000, que serve para tratar estados anormais.";
+			next;
+			mes "[Garnet]";
+			mes "Essa habilidade pode salvar vidas, já que quase todo estado anormal pode ser curado com Cure. Só lembre que você precisa de ^6666CCHeal nível 2^000000 antes de aprender Cure.";
+			continue;
+		case 3:
+			mes "[Garnet]";
+			mes "Agora, a habilidade ^6666CCIncrease AGI^000000 pode ser usada em você ou nos seus amigos. Por um tempo, sua AGI aumenta, fazendo você atacar mais rápido e desviar dos ataques dos monstros com mais facilidade.";
+			next;
+			mes "[Garnet]";
+			mes "Se você é um Noviço que quer aprender ^6666CCIncrease AGI^000000, precisa aprender ^6666CCHeal nível 3^000000 primeiro.";
+			continue;
+		case 4:
+			mes "[Garnet]";
+			mes "Você pode usar ^6666CCAngelus^000000 para aumentar sua Defesa e a dos outros membros do grupo. Mas lembre-se: você só pode usar ^6666CCAngelus^000000 em outras pessoas se elas estiverem no seu grupo.";
+			next;
+			mes "[Garnet]";
+			mes "Antes de aprender Angelus, você vai precisar ter ^6666CCDivine Protection nível 3^000000.";
+			next;
+			mes "[Garnet]";
+			mes "Além disso, se continuar aprendendo Angelus, você vai acabar podendo aprender ^6666CCKyrie Eleison^000000. Essa habilidade ajuda a evitar ataques automaticamente.";
+			continue;
+		case 5:
+			mes "[Garnet]";
+			mes "^6666CCBlessing^000000 aumenta temporariamente STR, DEX e INT. Essa habilidade dá a você e aos seus amigos uma grande vantagem em combate!";
+			next;
+			mes "[Garnet]";
+			mes "Antes de aprender Blessing, você precisa aprender ^6666CCDivine Protection nível 5^000000.";
+			continue;
+		case 6:
+			mes "[Garnet]";
+			mes "^6666CCWarp Portal^000000 é uma habilidade bem complexa, e você precisa conhecer outras habilidades antes de aprendê-la.";
+			next;
+			mes "[Garnet]";
+			mes "Primeiro, você precisa aprender ^6666CCRuwach^000000, que permite ver monstros invisíveis. Depois de Ruwach, você vai precisar aprender a habilidade ^6666CCTeleport^000000.";
+			next;
+			mes "[Garnet]";
+			mes "Depois de aprender ^6666CCWarp Portal^000000, o nível da habilidade vai determinar quantos destinos, ou Pontos de Teleporte, você pode memorizar.";
+			next;
+			mes "[Garnet]";
+			mes "Se dominar Warp Portal, você pode ter no máximo 4 Pontos de Teleporte diferentes. Mas pelo menos um deles é o Ponto de Retorno que você salvou com uma Funcionária Kafra.";
+			next;
+			mes "[Garnet]";
+			mes "Bem, dá um pouco de trabalho, mas, se quiser transformar um lugar em um dos seus Pontos de Teleporte, você precisa estar lá primeiro. Depois, digite ^6666CC/memo^000000 no chat.";
+			next;
+			mes "[Garnet]";
+			mes "Só para você saber, não dá para salvar um Ponto de Teleporte dentro de uma masmorra. Ah, e não se esqueça: cada vez que abrir um Warp Portal, você precisa usar 1 ^6666CCBlue Gemstone^000000 como catalisador.";
+			continue;
+		case 7:
+			mes "["+ strcharinfo(0) +"]";
+			mes "Certo, já";
+			mes "ouvi o suficiente.";
+			close;
+		}
+	}
+	end;
+}
+
+prt_church,103,71,0	script	Henson#pront	120,{
+	mes "[Henson]";
+	mes "Nós, Sacerdotes e Noviços, não nos limitamos a aliviar o sofrimento do próximo...";
+	next;
+	mes "[Henson]";
+	mes "Também aplicamos um castigo rápido e impiedoso às forças do mal. Bem, purificar as pobres almas que foram transformadas em Mortos-Vivos também é um dos nossos deveres.";
+	next;
+	mes "[Henson]";
+	mes "Tem alguma dúvida sobre as habilidades de Noviço e Sacerdote?";
+	while(1) {
+		next;
+		switch(select("Sobre Divine Protection:Sobre Demon Bane:Sobre Decrease AGI:Sobre Signum Crusis :Sobre Pneuma:Sobre Ruwach:Sobre Teleport:Encerrar conversa.")) {
+		case 1:
+			mes "[Henson]";
+			mes "Se você quer melhorar permanentemente sua Defesa contra os Mortos-Vivos, aprenda ^6666CCDivine Protection^000000.";
+			next;
+			mes "[Henson]";
+			mes "Aprender Divine Protection até certos níveis também permite aprender outras habilidades, como ^6666CCAngelus^000000 e ^6666CCBlessing^000000, que a Garnet pode explicar.";
+			next;
+			mes "[Henson]";
+			mes "Quando aprender ^6666CCDivine Protection nível 3^000000, você vai poder aprender a habilidade ^6666CCDemon Bane^000000.";
+			next;
+			mes "[Henson]";
+			mes "Com ^6666CCDemon Bane^000000, o dano dos seus ataques contra os Mortos-Vivos aumenta. Permanentemente.";
+			continue;
+		case 2:
+			mes "[Henson]";
+			mes "^6666CCDemon Bane^000000 aumenta o dano que você causa aos Mortos-Vivos. Permanentemente.";
+			next;
+			mes "[Henson]";
+			mes "Primeiro, você vai precisar aprender ^6666CCDivine Protection nível 3^000000 para poder aprender Demon Bane, então tenha isso em mente.";
+			next;
+			mes "[Henson]";
+			mes "Quando aprender ^6666CCDemon Bane nível 3^000000, você vai poder aprender ^6666CCSignum Crusis^000000, que reduz a Defesa dos monstros Mortos-Vivos e dos monstros de propriedade Sombrio.";
+			continue;
+		case 3:
+			mes "[Henson]";
+			mes "Usar ^6666CCDecrease AGI^000000 nos monstros deixa mais lentos o movimento, a velocidade de ataque e a esquiva deles. Assim você consegue acabar com eles direitinho.";
+			next;
+			mes "[Henson]";
+			mes "Lembre-se: você precisa aprender ^6666CCIncrease AGI nível 2^000000 primeiro se quiser aprender Decrease AGI.";
+			continue;
+		case 4:
+			mes "[Henson]";
+			mes "A habilidade ^6666CCSignum Crusis^000000 reduz a Defesa dos monstros de propriedade Morto-Vivo ou Sombrio. Tem um alcance amplo e pode ser bem poderosa.";
+			next;
+			mes "[Henson]";
+			mes "Porém, é uma habilidade muito difícil de usar e tem uma taxa de sucesso relativamente baixa. Mas não desanime se ela não funcionar sempre.";
+			next;
+			mes "[Henson]";
+			mes "Quando funciona, dá uma grande vantagem em combate. Lembre-se: você vai precisar de ^6666CCDemon Bane nível 3^000000 para conseguir essa habilidade.";
+			continue;
+		case 5:
+			mes "[Henson]";
+			mes "O ^6666CCPneuma^000000 permite criar uma barreira que bloqueia todos os ataques à distância em uma certa área, criando uma zona que protege você de monstros que atacam de longe.";
+			next;
+			mes "[Henson]";
+			mes "Para poder aprender Pneuma, você precisa primeiro dominar completamente a habilidade ^6666CCWarp Portal^000000.";
+			continue;
+		case 6:
+			mes "[Henson]";
+			mes "Nada escapa aos olhos do Sagrado! ^6666CCRuwach^000000 permite ver monstros e outros aventureiros que estão escondidos ou invisíveis.";
+			next;
+			mes "[Henson]";
+			mes "Depois de aprender Ruwach, você vai poder aprender a habilidade ^6666CCTeleport^000000.";
+			continue;
+		case 7:
+			mes "[Henson]";
+			mes "Primeiro, você precisa aprender a habilidade ^6666CCRuwach^000000 para aprender a se Teleportar.";
+			next;
+			mes "[Henson]";
+			mes "A habilidade ^6666CCTeleport^000000 leva você para um lugar aleatório do campo ou da cidade em que você está. Teleport é útil para fugas rápidas, mas onde você vai parar é... imprevisível.";
+			next;
+			mes "[Henson]";
+			mes "Quando dominar Teleport, você pode se teleportar para o último Ponto de Retorno que salvou com uma Funcionária Kafra. Não sei por que é assim, mas os caminhos do Senhor são misteriosos.";
+			next;
+			mes "[Henson]";
+			mes "Quando dominar Teleport, você também pode aprender a habilidade ^6666CCWarp Portal^000000. Pergunte à Garnet se quiser saber mais sobre Warp Portal.";
+			continue;
+		case 8:
+			mes "[Henson]";
+			mes "Se quiser entender melhor alguma habilidade de Noviço ou Sacerdote, pode me visitar quando quiser.";
+			close;
+		}
+	}
+	end;
+}
+
+// Hidden Temple
+//============================================================
+prt_maze02,100,69,0	script	Soldier#pront	105,{
+	mes "[Soldado]";
+	mes "E-ei!";
+	mes "O que você";
+	mes "está fazendo aqui?!";
+	next;
+	mes "[Soldado]";
+	mes "Você não sabe que vive um Demônio nesta floresta?! Não posso garantir sua segurança";
+	mes "se você entrar!";
+	close;
+}
+
+prt_maze02,110,69,0	script	Soldier#2pront	105,{
+	mes "[Soldado]";
+	mes "*Suspiro...* O último que entrou aqui nunca mais voltou. Ele não me ouviu e entrou para colher Ervas ou alguma bobagem assim...";
+	next;
+	mes "[Soldado]";
+	mes "Que caaara idiota. Por que alguém jogaria a vida fora só para colher umas Ervas bobas?";
+	close;
+}

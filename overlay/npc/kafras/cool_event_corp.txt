@@ -1,0 +1,203 @@
+//===== rAthena Script ======================================= 
+//= Cool Event Corp. Staff
+//===== By: ================================================== 
+//= Gepard
+//===== Current Version: ===================================== 
+//= 1.6
+//===== Compatible With: ===================================== 
+//= rAthena Project
+//===== Description: ========================================= 
+//= Cool Event Corp. Staff (Save, Storage & Pushcart Service)
+//= in Arunafeltz Region.
+//===== Additional Comments: ================================= 
+//= 1.0 First version, iRO Sakray X.4 [Gepard]
+//= 1.1 Optimized, fixed a conditional bug [Lupus]
+//= 1.1a Redo back. It wasn't a bug [Lupus]
+//= 1.2 Added Rachel Cool Event Corp. Staff [Playtester]
+//= 1.3 Added cutins, closed Kafra Password exploit
+//=     until we got a client/packet based password support [Lupus]
+//= 1.4 Added Veins Cool Event Corp. Staff. [L0ne_W0lf]
+//= 1.5 Cool Event Corp staff is now more iRO like. [L0ne_W0lf]
+//= 1.6 Wrote a basic function and added VIP features. [Euphy]
+//============================================================ 
+
+//callfunc "F_CoolEventCorp","<menu>","<location>","<save map>",<x>,<y>,"<warp map>";
+function	script	F_CoolEventCorp	{
+	cutin "zonda_01",2;
+	mes "[Equipe Cool Event Corp.]";
+	mes "Bem-vindo à Cool Event Corp.";
+	mes "Nossa equipe está sempre trabalhando";
+	mes "para superar suas expectativas";
+	mes "de qualidade no atendimento. Então, como";
+	mes "posso ajudar hoje?";
+	next;
+	switch(select(getarg(0))) {
+	case 1:
+		mes "[Equipe Cool Event Corp.]";
+		mes "Seu Ponto de Retorno";
+		mes "foi salvo aqui";
+		mes getarg(1)+".";
+		mes "Obrigada por usar o";
+		mes "serviço da Cool Event Corp.~";
+		savepoint getarg(2),getarg(3),getarg(4),1,1;
+		close2;
+		break;
+	case 2:
+		mes "[Equipe Cool Event Corp.]";
+		if(!callfunc("F_CanOpenStorage")){
+			mes "Desculpe, mas você";
+			mes "precisa da Habilidade";
+			mes "Básica de Aprendiz nível 6 para";
+			mes "usar o Armazém.";
+			close2;
+			break;
+		}
+		if(Zeny < 40){
+			mes "Desculpe, mas você não";
+			mes "tem Zeny suficiente para usar";
+			mes "o Armazém. A nossa";
+			mes "taxa de acesso ao Armazém é 40 Zeny.";
+			close2;
+			break;
+		}
+		set Zeny, Zeny - 40;
+		mes "Deixe-me abrir o seu";
+		mes "armazém pessoal agora mesmo.";
+		mes "Obrigada por apoiar a Cool";
+		mes "Event Corp. usando nossos";
+		mes "serviços. Tenha um bom dia~";
+		callfunc("F_CheckKafCode");	//check your storage password, if set
+		close2;
+		openstorage;
+		break;
+	case 3:
+		mes "Por favor, escolha";
+		mes "o seu destino.";
+		next;
+		if (VIP_SCRIPT && !vip_status(VIP_STATUS_ACTIVE))
+			set .@cost,4400;
+		else
+			set .@cost,2200;
+		.@destination$ = getarg(5);
+		if (select(.@destination$ +" -> "+ .@cost +" z:Cancelar") == 1) {
+			if ((countitem(7060) != 0) || (Zeny >= .@cost)) {
+				if (countitem(7060) != 0) {
+					delitem 7060,1; //Warp_Free_Ticket
+				}
+				else {
+					set Zeny,Zeny-.@cost;
+				}
+				if (.@destination$ == "Veins") warp "veins",205,101;
+				else if (.@destination$ == "Rachel") warp "rachel",115,125;
+				cutin "",255;
+				end;
+			}
+			else {
+				mes "[Equipe Cool Event Corp.]";
+				mes "Desculpe, mas você não tem";
+				mes "zeny suficiente para o Serviço";
+				mes "de Teleporte. A taxa para teleportar";
+				mes "para "+ .@destination$ +" é "+.@cost+" zeny.";
+			}
+		}
+		close2;
+		break;
+	case 4:
+		mes "[Equipe Cool Event Corp.]";
+		if(BaseClass != Job_Merchant){
+			mes "Desculpe, mas o";
+			mes "aluguel de Carrinho";
+			if (checkre(0))
+				mes "só está disponível para a classe Mercador.";
+			else {
+				mes "só está disponível para Mercadores,";
+				mes "Ferreiros, Mestres-Ferreiros,";
+				mes "Alquimistas e Criadores.";
+			}
+			close2;
+			break;
+		}
+		if(getskilllv("MC_PUSHCART") == 0){
+			mes "Você só pode alugar um carrinho depois";
+			mes "de aprender a habilidade Usar Carrinho.";
+			close2;
+			break;
+		}
+		if(checkcart() == 1){
+			mes "Você já tem";
+			mes "um Carrinho equipado.";
+			mes "Infelizmente, não podemos";
+			mes "alugar mais de um para";
+			mes "cada cliente ao mesmo tempo.";
+			close2;
+			break;
+		}
+		if(countitem(7061)){
+			delitem 7061,1; //Cart_Free_Ticket
+			setcart;
+			close2;
+			break;
+		}
+		mes "A taxa de aluguel do";
+		mes "Carrinho é 800 Zeny. Deseja";
+		mes "alugar um Carrinho?";
+		next;
+		if(select("Alugar um Carrinho:Cancelar") == 1){
+			if(Zeny < 800){
+				mes "[Equipe Cool Event Corp.]";
+				mes "Desculpe, mas você";
+				mes "não tem Zeny suficiente";
+				mes "para pagar a taxa de aluguel";
+				mes "do Carrinho, que é 800 Zeny.";
+			} else {
+				set Zeny, Zeny - 800;
+				setcart;
+			}
+		}
+		close2;
+		break;
+	case 5:
+		callfunc("F_SetKafCode","[Cool Event Corp. Staff]","Cool Event Corp.");
+		//the function closes msg and removes cutins
+	case 6:
+	default:
+		mes "[Equipe Cool Event Corp.]";
+		mes "A Cool Event Corp. está sempre";
+		mes "se esforçando para oferecer os melhores";
+		mes "serviços aos nossos clientes.";
+		mes "Ajude-nos a ser os melhores";
+		mes "nos dando sua opinião";
+		mes "e um retorno sincero. Obrigada.";
+		close2;
+	}
+	cutin "", 255;
+	end;
+}
+
+lighthalzen,94,248,3	script	Cool Event Corp Staff::CoolEventCorpStaffLighthalzen	4_M_ZONDAMAN,{
+	callfunc "F_CoolEventCorp",
+		"Save:Use Storage::Rent a Pushcart:Storage Password Service:Cancel",
+		"in the town of Lighthalzen","lighthalzen",95,240;
+	end;
+}
+
+hugel,88,168,4	script	Cool Event Corp. Staff::CoolEventCorpStaffHugel	4_M_ZONDAMAN,{
+	callfunc "F_CoolEventCorp",
+		"Save:Use Storage::Rent a Pushcart:Storage Password Service:Cancel",
+		"in the village of Hugel","hugel",96,155;
+	end;
+}
+
+rachel,109,138,5	script	Cool Event Corp. Staff::CoolEventCorpStaffRachel	4_M_ZONDAMAN,{
+	callfunc "F_CoolEventCorp",
+		"Save:Use Storage:Teleport Service:Rent a Pushcart:Storage Password Service:Cancel",
+		"in the town of Rachel","rachel",113,137,"Veins";
+	end;
+}
+
+veins,208,128,5	script	Cool Event Corp. Staff::CoolEventCorpStaffVeins	4_M_ZONDAMAN,{
+	callfunc "F_CoolEventCorp",
+		"Save:Use Storage:Teleport Service:Rent a Pushcart:Storage Password Service:Cancel",
+		"in the town of Veins","veins",204,103,"Rachel";
+	end;
+}
