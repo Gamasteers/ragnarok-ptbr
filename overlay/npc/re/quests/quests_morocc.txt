@@ -1,0 +1,258 @@
+//===== rAthena Script =======================================
+//= Morocc Quest NPCs
+//===== By: ==================================================
+//= Euphy
+//===== Current Version: =====================================
+//= 1.1
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= [Official Conversion]
+//= Quest NPCs related to Morocc.
+//===== Additional Comments: =================================
+//= 1.0 First Version.
+//= 1.0a Gathered remaining dialogues. [Euphy]
+//= 1.1 Added new warpers for Satan Morocc maps. [Euphy]
+//============================================================
+
+// Stop Post Quest
+// ============================================================
+morocc,152,167,4	duplicate(William)	William#moc	89
+
+// Binoculars Quest
+// ============================================================
+morocc,169,168,4	duplicate(Alchemist)	Alchemist#moc	64
+
+// Resurrection of Satan Morocc
+// ============================================================
+-	script	Continental Guard#man	-1,{
+	mes "[Guarda Continental]";
+	mes "Recebemos ordens do Quartel-General para bloquear o acesso a esta área, porque foi detectado um fenômeno incomum de espaço-tempo.";
+	next;
+	mes "[Guarda Continental]";
+	mes "Se quiser mesmo ir para a próxima área, a responsabilidade pela sua segurança é sua.";
+	next;
+	switch(select("Deixa pra lá.:Entrar no Campo.")) {
+	case 1:
+		mes "[Guarda Continental]";
+		mes "Sábia escolha.";
+		mes "Boa viagem.";
+		close;
+	case 2:
+		mes "[Guarda Continental]";
+		mes "Entendo.";
+		mes "Vou te mandar para o campo já já.";
+		close2;
+		warp "moc_fild20",208,207;
+		end;
+	}
+}
+moc_fild07,380,202,1	duplicate(Continental Guard#man)	Continental Guard#man1	852
+moc_fild11,189,360,6	duplicate(Continental Guard#man)	Continental Guard#man2	852
+prt_fild10,263,23,1	duplicate(Continental Guard#man)	Continental Guard#man3	852
+prt_fild09,95,19,1	duplicate(Continental Guard#man)	Continental Guard#man4	852
+prt_fild09,246,17,1	duplicate(Continental Guard#man)	Continental Guard#man5	852
+moc_fild13,32,171,6	duplicate(Continental Guard#man)	Continental Guard#man6	852
+moc_fild16,124,381,4	duplicate(Continental Guard#man)	Continental Guard#man7	852
+moc_fild16,333,380,4	duplicate(Continental Guard#man)	Continental Guard#man8	852
+moc_fild01,84,19,1	duplicate(Continental Guard#man)	Continental Guard#man9	852
+
+morocc,176,101,3	duplicate(Continental Official)	Continental Official#mor	754
+
+// Pyramids Nightmare Mode :: nightmare_pry
+//============================================================
+moc_prydb1,103,54,3	script	Suspicious Cat#night	547,{
+	mes "[Gato Suspeito]";
+	mes "Não acredito que uma múmia fez isso comigo. Ai, como dói. Ninguém pode descobrir isso....";
+	next;
+	if(select("Múmia? O que aconteceu?:Fingir que não sabe de nada.") == 2)
+		close;
+	mes "[Gato Suspeito]";
+	mes "Você me pegou! Droga...Não esperava que minha fama de saqueador de tumbas fosse ficar manchada assim...";
+	next;
+	mes "[Gato Suspeito]";
+	mes "Mas qual é, elas são tão estranhas! São múmias! Só múmias, sabe? Não deviam ser tão fortes!";
+	next;
+	if(select("Múmias fortes? Onde elas estão?:Encerrar a conversa.") == 2) {
+		mes "[Gato Suspeito]";
+		mes "O quêêê~ você não quer ouvir minha história? Tudo bem! Mas é melhor não falar meu nome em lugar nenhum!";
+		close;
+	}
+	mes "[Gato Suspeito]";
+	mes "Haha, é segredo.";
+	mes "Descobri enquanto eu roubava... Não, quer dizer, só passeava pela pirâmide.";
+	next;
+	mes "[Gato Suspeito]";
+	mes "Quando vi uma múmia vindo na minha direção, pensei 'tanto faz' e nem liguei. Mas aí ela me derrubou com um tapa na cara! Como ela pôde fazer isso com um gatinho fofo como eu! Seu esquisito enfaixado... você me aguarde!";
+	next;
+	if(select("Eu também quero ir.:Encerrar a conversa.") == 2)
+		close;
+	mes "[Gato Suspeito]";
+	mes "De jeito nenhum! Passei tanto tempo achando aquele caminho!!";
+	next;
+	mes "[Gato Suspeito]";
+	mes "Hmm... mas, se insiste, me dê 5000 Zeny. Eu te levo.";
+	mes "O quêê~? Não me olhe assim! Faz ideia de como é difícil um gato sobreviver em Midgard!";
+	next;
+	mes "[Gato Suspeito]";
+	mes "^FF0000Mas, pensando bem, um fracote como você não vai sobreviver lá. Talvez por um segundo, se tiver sorte?^000000";
+	mes "Bem, não é problema meu. Mas eu te avisei!";
+	next;
+	switch(select("Pagar 5.000 zeny e partir.:Esquece.")) {
+	case 1:
+		if (Zeny < 5000) {
+			mes "[Gato Suspeito]";
+			mes "Aonde pensa que vai! Você está duro!";
+			close;
+		}
+		set Zeny, Zeny-5000;
+		mes "[Gato Suspeito]";
+		mes "Bah, que dinheiro velho é esse... você não tem nada brilhante ou cintilante?!";
+		mes "Ahh, só me segue!";
+		close2;
+		warp "moc_prydn1",93,96;
+		end;
+	case 2:
+		mes "[Gato Suspeito]";
+		mes "Puxa, você não tem nem 5000 Zeny, né?";
+		close;
+	}
+}
+
+moc_prydn1,94,98,3	script	Suspicious Cat#night2	547,{
+	mes "[Gato Suspeito]";
+	mes "Aquela múmia idiota me deu outro tapa enquanto você olhava pro lado! Snif snif... Vamos voltar, miau!";
+	next;
+	switch(select("Voltar para a Guilda dos Gatunos:Eliminar Verit:Eliminar Ancient Mummy:Não é nada")) {
+	case 1:
+		mes "[Gato Suspeito]";
+		mes "Certo, certo... vamos voltar.";
+		close2;
+		warp "moc_prydb1",100,57;
+		end;
+	case 2:
+		set .@playtime, checkquest(2290,PLAYTIME);
+		if (.@playtime == 0 || .@playtime == 1) {
+			mes "[Gato Suspeito]";
+			mes "Olha só aquele Verit, ele tem medo da gente! Kyaahaha! Estamos seguros, pelo menos por um tempo!";
+			close;
+		} else if (.@playtime == 2)
+			erasequest 2290;
+		set .@hunting, checkquest(2289,HUNTING);
+		if (.@hunting == -1) {
+			mes "[Gato Suspeito]";
+			mes "Sabia que gatos e cachorros não se dão bem?";
+			next;
+			mes "[Gato Suspeito]";
+			mes "Olha aquele Verit feio e horroroso. Ele está fazendo careta, abanando o rabo e tentando chegar mais perto.";
+			mes "Ah, você não tem rabo, né? Ele acha que eu sou uma pedra no sapato dele e está tentando arrumar briga agora!";
+			next;
+			mes "[Gato Suspeito]";
+			mes "Olha ele, tão guloso e babão... Também não gosto do jeito que ele respira. Não aguento aqueles barulhos de engolir que ele faz...";
+			mes "Está na cara que ele está esperando para me atacar pelas costas.";
+			next;
+			mes "[Gato Suspeito]";
+			mes "Puxa, eu teria arranhado a cara dele com força se não fosse essa dor de barriga!";
+			mes "Ei, não é porque eu tenho medo dos Majoruros!";
+			next;
+			mes "[Gato Suspeito]";
+			mes "Se quer voltar pra casa, é melhor dar uma surra naquele cachorro feio! Senão, ele vai te morder!";
+			next;
+			switch(select("Ajudar:Ficar longe")) {
+			case 1:
+				mes "[Gato Suspeito]";
+				mes "Ótimo, a meta é 20! Boa sorte!";
+				setquest 2289;
+				close;
+			case 2:
+				mes "[Gato Suspeito]";
+				mes "Pah! Não liga pra mim? Tudo bem, seu traidor!";
+				close;
+			}
+		} else if (.@hunting == 0 || .@hunting == 1) {
+			mes "[Gato Suspeito]";
+			mes "O treino contra os Verit está indo bem?";
+			next;
+			switch(select("Claro.:Quero parar.")) {
+			case 1:
+				mes "[Gato Suspeito]";
+				mes "Ótimo. Continue assim!";
+				close;
+			case 2:
+				mes "[Gato Suspeito]";
+				mes "O quê? Que irresponsável!";
+				erasequest 2289;
+				close;
+			}
+		} else if (.@hunting == 2) {
+			mes "[Gato Suspeito]";
+			mes "Ei, você é útil de verdade! Bom trabalho!";
+			mes "Aquele Verit não vai ousar aparecer por aqui por um tempo, né? Muhahah!";
+			changequest 2289,2290;
+			getexp 300000,100000;
+			close;
+		}
+	case 3:
+		set .@playtime, checkquest(2291,PLAYTIME);
+		if (.@playtime == 0 || .@playtime == 1) {
+			mes "[Gato Suspeito]";
+			mes "Ótimo, vou aproveitar bem o tempo que você ganhou! Mas antes tenho que dar um jeito nessa dor de barriga.....";
+			close;
+		} else if (.@playtime == 2)
+			erasequest 2291;
+		set .@hunting, checkquest(2292,HUNTING);
+		if (.@hunting == -1) {
+			mes "[Gato Suspeito]";
+			mes "Os tesouros preciosos devem estar escondidos nos lugares secretos e profundos daqui!";
+			mes "Tenho certeza de que os tesouros preciosos da múmia estão escondidos no segundo subsolo.";
+			next;
+			mes "[Gato Suspeito]";
+			mes "Mas as Ancient Mummies me pegaram desprevenido e bateram na minha cabeça antes que eu percebesse!";
+			next;
+			mes "[Gato Suspeito]";
+			mes "Tenho certeza de que elas querem me impedir de achar os tesouros diminuindo minhas células cerebrais superiores!!";
+			next;
+			mes "[Gato Suspeito]";
+			mes "Elas não vão me impedir! Vamos acabar com as Ancient Mummies!!";
+			next;
+			mes "[Gato Suspeito]";
+			mes "Não pergunte por quê! Tenho certeza de que você também não quer que aqueles lindos tesouros fiquem escondidos no escuro!";
+			next;
+			switch(select("Ajudar:Ficar longe")) {
+			case 1:
+				mes "[Gato Suspeito]";
+				mes "Muito bem, a meta é 20! Boa sorte!";
+				setquest 2292;
+				close;
+			case 2:
+				mes "[Gato Suspeito]";
+				mes "Bah, que coração gelado.";
+				close;
+			}
+		} else if (.@hunting == 0 || .@hunting == 1) {
+			mes "[Gato Suspeito]";
+			mes "A luta contra as Ancient Mummies está indo bem?";
+			next;
+			switch(select("Claro.:Quero parar.")) {
+			case 1:
+				mes "[Gato Suspeito]";
+				mes "Ótimo. Continue assim!";
+				close;
+			case 2:
+				mes "[Gato Suspeito]";
+				mes "O quê? Que irresponsável!";
+				erasequest 2292;
+				close;
+			}
+		} else if (.@hunting == 2) {
+			mes "[Gato Suspeito]";
+			mes "Ei, você é útil de verdade! Bom trabalho!";
+			mes "Aquela Ancient Mummy não vai ousar aparecer por aqui por um tempo, né? Muhahah!";
+			changequest 2292,2291;
+			getexp 600000,200000;
+			close;
+		}
+	case 4:
+		close;
+	}
+}

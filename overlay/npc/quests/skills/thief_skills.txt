@@ -1,0 +1,517 @@
+//===== rAthena Script ======================================= 
+//= Thief Skills Quests
+//===== By: ================================================== 
+//= kobra_k88
+//===== Current Version: ===================================== 
+//= 1.8
+//===== Compatible With: ===================================== 
+//= rAthena Project
+//===== Description: ========================================= 
+//= Quests for skills: Sand Attack, Back Slide, Find Stone, 
+//= Stone Fling.
+//===== Additional Comments: ================================= 
+//= 1.5 Rescripted to Aegis 10.3 stadards. [L0ne_W0lf]
+//= 1.6 Fixed a Exploit for Assassins and Rogues. (bugreport:2332) [Samuray22]
+//= 1.7 Updated to latest available official file. [Masao]
+//= 1.8 Fixed JobLevel requirement for Assassins and Rogues. [Joseph]
+//============================================================ 
+
+moc_prydb1,154,128,4	script	Alcouskou	118,{
+	if (BaseClass == Job_Thief) {
+		mes "[Alcouskou]";
+		mes "Ao longo da vida você vai encontrar";
+		mes "muitas coisas. Às vezes você não";
+		mes "vai entender e vai se perguntar por que algumas";
+		mes "coisas são tão importantes. Você pode achar";
+		mes "que é conhecimento inútil, mas não é.";
+		mes "Deixe-me explicar.";
+		next;
+		switch (select("Sand Attack:Back Slide:Find Stone:Stone Fling:Volto mais tarde.")) {
+		case 1:
+			switch (skill_thief_1) {
+			case 0:
+				if ((countitem(7041) > 4) && ((JobLevel > 24) || (BaseJob == Job_Assassin || BaseJob == Job_Rogue))) {
+					mes "[Alcouskou]";
+					mes "Por sorte, você trouxe um pouco";
+					mes "de areia. É muito importante";
+					mes "para um gatuno ter sempre um pouco";
+					mes "com ele. A maioria das pessoas não";
+					mes "percebe o valor de uma coisa";
+					mes "tão comum.";
+					next;
+					mes "[Alcouskou]";
+					mes "Se encontrar um monstro poderoso";
+					mes "numa masmorra sem";
+					mes "areia, você pode usar esta areia para";
+					mes "cegar o monstro e fugir.";
+					mes "Você devia ter uma bolsa especial para areia.";
+					next;
+					mes "[Alcouskou]";
+					mes "O quê? Não espera que eu";
+					mes "faça isso por você também, espera?";
+					mes "Você deve ser muito preguiçoso! ! !";
+					mes "Muito bem, procure o tal de";
+					mes "RuRumuni. Ele vai fazer para você uma";
+					mes "bolsa de couro resistente.";
+					next;
+					mes "[Alcouskou]";
+					mes "Vou me preparar para a sua";
+					mes "volta. Procure o RuRumuni no";
+					mes "oeste de Payon. É onde";
+					mes "ouvi dizer que ele anda esses dias.";
+					delitem 7041,5; //Fine_Grit
+					set skill_thief_1,1;
+					close;
+				}
+				mes "[Alcouskou]";
+				mes "A parte mais importante";
+				mes "de ser um bom gatuno é a furtividade.";
+				mes "Um gatuno nunca deve ser visto nem";
+				mes "tocado, a não ser que queira.";
+				mes "Tem quem ache isso covardia,";
+				mes "mas eu penso diferente.";
+				next;
+				mes "[Alcouskou]";
+				mes "Do meu ponto de vista, vivemos num";
+				mes "mundo onde a lei do mais forte";
+				mes "manda na nossa vida. ";
+				mes "Podem me achar menos por usar";
+				mes "esta habilidade especial. . . Que habilidade é essa?";
+				mes "É a habilidade de cegar com areia.";
+				next;
+				mes "[Alcouskou]";
+				mes "Se conseguir jogar ou chutar areia";
+				mes "nos olhos do oponente,";
+				mes "não só a defesa dele diminui,";
+				mes "como a capacidade de atacar fica prejudicada.";
+				mes "É tão eficaz que dá até para atordoá-lo.";
+				next;
+				mes "[Alcouskou]";
+				mes "Bem, nós também temos que sobreviver.";
+				mes "Ou somos nós ou eles. . .";
+				mes "Acho importante e essencial";
+				mes "prepararmos um pouco de areia.";
+				mes "O que acha? Se gostou, ";
+				mes "vá e traga cinco Fine Grit.";
+				next;
+				mes "[Alcouskou]";
+				mes "Tenho certeza de que está ansioso para aprender esta";
+				mes "habilidade, mas primeiro precisa juntar cinco Fine Grit";
+				mes "Até você juntar,";
+				mes "não posso te ensinar esta habilidade.";
+				mes "Não fique desanimado, ande logo e junte.";
+				next;
+				mes "[Alcouskou]";
+				mes "Ah, quase esqueci! ! !";
+				mes "Se quer aprender esta ";
+				mes "habilidade especial, tenha certeza de que";
+				mes "tem experiência suficiente";
+				mes "para usá-la direito. Ou seja,";
+				mes "você precisa estar pelo menos no nível de classe 25.";
+				close;
+			case 1:
+				mes "[Alcouskou]";
+				mes "Vá ao oeste de Payon e procure o";
+				mes "RuRumuni. Ele vai fazer para você uma";
+				mes "bolsa boa e resistente para a sua";
+				mes "areia.";
+				next;
+				mes "[Alcouskou]";
+				mes "Vou pegar estes cinco Fine Grit";
+				mes "e prepará-los para você enquanto espero.";
+				close;
+			case 2:
+				mes "[Alcouskou]";
+				mes "Certo! Ótimo !!";
+				mes "Que bolsa boa mesmo!";
+				mes "Pequena e fácil de carregar, com";
+				mes "espaço suficiente para bastante areia. ";
+				mes "É uma ^3355FFLeather Bag of Infinity^000000 perfeita !!";
+				mes "para você usar com esta habilidade.";
+				next;
+				mes "[Alcouskou]";
+				mes "Bem, vamos ver como está a sua";
+				mes "habilidade -";
+				mes "Experimente ! !";
+				next;
+				mes "[Alcouskou]";
+				mes "AAah, cuidado com os meus olhos !!";
+				mes "^5533FF- *jogando areia* -^000000";
+				next;
+				mes "^5533FF- *atirando areia* -^000000";
+				next;
+				mes "[Alcouskou]";
+				mes "Ho Ho Ho... Você leva";
+				mes "jeito! ! ! Excelente !";
+				mes "Acho que não tenho mais nada";
+				mes "que possa te ensinar.";
+				mes "Espero que esta habilidade";
+				mes "te ajude no futuro. -";
+				delitem 7042,1; //Leather_Bag_Of_Infinity
+				skill "TF_SPRINKLESAND",1,SKILL_PERM;
+				close;
+			}
+	case 2:
+		if ((countitem(940) > 19) && ((JobLevel > 34) || (BaseJob == Job_Assassin || BaseJob == Job_Rogue))) {
+			mes "[Alcouskou]";
+			mes "Certo! Vamos praticar!";
+			next;
+			mes "[Alcouskou]";
+			mes "Suuu Suuu uk -";
+			next;
+			mes "[Alcouskou]";
+			mes "Suuuuk - -";
+			next;
+			mes "[Alcouskou]";
+			mes "Suk - Suuuk - - -";
+			next;
+			mes "[Alcouskou]";
+			mes "Ótimo! -Nesse nível,";
+			mes "tenho certeza de que você consegue melhorar";
+			mes "sua habilidade sozinho.";
+			delitem 940,20; //Grasshopper's_Leg
+			skill "TF_BACKSLIDING",1,SKILL_PERM;
+			close;
+		}
+		mes "[Alcouskou]";
+		mes "Normalmente gostamos de pensar em";
+		mes "atacar e causar dano, mas";
+		mes "é importante perceber que";
+		mes "fugir é tão importante";
+		mes "quanto atacar!";
+		mes "Temos orgulho da nossa";
+		next;
+		mes "[Alcouskou]";
+		mes "velocidade e das esquivas rápidas,";
+		mes "mas tenho certeza de que, às vezes,";
+		mes "você já percebeu lutando que,";
+		mes "apesar de a nossa esquiva";
+		mes "ser superior, se formos atingidos uma vez";
+		mes "corremos sério perigo.";
+		next;
+		mes "[Alcouskou]";
+		mes "É verdade que às vezes";
+		mes "achamos graça dos outros quando";
+		mes "desviamos fácil dos ataques deles.";
+		mes "Mas, se formos atacados por muitos de";
+		mes "uma vez, lembre-se de que talvez";
+		mes "nem tenhamos espaço para desviar.";
+		next;
+		mes "[Alcouskou]";
+		mes "Você precisa decidir rápido";
+		mes "e fugir. A maioria fugiria na hora,";
+		mes "mas nós não precisamos.";
+		mes "Mesmo sem ver uma brecha,";
+		mes "nossa habilidade nos permite escapar";
+		mes "de uma enrascada muito séria.";
+		next;
+		mes "[Alcouskou]";
+		mes "Esta habilidade usa nossa energia para";
+		mes "nos deixar escapar sem sermos notados.";
+		mes "Em pouco tempo, podemos usar";
+		mes "esta habilidade para abrir uma grande ";
+		mes "distância entre nós e o oponente.";
+		mes "Esta habilidade exige horas sem fim de";
+		next;
+		mes "[Alcouskou]";
+		mes "prática para dominar.";
+		mes "Se quiser aprender e praticar,";
+		mes "vai precisar preparar alguns itens.";
+		mes "Prepare ^3355FF20 Grasshopper's Leg^";
+		mes "para começar seu treinamento.";
+		next;
+		mes "[Alcouskou]";
+		mes "Ah, a propósito. . .";
+		mes "Você precisa ter alguma base";
+		mes "nas habilidades de gatuno para dominar direito";
+		mes "esta habilidade. Ou seja, precisa ter";
+		mes "pelo menos a experiência do nível de classe ^3355FF35^000000 .";
+		mes "Senão, não posso te ensinar.";
+		close;
+	case 3:
+		if ((countitem(912) > 0) && (countitem(948) > 0) && (countitem(908) > 4) && ((JobLevel > 19) || (BaseJob == Job_Assassin || BaseJob == Job_Rogue))) {
+			mes "[Alcouskou]";
+			mes "Uau, já preparou tudo?";
+			mes "Ótimo, vejo potencial em você. -";
+			mes "Sua dedicação é sincera de verdade.";
+			mes "Certo, vamos começar seu treinamento?";
+			mes "Arremesso de pedra . . . . .";
+			mes "Encontre uma pedra lisa e com bom peso.";
+			next;
+			mes "[Alcouskou]";
+			mes "Escolher a pedra certa é ";
+			mes "muito importante para ter sucesso.";
+			mes "Bem, eu poderia te dizer um milhão";
+			mes "de vezes, mas é melhor você ver com seus próprios olhos.";
+			mes "Certo, por que não experimenta a habilidade";
+			mes "aqui mesmo, onde posso te observar?";
+			next;
+			mes "^3355FF- Shweeput ! -^000000";
+			next;
+			mes "^3355FF- Cheeeguk! -^000000";
+			next;
+			mes "^3355FF- Shyaaaakkk ! -^000000";
+			next;
+			mes "[Alcouskou]";
+			mes "Muito bem. Parece que você pegou -";
+			mes "a habilidade fácil.";
+			mes "Você pode melhorar sua habilidade";
+			mes "praticando no seu tempo.";
+			mes "Espero que ela te ajude no futuro.";
+			mes ". . . . . Espero te ver em breve";
+			delitem 912,1; //Zargon
+			delitem 948,1; //Bear's_Foot
+			delitem 908,5; //Spawn
+			skill "TF_PICKSTONE",1,SKILL_PERM;
+			close;
+		}
+		mes "[Alcouskou]";
+		mes "Os membros habilidosos e experientes";
+		mes "da nossa guilda costumam ser muito jeitosos!";
+		mes "Eles conseguem pegar uma pedrinha";
+		mes "na estrada e usá-la para acertar";
+		mes "o oponente com precisão e rapidez";
+		mes "de longe.";
+		next;
+		mes "[Alcouskou]";
+		mes "Eles perceberam o desperdício que seria";
+		mes "não ensinar essa habilidade aos outros. -";
+		mes "Fundaram um grupo para treinar";
+		mes "outros nessa habilidade. . .";
+		mes "Foi assim que surgiram as habilidades ^3355FF' Find Stone '^000000 e";
+		mes "^3355FF' Stone Fling '^000000.";
+		next;
+		mes "[Alcouskou]";
+		mes "É útil conseguir achar uma pedra";
+		mes "em quase qualquer lugar e ter a";
+		mes "capacidade de arremessá-la num inimigo distante.";
+		mes "Uma habilidade muito valiosa mesmo. -";
+		mes "Sem gastar nenhum zeny, você";
+		mes "pode ter esta habilidade à sua disposição.";
+		next;
+		mes "[Alcouskou]";
+		mes "Eu acho mesmo que é uma ótima habilidade.";
+		mes "O que você acha dela?";
+		mes ". . . . . Ha Ha Ha . . . . . .";
+		next;
+		mes "[Alcouskou]";
+		mes "A habilidade ^3355FF' Find Stone ! '^000000";
+		mes "pode ser usada em praticamente qualquer lugar.";
+		mes "Ela pega do chão pedras que";
+		mes "são lisas e com bom peso para";
+		mes "arremessar. É preciso um pouco de prática";
+		mes "e jeito para aprender bem esta habilidade.";
+		next;
+		mes "[Alcouskou]";
+		mes "O pouco treinamento necessário";
+		mes "exige que você se dedique";
+		mes "de verdade . . .-";
+		mes ". . . . . *Ahem* . . . . .";
+		mes "Primeiro, vamos praticar pegando";
+		mes "um ^3355FFBear's Footskin^000000 para se acostumar com o movimento.";
+		next;
+		mes "[Alcouskou]";
+		mes "E, no lugar de uma pedra, tente pegar";
+		mes " um ^3355FFZargon^000000 !";
+		mes "Seria pouco demais ?";
+		mes "Vamos adicionar ^3355FF5 Spawn^000000 !!";
+		mes "Mostre sua habilidade !";
+		mes "Consiga esses itens do jeito que achar melhor.";
+		close;
+	case 4:
+		if ((countitem(910) > 1) && (countitem(911) > 1) && ((JobLevel > 14) || (BaseJob == Job_Assassin || BaseJob == Job_Rogue))) {
+			mes "[Alcouskou]";
+			mes "Uau! Já juntou os itens!";
+			mes "Muito bem, quer começar?";
+			mes "Prepare os itens que você juntou ..";
+			next;
+			mes "^3355FF- Shyuuk ! -^000000";
+			next;
+			mes "^3355FF- Shyuuuk Tuk. . -^000000";
+			next;
+			mes "^3355FF- Shyupattt !! - Tauk !! -^000000";
+			next;
+			mes "[Alcouskou]";
+			mes "Acertou~~~!!";
+			mes "Foi excelente !";
+			mes "Agora você tem força";
+			mes "e habilidade suficientes.";
+			next;
+			mes "[Alcouskou]";
+			mes "Certo, isso é tudo";
+			mes "que há para aprender. Como você vai usar no";
+			mes "futuro é com você ..";
+			mes "Boa sorte!";
+			delitem 910,2; //Garlet
+			delitem 911,2; //Scell
+			skill "TF_THROWSTONE",1,SKILL_PERM;
+			close;
+		}
+		mes "[Alcouskou]";
+		mes "Os membros habilidosos e experientes";
+		mes "da nossa guilda costumam ser muito jeitosos!";
+		mes "Eles conseguem pegar uma pedrinha";
+		mes "na estrada e usá-la para acertar";
+		mes "o oponente com precisão e rapidez";
+		mes "de longe.";
+		next;
+		mes "[Alcouskou]";
+		mes "Eles perceberam o desperdício que seria";
+		mes "não ensinar essa habilidade aos outros. -";
+		mes "Fundaram um grupo para treinar";
+		mes "outros nessa habilidade. . .";
+		mes "Foi assim que surgiram as habilidades ^3355FF' Find Stone '^000000 e";
+		mes "^3355FF' Stone Fling '^000000.";
+		next;
+		mes "[Alcouskou]";
+		mes "É útil conseguir achar uma pedra";
+		mes "em quase qualquer lugar e ter a";
+		mes "capacidade de arremessá-la num inimigo distante.";
+		mes "Uma habilidade muito valiosa mesmo. -";
+		mes "Sem gastar nenhum zeny, você";
+		mes "pode ter esta habilidade à sua disposição.";
+		next;
+		mes "[Alcouskou]";
+		mes "Eu acho mesmo que é uma ótima habilidade.";
+		mes "O que você acha dela?";
+		mes ". . . . . Ha Ha Ha . . . . . .";
+		next;
+		mes "[Alcouskou]";
+		mes "^3355FFStone Fling !!^000000";
+		mes "Esta habilidade pode ser usada";
+		mes "com facilidade e não custa nenhum";
+		mes "dinheiro extra se você souber pegar";
+		mes "pedras direito . . .";
+		mes "Se não souber escolher";
+		next;
+		mes "[Alcouskou]";
+		mes "pedras, sempre pode comprar";
+		mes "de quem sabe.";
+		mes "E, se souber escolher bem as pedras,";
+		mes "pode ser bem lucrativo para você.";
+		mes "O que acha? Gostou da ideia?";
+		next;
+		mes "[Alcouskou]";
+		mes "Se quiser dominar esta habilidade,";
+		mes "vai ter que treinar bastante.";
+		mes "O treinamento também exige alguns itens";
+		mes "que não vão ser fáceis de achar. . .";
+		mes "Claro, tenho certeza de que não vai ser";
+		mes "impossível com a sua habilidade . .";
+		next;
+		mes "[Alcouskou]";
+		mes "Para começar, você vai precisar de dois ^3355FF' Garlet '^000000";
+		mes "e dois ^3355FF' Scell '^000000.";
+		mes "Garanta que sejam parecidos com pedras";
+		mes "e possam ser arremessados. Quando";
+		mes "tiver juntado esses itens, vou ficar";
+		mes "feliz em te ensinar.";
+		close;
+	case 5:
+		mes "[Alcouskou]";
+		mes "Parece que você não tem muita experiência. . .";
+		mes "Talvez precisemos de mais tempo para te avaliar.";
+		close;
+	}
+}
+	mes "[Alcouskou]";
+	mes "A maioria dos gatunos e mercenários";
+	mes "tem as habilidades básicas para se sair";
+	mes "bem no trabalho. Porém,";
+	mes "as habilidades que eu posso ensinar";
+	mes "não se aprendem em nenhum outro lugar.";
+	mes "Se algum dia decidir";
+	next;
+	mes "[Alcouskou]";
+	mes "virar gatuno ou mercenário,";
+	mes "ou conhecer alguém que seja,";
+	mes "venha até mim ou mande essa pessoa até mim.";
+	mes "Essas habilidades novas deviam ser";
+	mes "ensinadas a todos que quiserem aprender.";
+	close;
+}
+
+payon,91,77,3	script	Bag Seller	99,{
+	mes "[RuRumuni]";
+	mes "Sou um humilde mercador aqui";
+	mes "em Payon. Compro os couros";
+	mes "dos animais que os caçadores trazem";
+	mes "e faço bolsas de couro";
+	mes "para vender. Cresci";
+	mes "no meio do trabalho com couro e sou muito bom nisso.";
+	next;
+	switch (skill_thief_1) {
+	case 0:
+		mes "[RuRumuni]";
+		mes "Tem uma guilda dos gatunos na";
+		mes "região de Morocc. Conheço um de lá";
+		mes "que me manda gatunos que precisam";
+		mes "de itens que eu faço, como a";
+		mes "^3355FF' Leather Bag of Infinity '^000000.";
+		mes "Eles visitam minha loja com frequência.";
+		close;
+	case 1:
+		if ((countitem(952) > 0) && (countitem(1055) > 0) && (countitem(1025) > 0)) {
+			mes "[RuRumuni]";
+			mes "Ahhh... Você veio buscar uma bolsa de couro.";
+			mes "Muito bem, muito bem.";
+			mes "Vou fazer a bolsa de couro";
+			mes "agora mesmo, se esperar um pouquinho.";
+			mes "TuTak TuTak Shyuku Shyuku Shyuku";
+			mes "- - - - -";
+			next;
+			mes "[RuRumuni]";
+			mes "Certo, aqui está, prontinha.";
+			mes "Leve esta bolsa de couro";
+			mes "ao Alcouskou, da guilda dos Gatunos.";
+			mes "Se levar isto a ele, ele vai";
+			mes "te ensinar a habilidade que você ";
+			mes "quer aprender.";
+			delitem 952,1; //Cactus_Needle
+			delitem 1055,1; //Earthworm_Peeling
+			delitem 1025,1; //Spiderweb
+			set skill_thief_1,2;
+			getitem 7042,1; //Leather_Bag_Of_Infinity
+			close;
+		}
+		mes "[RuRumuni]";
+		mes "Procure o Alcouskou, da guilda dos gatunos,";
+		mes "para encomendar uma leather bag of infinity.";
+		mes "Saiba que a leather bag of infinity";
+		mes "leva muito tempo e habilidade para fazer.";
+		mes "Para fazer um item desses, você";
+		mes "precisa me trazer os materiais.";
+		next;
+		mes "Os itens necessários como materiais são";
+		mes "estes. ..";
+		mes "^3355FF' Earthworm Peeling '^000000";
+		mes "^3355FF' Cobweb '^000000";
+		mes "^3355FF' Cactus Needle '^000000";
+		mes "Preciso de um de cada.";
+		close;
+	case 2:
+		mes "[RuRumuni]";
+		mes "Aqui está a sua leather bag of infinity.";
+		mes "Leve isto ao Alcouskou,";
+		mes "da guilda dos Gatunos, e avise ";
+		mes "que você está pronto para aprender";
+		mes "a habilidade.";
+		close;
+	}
+}
+
+//============================================================ 
+// Old changelog
+//============================================================ 
+//= 1.0 Fully working
+//= 1.1 Changed Sand Attack requirements from 5 Grit to 5 Fine Grit and a
+//=     Leather Bag of Infinity.  These are the official RO requirements
+//=     Added npc RuRumuni, maker of Leather Bag of Infinity. [kobra_k88]
+//= 1.1a Now using functions found in "Global_Functions.txt" for
+//=     class checks.[kobra_k88]
+//= 1.2 Added Baby Class Support [Lupus]
+//= 1.3 Removed callfunc Is_####_Class in favor of baseClass [Silentdragon]
+//= 1.4 Fixed exploit [Lupus]
+//= 1.4a Fixed some typos [IVBela]
+//= 1.4b changed perm. variables to temp ones [Lupus]
+//============================================================ 

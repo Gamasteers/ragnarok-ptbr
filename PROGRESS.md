@@ -26,7 +26,8 @@ Ordem de progressão (renewal):
 3. npc/re/guides/* (~623), npc/re/kafras/* (~70), npc/re/cities/* (~1484)
 4. Classes 2, 3 e expandidas: npc/jobs/2-1, 2-2, npc/re/jobs/2-2, 3-1, 3-2, 2e, doram
 5. Resto: merchants, other, quests, instances (npc/re/* primeiro)
-Pendente: in/j1.json (classes 1 pre-re de Espadachim/Mago) já está no TM.
+Feito (renewal): linha dos Gatunos (re/jobs/1-1/thief, first_class/tu_thief01, skills/thief_skills), re/guides prontera+morroc, re/quests/quests_morocc, re/cities/prontera
+Próximo pedido do Gabriel: quests_prontera.txt (~1785) e quests_morocc.txt (~1153)
 
 ## Antigo (pré-renewal)
 ## Falta (ordem de progressão do jogo, pedida pelo Gabriel)

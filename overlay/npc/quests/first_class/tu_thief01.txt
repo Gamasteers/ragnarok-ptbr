@@ -1,0 +1,722 @@
+//===== rAthena Script =======================================
+//= Thief Class Tutorial and Job Specific Quest
+//===== By: ==================================================
+//= Fix up by Jukka
+//===== Current Version: =====================================
+//= 2.0
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= [Official Conversion]
+//= Thief training quest.
+//===== Additional Comments: =================================
+//= 1.0 Fully working
+//= 1.1 optimized [Lupus]
+//= 1.2 Fixed experience gains to match upcoming rate adjustments. [SinSloth]
+//= 1.3 Fixed a few minor mistakes [Playtester]
+//= 1.4 Misc. updates. [L0ne_W0lf]
+//= 1.5 Added Pre-Renewal support. [Euphy]
+//= 2.0 Fixed a wrong exp value & clean-up. [Capuche]
+//============================================================
+
+// Thief Trainer
+//============================================================
+moc_ruins,66,164,4	script	Thief Trainer#T	4_M_02,{
+	mes "[Yierhan]";
+	if(Class == Job_Novice){
+		mes "Eh...?";
+		mes "Um Aprendiz?";
+		mes "Ainda pensando";
+		mes "em qual classe";
+		mes "vai escolher...";
+		mes "Acertei?";
+		next;
+		mes "[Yierhan]";
+		mes "Escuta, se algum dia decidir virar Gatuno -- uma escolha esperta,";
+		mes "se me permite -- venha falar comigo. Eu te ensino os macetes!";
+		close;
+	}
+	else if (BaseClass == Job_Thief && Upper != 2) {
+		if (Class != Job_Thief && tu_thief01 < 8) {
+			mes "O que é que você";
+			mes "está fazendo aqui? Não tenho";
+			mes "nada para te ensinar!";
+			mes "Você está muuuito além de mim!";
+			next;
+			mes "[Yierhan]";
+			mes "Na verdade, acho que";
+			mes "você tem moral";
+			mes "para me ensinar umas coisas!";
+			mes "Vai! Preciso de golpes novos!";
+			close;
+		}
+		if(tu_thief01 == 0){
+			mes "E aí, parceiro.";
+			mes "Eu sou o Yierhan.";
+			mes "Por acaso sou";
+			mes "o responsável";
+			mes "por treinar os Gatunos novatos.";
+			next;
+			switch(select("Treinamento?:Treinamento? Agora?")){
+			case 1:
+				mes "[Yierhan]";
+				mes "É, treinamento. Quer dizer, isso é natural para algumas pessoas, mas outras precisam de uma ajudinha. Então é uma dessas coisas 'por via das dúvidas'.";
+				next;
+				break;
+			case 2:
+				mes "[Yierhan]";
+				mes "Agora?";
+				mes "É, agora mesmo!";
+				mes "Mas, se você não estiver pronto por algum motivo, acho que posso esperar.";
+				close;
+			}
+			mes "[Yierhan]";
+			mes "Muito bem, primeiro, os Gatunos atacam corpo a corpo. Bem, a maioria. Tem uns que gostam de usar arcos de longe. Mas todos nós somos bons em ser rápidos!";
+			next;
+			mes "[Yierhan]";
+			mes "Então, para ataques corpo a corpo, qual atributo aumenta seu dano? Vamos lá,";
+			mes "você devia saber isso se não pulou o Campo de Treinamento de Aprendiz.";
+			next;
+			switch(select("^6B8E23INT^000000:^2F4F2FSTR^000000:^23238EDEX^000000")){
+			case 1:
+				mes "[Yierhan]";
+				mes "Como é que é? A ^6B8E23INT^000000 afeta o dano mágico, a defesa mágica e algumas habilidades. Gatunos nem mexem com magia!";
+				next;
+				mes "[Yierhan]";
+				mes "Você deve ter pulado o Campo de Treinamento de Aprendiz inteiro! Não que eu te culpe. Enfim, é a ^2F4F2FSTR^000000 que aumenta seu dano de ataque, entendeu?";
+				next;
+				mes "[Yierhan]";
+				mes "Então, se sentir que o seu dano está bem fraco, talvez queira mais pontos em ^2F4F2FSTR^000000. Quanto vai subir sua STR é com você.";
+				getexp 200,100;
+				break;
+			case 2:
+				mes "[Yierhan]";
+				mes "Isso mesmo! Se quer aumentar seu dano, precisa";
+				mes "colocar pontos de atributo em ^2F4F2FSTR^000000. Aumentar a STR também aumenta";
+				mes "o seu limite máximo de peso.";
+				next;
+				mes "[Yierhan]";
+				mes "Então, se sentir que o seu dano está bem fraco, talvez queira mais pontos em ^2F4F2FSTR^000000. Quanto vai subir sua STR é com você.";
+				next;
+				mes "[Yierhan]";
+				mes "Claro, a ^23238EDEX^000000 e a LUK";
+				mes "também aumentam um pouco o dano, mas é insignificante perto da STR. Repito: ^660000insignificante^000000.";
+				getexp 400,200;
+				break;
+			case 3:
+				mes "[Yierhan]";
+				mes "Como é que é? A ^23238EDEX^000000 afeta";
+				mes "a precisão dos seus ataques, não o dano! Bem, a não ser que você use";
+				mes "um Arco. Fora isso, ela aumenta o dano só um pouquinho.";
+				next;
+				mes "[Yierhan]";
+				mes "Você deve ter pulado o Campo de Treinamento de Aprendiz inteiro! Não que eu te culpe. Enfim, é a ^2F4F2FSTR^000000 que aumenta seu dano de ataque, entendeu?";
+				next;
+				mes "[Yierhan]";
+				mes "Então, se sentir que o seu dano está bem fraco, talvez queira mais pontos em ^2F4F2FSTR^000000. Quanto vai subir sua STR é com você.";
+				getexp 200,100;
+			}
+			tu_thief01 = 1;
+			specialeffect2 EF_HIT5;
+			close;
+		}
+		else if(tu_thief01 == 1){
+			mes "Muito bem, chega de atributos.";
+			mes "Sabe de uma coisa? Acho que vou falar das habilidades que nós, Gatunos, usamos.";
+			next;
+			mes "[Yierhan]";
+			mes "Então suba suas habilidades, aprenda umas novas se quiser e";
+			mes "depois volte aqui.";
+			tu_thief01 = 2;
+			close;
+		}
+		else if(tu_thief01 == 2){
+			mes "Certo, deixe-me ver suas habilidades. Você sabe que precisa mudar sua estratégia de luta conforme as habilidades que tem, né? As habilidades são tão importantes quanto os atributos!";
+			next;
+			.@chk_th_skill1 = getskilllv("TF_DOUBLE");
+			.@chk_th_skill2 = getskilllv("TF_MISS");
+			.@chk_th_skill3 = getskilllv("TF_STEAL");
+			.@chk_th_skill4 = getskilllv("TF_HIDING");
+			.@chk_th_skill5 = getskilllv("TF_POISON");
+			.@chk_th_skill6 = getskilllv("TF_DETOXIFY");
+
+			if(.@chk_th_skill1 == 0 && .@chk_th_skill2 == 0 && .@chk_th_skill3 == 0 && .@chk_th_skill4 == 0 && .@chk_th_skill5 == 0 && .@chk_th_skill6 == 0){
+				mes "[Yierhan]";
+				mes "Você ainda não aprendeu nenhuma habilidade? Qual é, são as suas habilidades que vão te diferenciar dos Aprendizes e de todo mundo!";
+				close;
+			}
+			if(.@chk_th_skill1 > 0){
+				mes "[Yierhan]";
+				mes "Ah, então você aprendeu";
+				mes "o nível "+.@chk_th_skill1+" de Double Attack.";
+				mes "Boa! Essa habilidade te dá a chance de acertar duas vezes num";
+				mes "só ataque. Irado!";
+				next;
+				mes "[Yierhan]";
+				mes "É uma habilidade Passiva, então está sempre ativa e não gasta SP. Quanto maior o nível de Double Attack, mais ataques duplos você vai dar.";
+				next;
+			}
+			if(.@chk_th_skill2 > 0){
+				mes "[Yierhan]";
+				mes "Deixe-me ver...";
+				mes "o nível "+.@chk_th_skill2+" de Increase Dodge?";
+				mes "Ela aumenta sua Esquiva, ou seja, você tem mais chance de desviar dos ataques dos inimigos.";
+				next;
+				mes "[Yierhan]";
+				mes "Assim como o Double Attack, o Increase Dodge é uma habilidade Passiva. Não gasta SP e está sempre";
+				mes "ativa. Se não gosta de se machucar, essa é a sua habilidade.";
+				next;
+			}
+			if(.@chk_th_skill3 > 0){
+				mes "[Yierhan]";
+				mes "Uau, então você";
+				mes "tem o nível "+.@chk_th_skill3+" de Steal~";
+				mes "Essa é a habilidade que dá nome à nossa classe! Mas não dá para usar";
+				mes "em pessoas...";
+				next;
+				mes "[Yierhan]";
+				mes "Mas você pode usar Steal para pegar itens dos monstros. Com sorte, dá para conseguir uns itens bons assim. Ah, e o Steal não afeta a chance de drop dos monstros.";
+				next;
+			}
+			if(.@chk_th_skill4 > 0){
+				mes "[Yierhan]";
+				mes "Você aprendeu";
+				mes "o nível "+.@chk_th_skill4+" de Hiding?";
+				mes "Vejamos, você só pode aprender";
+				mes "isso depois de aprender o Steal até um certo nível.";
+				next;
+				mes "[Yierhan]";
+				mes "Claro, você usa ";
+				mes "o Hiding para se esconder debaixo da terra numa emergência, como quando está cercado por inimigos fortes. Mas cuidado...";
+				next;
+				mes "[Yierhan]";
+				mes "Certos monstros ainda conseguem te achar, por mais bem escondido que esteja. Tem até alguns monstros que conseguem te tirar do esconderijo!";
+				next;
+			}
+			if(.@chk_th_skill5 > 0){
+				mes "[Yierhan]";
+				mes "Muito bem, vejo que você";
+				mes "conhece o nível "+.@chk_th_skill5+" de Envenom.";
+				mes "Você gosta de ser perigoso,";
+				mes "não gosta?";
+				next;
+				mes "[Yierhan]";
+				mes "Essa habilidade de ataque tem a chance";
+				mes "de envenenar o inimigo por um tempo. Envenenado, o inimigo perde HP sem parar e fica com a defesa reduzida.";
+				next;
+				mes "[Yierhan]";
+				mes "Eh, mas lembre-se.";
+				mes "Se o monstro for forte demais para você, talvez não consiga envenená-lo. Então não exagere.";
+				next;
+			}
+			if(.@chk_th_skill6 > 0){
+				mes "[Yierhan]";
+				mes "o nível "+.@chk_th_skill6+" de Detoxify.";
+				mes "Se você se deu ao trabalho de aprender isso, deve ser do tipo";
+				mes "cauteloso ou algo assim.";
+				next;
+				mes "[Yierhan]";
+				mes "Você só pode aprender Detoxify";
+				mes "depois de aprender o Envenom. O Detoxify anula os efeitos do veneno num alvo.";
+				next;
+			}
+			mes "[Yierhan]";
+			mes "Muito bem, acho que";
+			mes "se quiser saber";
+			mes "de alguma outra habilidade,";
+			mes "posso explicar rapidinho.";
+			tu_thief01 = 3;
+			getexp BaseLevel*30,BaseLevel*15;
+			specialeffect2 EF_HIT5;
+			close;
+		}
+		else if(tu_thief01 == 3){
+			mes "Então...";
+			mes "Tem alguma";
+			mes "habilidade que você quer";
+			mes "que eu explique, ou isso é";
+			mes "basicamente coisa que você";
+			mes "já sabe?";
+			while(1){
+				next;
+				switch(select("Double Attack:Increase Dodge:Steal:Hiding:Envenom:Detoxify:Já sei o bastante.")) {
+				case 1:
+					mes "[Yierhan]";
+					mes "Como o nome diz,";
+					mes "o Double Attack dá aos seus ataques a chance de serem duplos, dois golpes numa pancada só.";
+					next;
+					mes "[Yierhan]";
+					mes "É uma habilidade Passiva, então está sempre ativa e não gasta SP. Quanto maior o nível de Double Attack, mais ataques duplos você vai dar.";
+					.@read_d = 1;
+					break;
+				case 2:
+					mes "[Yierhan]";
+					mes "O Increase Dodge";
+					mes "dá um belo aumento";
+					mes "na sua Esquiva, coisa que";
+					mes "as outras classes não têm.";
+					mes "Por que apanhar quando";
+					mes "dá para evitar de vez?";
+					next;
+					mes "[Yierhan]";
+					mes "Assim como o Double Attack, o Increase Dodge é uma habilidade Passiva. Não gasta SP e está sempre";
+					mes "ativa. Se não gosta de se machucar, essa é a sua habilidade.";
+					.@read_f = 1;
+					break;
+				case 3:
+					mes "[Yierhan]";
+					mes "O Steal é uma habilidade Ativa que tem a chance de te render uns";
+					mes "itens de graça! Mas não dá para usar em outras pessoas.";
+					next;
+					specialeffect2 EF_STEAL;
+					mes "[Yierhan]";
+					mes "Mas você pode usar Steal para pegar itens dos monstros! Com sorte, dá para conseguir uns itens bons assim. Ah, e o Steal não afeta a chance de drop dos monstros.";
+					.@read_s = 1;
+					break;
+				case 4:
+					mes "[Yierhan]";
+					mes "O Hiding é uma habilidade ativa em que você se enfia debaixo da terra. Só dá para ficar escondido por um tempo e você não pode se mexer, mas às vezes é melhor do que ser encontrado!";
+					next;
+					mes "[Yierhan]";
+					mes "Claro, você usa ";
+					mes "o Hiding para se esconder debaixo da terra numa emergência, como quando está cercado por inimigos fortes. Mas cuidado...";
+					next;
+					mes "[Yierhan]";
+					mes "Certos monstros ainda conseguem te achar, por mais bem escondido que esteja. Tem até alguns monstros que conseguem te tirar do esconderijo!";
+					.@read_p = 1;
+					break;
+				case 5:
+					mes "[Yierhan]";
+					mes "O Envenom é uma habilidade Ativa de ataque que todo Gatuno devia saber. Mas isso é só o que eu acho.";
+					next;
+					mes "[Yierhan]";
+					mes "Essa habilidade de ataque tem a chance";
+					mes "de envenenar o inimigo por um tempo. Envenenado, o inimigo perde HP sem parar e fica com a defesa reduzida.";
+					mes "Lembre-se disso.";
+					.@read_h = 1;
+					break;
+				case 6:
+					mes "[Yierhan]";
+					mes "Como os Gatunos lidam";
+					mes "bastante com veneno,";
+					mes "temos que ter um jeito";
+					mes "de, bem, provar do";
+					mes "nosso próprio remédio.";
+					next;
+					mes "[Yierhan]";
+					mes "Você pode aprender Detoxify";
+					mes "depois de aprender o Envenom. O Detoxify anula os efeitos do veneno num alvo.";
+					.@read_r = 1;
+					next;
+					specialeffect2 EF_DETOXICATION;
+					break;
+				case 7:
+					mes "[Yierhan]";
+					mes "É...";
+					mes "Cansei de explicar essas habilidades mesmo. Vamos para";
+					mes "a próxima parte do treinamento de Gatuno...";
+					next;
+					mes "[Yierhan]";
+					mes "Agora que você é especialista em habilidades, quero que suba suas habilidades e volte, entendeu?";
+					tu_thief01 = 4;
+					specialeffect2 EF_HIT5;
+					.@total = .@read_d + .@read_f + .@read_s + .@read_p + .@read_h + .@read_r;
+					if (.@total)
+						getexp (.@total*300),(.@total*100);
+					close;
+				}
+			}
+		}
+		else if(tu_thief01 == 4){
+			mes "Muito bem, estudamos as habilidades e você praticou um pouco, né? É bom que tenha...";
+			next;
+			mes "[Yierhan]";
+			mes "Muito bem, agora tenho um treino de luta de verdade para você. É a chance de descobrir quais habilidades são melhores em cada situação.";
+			next;
+			mes "[Yierhan]";
+			mes "Vá e me traga";
+			mes "10 ^ff0000Feather of Birds^000000.";
+			mes "Você pode matar Pickies para conseguir. Não deve ser tão difícil. Ah, e use essa Asa aí para voltar.";
+			tu_thief01 = 5;
+			savepoint "moc_ruins",80,164,1,1;
+			getitem 602,1; //Wing_Of_Butterfly
+			getexp 100,50;
+			specialeffect2 EF_HIT5;
+			close2;
+			warp "moc_fild12",158,373;
+			end;
+		}
+		else if(tu_thief01 == 5 || tu_thief01 == 6){
+			if(countitem(916) < 10){
+				mes "Ei, você não tem as 10 ^ff0000Feather of Birds^000000 que eu pedi! Você tem que aplicar o que sabe, sabe.";
+				mes "Agora anda logo e faz isso!";
+				close2;
+				warp "moc_fild07",203,38;
+				end;
+			}
+			else {
+				mes "Muito bem...!";
+				mes "Bom trabalho, parceiro.";
+				mes "Já que conseguiu essas penas, você deve estar mesmo empolgado em virar um bom Gatuno.";
+				next;
+				mes "[Yierhan]";
+				mes "Espero que continue";
+				mes "se esforçando para";
+				mes "ficar cada vez melhor.";
+				mes "Sempre dê o seu melhor! Ah,";
+				mes "e tem alguma dúvida?";
+				next;
+				if(tu_thief01 == 6){
+					switch(select("Sobre aqueles rastros...:Não.")) {
+ 					case 1:
+						mes "[Yierhan]";
+						mes "Você descobriu, é?";
+						mes "Bem, eu não queria";
+						mes "te contar isso, já que";
+						mes "você é um Gatuno novinho";
+						mes "em folha e tal, mas...";
+						next;
+						mes "[Yierhan]";
+						mes "Teve uma";
+						mes "briga lá";
+						mes "na parte Sul";
+						mes "desta cidade.";
+						next;
+						mes "[Yierhan]";
+						mes "Como foi tarde da noite, pouca gente sabe disso. Eu fiquei até tarde numa reunião da guilda, então foi";
+						mes "pura sorte eu ter visto.";
+						next;
+						mes "[Yierhan]";
+						mes "Voltei onde foi a briga e achei rastros mostrando que os caras que brigaram foram para o sul.";
+						next;
+						mes "[Yierhan]";
+						mes "Como usaram veneno";
+						mes "na briga, acho que um Mercenário estava envolvido, mas não tenho certeza. Se quiser investigar, siga os rastros daquela briga.";
+						next;
+						mes "[Yierhan]";
+						mes "Eh, mas tome cuidado";
+						mes "para não chegar perto demais";
+						mes "do veneno! Aquilo";
+						mes "é bem forte!";
+						tu_thief01 = 8;
+						getitem 1207,1; //Main_Gauche
+						getexp 1000,500;
+						specialeffect2 EF_HIT5;
+						close;
+					case 2:
+						mes "[Yierhan]";
+						mes "Ótimo!";
+						mes "Menos trabalho para mim!";
+						mes "Muito bem, é bom você estar mais forte da próxima vez que eu te ver. Ah, e pode ficar com isto. Sabe, já que você é tão marrento e tal.";
+						tu_thief01 = 7;
+						getitem 1207,1; //Main_Gauche
+						getexp 500,200;
+						specialeffect2 EF_HIT5;
+						close;
+					}
+				}
+				else {
+					switch(select("Foi um prazer te conhecer.:Não.")) {
+					case 1:
+						mes "[Yierhan]";
+						mes "É, foi bem legal passar um tempo junto. Continue lutando";
+						mes "com os monstros desse jeito e";
+						mes "logo você vai ser um ótimo Gatuno.";
+						next;
+						mes "[Yierhan]";
+						mes "E como eu";
+						mes "gosto muito de você, garoto,";
+						mes "pode ficar com isto.";
+						mes "Pega, é seu!";
+						getexp 500,200;
+						break;
+					case 2:
+						mes "[Yierhan]";
+						mes "Ótimo!";
+						mes "Menos trabalho para mim!";
+						mes "Muito bem, é bom você estar mais forte da próxima vez que eu te ver. Ah, e pode ficar com isto. Sabe, já que você é tão marrento e tal.";
+						getexp 50,20;
+						break;
+					}
+					tu_thief01 = 7;
+					getitem 1207,1; //Main_Gauche
+					specialeffect2 EF_HIT5;
+					close;
+				}
+			}
+		}
+		else if(tu_thief01 == 7){
+			mes "[Yierhan]";
+			mes "Sabe...";
+			mes "Teve uma";
+			mes "briga lá";
+			mes "na parte Sul";
+			mes "desta cidade.";
+			next;
+			mes "[Yierhan]";
+			mes "Como foi tarde da noite, pouca gente sabe disso. Eu fiquei até tarde numa reunião da guilda, então foi";
+			mes "pura sorte eu ter visto.";
+			next;
+			mes "[Yierhan]";
+			mes "Voltei onde foi a briga e achei rastros mostrando que os caras que brigaram foram para o sul.";
+			next;
+			mes "[Yierhan]";
+			mes "Como usaram veneno";
+			mes "na briga, acho que um Mercenário estava envolvido, mas não tenho certeza. Se quiser investigar, siga os rastros daquela briga.";
+			next;
+			mes "[Yierhan]";
+			mes "Eh, mas tome cuidado";
+			mes "para não chegar perto demais";
+			mes "do veneno! Aquilo";
+			mes "é bem forte!";
+			next;
+			mes "[Yierhan]";
+			mes "Ei, você pode topar com";
+			mes "veneno, então lembre que";
+			mes "Green Herbs e Green Potions";
+			mes "anulam o veneno. Ah, e lembre que Red Gemstones podem";
+			mes "ser usadas em ataques de veneno.";
+			next;
+			mes "[Yierhan]";
+			mes "Ei, se você";
+			mes "decidir investigar,";
+			mes "tome muito cuidado";
+			mes "lá, tá?";
+			tu_thief01 = 8;
+			getexp 200,100;
+			specialeffect2 EF_HIT5;
+			close;
+		}
+		else if(tu_thief01 == 8){
+			mes "E aí, parceiro.";
+			mes "Tudo certo com você?";
+			next;
+			mes "[Yierhan]";
+			mes "Lutar contra algo";
+			mes "que você não conhece é sempre arriscado. Ouvi dizer que tem forasteiros por aí se exibindo, então tome cuidado.";
+			next;
+			mes "[Yierhan]";
+			mes "É bom ter muito cuidado nas suas aventuras. Fique de olho nos monstros e";
+			mes "nas pessoas! Entendeu?";
+			close;
+		}
+		else if(tu_thief01 < 26){
+			mes "Ouvi dizer que teve";
+			mes "um Mercenário";
+			mes "que saiu numa missão";
+			mes "e nunca voltou.";
+			next;
+			mes "[Yierhan]";
+			mes "O mais estranho é que a Guilda dos Mercenários disse que a missão foi concluída!";
+			mes "Lembro de ouvir que o cara";
+			mes "era muito bom...";
+			next;
+			mes "[Yierhan]";
+			mes "Loucura, né?";
+			mes "Enfim, se";
+			mes "cuida.";
+			close;
+		}
+		else if(tu_thief01 == 26){
+			mes "Ei, você";
+			mes "completou sua missão?";
+			mes "Eu sei, eu sei, o que você tem que fazer é bem pesado.";
+			next;
+			switch(select("Ainda estou investigando.:Ainda não.:Sim, completei.")) {
+			case 1:
+				mes "[Yierhan]";
+				mes "Ah, saquei. Bem, é compreensível. Essas coisas levam tempo, sabe?";
+				close;
+			case 2:
+				mes "[Yierhan]";
+				mes "É...?";
+				mes "Tudo bem.";
+				mes "Acho que essas coisas exigem paciência. E pensar.";
+				mes "Sabe, coisas em que eu sou péssimo.";
+				close;
+			case 3:
+				mes "[Yierhan]";
+				mes "Muito bem...!";
+				mes "E aí, quais as novidades?";
+				mes "Me conta";
+				mes "o que você sabe~";
+				next;
+				mes "^3355FFVocê explica ao Yierhan o resultado da investigação e conta do pedaço de pano que achou na missão.^000000";
+				next;
+				mes "[Yierhan]";
+				mes "Pedaço de pano?";
+				mes "Hã, tudo bem. Deixa";
+				mes "eu dar uma olhada.";
+				next;
+				mes "[Yierhan]";
+				mes "Opa!";
+				mes "Você mandou muito bem.";
+				mes "Essa é uma informação";
+				mes "bem importante!";
+				next;
+				mes "[Yierhan]";
+				mes "Sabe, o desenho deste pano parece um dos códigos que os Mercenários usam. E este desenho em especial parece de um dos Mercenários mais graduados.";
+				next;
+				mes "[Yierhan]";
+				mes "Com as informações novas que este pano pode me dar, talvez eu descubra o que aconteceu naquela noite. Valeu mesmo!";
+				next;
+				mes "[Yierhan]";
+				mes "Daqui em diante,";
+				mes "os superiores da";
+				mes "guilda vão assumir a investigação. Você fez seu trabalho perfeitamente, então é hora de aprimorar suas habilidades.";
+				next;
+				mes "[Yierhan]";
+				mes "Ei, isto é seu. Considere uma recompensa por nos ajudar. Agora se cuida~";
+				tu_thief01 = 27;
+				getitem 2307,1; //Mantle
+				Zeny = Zeny + 5000;
+				getexp 8000,3000;
+				close;
+			}
+		}
+		else {
+			mes "[Yierhan]";
+			mes "Ei...";
+			mes "Você tem sonhos,";
+			mes "não tem? Eu sei,";
+			mes "é um assunto meio profundo";
+			mes "que eu tirei do";
+			mes "nada, mas...";
+			next;
+			mes "[Yierhan]";
+			mes "Eu só gosto de dizer para as pessoas seguirem seus sonhos. Então siga. A vida sem nada pelo que esperar é bem chata, não acha?";
+			close;
+		}
+	}
+	else if (BaseClass == Job_Mage && Upper != 2){
+		if(tu_magician01 < 7){
+			mes "[Yierhan]";
+			mes "Opa.";
+			mes "Sou o treinador de Gatunos daqui. É, parece que a gente não tem muito em comum, mas...";
+			next;
+			mes "[Yierhan]";
+			mes "Na verdade, tenho uns amigos que usam magia aqui e ali. Essa coisa mística está muuuito acima da minha cabeça, mas";
+			mes "eu respeito muito.";
+			close;
+		}
+		else if(tu_magician01 == 7){
+			mes "Hm...?";
+			mes "Estranho, normalmente só";
+			mes "Gatunos ficam por aqui. O que alguém como você está fazendo";
+			mes "aqui? A não ser que...";
+			next;
+			select("Estou aqui em nome da 'Mana'.");
+			mes "[Yierhan]";
+			mes "Certo, você deve ser a ajuda que a Mana mandou! Chegou na hora certa. Sabe, achamos algo estranho no Sul de Morocc.";
+			next;
+			mes "[Yierhan]";
+			mes "Basicamente, achamos rastros de veneno usados numa briga. Íamos investigar, mas estamos atolados com outros trabalhos.";
+			next;
+			mes "[Yierhan]";
+			mes "Por isso pedimos";
+			mes "ajuda à Guilda dos Magos. Por sorte, sou amigo da Mana, então...";
+			next;
+			mes "[Yierhan]";
+			mes "Enfim, vá até";
+			mes "o Sul de Morocc, que parece um bom lugar para começar a investigar. Você vai ver o que achamos logo do lado de fora do portão Sul de Morocc.";
+			tu_magician01 = 8;
+			close;
+		}
+		else if(tu_magician01 < 26){
+			mes "Ouvi dizer que teve";
+			mes "um Mercenário";
+			mes "que saiu numa missão";
+			mes "e nunca voltou.";
+			next;
+			mes "[Yierhan]";
+			mes "O mais estranho é que a Guilda dos Mercenários disse que a missão foi concluída!";
+			mes "Lembro de ouvir que o cara";
+			mes "era muito bom...";
+			next;
+			mes "[Yierhan]";
+			mes "Tome cuidado, parceiro.";
+			mes "Parece que a sua";
+			mes "investigation";
+			mes "pode ter relação com";
+			mes "aquele Mercenário misterioso...";
+			close;
+		}
+		else if(tu_magician01 == 26){
+			mes "E como está a";
+			mes "investigation";
+			mes "indo?";
+			mes "Ando tão ocupado";
+			mes "que não consegui";
+			mes "me dedicar a isso...";
+			next;
+			switch(select("Ainda estou investigando.:Ainda não terminei...:Ah, terminei~")) {
+			case 1:
+				mes "[Yierhan]";
+				mes "Ah, saquei. Bem, é compreensível. Essas coisas levam tempo, sabe?";
+				close;
+			case 2:
+				mes "[Yierhan]";
+				mes "É...?";
+				mes "Tudo bem.";
+				mes "Acho que essas coisas exigem paciência. E pensar.";
+				mes "Sabe, coisas em que eu sou péssimo.";
+				close;
+			case 3:
+				mes "[Yierhan]";
+				mes "Muito bem...!";
+				mes "E aí, quais as novidades?";
+				mes "Me conta";
+				mes "o que você sabe~";
+				next;
+				mes "^3355FFVocê explica ao Yierhan o resultado da investigação e conta do pedaço de pano que achou na missão.^000000";
+				next;
+				mes "[Yierhan]";
+				mes "Pedaço de pano?";
+				mes "Hã, tudo bem. Deixa";
+				mes "eu dar uma olhada.";
+				next;
+				mes "[Yierhan]";
+				mes "Opa!";
+				mes "Você mandou muito bem.";
+				mes "Essa é uma informação";
+				mes "bem importante!";
+				next;
+				mes "[Yierhan]";
+				mes "Sabe, o desenho deste pano parece um dos códigos que os Mercenários usam. E este desenho em especial parece de um dos Mercenários mais graduados.";
+				next;
+				mes "[Yierhan]";
+				mes "Com as informações novas que este pano pode me dar, talvez eu descubra o que aconteceu naquela noite. Valeu mesmo!";
+				next;
+				mes "[Yierhan]";
+				mes "Daqui em diante,";
+				mes "os superiores da";
+				mes "guilda vão assumir a investigação. Você fez seu trabalho perfeitamente, então é hora de aprimorar suas habilidades.";
+				next;
+				mes "[Yierhan]";
+				mes "Ei, isto é seu. Considere uma recompensa por nos ajudar. Certo, e vou avisar a Mana que você fez um ótimo trabalho. Agora se cuida~";
+				tu_magician01 = 27;
+				Zeny = Zeny + 5000;
+				getexp 5000,2000;
+				close;
+			}
+		}
+		else {
+			mes "Como eu pensava,";
+			mes "mais de um grupo";
+			mes "estava envolvido nisso tudo.";
+			mes "Hã. Algo muito ruim";
+			mes "pode acontecer em breve...";
+			close;
+		}
+	}
+	mes "Tem gente que acha";
+	mes "que o deserto é só um";
+	mes "lugar perigoso e desconfortável";
+	mes "onde ninguém quer";
+	mes "estar. Mas tem";
+	mes "todo tipo de coisa boa aqui.";
+	next;
+	mes "[Yierhan]";
+	mes "Temos o calor escaldante que incentiva roupas curtinhas, temos... Cactos. Temos mais areia que a praia. Hum... Tempestades de areia?";
+	close;
+}

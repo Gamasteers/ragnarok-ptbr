@@ -1,0 +1,202 @@
+//===== rAthena Script ======================================= 
+//= Renewal Thief Job Quest
+//===== By: ================================================== 
+//= Kisuka
+//===== Current Version: ===================================== 
+//= 1.1
+//===== Compatible With: ===================================== 
+//= rAthena Project
+//===== Description: ========================================= 
+//= Job Change to Thief Class
+//===== Additional Comments: ================================= 
+//= 1.0 First Version. [Kisuka]
+//= 1.1 Added support for Baby classes. [Euphy]
+//============================================================ 
+moc_prydb1,39,129,2	script	Thief Guide#thief	69,{
+	if (Upper == 1) {
+		if (ADVJOB == Job_Assassin_Cross || ADVJOB == Job_Stalker) {
+			if (Class == Job_Novice_High) {
+				mes "[Guia dos Gatunos]";
+				mes "Hã? Eu te conheço? É sinistro você parecer tão familiar. Você não tem um gêmeo, tem?";
+				next;
+				if (!callfunc("F_CanChangeJob")) {
+					mes "[Guia dos Gatunos]";
+					mes "O quê, quer ser Gatuno? Desculpe, mas parece que você precisa treinar mais.";
+					next;
+					mes "[Guia dos Gatunos]";
+					mes "Sem pressa, aprenda todas as Habilidades Básicas, beleza? Bom, então até mais~!";
+					close;
+				}
+				mes "[Guia dos Gatunos]";
+				mes "Bem, tenho a impressão de que você já passou uma vida inteira lutando, então vou te promover a Gatuno agora mesmo. Melhor dar o que vocês, durões, querem...";
+				next;
+				skill "NV_TRICKDEAD",0,SKILL_PERM;
+				jobchange Job_Thief_High;
+				skill "TF_SPRINKLESAND",1,SKILL_PERM;
+				skill "TF_BACKSLIDING",1,SKILL_PERM;
+				skill "TF_PICKSTONE",1,SKILL_PERM;
+				skill "TF_THROWSTONE",1,SKILL_PERM;
+				mes "[Guia dos Gatunos]";
+				mes "Já que virou Gatuno, viva como Gatuno. Agora, vai fundo! Próximo~";
+				close;
+			}else{
+				mes "[Guia dos Gatunos]";
+				if (Sex == SEX_MALE)
+					mes "E aí, cara.";
+				else
+					mes "E aí, gata~";
+				close;
+			}
+		}else{
+			mes "[Guia dos Gatunos]";
+			if (Sex == SEX_MALE)
+				mes "E aí, cara.";
+			else
+				mes "E aí, gata.";
+			mes "...Ei! Você parece certinho demais para querer ser Gatuno!! Agora some, estou ocupado. Próximo!";
+			close;
+		}
+	}
+	if(q_job_thief == 1) {
+		mes "[Membro da Guilda dos Gatunos]";
+		mes "Ehh... Parece filhinho "+(Sex == SEX_MALE?"son":"daughter")+" de família rica, mas o que está fazendo neste lugar imundo?";
+		next;
+		mes "[Membro da Guilda dos Gatunos]";
+		mes "Bem, não sou eu que transformo você em Gatuno. Eu só recebo as inscrições, entendeu?";
+		mes "Se quer virar Gatuno, fale com o cara de olhar afiado do meu lado.";
+		close;
+	}
+	mes "[Membro da Guilda dos Gatunos]";
+	if(BaseJob != Job_Novice) {
+		if(BaseJob == Job_Thief) {
+			mes "Ei~ se tiver algum problema, pode desabafar comigo quando quiser, hein?";
+			close;
+		}else{
+			mes "Que diabos...?";
+			if(Sex == SEX_MALE) {
+				mes "Hã... você é "+jobname(Class)+", seu cabeça-oca!";
+				next;
+				mes "[Membro da Guilda dos Gatunos]";
+				mes "E aí, irmão.";
+			}else{
+				next;
+				mes "[Membro da Guilda dos Gatunos]";
+				mes "E aí, moça.";
+			}
+			mes "O que está fazendo aqui? Volte pro seu lugar~ volte~~";
+			close;
+		}
+	}
+	mes "Ehh... Parece filhinho "+(Sex == SEX_MALE?"son":"daughter")+" de família rica, mas o que está fazendo neste lugar imundo?";
+	next;
+	if(select("Quero ser Gatuno.:Nada.") == 2) {
+		mes "[Membro da Guilda dos Gatunos]";
+		mes "Você sabe que não dá para ser gatuno sem uma inscrição...";
+		mes "O que você tem em mente...?";
+		close;
+	}
+	mes "[Membro da Guilda dos Gatunos]";
+	mes "Bem, você tem tanto orgulho disso?";
+	mes "Você me diz todo orgulhoso que quer ser Gatuno! Por que não vai a todas as vilas se anunciar como gatuno?";
+	mes "'Ha ha ha! Vai lá pendurar uma faixa dizendo 'Serei um gatuno orgulhoso que rouba as coisas dos outros.'";
+	next;
+	mes "[Membro da Guilda dos Gatunos]";
+	mes "Você quer tanto assim ser gatuno?";
+	next;
+	switch(select("Sim.:Não.:E você?")) {
+	case 1:
+		mes "[Membro da Guilda dos Gatunos]";
+		mes "Ah, é...? Hã.. bem... vivendo e aprendendo, a gente vê cada gente estranha como você.";
+		next;
+		break;
+	case 2:
+		mes "[Membro da Guilda dos Gatunos]";
+		mes "Então por que está aqui? Acha que dá para virar gatuno tão fácil?";
+		next;
+		break;
+	case 3:
+		mes "[Membro da Guilda dos Gatunos]";
+		mes "Eh..? eu? eu?";
+		mes "Bem... eu só levo jeito para ser gatuno... de natureza... não ligo para essa bobagem.";
+		next;
+		break;
+	}
+	mes "[Membro da Guilda dos Gatunos]";
+	mes "Enfim, lá fora, nunca diga que quer ser Gatuno!!";
+	next;
+	mes "[Membro da Guilda dos Gatunos]";
+	mes "Então, quer se inscrever para ser Gatuno?";
+	next;
+	if(select("Sim, quero.:Não.") == 2) {
+		mes "[Membro da Guilda dos Gatunos]";
+		mes "Bem... faça o que quiser~ Siga seu caminho~";
+		close;
+	}
+	mes "[Membro da Guilda dos Gatunos]";
+	mes "Muito bem, me diga seu nome. Hã? O quê?";
+	mes ""+strcharinfo(0)+". Então "+strcharinfo(0)+", certo...?";
+	next;
+	if (!callfunc("F_CanChangeJob")) {
+		mes "[Membro da Guilda dos Gatunos]";
+		mes "Dá para ver a sua vontade forte de virar Gatuno......";
+		mes "Mas só com vontade não dá para encarar uma luta de verdade, né?";
+		mes "Então vá e chegue pelo menos ao nível 9 da Habilidade Básica.";
+		close;
+	}
+	mes "[Membro da Guilda dos Gatunos]";
+	mes "Hmm.... Achei sua ficha criminal interessante nos dados da agência de detetives. Bem, parece que você tem o que é preciso para ser um bom gatuno.";
+	mes ""+strcharinfo(0)+". Declaro que você passou na entrevista!";
+	next;
+	mes "[Membro da Guilda dos Gatunos]";
+	mes "Bem, não sou eu que transformo você em Gatuno. Eu só recebo as inscrições, entendeu?";
+	mes "Se quer virar Gatuno, fale com o cara do meu lado.";
+	set q_job_thief,1;
+	close;
+}
+
+moc_prydb1,42,133,2	script	Thief Guildsman#thief	118,{
+	if(q_job_thief == 1) {
+		mes "[Membro da Guilda dos Gatunos]";
+		mes "Muito bem. Você deve ter passado na entrevista, hein?";
+		mes "Ótimo. Vou te aceitar.";
+		mes "Vamos começar a cerimônia de mudança de classe da nossa guilda!";
+		next;
+		mes "[Comandante da Guilda dos Gatunos]";
+		mes "'"+strcharinfo(0)+".'";
+		mes "'Para os que estão prontos, o luar abrirá o caminho. Agora que está totalmente pronto, permito oficialmente que você se torne membro da Guilda dos Gatunos.'";
+		callfunc "Job_Change",Job_Thief;
+		set q_job_thief,0;
+		getitem 13041,1;	// N_Main_Gauche
+		next;
+		mes "[Comandante da Guilda dos Gatunos]";
+		mes "'Parabéns por virar Gatuno.'";
+		mes "'De agora em diante, siga as regras da nossa guilda e seja um membro honrado.'";
+		mes "'Se nos desonrar quebrando nossas regras, é melhor ficar de olho nas costas.'";
+		mes "'Enfim, espero que você seja um grande gatuno.'";
+		next;
+		mes "[Brad]";
+		mes "Ieeee~Iááá~! Parabéns! Meu amigo.";
+		mes "Meu nome é 'Brad'. Sou o responsável pelos recursos humanos aqui.";
+		mes "Não sei por enquanto, mas você vai ter mais chances de me ver depois.";
+		next;
+		mes "[Brad]";
+		mes "Certo, já fiz o que podia por você, então siga seu caminho. Sou um homem bem ocupado.";
+		mes "Até mais.";
+		close;
+	}
+	if(BaseJob != Job_Novice) {
+		if(BaseJob == Job_Thief) {
+			mes "[Brad]";
+			mes "Não tenho nenhum evento especial agora. Então siga seu caminho e volte depois.";
+		}else{
+			mes "[Membro da Guilda dos Gatunos]";
+			mes "Ei~ Ei~ Você não é aprendiz nem gatuno!";
+			mes "O que está fazendo aqui? Você não é bem-vindo para morar aqui~ Fiuuu~ Cai fora~";
+		}
+		close;
+	}
+	mes "[Membro da Guilda dos Gatunos]";
+	mes "Ho? Por que um aprendiz como você está visitando aqui?";
+	mes "Se veio para virar Gatuno, fale com a moça mal-humorada do meu lado.";
+	close;
+}
