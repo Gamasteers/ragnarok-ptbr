@@ -31,7 +31,7 @@ def scan(line):
             text = line[i + 1:j]
             named = [s for s in stack if s]
             ok = (named[-1] in TEXT_CMDS) if named else (stmt_cmd in TEXT_CMDS)
-            if ok and re.search(r'[A-Za-z]{2}', text) and not re.fullmatch(r'[A-Za-z_][\w]*::[\w]*|[A-Za-z_]\w*\.(txt|lua)|L_\w+|[a-z_]+\d*', text):
+            if ok and re.search(r'[A-Za-z]{2}', text) and not re.fullmatch(r'[A-Za-z_][\w]*::[\w]*|[A-Za-z_]\w*\.(txt|lua)|L_\w+|[a-z_]+\d*|.*#\w+', text):
                 yield i + 1, j, text
             i = j + 1
             last_ident = None
