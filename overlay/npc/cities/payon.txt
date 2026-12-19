@@ -1,0 +1,1078 @@
+//===== rAthena Script =======================================
+//= Payon City
+//===== By: ==================================================
+//= Muad Dib (1.0) Darkchild (1.1) Muad Dib (1.2)
+//= Darkchild (1.3) DracoRPG (1.5) L0ne_W0lf (2.1)
+//===== Current Version: =====================================
+//= 2.1c
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= Payon City Npcs
+//===== Additional Comments: =================================
+//= Most Credits To Muad Dib, Some Stuff By Me
+//= 1.4 Corrected a few typos
+//= 1.5 Rescripted old NPCs + scripted new ones (from iRO Sak) [DracoRPG]
+//= 1.5b Used Dino9021's script for the Gemstone exchanger [DracoRPG]
+//= 1.5b1 fixed Gemstone Exchanger NPC [Lupus]
+//= 1.5b2 added adv.classes/baby classes support [Lupus]
+//= 1.6 Fixed typos [Nexon]
+//= 1.7 Fixed bugs and exploits V__V [Lupus]
+//= 1.8 Removed Duplicates [Silent]
+//= 1.9 Fixed missing next;'s [Evera]
+//= 2.0 fixed some bugs, optimized script, added missing msg [Lupus]
+//= 2.1 Rescripted to Aegis 10.3 standards. [L0ne_W0lf]
+//=     Moved Gemstone Trader "Jade" to /merchants/gemstone.txt
+//=     Moved Fortune Teller to /other/fortune.txt
+//= 2.1b Added a missing close in the Monster Scholar. [L0ne_W0lf]
+//= 2.1c Minor bug fixes. [Euphy]
+//============================================================
+
+// Payon
+//============================================================
+payon,246,154,0	script	Lady#payon	90,{
+	mes "[Senhora]";
+	mes "Há muito tempo,";
+	mes "quando Payon ainda estava";
+	mes "se desenvolvendo, muitos";
+	mes "moradores viviam na pobreza.";
+	next;
+	mes "[Senhora]";
+	mes "Muitas famílias lutavam para sobreviver e muitas vezes não tinham nem como enterrar seus mortos direito. Algumas pessoas jogavam seus mortos na caverna perto da vila.";
+	next;
+	mes "[Senhora]";
+	mes "Por isso dizem que, naquela caverna, há muitos Zumbis andando,";
+	mes "os mortos que não descansam em paz e não conseguem passar para o outro mundo.";
+	next;
+	mes "[Senhora]";
+	mes "Os Zumbis, ao sentir o calor de um humano, começam a atacá-lo, mas isso não quer dizer que esses Mortos-Vivos guardem rancor";
+	mes "dos vivos.";
+	next;
+	mes "[Senhora]";
+	mes "Seus corpos podres não podem sair da caverna fria, escura e úmida, então é instintivo atacarem o calor, que aceleraria a decomposição dos seus corpos.";
+	next;
+	mes "[Senhora]";
+	mes "Os Zumbis da Caverna de Payon";
+	mes "podem ser assustadores, mas a história deles";
+	mes "também é meio trágica.";
+	close;
+}
+
+payon,134,211,4	script	Young Man#payon	59,{
+	mes "[Rapaz]";
+	mes "Pelas suas roupas,";
+	mes "vejo que você";
+	mes "não é daqui.";
+	mes "Bem-vindo a Payon.";
+	next;
+	mes "[Rapaz]";
+	mes "Você deve ser um lutador bem experiente, senão nunca chegaria aqui depois de passar pelas áreas íngremes e montanhosas e pelas criaturas perigosas que cercam esta cidade.";
+	next;
+	mes "[Rapaz]";
+	mes "Não sou especialista em luta, mas alguém me disse uma vez que só a força bruta não vence certas batalhas.";
+	next;
+	mes "[Rapaz]";
+	mes "Às vezes, você pode encontrar criaturas protegidas por uma carapaça dura que não sofrem dano com ataques físicos. Só o poder psíquico, como a Magia, consegue derrotar essas criaturas com facilidade.";
+	next;
+	mes "[Rapaz]";
+	mes "Claro, nem todo mundo pode estudar magia. O ponto é que você deve manter amigos e companheiros de vários tipos por perto, já que não dá para lidar com todas as situações sozinho.";
+	close;
+}
+
+payon,173,82,0	script	Young Man#2payon	88,{
+	mes "[Rapaz]";
+	mes "Eu me lembro da história que meu falecido avô me contou.";
+	next;
+	mes "[Rapaz]";
+	mes "É sobre um Amuleto que tem um Poder Maligno.";
+	mes "Com ele, você poderia despertar";
+	mes "os Mortos da Sepultura.";
+	next;
+	mes "[Rapaz]";
+	mes "Bem, não sei se é verdade ou não. Mas fico pensando: o que aconteceria se eu o usasse para invocar";
+	mes "meu avô do outro mundo....";
+	next;
+	mes "[?]";
+	mes "^3299CCNunca pense";
+	mes "numa coisa dessas...";
+	mes "Meu filho.^000000";
+	next;
+	mes "[Rapaz]";
+	mes "AAAAAAH-!";
+	mes "O que foi isso?!";
+	mes "V-vovô...?";
+	next;
+	mes "...";
+	next;
+	mes "...";
+	mes "......";
+	mes "[Rapaz]";
+	mes "...";
+	mes "D-Deus...?";
+	close;
+}
+
+payon,158,246,3	script	Guardsman#payon	708,3,3,{
+	end;
+
+OnTouch_:
+	mes "[Guarda]";
+	mes "Este é o Palácio Central de Payon. Este lugar é aberto ao público, mas, de acordo com nossas leis, você deve se comportar com ordem aqui dentro.";
+	next;
+	mes "[Guarda]";
+	mes "Para proteger a paz, vamos desarmar seus equipamentos quando você entrar.";
+	mes "Agradecemos muito";
+	mes "a sua cooperação.";
+	nude;
+	close;
+}
+
+payon,249,156,1	script	Woman#payon	66,{
+	mes "[Mulher]";
+	mes "Bem-vindo a Payon.";
+	mes "Você deve ter";
+	mes "passado por apuros";
+	mes "atravessando a Floresta de Payon.";
+	mes "Como foi a viagem?";
+	next;
+	mes "[Mulher]";
+	mes "Temos recebido menos turistas por causa do número cada vez maior de monstros lá fora, então está mais tranquilo ultimamente.";
+	next;
+	mes "[Mulher]";
+	mes " Para ser sincera, as coisas estão ficando difíceis por causa de todos esses monstros. ^666666*Suspiro...*^000000";
+	next;
+	mes "[Mulher]";
+	if (Sex == SEX_MALE)
+		mes "Uau~! Acabei de reparar que esses seus braços parecem bem firmes. Você parece bem forte, rapaz. Quantos monstros você já matou?!";
+	else
+		mes "Ooh! Não tinha reparado antes, mas você parece bem forte por trás de todo esse charme feminino.";
+	next;
+	mes "[Mulher]";
+	mes "Ei, conheço um bom lugar para você caçar. Por acaso tem uma caverna bem no meio de Payon.";
+	next;
+	mes "[Mulher]";
+	mes "Se tiver interesse, é só seguir para o Norte, passar a floresta e ir para o Noroeste. Você vai saber que chegou quando estiver num lugar cheio de cheiro de monstro fedido.";
+	next;
+	switch(select("Parece perigoso!:É melhor eu me preparar...!:Que vestido bonito você está usando~")) {
+	case 1:
+		mes "[Mulher]";
+		mes "Ah, qual é, não seja covarde.";
+		mes "É só uma caverna simples cheia de monstros normais. É bem segura. Até construímos uma Vila dos Arqueiros perto dela para evitar acidentes. Hohoohoho~ ";
+		break;
+	case 2:
+		mes "[Mulher]";
+		mes "Ah, não se preocupe com os preparativos. Tem um Vendedor de Ferramentas bem na frente da caverna, então você pode comprar tudo o que precisar com o meu marido, quer dizer, aquele cara~";
+		break;
+	case 3:
+		mes "[Mulher]";
+		mes "Oh hohohoho!";
+		mes "Então você reparou?";
+		mes "Ouvi dizer que esta é a";
+		mes "última moda em Prontera";
+		mes "ultimamente.";
+		next;
+		mes "[Mulher]";
+		mes "A maioria das mulheres desta cidade não entende nada de moda! Meu marido comprou isto para mim de";
+		mes "presente. Ele ganha bastante dinheiro, sabe. Hohohoho~";
+		break;
+	}
+	close;
+}
+
+payon,246,158,5	script	Woman#2payon	66,0,0,{
+	mes "[Mãe do Jim]";
+	mes "Ai, ai~";
+	mes "Lá vai ela de novo.";
+	mes "Sem dúvida, aquela";
+	mes "mulher é a fofoqueira da cidade.";
+	next;
+	mes "[Mãe do Jim]";
+	mes "Por favor, não julgue o resto";
+	mes "do povo de Payon pelo comportamento dela. Ela é a única linguaruda. Acho que ela só ficou animada demais com o que a vidente disse.";
+	next;
+	mes "[Mãe do Jim]";
+	if (Sex == SEX_MALE) {
+		mes "Ooh...!";
+		mes "Que ombros";
+		mes "largos você tem!";
+		mes "Quer sair comigo?";
+		mes "Eu te pago";
+		mes "um belo jantar~";
+	}
+	else {
+		mes "Nossa, que garota bonita!";
+		mes "Aposto que você vive ocupada";
+		mes "espantando os garotos com um pedaço de pau...";
+		mes "Ou com uma piada bem afiada.";
+	}
+	next;
+	if (select("Vidente...? :Bem, até mais~") == 1) {
+		mes "[Mãe do Jim]";
+		mes "Ah, sim...";
+		mes "Tem uma vidente extraordinária no Palácio Central de Payon. Quanto mais Zeny você paga, melhor a sorte que você recebe!";
+		next;
+		mes "[Mãe do Jim]";
+		mes "Ela me disse";
+		mes "que eu ia conhecer";
+		mes "um rapaz legal este mês.";
+		mes "Hohohoho~ ";
+		close;
+	}
+	mes "[Mãe do Jim]";
+	mes "Hmmm...?";
+	mes "Você não tem";
+	mes "tempo para ficar";
+	mes "batendo papo comigo?";
+	close;
+}
+
+payon,210,110,1	script	Drunkard#payon	120,{
+	if (Class != Job_Archer) {
+		mes "[Bêbado]";
+		mes "Ei...";
+		mes "E-ei...!";
+		next;
+		mes "[Bêbado]";
+		mes "Fico pensando por que";
+		mes "esses Arqueiros idiotas";
+		mes "se dão ao trabalho de mirar!";
+		mes "Vocês são todos fracos!";
+		mes "Fraaacos!";
+		next;
+		mes "[Bêbado]";
+		mes "Bwahahahaha!";
+		mes "Me paga uma bebida?!";
+	} else {
+		mes "[Bêbado]";
+		mes "Um Arqueiro!";
+		mes "Ah, cara, vocês!";
+		mes "Vocês são os melhores!";
+		next;
+		mes "[Bêbado]";
+		mes "Bwahahahaha!";
+		mes "Me paga uma bebida?!";
+	}
+	next;
+	switch(select("Tá bom, mas só uma bebida.:Não, obrigado, camarada.:Meu Deus! Nem pensar!")) {
+	case 1:
+		set Zeny, (Zeny < 100)?0:(Zeny - 100);
+		mes "[Bêbado]";
+		mes "Valeu...!";
+		mes "..Irmão!";
+		next;
+		mes "[Bêbado]";
+		mes "A maioria das pessoas nem quer";
+		mes "me pagar uma bebida! Talvez porque eu aprontava demais com as mulheres no meu tempo!";
+		next;
+		mes "[Bêbado]";
+		mes "Só que as mulheres com quem eu saía agora são vovós! Hahahaha! Uma delas ainda se embeleza com maquiagem e tal! Dá para acreditar?!";
+		next;
+		mes "[Bêbado]";
+		mes "Eu fico tipo...";
+		mes "Qual é...!";
+		mes "Tem rosto";
+		mes "que não tem conserto!";
+		mes "Hã? Fiz uma piada!";
+		mes "Bwahahahahahah!";
+		next;
+		mes "[Bêbado]";
+		mes "^666666*Glub~ Glub~*^000000";
+		mes "Cara, que delícia!";
+		mes "Você é o caaaaara~!";
+		mes "Muhahahahaha!";
+		break;
+	case 2:
+		mes "[Bêbado]";
+		mes "Bah!";
+		mes "Essas crianças de hoje!";
+		mes "Não respeitam";
+		mes "os mais velhos! Tá bom!";
+		mes "Não vou implorar!";
+		break;
+	case 3:
+		mes "[Bêbado]";
+		mes "Tá bom...!";
+		mes "Por mim, tudo bem!";
+		break;
+	}
+	close;
+}
+
+payon,132,235,3	script	Monster Scholar#02	98,{
+	mes "[Estudioso de Monstros Vuicokk]";
+	mes "Prazer em conhecer.";
+	mes "Eu me chamo Vuicokk.";
+	mes "Sou estudioso da organização de Pesquisa de Monstros do Reino de Rune-Midgarts. Tem alguma dúvida sobre monstros?";
+	next;
+	switch(select("Alguma novidade?:Monstros Mortos-Vivos?:Organização de Pesquisa de Monstros?")) {
+	case 1:
+		mes "[Estudioso de Monstros Vuicokk]";
+		mes "Payon fica no fundo da floresta, onde pode ser facilmente atacada por hordas de monstros. Os monstros também vêm da caverna perigosa perto da cidade.";
+		next;
+		mes "[Estudioso de Monstros Vuicokk]";
+		mes "Como os monstros Mortos-Vivos vagam pela Caverna de Payon, ela chamou a atenção do mundo acadêmico dos monstros. Meu trabalho aqui é analisar as características deles.";
+		break;
+	case 2:
+		mes "[Estudioso de Monstros Vuicokk]";
+		mes "O mais notável nos monstros Mortos-Vivos de Payon é a origem deles: a maioria era cidadã de Payon!";
+		next;
+		mes "[Estudioso de Monstros Vuicokk]";
+		mes "Porém, essas almas";
+		mes "não conseguem descansar em paz e ainda vagam como Mortos-Vivos presos";
+		mes "a este mundo.";
+		next;
+		mes "[Estudioso de Monstros Vuicokk]";
+		mes "Esses monstros não podem ser classificados com os outros que sofreram mutação a partir de criaturas vivas, então nosso sábio e bondoso governante, o Rei Tristram III, se interessou muito pelos Mortos-Vivos de Payon.";
+		next;
+		mes "[Estudioso de Monstros Vuicokk]";
+		mes "Afinal, alguns desses";
+		mes "Mortos-Vivos pertenciam";
+		mes "ao Reino de Rune-Midgarts.";
+		next;
+		mes "[Estudioso de Monstros Vuicokk]";
+		mes "Como eram seus súditos,";
+		mes "o Rei Tristram III";
+		mes "sente certa responsabilidade";
+		mes "em libertar suas almas.";
+		next;
+		mes "[Estudioso de Monstros Vuicokk]";
+		mes "Sua Majestade tem nos apoiado";
+		mes "na busca para descobrir como eliminar todos os Mortos-Vivos deste mundo. Vamos tentar alcançar esse objetivo o quanto antes";
+		mes "for possível.";
+		next;
+		mes "[Estudioso de Monstros Vuicokk]";
+		mes "Pela segurança do nosso povo,";
+		mes "pelo bem das famílias enlutadas e de acordo com a ordem do Rei Tristram III, precisamos ter sucesso!";
+		break;
+	case 3:
+		mes "[Estudioso de Monstros Vuicokk]";
+		mes "Como você deve saber,";
+		mes "os monstros não param de surgir neste mundo, e a ameaça dos ataques deles cresce a cada dia.";
+		next;
+		mes "[Estudioso de Monstros Vuicokk]";
+		mes "Em resposta a isso,";
+		mes " a Organização de Pesquisa";
+		mes "de Monstros foi criada.";
+		next;
+		mes "[Estudioso de Monstros Vuicokk]";
+		mes "Pessoas talentosas do mundo todo uniram forças para descobrir a origem dos monstros e um jeito de eliminá-los de uma vez por todas.";
+		next;
+		mes "[Estudioso de Monstros Vuicokk]";
+		mes "Claro, não é";
+		mes "tão fácil quanto você pode imaginar. Muitos sacrificaram a vida em busca desse conhecimento.";
+		next;
+		mes "[Estudioso de Monstros Vuicokk]";
+		mes "Nas nossas missões, o número de vítimas de ataques de monstros foi incontável. Mesmo assim, nada pode nos parar. Se nosso sofrimento puder salvar a humanidade, que assim seja!";
+		next;
+		mes "[Estudioso de Monstros Vuicokk]";
+		mes "^666666*Hã-hã*^000000 Desculpe, às vezes me empolgo demais. Mas, se por acaso encontrar outros estudiosos como eu, por favor, trate-os bem. Nosso trabalho é muito difícil!";
+		break;
+	}
+	close;
+}
+
+// Inside Payon
+//============================================================
+payon_in01,180,7,2	script	Waitress#payon	90,{
+	mes "[Moça da Taverna]";
+	mes "Este lugar está sempre cheio de gente ocupada. Aprendizes pequenos vêm e vão para virar Arqueiros, e todo mundo compra flechas, enquanto eu tenho que ficar aqui nesta lojinha.";
+	next;
+	mes "[Moça da Taverna]";
+	mes "E estou cansada de fazer esta sopa de macarrão. Tenho que tomar banho toda hora para tirar o cheiro. E não é tão fácil";
+	mes "tirar.";
+	next;
+	mes "[Moça da Taverna]";
+	mes "Eu me sinto tão...";
+	mes "Entediada.";
+	mes "E sozinha...";
+	next;
+	mes "[Moça da Taverna]";
+	if (Sex == SEX_MALE)
+		mes "Onde vou encontrar a pessoa certa, um bonitão sexy que me leve embora daqui? Hã, ei, moço, você está ouvindo?";
+	else {
+		mes "Onde vou encontrar a pessoa certa, um bonitão fofo, mas sarado, que me leve embora daqui?";
+		mes "Hã, ei, moça, você está";
+		mes "você está ouvindo?";
+	}
+	next;
+	mes "[Moça da Taverna]";
+	mes "A velha vidente me disse que eu teria muita sorte em breve! Mas o que há de errado comigo? Só vou vivendo um dia de cada vez. Talvez eu seja só boba e indecisa.";
+	next;
+	mes "[Moça da Taverna]";
+	mes "Me desculpe,";
+	mes "falei demais.";
+	mes "Agora estou agindo feito boba.";
+	mes "Desculpe você ter que ouvir";
+	mes "tudo isso.";
+	next;
+	mes "[Moça da Taverna]";
+	mes "Então...";
+	mes "Como posso ajudar? ";
+	next;
+	switch(select("Você já ouviu falar de Zumbis?:Vidente...?:Preciso de uma bebida.")) {
+	case 1:
+		mes "[Moça da Taverna]";
+		mes "Claro que já";
+		mes "ouvi falar de Zumbis!";
+		mes "Afinal, aqui é Payon.";
+		mes "Os Zumbis são os Mortos-Vivos";
+		mes "que andam, e é fácil";
+		mes "encontrá-los por aqui.";
+		next;
+		mes "[Moça da Taverna]";
+		mes "Ouvi dizer que eles temem o sagrado, então os Arqueiros preferem usar flechas de prata, um metal sagrado, contra eles.";
+		next;
+		mes "[Moça da Taverna]";
+		mes "A lenda diz que o chefe desta cidade usou flechas de prata contra Zumbis que eram seus irmãos, para libertar suas almas e deixá-las descansar em paz.";
+		next;
+		mes "[Moça da Taverna]";
+		mes "Acreditamos que exorcizar";
+		mes "os Zumbis desse jeito os leva em paz para o outro mundo. Suas almas não precisam mais sofrer.";
+		next;
+		mes "[Moça da Taverna]";
+		mes "Você pode não compartilhar das nossas crenças, mas meu avô foi um dos Mortos-Vivos. Sou grata por o chefe ter conseguido libertá-lo de ficar preso ao mundo dos vivos.";
+		break;
+	case 2:
+		mes "[Moça da Taverna]";
+		mes "Oh! Nossa vidente é uma pessoa realmente extraordinária. Bem, ela não fica mais por aqui tanto";
+		mes "quanto antes. ";
+		next;
+		mes "[Moça da Taverna]";
+		mes "Ela ficava aqui lendo a sorte dos nossos clientes, mas, desde que o chefe reconheceu o talento dela, ela fica no Palácio Central. Então é melhor ir lá se quiser vê-la.";
+		break;
+	case 3:
+		mes "[Moça da Taverna]";
+		mes "Você...";
+		mes "precisa de uma";
+		mes "bebida, é?";
+		mes "Quem não precisa?";
+		next;
+		mes "[Moça da Taverna]";
+		mes "Mas sinto muito, acabou tudo.";
+		mes "E não temos mais como preparar bebida por causa das criaturas hostis lá fora. Mas volte mais tarde, por favor. Desculpe o transtorno.";
+		break;
+	}
+	next;
+	mes "[Moça da Taverna]";
+	mes "Tenha um bom";
+	mes "dia, querido.";
+	next;
+	mes "[Moça da Taverna]";
+	mes "^666666*Snif*^000000";
+	mes "Quando vou ser conquistada";
+	mes "pelo meu homem perfeito,";
+	mes "e ainda por cima culto?";
+	close;
+}
+
+payon_in03,96,116,3	script	Chief Guardsman#payon	708,3,3,{
+	end;
+
+OnTouch_:
+	mes "[Chefe da Guarda]";
+	mes "O que te";
+	mes "traz aqui? ";
+	next;
+	mes "[Chefe da Guarda]";
+	mes "Vejo que você não é morador de Payon. Só quero lembrar que você deve se comportar com ordem. Lembre-se:";
+	mes "você é um convidado aqui.";
+	next;
+	mes "[Chefe da Guarda]";
+	mes "Para proteger a paz pública, vou desarmar seus equipamentos. Obrigado pela cooperação.";
+	nude;
+	close;
+}
+
+payon_in01,66,64,5	script	Archer Zakk#payon	88,{
+	mes "[Arqueiro Zakk]";
+	mes "Estou meio preocupado";
+	mes "com um amigo meu.";
+	next;
+	mes "[Arqueiro Zakk]";
+	mes "Mesmo ele sendo especialista em arco e flecha, ninguém aguenta a matraca dele. Até o nosso chefe está ficando de saco cheio dele!";
+	next;
+	switch(select("Seu amigo?:Payon tem um chefe?: Matraca...?")) {
+	case 1:
+		mes "[Arqueiro Zakk]";
+		mes "Ah, certo. Esse meu amigo é o arqueiro número um de Payon.";
+		mes "Ele ensina Arqueiros novatos pela Vila dos Arqueiros. Pode ser uma boa ideia falar com ele pelo menos uma vez.";
+		break;
+	case 2:
+		mes "[Arqueiro Zakk]";
+		mes "Nosso chefe mora no Palácio Central. Acho que dá para dizer que ele é o guia espiritual de Payon.";
+		next;
+		mes "[Arqueiro Zakk]";
+		mes "Ele aterrorizava os monstros da Floresta de Payon carregando seu Gakkung. Lembro de vê-lo lutar quando eu era criança.";
+		next;
+		mes "[Arqueiro Zakk]";
+		mes "Mas agora ele";
+		mes "parece velho e fraco.";
+		mes "Mesmo assim, os olhos dele continuam afiados como nos seus dias";
+		mes "de batalha, quando ele nunca errava";
+		mes "um alvo.";
+		next;
+		mes "[Arqueiro Zakk]";
+		mes "Admiro nosso chefe";
+		mes "do fundo";
+		mes "do coração. ";
+		break;
+	case 3:
+		mes "[Arqueiro Zakk]";
+		mes "Você não sabe";
+		mes "o que é uma matraca...?";
+		next;
+		mes "[Arqueiro Zakk]";
+		mes "Matraca";
+		mes "Substantivo. Algum tolo que tagarela";
+		mes "demais sobre coisas que não importam e não sabe a hora de parar.";
+		next;
+		mes "[Arqueiro Zakk]";
+		mes "Mas é, meu amigo não é só";
+		mes "uma lenda no arco e flecha, ele também é famoso por quanto tempo deixa essa boca correr.";
+		next;
+		mes "[Arqueiro Zakk]";
+		mes "Enfim, meu amigo Wolt não tem";
+		mes "casa própria, então ele fica na Pousada. Por que não vai conhecê-lo? Ele é até um cara legal, se você aguentar a falação.";
+		break;
+	}
+	close;
+}
+
+payon_in01,47,59,2	script	Archer Wolt#payon	88,{
+	mes "[Arqueiro Wolt]";
+	mes "Os Arqueiros devem";
+	mes "treinar o máximo";
+	mes "que puderem. Senão,";
+	mes "nunca vão virar especialistas.";
+	next;
+	mes "[Arqueiro Wolt]";
+	mes "Oh, olá!";
+	mes "Eu sou o Wolt, o Arqueiro,";
+	mes "mas, hã, você pode";
+	mes "me chamar só de 'Wolt.'";
+	next;
+	mes "[Arqueiro Wolt]";
+	mes "Sei que é uma pergunta meio inesperada, mas";
+	mes "você costuma passar muito";
+	mes "tempo à toa?";
+	next;
+	switch(select("Ah, de jeito nenhum.:É. Acho que sim...")) {
+	case 1:
+		mes "[Arqueiro Wolt]";
+		mes "Ooh. Que bom. Na verdade, que ótimo! Se todos nós, Arqueiros, tivéssemos essa atitude. Se você tem tempo para ficar sentado, tem tempo para sair e treinar!";
+		next;
+		mes "[Arqueiro Wolt]";
+		mes "É...";
+		mes "Como Arqueiros, meio que";
+		mes "desprezamos quem é relaxado";
+		mes "com o treino.";
+		next;
+		mes "[Arqueiro Wolt]";
+		mes "Se você não se esforçar, vai acabar sendo um Arqueiro horrível. Ninguém vai poder confiar na sua mira!";
+		mes "Quer dizer, ninguém!";
+		next;
+		mes "[Arqueiro Wolt]";
+		mes "Você perguntou como fazemos";
+		mes "nosso treinamento? Bem, os Arqueiros de Payon não têm muito tempo para ficar brincando com seus Arcos.";
+		mes "Acho que a gente sai e";
+		mes "enfrenta lutas de verdade.";
+		next;
+		mes "[Arqueiro Wolt]";
+		mes "Então levamos nossos Arcos aonde quer que vamos e passamos o dia todo procurando monstros para matar. Ah, e depois de achar alguns monstros, a gente";
+		mes "os mata, claro. Isso nem precisa dizer.";
+		next;
+		if (select("Acho que você precisa de um bom Arco. :Você chama isso de 'treino'?!") == 1) {
+			mes "[Arqueiro Wolt]";
+			mes "Isso mesmo!";
+			mes "Um Arqueiro depende";
+			mes "da força";
+			mes "do seu Arco!";
+			next;
+			mes "[Arqueiro Wolt]";
+			mes "Os Arcos feitos em Payon";
+			mes "são os melhores deste continente! São leves e resistentes, feitos com Troncos de alta qualidade da Floresta de Payon!";
+			next;
+			mes "[Arqueiro Wolt]";
+			mes "A qualidade da madeira muitas vezes determina a qualidade do Arco. A minha queridinha foi feita de nogueira e é forte o bastante para aguentar milhares de quilos";
+			mes "de força.";
+			next;
+			mes "[Arqueiro Wolt]";
+			mes "Oh, oh! E meu Arco também é estiloso. Ele tem uma cor ébano sofisticada, e eu fico tão legal e heroico matando monstros~!";
+			next;
+			mes "[Arqueiro Wolt]";
+			mes "Ah, e as árvores da Floresta de Payon são famosas pela qualidade da madeira. Mas cada vez mais delas estão virando monstros. Será obra de forças malignas?!";
+			next;
+			mes "[Arqueiro Wolt]";
+			mes "É uma pena, porque os monstros-árvore eram árvores lindas e majestosas. Mas tudo bem se a gente os matar, assim podemos fazer Arcos com a madeira deles.";
+			next;
+			mes "[Arqueiro Wolt]";
+			mes "E aí usamos esses Arcos para matar ainda mais monstros-árvore... E fazer mais madeira! Mwahahahaha! É um ciclo sem fim!";
+			next;
+			select("^666666*Hã-hã!*^000000 Falando em sem fim...");
+			mes "[Arqueiro Wolt]";
+			mes "É...";
+			mes "Você tem razão.";
+			mes "Tem monstros por toda parte,";
+			mes "dá para acreditar?";
+			next;
+			mes "[Arqueiro Wolt]";
+			mes "Você entende";
+			mes "por que a Vila dos Arqueiros";
+			mes "foi construída onde está?";
+			next;
+			mes "[Arqueiro Wolt]";
+			mes "A Oeste, perto da Vila dos Arqueiros, você vai ver a Caverna de Payon. Dentro dela, uma quantidade enorme de monstros surge sem parar, sem nenhum sinal de diminuir.";
+			next;
+			mes "[Arqueiro Wolt]";
+			mes "Nós, Arqueiros, estamos aqui para proteger nosso território contra eles, como ordenou nosso honrado chefe!";
+			next;
+			switch(select("Caverna, você disse?:Chefe...? :Ah, cara, eu odeio esta cidade!")) {
+			case 1:
+				mes "[Arqueiro Wolt]";
+				mes "Se seguir para o Norte";
+				mes "da cidade, você encontra";
+				mes "a Caverna de Payon.";
+				next;
+				mes "[Arqueiro Wolt]";
+				mes "Lá dentro, você vai encontrar todo tipo de monstro feio. Como aqueles Morcegos nojentos e";
+				mes "aqueles Zumbis...";
+				next;
+				mes "[Arqueiro Wolt]";
+				mes "Se a gente os deixar sair de lá, eles vão tomar conta de Payon! Então temos que entrar lá e limpar o lugar.";
+				next;
+				mes "[Arqueiro Wolt]";
+				mes "Mas, como esses monstros reaparecem sem parar, às vezes sinto que estamos desperdiçando tempo e energia à toa...";
+				next;
+				mes "[Arqueiro Wolt]";
+				mes "Opa...";
+				mes "Tá bom, acho que minha boca correu";
+				mes "uma maratona de novo. É melhor eu te deixar ir. Tem muito treino para fazer e muitos monstros para matar!";
+				break;
+			case 2:
+				mes "[Arqueiro Wolt]";
+				mes "Nosso chefe? Ah, ele é um cara bacana. Mas ele vive brigando comigo por falar demais.";
+				next;
+				mes "[Arqueiro Wolt]";
+				mes "Ele está sempre trabalhando para garantir";
+				mes "que Payon esteja a salvo. Ultimamente ando preocupado porque ele não tem saído do Palácio. Pode ser um mau sinal.";
+				next;
+				mes "[Arqueiro Wolt]";
+				mes "Um mau sinal de quê, não sei bem. Pode haver problemas com Payon, ou talvez ele tenha algo para resolver sozinho. Enfim, sempre tem guardas no quarto dele por algum motivo.";
+				next;
+				mes "[Arqueiro Wolt]";
+				mes "Hehehe~";
+				mes "Vou me encrencar se ele souber";
+				mes "que contei demais sobre os assuntos dele a alguém de fora. Bem! Agora é tarde. Já te contei! Não adianta me arrepender!";
+				next;
+				mes "[Arqueiro Wolt]";
+				mes "Mas...";
+				mes "Não é tarde demais para eu calar a boca. Boca fechada. Calando agora. Quieto como um rato. Até mais~!";
+				break;
+			}
+			close;
+		}
+		mes "[Arqueiro Wolt]";
+		mes "Hmm...?";
+		mes "E você não?";
+		mes "Que treino melhor";
+		mes "do que a coisa";
+		mes "de verdade?";
+		next;
+		mes "[Arqueiro Wolt]";
+		mes "Mas talvez você tenha razão";
+		mes "nisso. Quer dizer, você devia poder treinar sem sofrer consequências sérias.";
+		mes "Sabe, tipo morrer.";
+		next;
+		mes "[Arqueiro Wolt]";
+		mes "Mas temos que nos virar";
+		mes "com o que temos!";
+		mes "A vida de um Arqueiro é";
+		mes "treino sem fim!";
+		mes "Prática sem fim!";
+		next;
+		mes "[Arqueiro Wolt]";
+		mes "Hm...?";
+		mes "Está cansado de me ouvir repetir a mesma coisa várias vezes?";
+		mes "Ah, aguenta um pouco. Pense nisso como treinar a sua paciência~";
+		break;
+	case 2:
+		mes "[Arqueiro Wolt]";
+		mes "Hã...";
+		mes "Acho que é importante";
+		mes "reservar um tempo para descansar.";
+		next;
+		mes "[Arqueiro Wolt]";
+		mes "Mas também é uma boa ideia reservar tempo para praticar e treinar, e praticar e treinar!";
+		next;
+		mes "[Arqueiro Wolt]";
+		mes "E é uma péssima ideia descansar quando você devia estar atento, ou, bem, quando devia estar fazendo outra coisa.";
+		next;
+		mes "[Arqueiro Wolt]";
+		mes "Isso me lembra da vez em que";
+		mes "coloquei fogo na minha casa nas férias. Foi um acidente, claro, mas, nossa, como meus pais ficaram bravos!";
+		next;
+		mes "[Arqueiro Wolt]";
+		mes "Hahahaha~";
+		mes "Tudo começou quando decidi tomar banho. Aqui em Payon usamos banheiras à moda antiga, então precisamos acender um fogo para esquentar a água. Banho frio é muito desconfortável.";
+		next;
+		mes "[Arqueiro Wolt]";
+		mes "Mas banho quentinho é muuuito confortável. Foi provavelmente o melhor banho da minha vida! Estava tão confortável que eu dormi.";
+		next;
+		mes "[Arqueiro Wolt]";
+		mes "Mas, enquanto eu dormia,";
+		mes "acho que não percebi o fogo chegando ao chão, às paredes e ao teto! Por sorte, eu estava numa banheira cheia de água, então fiquei bem.";
+		next;
+		mes "[Arqueiro Wolt]";
+		mes "Eu teria pedido ajuda se o fogo não tivesse queimado minhas roupas enquanto eu cochilava. Então, claro, eu não podia sair correndo pela cidade pelado.";
+		next;
+		mes "[Arqueiro Wolt]";
+		mes "Então...";
+		mes "Fiquei sentado na água por mais ou menos uma hora, completamente pelado, gritando 'Socorro', até alguém me ouvir.";
+		next;
+		mes "[Arqueiro Wolt]";
+		mes "Mas ninguém conseguia me ouvir. Por sorte, nosso telhado desabou e derrubou as paredes, e aí meus gritos finalmente chegaram a quem passava. E foi assim que eu sobrevivi.";
+		next;
+		switch(select("Hã, qual é a moral dessa história?:Acho que é melhor eu não ficar preguiçoso, então. :Blá-blá-blá. Até mais. ")) {
+		case 1:
+			mes "[Arqueiro Wolt]";
+			mes "Oh...";
+			mes "Hmm...";
+			mes "Você quer dizer, tipo,";
+			mes "a moral da história?";
+			next;
+			mes "[Arqueiro Wolt]";
+			mes "Descansar na hora certa é perfeitamente normal. Só não vá fazer uma pausa quando não deve. Esse tipo de comportamento deixaria qualquer um da nossa cidade bravo!";
+			next;
+			mes "[Arqueiro Wolt]";
+			mes "Nosso chefe se irrita principalmente com esse tipo de atitude irresponsável. Acho que, por aqui, só o bêbado da cidade segue esse tipo de filosofia.";
+			next;
+			switch(select("Chefe?:Bêbado da Cidade? :Cara, você fala demais!")) {
+			case 1:
+				mes "[Arqueiro Wolt]";
+				mes "Nosso chefe? Ah, ele é um cara bacana. Mas ele vive brigando comigo por falar demais.";
+				next;
+				mes "[Arqueiro Wolt]";
+				mes "Ele está sempre trabalhando para garantir";
+				mes "que Payon esteja a salvo. Ultimamente ando preocupado porque ele não tem saído do Palácio. Pode ser um mau sinal...";
+				next;
+				mes "[Arqueiro Wolt]";
+				mes "Um mau sinal de quê, não sei bem. Pode haver problemas com Payon, ou talvez ele tenha algo para resolver sozinho. Enfim, sempre tem guardas no quarto dele por algum motivo.";
+				next;
+				mes "[Arqueiro Wolt]";
+				mes "Hehehe~";
+				mes "Vou me encrencar se ele souber";
+				mes "que contei demais sobre os assuntos dele a alguém de fora. Bem! Agora é tarde. Já te contei! Não adianta me arrepender!";
+				next;
+				mes "[Arqueiro Wolt]";
+				mes "Mas...";
+				mes "Não é tarde demais para eu calar a boca. Silêncio total. Não vou nem abrir a boca. A partir de... Agora!";
+				mes "Até mais~!";
+				break;
+			case 2:
+				mes "[Arqueiro Wolt]";
+				mes "Sabe...";
+				mes "O cara da taverna.";
+				mes "Barulhento, chato";
+				mes "e irritante de ouvi--";
+				next;
+				mes "[Arqueiro Wolt]";
+				mes "Hmm...?";
+				mes "Por que essa cara?";
+				mes "Enfim, quando tenho";
+				mes "um dinheirinho sobrando, tento";
+				mes "pagar uma bebida para ele.";
+				next;
+				mes "[Arqueiro Wolt]";
+				mes "Mesmo assim...";
+				mes "Não é uma boa";
+				mes "ideia beber tanto.";
+				mes "Ou tanto quanto ele bebe...";
+				break;
+			case 3:
+				mes "[Arqueiro Wolt]";
+				mes "...!";
+				next;
+				mes "[Arqueiro Wolt]";
+				mes "...";
+				mes "I...";
+				mes "M-mas...!";
+				break;
+			}
+			break;
+		case 2:
+			mes "[Arqueiro Wolt]";
+			mes "Que bom~!";
+			mes "Acho que você entendeu";
+			mes "a moral da minha história!";
+			next;
+			mes "[Arqueiro Wolt]";
+			mes "Nós, Arqueiros, damos muita importância ao treino e à prática, então meio que";
+			mes "desprezamos quem não é";
+			mes "nem um pouco dedicado.";
+			next;
+			mes "[Arqueiro Wolt]";
+			mes "Mesmo assim...";
+			mes "Tenho que admitir que, no fundo,";
+			mes "eu sou bem preguiçoso. Acho incrível que alguém como";
+			mes "eu consiga ser Arqueiro!";
+			next;
+			mes "[Arqueiro Wolt]";
+			mes "De qualquer forma,";
+			mes "o que quer que você faça";
+			mes "na vida, faça";
+			mes "com paixão!";
+			break;
+		case 3:
+			break;
+		}
+	}
+	close;
+}
+
+payon_in03,99,190,4	script	Chief#payon	107,2,2,{
+	end;
+
+OnTouch_:
+	if (BaseLevel < 30) {
+		mes "[Guarda]";
+		mes "Ei...";
+		mes "Ei...!";
+		mes "Mostre respeito";
+		mes "ao nosso chefe!";
+		close;
+	}
+	if (BaseLevel > 30) {
+		set .@oldman_random,rand(1,2);
+		if (.@oldman_random == 1) {
+			mes "[Guarda]";
+			mes "Ei...";
+			mes "Ei...!";
+			mes "Mostre respeito";
+			mes "ao nosso chefe!";
+			next;
+			mes "[Guarda]";
+			mes "Eeeei!";
+			mes "Eu disse... ";
+			next;
+			mes "[Chefe]";
+			mes "Tudo bem, tudo bem.";
+			mes "Faz muito tempo";
+			mes "que não converso com";
+			mes "gente tão jovem.";
+			next;
+		}
+		switch(select("Fale-me sobre Payon.:De onde vêm os guardas?:Fale-me sobre a caverna. :O que faz um Arqueiro?:O que faz um Caçador?")) {
+		case 1:
+			mes "[Chefe]";
+			mes "Payon é a cidade do povo das montanhas. Desde que nossa história se lembra, nossa cidade é autossuficiente.";
+			next;
+			mes "[Chefe]";
+			mes "Embora nossos antepassados não tivessem os benefícios do intercâmbio cultural com o Reino de Rune-Midgarts que temos hoje, eles sabiam se sustentar sem";
+			mes "ajuda nenhuma.";
+			next;
+			mes "[Chefe]";
+			mes "Payon desenvolveu sua própria cultura e costumes. Inventamos nossos próprios meios de nos proteger da natureza, e os homens e mulheres de Payon treinam como Arqueiros e Caçadores para se defender.";
+			next;
+			mes "[Chefe]";
+			mes "Já ouvi falar de jovens fracos e";
+			mes "covardes que têm medo dos campos e das masmorras cheios de monstros. Mas, para nós, a batalha é um modo de vida.";
+			next;
+			mes "[Chefe]";
+			mes "É por isso que Sua Majestade, o Rei Tristram III, deseja que treinemos os jovens para lutar com eficiência contra as criaturas malignas.";
+			break;
+		case 2:
+			mes "[Chefe]";
+			mes "Desde que eu era jovem,";
+			mes "Prontera manda funcionários";
+			mes "e enviados para Payon.";
+			next;
+			mes "[Chefe]";
+			mes "Tropas reais, Moças da Kafra, Guardas... No começo, houve conflitos causados pelas diferenças de costumes";
+			mes "e culturas.";
+			next;
+			mes "[Chefe]";
+			mes "Porém, com o tempo,";
+			mes "conseguimos resolver essas pequenas diferenças. Não posso negar que eles nos ajudaram a desenvolver rapidamente nosso comércio com nações estrangeiras.";
+			next;
+			mes "[Chefe]";
+			mes "Agora, pessoas que eram de fora são cidadãos legítimos de Payon. Quando eu era jovem, nunca imaginaria que isso fosse possível. Hahahaha~!";
+			next;
+			mes "[Chefe]";
+			mes "Fico feliz em vê-los e conversar com eles. Mesmo tendo vindo de outros lugares, eles têm um amor por Payon tão sincero quanto o meu.";
+			break;
+		case 3:
+			mes "[Chefe]";
+			mes "Ah...";
+			mes "Eu costumava ir à caverna";
+			mes "ao Norte às vezes. Mas é";
+			mes "mais difícil agora do que antes.";
+			next;
+			mes "[Chefe]";
+			mes "Criaturas malignas que eu nunca tinha visto surgem sem parar naquele lugar. Os monstros da Caverna de Payon hoje são diferentes dos que enfrentávamos.";
+			next;
+			mes "[Chefe]";
+			mes "Você já viu";
+			mes "os Zumbis...? Alguns deles são guerreiros que entraram na caverna para proteger esta vila, mas nunca voltaram.";
+			next;
+			mes "[Chefe]";
+			mes "Embora sejam uma ameaça, alguns desses Mortos-Vivos também são vítimas daquela caverna. Estou velho demais para suportar esse tipo de dor...";
+			next;
+			mes "[Chefe]";
+			mes "Preciso fazer tudo o que puder para deter os Mortos-Vivos e libertar suas almas do sofrimento eterno.";
+			break;
+		case 4:
+			mes "[Chefe]";
+			mes "Ah, é uma sorte o arco e flecha ser uma especialidade aqui de Payon. Por causa da floresta em volta, temos madeira de sobra para fazer Arcos.";
+			next;
+			mes "[Chefe]";
+			mes "A floresta também é um bom lugar de treino para os Arqueiros aprenderem a usar o ambiente para atrapalhar o avanço dos inimigos enquanto atacam de uma distância segura.";
+			next;
+			mes "[Chefe]";
+			mes "A floresta também pode ser útil de jeitos inesperados. Quando eu era jovem, fiquei sem flechas lutando contra monstros na mata, mas as flechas que outros monstros deixaram cair salvaram minha vida! Mwahah!";
+			break;
+		case 5:
+			mes "[Chefe]";
+			mes "Conforme culturas estrangeiras chegaram a Payon, nosso estilo de luta mudou.";
+			next;
+			mes "[Chefe]";
+			mes "A tecnologia, principalmente a dos explosivos, permitiu novos métodos";
+			mes "de batalha. Não ficamos mais limitados a arcos e flechas.";
+			next;
+			mes "[Chefe]";
+			mes "As habilidades de armadilha, que deixam";
+			mes "a caça aos monstros muito mais fácil, foram desenvolvidas aqui em Payon. Os especialistas nessas novas habilidades foram chamados de 'Caçadores' pelo nosso chefe anterior.";
+			next;
+			mes "[Chefe]";
+			mes "Embora sejam muito eficazes, as armadilhas são uma habilidade muito perigosa se não forem usadas direito. Por isso não aprovamos que inexperientes virem Caçadores.";
+			next;
+			mes "[Chefe]";
+			mes "Porém, recebemos bem as pessoas";
+			mes "que provaram ser capazes de enfrentar o desafio da classe Caçador.";
+			break;
+		}
+		next;
+		mes "[Chefe]";
+		mes "Que cansaço...";
+		mes "É melhor eu descansar.";
+		mes "Por favor, cuide-se";
+		mes "bem.";
+		close;
+
+		//This actually never happens on iRO
+		//if (.@oldman_random == 2) {
+		//	mes "[Guard]";
+		//	mes "The Chief is";
+		//	mes "taking a rest.";
+		//	mes "Would you mind";
+		//	mes "coming back later?";
+		//}
+	}
+	end;
+}
+
+payon_in03,102,185,5	script	Guard#payon	708,{
+	if (BaseLevel < 30) {
+		mes "[Guarda]";
+		mes "Ei...!";
+		mes "Você não";
+		mes "pode entrar aqui!";
+		mes "Volte lá para fora!";
+		close;
+	}
+	if (BaseLevel > 30) {
+		mes "[Guarda]";
+		mes "Sinto muito,";
+		mes "mas você";
+		mes "não pode entrar aqui.";
+		mes "Por favor, saia.";
+		close;
+	}
+	end;
+}
+
+// Payon Archer Village
+//============================================================
+pay_arche,77,131,2	script	Archer Joe#payon	88,{
+	mes "[Arqueiro Joe]";
+	mes "Payon!";
+	mes "Que lugar";
+	mes "maravilhoso! Arcos excelentes";
+	mes "e Arqueiros habilidosos!";
+	next;
+	mes "[Arqueiro Joe]";
+	mes "Ei, você~!";
+	mes "Você já ouviu falar";
+	mes "da famosa Payon?";
+	next;
+	switch(select("Sim, claro~! :Pay...on?:...")) {
+	case 1:
+		mes "[Arqueiro Joe]";
+		mes "Oh! Você é dos meus!";
+		mes "Você conhece os Arqueiros de Payon!";
+		mes "Nunca erramos o alvo! Mesmo de longe, o coração dos nossos inimigos não está seguro!";
+		next;
+		if (select("Então você gosta deste lugar, é? :Hahahaha~") == 1) {
+			mes "[Arqueiro Joe]";
+			mes "Sim! Eu adoro este lugar!";
+			mes "Eu amo tanto esta cidade";
+			mes "que até fiz pesquisas sobre ela! Se quiser saber alguma coisa sobre Payon, pode me perguntar!";
+			next;
+			switch(select("O povo daqui usa roupas diferentes.:Que prédio é aquele no meio da cidade?:Quem é aquele cara bebendo ali? :Falo com você depois.")) {
+			case 1:
+				mes "[Arqueiro Joe]";
+				mes "Sim, concordo.";
+				mes "Você deve saber que este lugar era isolado por causa das florestas densas e das montanhas.";
+				next;
+				mes "[Arqueiro Joe]";
+				mes "Por isso, Payon desenvolveu uma cultura própria, bem diferente da do resto de Rune-Midgarts.";
+				next;
+				mes "[Arqueiro Joe]";
+				mes "Esta roupa é a vestimenta tradicional de Payon! Por que não experimenta uma? É muito confortável~";
+				break;
+			case 2:
+				mes "[Arqueiro Joe]";
+				mes "Você quer dizer o Palácio Central? Estranhos não podem entrar lá. Dizem que a família real e os amigos de fora se reúnem ali.";
+				next;
+				mes "[Arqueiro Joe]";
+				mes "Eu queria ir lá um dia e ver como é por dentro!";
+				break;
+			case 3:
+				mes "[Arqueiro Joe]";
+				mes "Oh! Aquele cara é famoso!";
+				mes "Faça o que fizer, não pague";
+				mes "nenhuma bebida para ele!";
+				mes "Você vai se arrepender!";
+				break;
+			case 4:
+				mes "[Arqueiro Joe]";
+				mes "Tá bom!";
+				mes "Até mais!";
+				mes "A gente se vê!";
+				break;
+			}
+		}
+		close;
+
+	case 2:
+		mes "[Arqueiro Joe]";
+		mes "Que pena...";
+		mes "Como você nunca";
+		mes "ouviu falar dos Arqueiros de Payon?";
+		next;
+		mes "[Arqueiro Joe]";
+		mes "Bem, quando você ";
+		mes "souber mais sobre nós,";
+		mes "vamos conversar de novo e eu te conto por que os Arqueiros de Payon são";
+		mes "tão incríveis!";
+		break;
+	case 3:
+		mes "[Arqueiro Joe]";
+		mes "Por que você";
+		mes "está tão quieto?";
+		mes "Você não é tímido, é?";
+		mes "Vamos, não tem por que";
+		mes "ficar com vergonha de mim~";
+		break;
+	}
+	close;
+}
