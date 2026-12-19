@@ -16,8 +16,12 @@ Regras: textos em Latin-1; manter nomes de itens/monstros/habilidades em inglês
 - Todos os guias pré-renewal (npc/pre-re/guides)
 - Cidades: prontera, izlude, alberta, geffen, payon, morocc, yuno, aldebaran
 
-## Falta (nesta ordem)
-1. Cidades: amatsu, ayothaya, comodo, einbech, einbroch, gonryun, hugel, jawaii, lighthalzen, louyang, lutie, manuk, moscovia, niflheim, rachel, splendide, umbala, veins
-2. Mudança de classe: npc/jobs e npc/pre-re/jobs
-3. Lojas e outros: npc/merchants, npc/pre-re/merchants, npc/other, npc/pre-re/other, npc/guild, npc/instances
-4. Quests: npc/quests, npc/pre-re/quests
+## Falta (ordem de progressão do jogo, pedida pelo Gabriel)
+1. Treinamento de Aprendiz: npc/pre-re/jobs/novice/novice.txt, npc/quests/skills/novice_skills.txt, npc/merchants/novice_exchange.txt
+2. Classes 1: npc/pre-re/jobs/1-1/*, npc/jobs/1-1e/* (taekwon, ninja, gunslinger) + quests de habilidade (npc/quests/skills/*_skills.txt das classes 1, npc/pre-re/quests/skills/swordman_skills.txt)
+3. Classes 2: npc/jobs/2-1/*, npc/jobs/2-2/*, npc/pre-re/jobs/2-2/crusader.txt + quests de habilidade das classes 2
+4. Cidades intermediárias: comodo, umbala, amatsu, gonryun, louyang, ayothaya, niflheim, lutie
+5. Transclasse: npc/jobs/valkyrie.txt, npc/jobs/2-1a/*, npc/jobs/2-2a/*, 2-1e, 2-2e, novice/supernovice.txt
+6. Cidades finais: einbroch, einbech, lighthalzen, hugel, rachel, veins, moscovia, jawaii, manuk, splendide
+7. Lojas e outros: npc/merchants, npc/pre-re/merchants, npc/other, npc/pre-re/other, npc/guild, npc/instances
+8. Quests: npc/quests, npc/pre-re/quests (por episódio)
