@@ -1,0 +1,782 @@
+//===== rAthena Script =======================================
+//= Morocc Town
+//===== By: ==================================================
+//= kobra_k88; L0ne_W0lf
+//===== Current Version: =====================================
+//= 2.2
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= [Official Conversion]
+//= Morocc Town NPCs
+//===== Additional Comments: =================================
+//= Fully working
+//= Fixed Lapidary sprite, Implemented ANTHELL trigger
+//= (in both NPC/Warps) [Lupus]. Removed it from NPC and put in Warp
+//= 1.3 Removed some NPC due to Assassin Job Quest [kobra_k88]
+//= 1.3b mobs name corrected [Lupus], 1.3c - Adv classes support
+//= 1.4 Fixed typos [Nexon]
+//= 1.5 Added a lvl 4 weapon quest related NPC [MasterOfMuppets]
+//= 1.6 Added Bartender NPC, made by Persian69 [Vicious_Pucca]
+//= 1.7 Removed Duplicates [Silent]
+//= 1.8 Rescripted to Aegis 10.3 Standards. [L0ne_W0lf]
+//= 1.9 Removed duplicate NPC, changed temp char vars to temp npc. [L0ne_W0;f]
+//= 2.0 Fixed bad NPC header data to comply with rev. 11603. [L0ne_W0lf]
+//= 2.0a Fixed outdated info about Milk [Lupus]
+//= 2.1 Updated/Added NPCs for episode 12.1. [L0ne_W0lf]
+//= 2.2 Removed duplicate bartender NPC. (bugreport:4555) [L0ne_W0lf]
+//============================================================
+
+// Morocc
+//============================================================
+morocc,150,120,5	script	Soldier - Morocc#01::MocSoldier	707,3,3,{
+	mes "[Soldado de Morocc]";
+	mes "Ei, você! Pare aí.";
+	next;
+	mes "[Soldado de Morocc]";
+	mes "Esta é uma área restrita. Você não pode passar daqui!";
+	close;
+
+OnTouch_:
+	mes "[Soldado de Morocc]";
+	mes "Ei, você! Pare aí.";
+	next;
+	mes "[Soldado de Morocc]";
+	mes "Esta é uma área restrita. Você não pode passar daqui!";
+	close;
+}
+
+morocc,202,244,0	script	Volunteer - Morocc#01	745,{
+	mes "[Voluntário de Morocc]";
+	mes "Depois que aquele incidente terrível destruiu Morocc inteira, o Reino de Rune-Midgarts reuniu a nós, voluntários, para ajudar na reconstrução.";
+	next;
+	mes "[Voluntário de Morocc]";
+	mes "Por mais importante que pareça, todos estão tomando cuidado, mas sempre tem uns que não percebem a situação de verdade, não acha?";
+	close;
+}
+
+morocc,88,133,3	script	Volunteer - Morocc#02	748,{
+	mes "[Voluntário de Morocc]";
+	mes "Estamos... Estamos afogados em trabalho...";
+	next;
+	mes "[Voluntário de Morocc]";
+	mes "Esse trabalho parece não ter fim, por mais que a gente se esforce!!!";
+	mes "Povo de Rune-Midgarts!! Por favor, nos deem uma mão!!";
+	next;
+	mes "[Voluntário de Morocc]";
+	mes "Ufa.... Ufa... Argh...";
+	close;
+}
+
+morocc,202,110,0	script	Volunteer - Morocc#03	730,{
+	mes "[Voluntário de Morocc]";
+	mes "Ainda não conseguimos estimar o estrago total.";
+	next;
+	mes "[Voluntário de Morocc]";
+	mes "A União dos Aventureiros e o Reino de Prontera estão se esforçando na reconstrução e em conter a causa original do desastre.";
+	next;
+	mes "[Voluntário de Morocc]";
+	mes "Se não resolvermos a causa original, o estrago vai se espalhar até para fora de Morocc. Só vai piorar.";
+	close;
+}
+
+morocc,268,287,3	script	Volunteer - Morocc#04	727,{
+	mes "[Voluntário de Morocc]";
+	mes "Por pior que pareça, não podemos nem pedir mais apoio.";
+	mes "Com certeza é a pior coisa que já aconteceu na história de Rune-Midgarts.";
+	next;
+	mes "[Voluntário de Morocc]";
+	mes "Queria saber o tamanho do estrago, mas não conseguimos nem estimar. É como enxugar gelo..";
+	close;
+}
+
+morocc,37,287,0	script	Volunteer - Morocc#05	79,{
+	mes "[Voluntário de Morocc]";
+	mes "A cidade está toda destruída, mas o problema de verdade são os moradores.";
+	next;
+	mes "[Voluntário de Morocc]";
+	mes "É uma pena enorme ver as vítimas da cidade destruída, mas as testemunhas do desastre estão em choque. Elas simplesmente não estão normais agora.";
+	next;
+	mes "[Voluntário de Morocc]";
+	mes "As pessoas estão morrendo de medo, mas essas pelo menos têm sorte.. porque.. muitas outras ficaram com problemas mentais e tal..";
+	close;
+}
+
+morocc,223,102,0	script	Volunteer - Morocc#06::MocVolunteer	741,{
+	mes "[Voluntário de Morocc]";
+	mes "Argh.. Este lugar é meio assustador.. Até este vento seco do deserto parece ter uma natureza sombria.";
+	next;
+	mes "[Voluntário de Morocc]";
+	mes "Ooh!! Algo... Estou sentindo algo! O ar escuro e sombrio que corre por esta cidade está me dando um motivo musical!";
+	next;
+	mes "[Voluntário de Morocc]";
+	mes "Isso, acho que você precisa ouvir! O título é.. 'A Rapsódia do Renascimento de Satan Morocc'!!";
+	next;
+	mes "[Voluntário de Morocc]";
+	mes "Quando enfim acordo, é a mesma escuridão";
+	mes "Não consegui renascer no mesmo lugar,";
+	mes "Tenho que me esforçar mais e mais, nunca desistir,";
+	mes "Mas mesmo depois de centenas e milhares de tentativas,";
+	mes "O grande Satan de Morocc não consegue reviver~";
+	next;
+	mes "[Voluntário de Morocc]";
+	mes "Meus capangas idiotas são inúteis,";
+	mes "Contra aqueles aventureiros,";
+	mes "Desta vez eu preciso reviver,";
+	mes "Rachando o tempo e o espaço,";
+	mes "Vou ficar para o final~~~";
+	next;
+	mes "[Voz Estridente]";
+	mes "Silêncio! Não está vendo o que está acontecendo?!";
+	specialeffect EF_HIT2,AREA,"Volunteer - Morocc#06";
+	next;
+	mes "[Voluntário de Morocc]";
+	mes "Eeei, você está sendo dura demais, Señorita. Seu punho pode ser tão frágil quanto você, mas com certeza machuca alguém.";
+	next;
+	mes "[Voz Estridente]";
+	mes "Enfim, isso não é uma colinha? Acho que já ouvi algo assim antes..";
+	next;
+	mes "[Voluntário de Morocc]";
+	mes "Não, de jeito nenhum!? Com certeza não é!";
+	close;
+}
+
+morocc,226,102,4	duplicate(MocVolunteer)	Volunteer - Morocc#07	726
+
+moc_ruins,123,154,0	script	Young Man#moc01	99,{
+	mes "[Rapaz]";
+	mes "A cidade foi completamente destruída, mas aquela estrutura triangular gigante não sofreu nenhum dano. Talvez esteja protegida por algum tipo de poder especial.";
+	next;
+	mes "[Rapaz]";
+	mes "Sabe... Aqueles prédios triangulares gigantes no canto Noroeste de Morocc são conhecidos por nós como Pirâmides...";
+	next;
+	mes "[Rapaz]";
+	mes "Elas estão aqui há milhares e milhares de anos. Ninguém sabe quando nem por que foram construídas, nem quem as construiu.";
+	next;
+	mes "[Rapaz]";
+	mes "Só sabemos que tem um monte de monstros dentro daqueles prédios esquisitos. É melhor ficar longe desses lugares tão perigosos.";
+	next;
+	mes "[Rapaz]";
+	mes "Os monstros da Pirâmide devem ser muito, muito sensíveis ao cheirinho doce de carne humana....";
+	close;
+}
+
+moc_ruins,128,153,0	script	Grampa#moc	61,{
+	mes "[Velho Estudioso]";
+	mes "Dediquei minha vida a pesquisar as pirâmides misteriosas perto de Morocc. Ainda não consegui confirmar nada concretamente, mas...";
+	next;
+	mes "[Velho Estudioso]";
+	mes "Tenho certeza de que a maior pirâmide guarda o túmulo do antigo rei Osiris! Aposto minha vida nisso!";
+	close;
+}
+
+moc_ruins,132,144,0	script	Wolf Young Man#moc	85,{
+	mes "[Rapaz]";
+	mes "Lembro que eu disse que os bandidos do deserto são os lobos do deserto.. Esses desgraçados sempre andam em bando e ficam cruéis e furiosos se um deles é atacado.";
+	next;
+	mes "[Rapaz]";
+	mes "Eles são tão ferozes, e estou te dizendo, não é brincadeira. Depois que esses lobos passam, só sobram uns ossos e leite estragado na mochila.";
+	mes "Essas coisas são muito malvadas e ferozes..";
+	next;
+	mes "[Rapaz]";
+	mes "Mas o negócio é que.. até sinto que esses monstros impiedosos e sanguinários não são nada para se temer, comparados ao que aconteceu em Morocc. Morocc já é um inferno.";
+	close;
+}
+
+moc_ruins,115,144,3	script	Muka Young Man#moc	83,{
+	mes "[Rapaz]";
+	mes "Trabalho com comércio, então sempre tenho que atravessar o Deserto de Morocc, quente e seco, a negócios.";
+	next;
+	mes "[Rapaz]";
+	mes "Mas não posso mais fazer isso.";
+	next;
+	mes "[Rapaz]";
+	mes "Agora que não posso, meio que sinto falta dos velhos tempos.";
+	next;
+	mes "[Rapaz]";
+	mes "Como uma vez, quando eu estava no meio do deserto, fiquei com tanta sede que peguei um cacto.. mas, antes de conseguir cortá-lo, ele me deu um tapa! Depois me acertou no traseiro com um monte de espinhos...";
+	next;
+	mes "[Rapaz]";
+	mes "Depois descobri que não era um cacto normal, mas o monstro que chamamos de 'Muka.'";
+	mes "Pensando bem, era tão divertido quanto perigoso.";
+	close;
+}
+
+moc_ruins,109,138,0	script	Diamond Young Man#moc	99,{
+	mes "[Rapaz]";
+	mes "A rainha indiscutível das joias é o Diamante. Depois de olhar para ele uma única vez, ninguém pode negar sua beleza.";
+	next;
+	mes "[Rapaz]";
+	mes "Muitos fatores determinam o valor dele, mas o mais importante é o tamanho.";
+	next;
+	mes "[Rapaz]";
+	mes "Ele também deve ser um cristal perfeito, sem rachaduras nem lascas, se você quiser vender o Diamante por muito zeny.";
+	next;
+	mes "[Rapaz]";
+	mes "Mas olha! A pedra mais dura do mundo se partiu em duas!";
+	next;
+	mes "[Rapaz]";
+	mes "Sei que não é hora de se preocupar com pedras preciosas, mas.. isto.. era tudo o que eu tinha..";
+	close;
+}
+
+morocc,54,251,0	script	Young Man#moc02	89,{
+	mes "[Rapaz Bêbado]";
+	mes "Espera aí..! Você por acaso é um aventureiro? Bem-vindo! Como foi a viagem?";
+	mes "Hehe~ Deixa eu te contar uma história. Sabe aquela Taverna de onde eu acabei de sair, ali?";
+	next;
+	mes "[Rapaz Bêbado]";
+	mes "Ouvi dizer que o Satan Morocc reviveu. Ele acabou de sair rachando o tempo e o espaço blá... hic~";
+	next;
+	mes "[Rapaz Bêbado]";
+	mes "Ah... Eu meio que queria ver esse Satan com meus próprios olhos, mas! Melhor não. Não devia nem sonhar em ver esse Satan pessoalmente.";
+	next;
+	mes "[Rapaz Bêbado]";
+	mes "Mas acho que não teria nada a perder se você, uma pessoa corajosa que atravessou o deserto selvagem, tentasse encontrá-lo, não acha? Hihi~ Não esqueça de me pagar uma bebida quando encontrar!";
+	mes "Hic!";
+	next;
+	mes "[Rapaz Bêbado]";
+	mes "Enfim, você sabe onde estamos? Eu só tomei uma bebidinha numa taverna, mas de repente a cidade inteira sumiu quando saí.. ou será que se passaram uns quinhentos anos???!";
+	close;
+}
+
+moc_ruins,94,117,0	script	Pale Looking Young Man	48,{
+	mes "[Rapaz Pálido]";
+	mes "... Naquele dia... Vi a lua cor de sangue no céu. Estava tão silencioso que dava arrepios.";
+	next;
+	mes "[Rapaz Pálido]";
+	mes "Nem um sopro de vento seco, e o ar tão pesado e abafado que eu mal conseguia respirar.";
+	next;
+	mes "[Rapaz Pálido]";
+	mes "Mas aí, Bum! Foi bem nessa hora que vi uma quantidade enorme de fumaça subindo do Castelo de Morocc, com um barulho ensurdecedor.";
+	next;
+	mes "[Rapaz Pálido]";
+	mes "Tudo aconteceu tão rápido. O Oásis do Castelo secou todo e a cidade foi destruída. E... e aquela voz... Eu ouvi uma voz.";
+	next;
+	mes "[Rapaz Pálido]";
+	mes "Sangue... Sangue é o preço da alma... e aquele som sombrio de risada...";
+	mes "Aah!!! Está... Ainda está ecoando nos meus ouvidos!!! Aahhhhh!!!!";
+	next;
+	mes "- Seria melhor não incomodá-lo mais -";
+	close;
+}
+
+moc_ruins,115,82,0	script	Little Girl#moc	703,{
+	mes "[Menininha]";
+	mes "-Chorando-";
+	next;
+	mes "[Menininha]";
+	mes "Estou com tanto medo! Cadê a mamãe e o papai...! buáááá... Cadê a nossa casa...";
+	next;
+	mes "[Menininho]";
+	mes "Por favor, pare de chorar, Eliese... Você pode até desmaiar se chorar o dia inteiro, sabia...";
+	next;
+	mes "[Menininha]";
+	mes "Não! Não... Mamãe... Papai....";
+	close;
+}
+
+moc_ruins,118,82,1	script	Little Boy#moc	706,{
+	mes "[Menininho]";
+	mes "............... Vamos parar de chorar, Eliese...";
+	next;
+	mes "[Menininha]";
+	mes "Nããããão... Mamãe... Papai....!!";
+	next;
+	mes "[Menininho]";
+	mes "A mamãe e o papai agora...";
+	next;
+	mes "[Menininha]";
+	mes "Não...... nããão...";
+	next;
+	mes "[Menininho]";
+	mes "Ah, você adora sorvete, né? Eu.. Eu te arranjo um sorvete se você parar de chorar. Não chore, Eliese, por favor.. Tá? Não...";
+	close;
+}
+
+moc_ruins,121,116,4	script	Picky Lady#moc	66,{
+	mes "[Syvia]";
+	mes "Os campos de Rune-Midgarts estão infestados de monstros selvagens e perigosos.. Mas você tem que admitir que vários deles são tããão fofos!";
+	mes "Sabe, tipo quando o Spore põe a língua para fora depois que você o mata..";
+	next;
+	mes "[Syvia]";
+	mes "Ou quando o pequeno Picky às vezes usa aquela casquinha de ovo minúscula?..";
+	next;
+	mes "[Syvia]";
+	mes "Não acredito no que acabou de acontecer.. Nossa cidade era a dos monstrinhos fofos, não de um Mal tão feroz e terrível adormecido! Ufa...";
+	next;
+	mes "[Syvia]";
+	mes "Estou com tanto medo... Só quero acalmar a cabeça olhando para aqueles Porings fofinhos...";
+	next;
+	switch(select("E o Angeling?:E o Ghostring?:Sair da Conversa")) {
+	case 1:
+		mes "[Syvia]";
+		mes "Ooh! O Angeling é igualzinho ao Poring, só que tem asas de anjo! Claro, não sei se eles conseguem voar mesmo..";
+		next;
+		mes "[Syvia]";
+		mes "Os Angelings são raros, mas podem ser encontrados no meio de grandes grupos de Porings que vivem num dos campos ao sul de Prontera.";
+		mes "O Angeling é um monstro de nível alto com propriedade Sagrado, então é imune à maioria das magias, exceto as de propriedade Neutro ou Sombrio.";
+		next;
+		mes "[Syvia]";
+		mes "Hehe~ Você não acha que eu sei muito sobre Porings? Eu adoro eles tããão";
+		next;
+		mes "[Syvia]";
+		mes "Hehe... Poring... Hihi......";
+		close;
+	case 2:
+		mes "[Syvia]";
+		mes "O Ghostring é um Poring fantasma do mal. É raro, mas pode ser encontrado no meio de grandes grupos de Porings que vivem num dos campos ao sul de Prontera.";
+		next;
+		mes "[Syvia]";
+		mes "O Ghostring é um monstro de nível alto com propriedade Fantasma, então resiste a todos os ataques físicos.";
+		mes "Só dá para causar dano no Ghostring com magias ou com armas de alguma propriedade específica.";
+		next;
+		mes "[Syvia]";
+		mes "Hehe~ Você não acha que eu sei muito sobre Porings? Eu adoro eles tããão~";
+		next;
+		mes "[Syvia]";
+		mes "Hehe... Poring... Hihihi......";
+		close;
+	case 3:
+		mes "[Syvia]";
+		mes "Hehe... Poring... Hihihi......";
+		close;
+	}
+}
+
+moc_ruins,155,107,4	script	Ant Man#moc	47,{
+	mes "[Akira]";
+	mes "Ei, você. Você atravessou o deserto?";
+	next;
+	mes "[Akira]";
+	mes "Andando pelo deserto cerca de um mapa ao Norte e 3 mapas ao Leste, você encontra a entrada do Formigueiro Infernal.";
+	next;
+	mes "[Akira]";
+	mes "Há duas entradas diferentes para o Formigueiro Infernal. Lá dentro, o 1º e o 2º subsolos de cavernas sinuosas são ligados entre si.";
+	next;
+	mes "[Akira]";
+	mes "Fico pensando em como estão essas entradas depois da destruição horrível, mas não posso sair.. Se ouvir alguma coisa, por favor, me avise.";
+	next;
+	switch(select("Sobre o 'Formigueiro Infernal':Sobre as Formigas:Encerrar Conversa")) {
+	case 1:
+		mes "[Akira]";
+		mes "Aquela caverna é um inferno perigoso, grudento e tal... Tem 2 subsolos.";
+		mes "É só seguir para o Leste até ver a ponte que leva à Floresta de Payon.";
+		next;
+		mes "[Akira]";
+		mes "No mapa logo antes da ponte, siga para o norte para achar a entrada do Formigueiro Infernal, se é que ainda está lá.";
+		close;
+	case 2:
+		mes "[Akira]";
+		mes "O Formigueiro Infernal está cheio de monstros-formiga. Você vai perceber que todos têm nomes diferentes...";
+		next;
+		mes "[Akira]";
+		mes "O Andre é o mais fraco, o Piere é mais ou menos, e o Deniro é a Formiga mais forte. Lembre-se disso para enfrentar as Formigas adequadas ao seu nível.";
+		next;
+		mes "[Akira]";
+		mes "O Andre é cor de marfim, o verde-amarelado é o Piere, e o vermelho é o Deniro.";
+		mes "É bem fácil diferenciá-los das Bitatas, as formigas comuns, porque eles são bem diferentes.";
+		next;
+		mes "[Akira]";
+		mes "Ah, e essas formigas são gananciosas como os Porings e vão tentar roubar seus itens, então lembre-se disso.";
+		next;
+		mes "[Akira]";
+		mes "Se algum dia você conseguir atravessar o deserto sem ser incomodado pelo Satan...";
+		close;
+	case 3:
+		mes "[Akira]";
+		mes "Tem também um velho chamado Guias, o espírito da terra. Ele é bem difícil de enfrentar.";
+		next;
+		mes "[Akira]";
+		mes "Os dentes afiados e as mandíbulas fortes das formigas são algo com que você deve tomar cuidado, mas a habilidade daquele vovô com a pá é muito forte, então fique atento.";
+		next;
+		mes "[Akira]";
+		mes "...Bem, do que estou falando? O que resta para temer quando o Satan de Morocc reviveu? Hã..hãhã...";
+		close;
+	}
+}
+
+moc_ruins,143,43,4	script	Assassin Boy#moc	118,{
+	mes "[Garoto Matador]";
+	mes "Imbatíveis no corpo a corpo, os Mercenários sempre vencem seus inimigos! Hã, sempre vencem seus inimigos sem deixar rastro.";
+	next;
+	mes "[Garoto Matador]";
+	mes "Mas o que eles fizeram quando aconteceu essa destruição em Morocc!!!";
+	next;
+	switch(select("?????:Onde encontro o clã dos Mercenários?:Encerrar Conversa")) {
+	case 1:
+		mes "[Garoto Matador]";
+		mes "Ouvi dizer que os Mercenários treinam matar pessoas, em silêncio e às escondidas..";
+		next;
+		mes "[Garoto Matador]";
+		mes "Saí de casa há três anos e procuro a base secreta deles desde então...";
+		mes "Será que eles são mesmo tão invisíveis?!";
+		next;
+		mes "[Garoto Matador]";
+		mes "Bem.. Talvez agora seja tarde demais..";
+		mes "Agora que a cidade inteira foi destruída... Nem me importo com o que vai acontecer...";
+		close;
+	case 2:
+		mes "[Garoto Matador]";
+		mes "Sabe de uma coisa...";
+		mes "Parecia impossível de encontrar.";
+		next;
+		mes "[Garoto Matador]";
+		mes "Bem, ouvi dizer que, saindo desta cidade e indo 2 mapas ao leste e depois 2 mapas ao Sul, dá para encontrá-la..";
+		next;
+		mes "[Garoto Matador]";
+		mes "A 'Torre da Miragem', o prédio principal do Deserto de Sograt, deve aparecer nesta tempestade de areia incrível! Mas eu ainda não a encontrei.";
+		next;
+		mes "[Garoto Matador]";
+		mes "Se você encontrá-los e o mestre do clã achar que você tem qualificação, pode virar Mercenário! Ou, pelo menos, eu acho..";
+		next;
+		mes "[Garoto Matador]";
+		mes "E ouvi dizer que o Mercenário mais legal de todos é o Algoz! Mas isso é um mistério ainda maior~ Você não vai conseguir vê-los a não ser que seja um ótimo gatuno!";
+		next;
+		mes "[Garoto Matador]";
+		mes "Mas então... Que diabos eles estavam fazendo quando Morocc foi destruída?!!!";
+		close;
+	case 3:
+		mes "[Garoto Matador]";
+		mes "O Mercenário é uma das classes avançadas do Gatuno e é especialista em lutar com ataques de propriedade Neutro e Veneno.";
+		next;
+		mes "[Garoto Matador]";
+		mes "Eles também são muito sorrateiros! Ouvi dizer que conseguem se esconder de um jeito que ninguém os vê!";
+		next;
+		mes "[Garoto Matador]";
+		mes "Mas então... Que diabos eles estavam fazendo quando Morocc foi destruída?!!!";
+		close;
+	}
+}
+
+moc_ruins,173,141,4	script	Dimitri#moc	49,{
+	mes "[Dimitri]";
+	mes "O deserto de Morocc tem a maior temperatura média de Midgard. É melhor pensar duas vezes antes de sentar na areia no meio do deserto, senão seu traseiro vai virar torrada.";
+	next;
+	switch(select("Sobre a areia do deserto:Sobre o remédio para o Cansaço:Encerrar Conversa")) {
+	case 1:
+		mes "[Dimitri]";
+		mes "......O que eu quero dizer é que...";
+		mes "Parece que devia estar tudo torrado, mas não está!";
+		next;
+		mes "[Dimitri]";
+		mes "Você pode sentar e descansar quando precisar, e seu traseiro não vai queimar. Acho que a areia de Morocc não conduz tanto calor quanto deveria.";
+		next;
+		mes "[Dimitri]";
+		mes "Por isso todo mundo consegue recuperar HP e SP no meio do deserto.";
+		next;
+		mes "[Dimitri]";
+		mes "Pensando bem, talvez o motivo de Morocc ter uma temperatura média tão alta seja aquele Satan selado lá dentro.";
+		close;
+	case 2:
+		mes "[Dimitri]";
+		mes "Recuperação!";
+		mes "É para isso que servem as poções!";
+		mes "As Red Potions ficaram cada vez mais populares por serem baratas, mesmo recuperando só um pouquinho de HP.";
+		next;
+		mes "[Dimitri]";
+		mes "Experimente esta garrafa de poção geladinha quando for ao Oásis perto da Pirâmide...";
+		mes "É.. você quer muito isso.. mas a situação não está boa...";
+		close;
+	case 3:
+		mes "[Dimitri]";
+		mes "Às vezes sai 'Milk' de um 'PecoPeco Egg'. Agora..";
+		mes "Não sei como leite de vaca sai do ovo de um pássaro...";
+		next;
+		mes "[Dimitri]";
+		mes "Posso não ser um homem da ciência, mas como isso é possível?.";
+		mes "Quer dizer, o Milk veio embalado junto com o ovo, ou entrou ali de algum jeito?..";
+		mes "Ah, tanto faz.. Não é hora para isso.";
+		close;
+	}
+}
+
+moc_ruins,174,120,4	script	Fly Man#moc	54,{
+	mes "[Armani]";
+	mes "Ooh, Uauuuu.";
+	next;
+	mes "[Armani]";
+	mes "Eu... Eu vi mesmo.... O Senhor das Moscas sendo despedaçado num piscar de olhos...";
+	next;
+	mes "[Armani]";
+	mes "O que está acontecendo de verdade? Será que vamos conseguir sobreviver??";
+	next;
+	switch(select("O Senhor das Moscas?!")) {
+	case 1:
+		mes "[Armani]";
+		mes "Sim, sim! Estou falando da Dragon Fly, a mestra de todas as moscas!!";
+		mes "A Dragon Fly é uma especial que fica no Nordeste da cidade.";
+		next;
+		mes "[Armani]";
+		mes "Ela é muito mais forte que as outras moscas.";
+		next;
+		mes "[Armani]";
+		mes "E, quando você a mata, ainda tem a chance de ganhar o item ^880000Clip^000000!";
+		next;
+		mes "[Armani]";
+		mes "Enfim, você não acha o Satan Morocc tão cruel?";
+		mes "Podem não ser da mesma espécie, mas mesmo assim não é cruel tirar a alma daquele monstro com um único golpe?";
+		next;
+		mes "[Armani]";
+		mes "O que vamos fazer agora que esse mal terrível voltou à vida!";
+		close;
+	}
+}
+
+moc_ruins,173,70,4	script	Uncle Morocc#moc	48,{
+	mes "[Phlanette]";
+	mes "Morocc fica numa região extremamente seca, cercada pelo deserto.";
+	mes "Nenhum lugar do mundo é tão quente quanto Morocc.";
+	next;
+	mes "[Phlanette]";
+	mes "Tenho um palpite de que esse clima quente e seco de Morocc é por causa daquele Satan selado tão fundo no subsolo por tanto tempo.";
+	next;
+	switch(select("Fale-me sobre o deserto.:Sair da Conversa")) {
+	case 1:
+		mes "[Phlanette]";
+		mes "Hmm.. Se quiser saber, vou te falar rapidinho sobre o deserto.";
+		mes "Por causa da pouca chuva anual, da baixa umidade e da alta evaporação, há pouca vegetação no deserto.";
+		next;
+		mes "[Phlanette]";
+		mes "Mesmo assim, há algumas plantas resistentes que conseguem sobreviver e crescer no deserto.";
+		next;
+		mes "[Phlanette]";
+		mes "Infelizmente, algumas das plantas que crescem perto de Morocc sofreram mutação e viraram monstros.";
+		mes "Uma delas é o Muka, o cacto mutante..";
+		next;
+		mes "[Phlanette]";
+		mes "Porém, agora que o Satan reviveu, ninguém sabe que mudanças vão acontecer nos ciclos de vida de Morocc.";
+		close;
+	case 2:
+		mes "[Phlanette]";
+		mes "Aqui e ali!";
+		mes "Areia por toda parte...";
+		mes "Ah, eu te amaldiçoo, deserto de Morocc!!";
+		mes "Maldito seja!";
+		next;
+		mes "[Phlanette]";
+		mes "Mas, apesar de todo esse ódio, eu não queria que ele fosse completamente destruído...";
+		next;
+		mes "[Phlanette]";
+		mes "Por que nunca dá para saber o valor de algo enquanto ainda o temos?";
+		close;
+	}
+}
+
+moc_fild16,199,212,4	script	 Uncle Assassin#moc	55,{
+	mes "[Hashisid]";
+	mes "...Os Mercenários são treinados";
+	mes "para se aproximar dos inimigos às escondidas,";
+	mes " e também";
+	mes "para ocultar suas intenções.";
+	mes "Para isso,";
+	mes "nós nunca";
+	mes "olhamos nossos alvos nos olhos.";
+	next;
+	switch(select("O que é um Mercenário:Sair da Conversa")) {
+	case 1:
+		mes "[Hashisid]";
+		mes "Bem, então..";
+		mes "Vou te dizer o que é!";
+		mes "Os Mercenários..";
+		mes "podem ser conhecidos popularmente como";
+		mes "infiltradores e assassinos";
+		mes "que matam sem remorso.";
+		next;
+		mes "[Hashisid]";
+		mes "Na realidade,";
+		mes "o clã dos Mercenários";
+		mes "é proibido de ferir inocentes,";
+		mes "ou pelo menos,";
+		mes "não sem um bom motivo";
+		next;
+		mes "[Hashisid]";
+		mes "Nossa verdadeira missão é assassinar criaturas malignas";
+		mes "e usar nossa furtividade para colher informações";
+		mes "para o bem de toda Rune-Midgarts.";
+		close;
+	case 2:
+		mes "[Hashisid]";
+		mes "Antigamente,";
+		mes "nossos antepassados";
+		mes "fumavam um tabaco chamado 'Hashish'";
+		mes "antes de cumprir suas missões.";
+		mes "Porém, não fazemos mais isso,";
+		mes "já que os monstros insetos e animais são";
+		mes "muito sensíveis ao cheiro.";
+		next;
+		mes "[Hashisid]";
+		mes "Proibimos rigorosamente";
+		mes "fumar ou comer";
+		mes "qualquer coisa que tenha";
+		mes "cheiro forte...";
+		mes "Se algum dia você";
+		mes "experimentar comer";
+		mes "aquele pão de alho fedido com temperos";
+		next;
+		mes "[Hashisid]";
+		mes "e tentar se esconder de";
+		mes "javalis ou lobos,";
+		mes "acredite,";
+		mes "você vai ser feito em pedaços.";
+		close;
+	}
+}
+
+moc_fild16,211,254,4	script	Assassin#07rhea_30	118,{
+	mes "[La Conte]";
+	mes "Quando os Gatunos são promovidos";
+	mes "a Mercenários, algo bem profissional,";
+	mes "eles podem variar";
+	mes "seu estilo de luta.";
+	mes "Há 2 estilos de luta principais para os Mercenários.";
+	mes "Eles podem usar duas adagas";
+	mes "ou lutar com um par de Katares!";
+	next;
+	switch(select("Especialidade das Katares:Especialidade das Duas Adagas:Sair da Conversa")) {
+	case 1:
+		mes "[La Conte]";
+		mes "Um par de Katares é";
+		mes "usado nas duas mãos";
+		mes "e permite que os Mercenários";
+		mes "golpeiem os inimigos rapidamente.";
+		mes "Qualquer um pode comprar um par básico de Katares";
+		mes "em algum lugar de Morocc.";
+		mes "Claro, só os Mercenários podem usá-las.";
+		next;
+		mes "[La Conte]";
+		mes "A Katar direita";
+		mes "costuma causar mais dano,";
+		mes "enquanto a Katar esquerda";
+		mes "é usada para completar o golpe.";
+		mes "Mas, como as Katares são equipadas nas duas mãos,";
+		mes "não dá para equipar um escudo ou uma arma extra.";
+		next;
+		mes "[La Conte]";
+		mes "Comparadas às Duas Adagas,";
+		mes "as Katares têm velocidade de ataque maior.";
+		mes "Além disso, a habilidade ^663399Sonic Blow^000000";
+		mes "só pode ser usada com Katares.";
+		next;
+		mes "[La Conte]";
+		mes "Você pode aprender Sonic Blow";
+		mes "com ^663399Katar Mastery nível 4^000000.";
+		mes "Se você é Mercenário,";
+		mes "é uma habilidade útil de conhecer.";
+		next;
+		mes "[La Conte]";
+		mes "Sonic Blow é a habilidade";
+		mes "que causa 8 golpes seguidos de";
+		mes "dano Neutro.";
+		close;
+	case 2:
+		mes "[La Conte]";
+		mes "As Duas Adagas";
+		mes "permitem equipar";
+		mes "2 tipos diferentes de Adagas";
+		mes "ao mesmo tempo.";
+		mes "Claro,";
+		mes "há outras armas que você pode equipar";
+		mes "além de adagas,";
+		next;
+		mes "[La Conte]";
+		mes "mas elas provavelmente";
+		mes "vão deixar a desejar na velocidade de ataque.";
+		mes "Então sugiro adagas.";
+		mes "Além disso, sem uma adaga";
+		mes "na mão direita,";
+		mes " você não vai conseguir usar";
+		mes "a habilidade ^663399Double Attack^000000.";
+		next;
+		mes "[La Conte]";
+		mes "Então, com Duas Adagas,";
+		mes "você teria um ataque duplo";
+		mes "com a adaga da mão direita";
+		mes " e um ataque simples com a arma da mão esquerda.";
+		next;
+		mes "[La Conte]";
+		mes "Ou seja, três golpes";
+		mes "de uma vez!";
+		mes "Não tem como discutir";
+		mes "com um dano desses!";
+		close;
+	case 3:
+		mes "[La Conte]";
+		mes "Espero que";
+		mes "você faça bom uso";
+		mes "das armas à sua disposição.";
+		mes "Lembre-se";
+		mes "da importância da";
+		mes "estratégia e de";
+		mes "planejar seus ataques.";
+		close;
+	}
+}
+
+// Other NPCs
+//============================================================
+//Bartender
+/*
+morocc_in,166,76,3	script	Bartender#02	46,{
+	mes "[Taberneiro]";
+	mes "O que vai pedir?";
+	next;
+	switch(select("Tropical Sograt:Vermilion on the Beach:Nada.")) {
+	case 1:
+		if (Zeny >= 1000 ) {
+			set Zeny, Zeny-1000;
+			getitem 12112,1;
+			mes "[Taberneiro]";
+			mes "Aqui está.";
+			mes "As frutas são os ingredientes principais,";
+			mes "mas não beba demais.";
+			close;
+		}
+		break;
+	case 2:
+		if (Zeny >= 1000 ) {
+			set Zeny, Zeny-1000;
+			getitem 12113,1;
+			mes "[Taberneiro]";
+			mes "Aqui está.";
+			mes "mas não beba demais.";
+			close;
+		}
+		break;
+	case 3:
+		mes "[Taberneiro]";
+		mes "Hmm...";
+		close;
+	}
+	mes "[Taberneiro]";
+	mes "Está me pedindo para dar de graça?";
+	mes "Você é muito louco.";
+	mes "Nem pense em beber se não tiver 1.000 zeny.";
+	close;
+}
+*/
+
+// Assassin Guild Guards
+//===================================================
+moc_fild16,195,281,4	script	Assassin Guardian#1::SinGuard	707,{
+	mes "[Guardião dos Mercenários]";
+	if(BaseJob == Job_Assassin) {
+		mes "Bem-vindo.";
+		close;
+	}
+	set .@temp, rand(1,4);
+	if(.@temp == 1) mes "........";
+	if(.@temp == 2) mes "Hmmm..........";
+	if(.@temp == 3) mes "Hmmm... you shouldn't be here.....";
+	if(.@temp == 4) mes "You're trespassing on forbidden grounds.......";
+	close;
+}
+
+moc_fild16,204,281,4	duplicate(SinGuard)	Assassin Guardian#2	707
+moc_fild16,207,281,4	duplicate(SinGuard)	Assassin Guardian#3	707
+moc_fild16,216,281,4	duplicate(SinGuard)	Assassin Guardian#4	707
+moc_fild16,200,231,4	duplicate(SinGuard)	Assassin Guardian#5	707
+moc_fild16,211,231,4	duplicate(SinGuard)	Assassin Guardian#6	707
+moc_fild16,200,257,4	duplicate(SinGuard)	Assassin Guardian#7	707
+moc_fild16,211,257,4	duplicate(SinGuard)	Assassin Guardian#8	707
+
