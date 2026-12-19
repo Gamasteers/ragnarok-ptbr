@@ -17,6 +17,18 @@ Regras: textos em Latin-1; manter nomes de itens/monstros/habilidades em inglês
 - Cidades: prontera, izlude, alberta, geffen, payon, morocc, yuno, aldebaran
 - Treinamento de Aprendiz: novice.txt, novice_skills.txt, novice_exchange.txt
 
+## Falta — servidor agora é RENEWAL (19/12/2026, PRERE "no", imagem ptbr-6re)
+No renewal valem: npc/cities, npc/kafras, map_msg (já traduzidos) + arquivos npc/re/*.
+Os de npc/pre-re/* (guias, Aprendiz, classes 1) ficam no overlay mas não carregam.
+Ordem de progressão (renewal):
+1. Academia de Aprendiz: npc/re/jobs/novice/academy.txt (~3686 strings novas)
+2. Classes 1: npc/re/jobs/1-1/* (~300; resto já no TM) + npc/re/quests/skills/*
+3. npc/re/guides/* (~623), npc/re/kafras/* (~70), npc/re/cities/* (~1484)
+4. Classes 2, 3 e expandidas: npc/jobs/2-1, 2-2, npc/re/jobs/2-2, 3-1, 3-2, 2e, doram
+5. Resto: merchants, other, quests, instances (npc/re/* primeiro)
+Pendente: in/j1.json (classes 1 pre-re de Espadachim/Mago) já está no TM.
+
+## Antigo (pré-renewal)
 ## Falta (ordem de progressão do jogo, pedida pelo Gabriel)
 1. ~~Treinamento de Aprendiz~~ (feito)
 2. Classes 1: npc/pre-re/jobs/1-1/*, npc/jobs/1-1e/* (taekwon, ninja, gunslinger) + quests de habilidade (npc/quests/skills/*_skills.txt das classes 1, npc/pre-re/quests/skills/swordman_skills.txt)
