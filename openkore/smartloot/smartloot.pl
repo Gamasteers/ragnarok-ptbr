@@ -12,9 +12,11 @@ use Time::HiRes qw(time);
 use Settings;
 use AI;
 use Utils qw(distance);
+use Misc qw(configModify);
 
 my (%tbl, %own, %heal, %keep, %keepOld);
-my ($lastEquip, $lastGift) = (0, 0);
+my ($lastEquip, $lastGift, $lastMode) = (0, 0, 0);
+my $mode = '';
 my $dealing = 0;
 Plugins::register('smartloot', 'loot inteligente para bots de suporte', \&unload);
 my $hooks = Plugins::addHooks(
@@ -76,9 +78,54 @@ sub giftList {
 	return @g;
 }
 
+
+# modo do bot: segue o dono quando ele esta online; sozinho, caca ate o nivel do dono; depois espera.
+sub ownerOnline {
+	my $name = $config{smartLoot_owner} or return 0;
+	return 0 unless $char->{party} && $char->{party}{users};
+	for my $u (values %{ $char->{party}{users} }) {
+		return 1 if $u->{name} eq $name && $u->{online};
+	}
+	return 0;
+}
+
+sub setMode {
+	my ($m) = @_;
+	return if $m eq $mode;
+	$mode = $m;
+	if ($m eq 'follow') {
+		configModify('follow', 1, 1); configModify('attackAuto', 1, 1);
+		configModify('lockMap', '', 1); configModify('route_randomWalk', 0, 1);
+		message "[smartloot] Dono online: seguindo $config{smartLoot_owner}\n";
+	} elsif ($m eq 'hunt') {
+		configModify('follow', 0, 1); configModify('attackAuto', 2, 1);
+		configModify('lockMap', $config{smartLoot_huntMap} || '', 1); configModify('route_randomWalk', 1, 1);
+		message "[smartloot] Dono offline: cacando ate o nivel $config{smartLoot_ownerLevel}\n";
+	} else {
+		configModify('follow', 0, 1); configModify('attackAuto', 1, 1);
+		configModify('lockMap', '', 1); configModify('route_randomWalk', 0, 1);
+		message "[smartloot] Chegou no nivel do dono: esperando\n";
+	}
+}
+
+sub modeTick {
+	my ($now) = @_;
+	return unless $config{smartLoot_owner} && $config{smartLoot_huntMap};
+	return if $now - $lastMode < 10;
+	$lastMode = $now;
+	my $p = owner();
+	if ($p && $p->{lv} && $p->{lv} != ($config{smartLoot_ownerLevel} || 0)) {
+		configModify('smartLoot_ownerLevel', $p->{lv}, 1);
+	}
+	if (ownerOnline() || $p) { setMode('follow'); }
+	elsif ($char->{lv} < ($config{smartLoot_ownerLevel} || 0)) { setMode('hunt'); }
+	else { setMode('idle'); }
+}
+
 sub tick {
 	return unless $config{smartLoot} && $char && $char->inventory && $char->inventory->isReady;
 	my $now = time;
+	modeTick($now);
 
 	# 1) equipar o que for melhor
 	if ($now - $lastEquip >= 5) {
