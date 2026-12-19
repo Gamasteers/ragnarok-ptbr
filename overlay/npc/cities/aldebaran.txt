@@ -1,0 +1,1595 @@
+//===== rAthena Script =======================================
+//= Al De Baran Town
+//===== By: ==================================================
+//= rAthena Dev Team; L0ne_W0lf
+//===== Current Version: =====================================
+//= 2.3
+//===== Compatible With: =====================================
+//= rAthena Project
+//===== Description: =========================================
+//= [Official Conversion]
+//= Al De Baran Town NPCs
+//===== Additional Comments: =================================
+//= 1.1 Added RS125 NPC.  Added another Kafra Reserve points agent.
+//=     The 2nd reserve points agent is not complete yet.
+//= 1.2 Lottery input number fix [Lupus], 1.2a - label typo fixed
+//= 1.3 Gatekeeper's bug fixed (wrong check and wrong item ID
+//=     for underground), fixed some typos [Lupus]
+//= 1.4 Fixed Typos & Spellcheck [massdriller]
+//= 1.5 Finally added the Special Reserve 2 Lotto 8))
+//=  with official prizes (80% official, 4-5 entries are made up)
+//=  also changed typo Orange Potions -> Red Potions [Lupus]
+//= 1.6 Fixed bug (missing label), optimized all menus [Lupus]
+//= 1.7 Fixed exploits [Lupus] 1.8 Removed Duplicates [Silent]
+//= 1.9 Fixed a bunch of typos with information from Crono/Hollengrhen [Evera]
+//= 1.9a Now Pavianne doesn't sell Kafra Passes. She refunds them [Lupus]
+//= 2.0 Re-made all the dialog-only NPCs with official dialogs.
+//=     Kafra and Clock Tower NPCs pending remake. [DZeroX]
+//= 2.01 removed all .GATs [Lupus]
+//= 2.1 Rescripted most NPCs to Aegis 10.3 standards. [L0ne_W0lf]
+//= 2.2 Corrected NPC names to fall within proper restrictions. [L0ne_W0lf]
+//= 2.3 Fixed exploit with kafra pass
+//= 2.4 Updated Kafra Reserve to official dialog. [Capuche]
+//============================================================
+
+// Al De Baran
+//============================================================
+aldebaran,113,70,4	script	Forger Munster#alde	48,{
+	mes "[Munster]";
+	mes "Minha família morava em Geffen. Então acho que foi natural estudarmos forja e virarmos Ferreiros. Depois, finalmente nos mudamos para esta cidade,";
+	mes "Al De Baran.";
+	next;
+	if (select("Sobre ^3355FFRefinamento de Itens^000000:Sair") == 1) {
+		mes "[Munster]";
+		mes "Meu pai era um ferreiro famoso em Geffen e me ensinou muito sobre forjar equipamentos.";
+		next;
+		mes "[Munster]";
+		mes "Um dos princípios é que a chance de sucesso ao refinar um item depende do nível da arma.";
+		next;
+		mes "[Munster]";
+		mes "Armas de nível 1 podem ser refinadas até +7 sem risco de quebrar. Armas de nível 2 podem ir até +6. Armas de nível 3 podem ir com segurança até +5.";
+		next;
+		mes "[Munster]";
+		mes "Armas de nível 4 podem ir até +4 sem muito risco. Já as armaduras podem ir até +4. Mas, se o refinamento falhar, o equipamento será destruído!";
+		close;
+	}
+	mes "[Munster]";
+	mes "Hmm...";
+	mes "Se tiver a chance, visite a oficina do meu pai aqui em Al de Baran. Se me permite dizer, ele é um Ferreiro bem talentoso.";
+	close;
+}
+
+aldebaran,64,104,4	script	Smithing Guy#alde	55,{
+	mes "[Quatro]";
+	mes "Você ficou sabendo que um Ferreiro famoso se mudou de Geffen para cá?";
+	next;
+	if (select("Ferreiro famoso?:Encerrar Conversa") == 1) {
+		mes "[Quatro]";
+		mes "Pelo que ouvi, ele é um daqueles Ferreiros que refinam armas e armaduras. Quando você refina uma arma, o ataque dela aumenta.";
+		next;
+		mes "[Quatro]";
+		mes "A cada nível de refinamento, o ataque aumenta 2 em armas de nível 1. Em armas de nível 2, aumenta 3.";
+		next;
+		mes "[Quatro]";
+		mes "Em armas de nível 3, aumenta 5 por nível, e em armas de nível 4, aumenta 7 por nível.";
+		close;
+	}
+	mes "[Quatro]";
+	mes "A família desse Ferreiro mora aqui porque a esposa dele é doente e fraca. Por causa do estado dela, ela precisa tomar ervas medicinais que crescem perto de Al de Baran.";
+	next;
+	mes "[Quatro]";
+	mes "Eles também têm um filho prestativo que vive ajudando nos negócios da família. Tenho certeza de que esse garoto vai crescer e virar um bom Ferreiro como o pai.";
+	close;
+}
+
+aldebaran,49,93,4	script	Young Man#alde	83,{
+	mes "[Miller]";
+	mes "As armas de nível 4 não são incríveis!";
+	mes "Não acredito que existem";
+	mes "armas tão poderosas!";
+	next;
+	mes "[Miller]";
+	mes "Bem, elas são raras no mercado, mas os monstros chefes as deixam cair com uma chance baixa, se você conseguir matá-los.";
+	close;
+}
+
+aldebaran,81,61,4	script	Shell Gathering Lady#ald	101,{
+	mes "[Joanne]";
+	mes "Eu adoro catar conchas no mar. É muito divertido e relaxante~";
+	next;
+	if (select("Catar conchas?:Encerrar Conversa") == 1) {
+		mes "[Joanne]";
+		mes "Quando vir bolhas saindo da areia ou de poças de lama, tente cavar um pouco. Pode haver conchas embaixo do chão!";
+		next;
+		mes "[Joanne]";
+		mes "Você já ouviu falar";
+		mes "do Ambernite?";
+		mes "Aquele monstro-concha";
+		mes "é bem resistente~";
+		next;
+		mes "[Joanne]";
+		mes "Ele costuma aparecer na praia perto da província oeste de Prontera. Se tentar atacá-lo sem estar preparado, pode se dar mal.";
+		next;
+		mes "[Joanne]";
+		mes "O Ambernite é";
+		mes "bem forte!";
+		mes "Então cuidado com ele!";
+		close;
+	}
+	mes "[Joanne]";
+	mes "O Ambernite é";
+	mes "bem forte!";
+	mes "Então cuidado com ele!";
+	close;
+}
+
+aldebaran,46,129,4	script	Canal Guy#alde	97,{
+	mes "[Panama]";
+	mes "Al De Baran é conhecida no mundo todo como a Cidade dos Canais. Os canais dão um toque sofisticado e romântico à nossa bela cidade.";
+	next;
+	switch(select("Sobre os Canais:Encerrar Conversa")) {
+	case 1:
+		mes "[Panama]";
+		mes "Bem, um canal é um curso de água artificial usado para transporte,";
+		mes "navegação ou irrigação.";
+		next;
+		mes "[Panama]";
+		mes "Porém, os canais daqui são só de enfeite. Se precisamos transportar alguma coisa, usamos o serviço de Teleporte da Corporação Kafra!";
+		close;
+		break;
+	case 2:
+		mes "[Panama]";
+		mes "Espero que você aproveite sua estadia em Al De Baran.";
+		close;
+		break;
+	}
+}
+
+aldebaran,67,154,4	script	Forest Guy#alde	98,{
+	mes "[Isenberg]";
+	mes "O Monte Mjolnir e a Floresta de Payon.";
+	mes "Os dois lugares são difíceis";
+	mes "de atravessar.";
+	next;
+	switch(select("Monte Mjolnir?:Floresta de Payon...?:Encerrar Conversa")) {
+	case 1:
+		mes "[Isenberg]";
+		mes "Para chegar aqui vindo de Prontera ou Geffen, é preciso atravessar as Montanhas Mjolnir.";
+		next;
+		mes "[Isenberg]";
+		mes "Se você chegou a pé, sem usar o serviço de Teleporte da Kafra,";
+		mes "então parabéns!";
+		next;
+		mes "[Isenberg]";
+		mes "As Montanhas Mjolnir são muito íngremes e cheias de monstros agressivos e hostis. Então é sempre arriscado atravessar por lá sozinho.";
+		close;
+	case 2:
+		mes "[Isenberg]";
+		mes "Se quiser visitar Alberta ou a cidade de Payon, primeiro precisa atravessar a Floresta de Payon.";
+		next;
+		mes "[Isenberg]";
+		mes "A Floresta de Payon é um labirinto sinuoso e complicado onde é fácil se perder. Se não se concentrar e prestar atenção no caminho, pode ficar preso vagando naquele lugar perigoso.";
+		next;
+		mes "[Isenberg]";
+		mes "Payon, a Vila dos Arqueiros, foi construída no fundo desta floresta íngreme e acidentada para ficar protegida de invasores. Acho que foi uma boa decisão da parte deles.";
+		close;
+	case 3:
+		mes "[Isenberg]";
+		mes "As montanhas enormes em volta desta cidade";
+		mes "impedem que gente de fora entre aqui.";
+		mes "Talvez seja parte do motivo de termos conseguido";
+		mes "manter este canal lindo e a alquimia misteriosa";
+		mes "sem nenhuma influência de fora.";
+		close;
+	}
+}
+
+aldebaran,90,170,4	script	Slot Guy#alde	47,{
+	mes "[Epthiel]";
+	mes "Algumas armas e armaduras têm Slots onde dá para inserir Cartas obtidas de monstros.";
+	next;
+	switch(select("Sobre o número de Slots:Relação entre Cartas e Slots:Encerrar Conversa")) {
+	case 1:
+		mes "[Epthiel]";
+		mes "Os itens que os monstros deixam cair têm mais Slots do que as armas e armaduras comuns vendidas nas lojas.";
+		next;
+		mes "[Epthiel]";
+		mes "Acho que dá para considerar que um item com mais Slots vale mais do que o mesmo item com menos Slots.";
+		close;
+	case 2:
+		mes "[Epthiel]";
+		mes "Depois que uma Carta é inserida num Slot, é impossível removê-la. Então tome cuidado ao inserir Cartas em armas ou armaduras.";
+		next;
+		mes "[Epthiel]";
+		mes "Além disso, ao passar o mouse sobre um equipamento na Janela de Itens ou de Venda, o nome do item aparece seguido do número de Slots entre colchetes.";
+		next;
+		mes "[Epthiel]";
+		mes "Por exemplo, um Shield com 1 Slot, ao passar o mouse, mostraria o nome 'Shield [1].'";
+		next;
+		mes "[Epthiel]";
+		mes "Você também pode clicar com o botão direito num item e conferir a janela de Slots de Carta embaixo da descrição para ver o número de Slots.";
+		close;
+	case 3:
+		mes "[Epithiel]";
+		mes "Você já conseguiu uma carta de algum monstro?";
+		close;
+	}
+}
+
+aldebaran,117,181,4	script	Phracon Guy#alde	48,{
+	mes "[Joy]";
+	mes "As armas de nível 1, que são as de categoria mais baixa, precisam de um metal chamado ^3355FFPhracon^000000 para serem refinadas.";
+	next;
+	switch(select("Sobre o Phracon:Dicas sobre o Phracon:Encerrar Conversa")) {
+	case 1:
+		mes "[Joy]";
+		mes "O Phracon é um metal bem comum e pode ser encontrado em todo o continente de Midgard.";
+		next;
+		mes "[Joy]";
+		mes "Embora não tenha a resistência de outros metais, é fácil de achar e conseguir. Você consegue Phracons matando monstros ou comprando nas Lojas de Forja das cidades.";
+		next;
+		mes "[Joy]";
+		mes "Quando não precisar mais de Phracons por estar usando armas de nível maior, pode vendê-los por um pouco de zeny!";
+		close;
+	case 2:
+		mes "[Joy]";
+		mes "Bem, ouvi dizer que muitos monstros carregam Phracons e os deixam cair ao morrer. Por que não vai caçá-los?";
+		next;
+		mes "[Joy]";
+		mes "Não deve ser muito difícil. Uma vez achei um Phracon depois de matar um Bebe Savage! Mas, se estiver desesperado, sempre dá para comprar na Loja de Forja.";
+		close;
+	case 3:
+		mes "[Joy]";
+		mes "Boa sorte procurando Phracons!";
+		close;
+	}
+}
+
+aldebaran,121,231,4	script	Alchemy Guy#alde	49,{
+	mes "[Chemirre]";
+	mes "Os Alquimistas, uma das classes 2, conseguem criar itens a partir de vários materiais usando o conhecimento da era antiga de Al De Baran.";
+	next;
+	switch(select("Sobre a Alquimia em Payon:O que é Alquimia:. . . . .:Encerrar Conversa")) {
+	case 1:
+		mes "[Chemirre]";
+		mes "A maioria das pessoas não sabe que existia uma forma oriental de Alquimia desenvolvida em Payon.";
+		next;
+		mes "[Chemirre]";
+		mes "Esses Alquimistas de Payon conseguiam criar Ouro a partir de vários materiais. Porém, a Alquimia de Payon nunca avançou tanto quanto a de Al De Baran.";
+		next;
+		mes "[Chemirre]";
+		mes "Os materiais para Alquimia em Payon eram escassos e o interesse pela área acabou diminuindo. Hoje, só dá para estudar Alquimia aqui em Al De Baran.";
+		next;
+		mes "[Chemirre]";
+		mes "Mesmo assim, não consigo deixar de pensar em quais segredos se perderam depois que a arte da Alquimia de Payon desapareceu da face da Terra...";
+		close;
+	case 2:
+		mes "[Chemirre]";
+		mes "Os Alquimistas se especializam em pesquisa química para criar itens úteis a partir de várias coisas.";
+		next;
+		mes "[Chemirre]";
+		mes "Também ouvi dizer que eles criam todo tipo de Poção e conseguem até invocar certos monstros! Parece que os estudos deles têm todo tipo de aplicação bacana.";
+		close;
+	case 3:
+		mes "[Chemirre]";
+		mes "Você está entediado, não está?";
+		mes "Tudo bem, então vou te contar uma história sobre cartas de monstros e slots de itens.";
+		mes "Como você já sabe, se já conseguiu uma carta de monstro,";
+		next;
+		mes "[Chemirre]";
+		mes "você só pode inserir a carta num item";
+		mes "que atenda ao requisito de local da carta.";
+		mes "Por exemplo, digamos que você conseguiu uma Poring Card.";
+		next;
+		mes "[Chemirre]";
+		mes "Clicando com o botão direito na carta, você vai ver";
+		mes "o efeito dela, LUK+2 e Esquiva Perfeita+1,";
+		mes "e o local, 'Armadura'. ";
+		next;
+		mes "[Chemirre]";
+		mes "Se tentar inserir essa carta numa adaga com vários slots,";
+		mes "não vai funcionar, porque a carta só pode ser inserida em";
+		mes "armaduras.";
+		next;
+		mes "[Chemirre]";
+		mes "Quase todas as armaduras vendidas";
+		mes "nas lojas das cidades não têm slots.";
+		mes "Ou seja, você só consegue";
+		mes "armaduras com slots caçando monstros.";
+		next;
+		mes "[Chemirre]";
+		mes "Ah, deixe-me te contar como inserir uma carta num item.";
+		mes "Se quiser inserir uma carta na armadura que está usando,";
+		mes "primeiro precisa desequipar a armadura.";
+		mes "Depois, clique duas vezes na carta que quer usar.";
+		mes "Aí vai aparecer uma lista das armaduras em que dá para inserir a carta.";
+		next;
+		mes "[Chemirre]";
+		mes "Não é tão complicado, é?";
+		close;
+	case 4:
+		mes "[Chemirre]";
+		mes "Não dá para falar da alquimia de Rune-Midgarts";
+		mes "sem falar da Guilda dos Alquimistas de Al De Baran!";
+		mes "Vida longa aos Alquimistas!";
+		close;
+	}
+}
+
+aldebaran,86,228,4	script	Little Kid#alde	62,{
+	mes "[Bebe]";
+	mes "Um tempo atrás fui passear em direção ao Monte Mjolnir com meu bichinho, um Savage Bebe. O nome dele é NukNuk!";
+	mes "Fomos atacados, mas por sorte não nos machucamos.";
+	next;
+	switch(select("Atacados?:Sobre o Monte Mjolnir:Encerrar Conversa")) {
+	case 1:
+		mes "[Bebe]";
+		mes "Eu estava subindo uma trilha estreita e, do nada, uma planta gigante e feia começou a atacar a mim e ao NukNuk!";
+		next;
+		mes "[Bebe]";
+		mes "Levei um susto tão grande que eu e o NukNuk tivemos que fugir. Joguei pedras nela, mas acho que não a machuquei. Devia ser muito forte!";
+		next;
+		mes "[Bebe]";
+		mes "O que mais me surpreendeu é que a planta que me atacou era uma flor enorme com rosto de gente! Então, cuidado com elas. São perigosas!";
+		close;
+	case 2:
+		mes "[Bebe]";
+		mes "Mesmo as pessoas se encantando com a paisagem do Monte Mjolnir, ele está cheio de monstros perigosos!";
+		next;
+		mes "[Bebe]";
+		mes "Tem Flores, Insetos, Abelhas, Borboletas e Mariposas grandes o bastante para te matar se você não tomar cuidado!";
+		next;
+		mes "[Bebe]";
+		mes "Bem, a maioria desses monstros não te machuca se você não atacar primeiro. Mas alguns atacam assim que te veem!";
+		close;
+	case 3:
+		mes "[Bebe]";
+		mes "Aliás, cadê o meu NukNuk...?";
+		mes "NukNuk! Apareça!";
+		close;
+	}
+}
+
+aldebaran,159,242,4	script	Insect Guy#alde	119,{
+	mes "[Stromme]";
+	mes "Mesmo para um Espadachim forte, os Insetos do Monte Mjolnir são uma ameaça considerável. Você precisa conhecer o inimigo antes de lutar!";
+	next;
+	if (select("Sobre os Insetos:Encerrar Conversa") == 1) {
+		mes "[Stromme]";
+		mes "Abelhas, Borboletas e Mariposas parecem criaturas simples, mas isso não quer dizer que você deve subestimá-las.";
+		next;
+		mes "[Stromme]";
+		mes "Esses Insetos evoluíram com o tempo e conseguem revidar ameaças como vocês, aventureiros!";
+		next;
+		mes "[Stromme]";
+		mes "Também há Insetos carnívoros, como as Aranhas, os Louva-a-deus e os Argiopes, que parecem centopeias.";
+		next;
+		mes "[Stromme]";
+		mes "Esses monstros sofreram mutação e são fortes demais para quem está em certos níveis. Tome cuidado principalmente com os Argiopes.";
+		next;
+		mes "[Stromme]";
+		mes "Por sorte, a visão deles é bem ruim, então não vão te notar se você passar a uma distância segura.";
+		close;
+	}
+	mes "[Stromme]";
+	mes "Por mais inofensivos e bonitos que os insetos sejam,";
+	mes "cuidado para não tocá-los.";
+	mes "Eles são extremamente fortes, ao contrário da aparência inocente.";
+	mes "Não subestime os seres do Monte Mjolnir.";
+	close;
+}
+
+aldebaran,60,70,4	script	Sylvia#alde	69,{
+	mes "[Sylvia]";
+	mes "Vim lá de Prontera porque ouvi dizer que o Escritório Central da Kafra ficava em algum lugar aqui em Al De Baran.";
+	next;
+	mes "[Sylvia]";
+	mes "Não deve ser tão difícil de achar, mas sou péssima para seguir direções. Sempre me perco, por mais que tente!";
+	next;
+	mes "[Sylvia]";
+	mes "Como se não bastasse, esqueci minhas Magnifiers em Prontera, então agora tenho que achar alguém para me ajudar a identificar estas armas!";
+	next;
+	if (select("Identificar?:Que legal.") == 1) {
+		mes "[Sylvia]";
+		mes "Os equipamentos que os monstros deixam cair não podem ser equipados na hora.";
+		next;
+		mes "[Sylvia]";
+		mes "Se clicar com o botão direito no item equipável no Inventário, vai ver que ele está Não Identificado e precisa de Identificação. O que fazer?";
+		next;
+		mes "[Sylvia]";
+		mes "Bem, nesse caso, você precisa usar uma ^3355FF Magnifier^000000!";
+		next;
+		mes "[Sylvia]";
+		mes "Mesmo sem um Ferreiro, Alquimista ou Mercador no grupo, você consegue identificar seus equipamentos! Claro, uma Magnifier é gasta a cada uso...";
+		close;
+	}
+	mes "[Sylvia]";
+	mes "Ei...";
+	mes "Isso foi um tom de sarcasmo na sua voz?";
+	close;
+}
+
+aldebaran,93,80,4	script	Issei#alde	48,{
+	mes "[Issei]";
+	mes "Al De Baran é um lugar tão maravilhoso, com seus canais românticos e arquitetura clássica. Nada me agrada mais do que passear por esta cidade com a minha linda namorada.";
+	next;
+	if (select("Você tem namorada?:Encerrar Conversa.") == 1) {
+		mes "[Issei]";
+		mes "Ei...";
+		mes "É tão difícil de acreditar?! Sim, pergunte a qualquer um! Ela existe mesmo! Bem, às vezes, só às vezes, veja bem, ela se empolga demais com armas e armaduras.";
+		next;
+		mes "[Issei]";
+		mes "Quer dizer, em vez de aproveitar um jantar romântico, ela fica falando que os equipamentos dos monstros são de melhor qualidade que os das lojas...";
+		next;
+		mes "[Issei]";
+		mes "Quer dizer, por que eu me importaria se os equipamentos dos monstros costumam ter mais Slots?! Eu não consigo matar nem um Poring!";
+		next;
+		mes "[Issei]";
+		mes "Como você pode ver,";
+		mes "eu sou um amante,";
+		mes " não um lutador.";
+		close;
+	}
+	mes "[Issei]";
+	mes "Então, você não me acha um bobo, acha?";
+	close;
+}
+
+aldebaran,180,46,4	script	Joo Jahk#alde	88,{
+	mes "[Joo Jahk]";
+	mes "Sou um turista";
+	mes "de Payon,";
+	mes "a Cidade das Florestas.";
+	next;
+	mes "[Joo Jahk]";
+	mes "A temperatura aqui em Al De Baran é bem fresca, provavelmente por causa dos canais. Você acha que dá para beber a água dos canais?";
+	next;
+	mes "[Joo Jahk]";
+	mes "Bem, agora é tarde para mim, porque já bebi um pouco. Mesmo assim, estou um pouco preocupado...";
+	next;
+	if (select("Continuar.:Encerrar conversa.") == 1) {
+		mes "[Joo Jahk]";
+		mes "Numa das minhas viagens por Midgard, ouvi de um Mago de nível bem alto que ataques físicos, ou magias de propriedade Neutro, não causam dano em monstros de propriedade Fantasma.";
+		next;
+		mes "[Joo Jahk]";
+		mes "Talvez esse conselho seja útil, agora que você sabe. Lembre-se sempre da importância das Propriedades das suas habilidades e armas ao lutar com monstros.";
+		close;
+	}
+	mes "[Joo Jahk]";
+	mes "Por outro lado, a água que bebi era bem gostosa. Espero que não tivesse nada muito esquisito nela...";
+	close;
+}
+
+aldebaran,212,122,4	script	Citizen#alde	97,{
+	mes "[Gavin]";
+	mes "Bem-vindo!";
+	mes "A cidade de";
+	mes "Al De Baran";
+	mes "dá as boas-vindas!";
+	next;
+	mes "[Gavin]";
+	mes "Bem, talvez seja exagero. Afinal, só eu estou te dando as boas-vindas.";
+	mes "Olá!";
+	next;
+	if (select("Agora, fale-me sobre monstros.:Encerrar conversa.") == 1) {
+		mes "[Gavin]";
+		mes "Monstros...?";
+		mes "Não estamos fugindo um pouco do assunto? Ah, você deve ser um daqueles aventureiros!";
+		next;
+		mes "[Gavin]";
+		mes "Não consegue tirar o trabalho da cabeça, é? Tá bom, teve um monstro que eu vi agora há pouco...";
+		next;
+		mes "[Gavin]";
+		mes "Ah, agora me lembrei! Uns dias atrás vi um monstro bem interessante! Era um Poring com asas de Anjo!";
+		next;
+		mes "[Gavin]";
+		mes "Juro! Ele estava pulando em algum lugar perto do Monte Mjolnir com uns Porings comuns. Acho que ele era tipo o líder deles.";
+		close;
+	}
+	mes "[Gavin]";
+	mes "Ahhh...";
+	mes "Não fique muito decepcionado por só ter uma pessoa no seu comitê de boas-vindas!";
+	close;
+}
+
+aldebaran,146,124,4	script	Town Girl#alde	101,{
+	mes "[Nastasia]";
+	mes "Em algum lugar do mundo existe uma ^3355FFGuilda dos Mercenários^000000, onde ensinam a arte sutil do assassinato.";
+	next;
+	mes "[Nastasia]";
+	mes "Mas matar não é crime? E será que eles cobram mensalidade?";
+	next;
+	if (select("Continuar conversa.:Encerrar Conversa.") == 1) {
+		mes "[Nastasia]";
+		mes "Embora os Mercenários se beneficiem de serem muito rápidos e terem muita AGI, eles ainda precisam de um pouco de DEX.";
+		next;
+		mes "[Nastasia]";
+		mes "A DEX é especialmente importante para acertar monstros com asas. Esses monstros se movem rápido e atacam rápido.";
+		next;
+		mes "[Nastasia]";
+		mes "Em geral, se quiser acertar monstros tão rápidos quanto você, ou mais rápidos, vai precisar de DEX.";
+		close;
+	}
+	mes "[Nastasia]";
+	mes "Costumam dizer que, neste mundo, nada é de graça. Mesmo assim, se não precisar pagar para aprender a ser Mercenário...";
+	close;
+}
+
+aldebaran,143,136,4	script	Bell Keeper#A	89,{
+	mes "[Guardião do Sino]";
+	mes "Fui encarregado pelo Comitê do 'Paraíso na Terra' de guardar esta entrada da Torre do Relógio.";
+	next;
+	if (select("Sobre a Torre do Relógio.:Sair.") == 1) {
+		mes "[Guardião do Sino]";
+		mes "Todos os andares desta torre são ligados entre si por um dispositivo que gostamos de chamar de 'Engrenagem de Teleporte.'";
+		next;
+		mes "[Guardião do Sino]";
+		mes "Mesmo havendo teleportes interligados por toda a Torre do Relógio, cuidado com o 'Teleporte Aleatório.'";
+		next;
+		mes "[Guardião do Sino]";
+		mes "O 'Teleporte Aleatório' leva você para um lugar desconhecido. Fique atento se não quiser ser separado do seu grupo de repente...";
+		next;
+		mes "[Guardião do Sino]";
+		mes "Lembre-se: os Teleportes Aleatórios aparecem em verde no minimapa. Então fique de olho neles e também nos Relógios perigosos.";
+		close;
+	}
+	mes "[Guardião do Sino]";
+	mes "Lembre-se de que esta Torre do Relógio está cheia de monstros extremamente perigosos.";
+	close;
+}
+
+// Inside Al De Baran
+//============================================================
+aldeba_in,232,241,4	script	RS125#alde	48,{
+	mes "[RS125]";
+	mes "Posso parecer desumano, mais para robótico,";
+	mes "mas espero que você não tenha medo de mim. Sou tão humano quanto você.";
+	next;
+	mes "[RS125]";
+	mes "Posso ter um coração de máquina e posso te incomodar com o barulho alto dele,";
+	mes "mas isso nunca vai me impedir de correr pelo futuro de Al De Baran.";
+	next;
+	if (select("Ouvir a história dele.:Encerrar Conversa") == 1) {
+		mes "[RS125]";
+		mes "Já faz 3 anos.";
+		mes "Meu irmão 996 era atleta de corrida de pista curta da equipe de Al De Baran.";
+		mes "Naquela época, as pessoas deram um apelido a ele, 'Peco Peco de Al De Baran',";
+		mes "por causa das pernas incrivelmente rápidas...";
+		next;
+		mes "[RS125]";
+		mes "Ele ficou tão popular pelas suas corridas empolgantes";
+		mes "que toda vez que a 'Pista Turbo de Al De Baran' acontecia, de 4 em 4 anos,";
+		mes "muita gente de todo o continente vinha a esta cidade só para ver o meu irmão.";
+		mes "Eu era o empresário dele na época e ficava muito estressado com os fãs.";
+		next;
+		mes "[RS125]";
+		mes "Mas nada dura para sempre...";
+		mes "Um dia, uma garota de Payon venceu meu irmão numa corrida.";
+		next;
+		mes "[RS125]";
+		mes "Meu irmão não conseguiu aceitar a derrota";
+		mes "e treinou demais, até ter um ataque cardíaco grave.";
+		mes "Ele ainda está de cama.";
+		next;
+		mes "[RS125]";
+		mes "Eu sou a única esperança do meu irmão e o futuro de Al De Baran!";
+		mes "Me deseje sorte, vou vencê-la, a 'Breezy Havana' de Payon!";
+		close;
+	}
+	mes "[RS125]";
+	mes "Quero viajar pelo mundo um dia desses.";
+	mes "Se eu puder ver o oceano do porto de Alberta, deve ser maravilhoso.";
+	mes "Depois da competição de atletismo do ano que vem, vou fazer uma volta ao mundo com o meu irmão.";
+	close;
+}
+
+aldeba_in,223,121,4	script	Threatening-Looking Man	63,{
+	mes "[Homem de Aparência Ameaçadora]";
+	mes "Ei, não se entra na casa dos outros sem permissão.";
+	mes "Que absurdo!";
+	mes "Como ousa entrar na minha casa e falar comigo como se fosse a coisa mais normal do mundo?";
+	next;
+	mes "[Homem de Aparência Ameaçadora]";
+	mes "Hahahaha... relaxa, eu só estava brincando.";
+	next;
+	if (select("Continuar:Sair") == 1) {
+		mes "[Homem de Aparência Ameaçadora]";
+		mes "Você talvez já saiba, mas";
+		mes "temos neste mundo um sistema chamado sistema de mercenários.";
+		mes "Sim, eu sou um soldado mercenário.";
+		next;
+		mes "[Homem de Aparência Ameaçadora]";
+		mes "É simples. Você paga alguém para te ajudar nas lutas.";
+		mes "Quanto melhor o soldado mercenário que você quer, mais dinheiro precisa pagar, sabe?";
+		next;
+		mes "[Homem de Aparência Ameaçadora]";
+		mes "Vamos parar de falar de coisa chata.";
+		mes "Vou te ensinar como encontrar um bom soldado mercenário.";
+		next;
+		mes "[Homem de Aparência Ameaçadora]";
+		mes "Veja se o nariz dele está limpo e úmido.";
+		mes "Um bom soldado mercenário tem que ter o nariz úmido,";
+		mes "porque isso mostra que ele está em ótimas condições de saúde.";
+		mes "Se o nariz estiver seco, quer dizer que ele pegou um resfriado.";
+		next;
+		mes "[Homem de Aparência Ameaçadora]";
+		mes "E não se esqueça de olhar o tornozelo do soldado.";
+		mes "O melhor soldado mercenário tem tornozelos finos e pescoço branco!";
+		mes "Se tiver cabelo comprido, melhor ainda! Se o cabelo for permanentado e ondulado, perfeito!";
+		next;
+		mes "[Homem de Aparência Ameaçadora]";
+		mes "Por fim, você tem que verificar se ele está pronto para te servir com um atendimento de qualidade!";
+		mes "Ou seja, ele tem que se esforçar ao máximo para te ajudar na luta!";
+		close;
+	}
+	mes "[Homem de Aparência Ameaçadora]";
+	mes "Saia daqui, agora!";
+	mes "Se for policial, me mostre um mandado,";
+	mes "se for da minha família, prove com a sua marca de nascença!";
+	close;
+}
+
+aldeba_in,219,61,4	script	Friendly-Looking Man#ald	109,{
+	mes "[Homem de Aparência Amigável]";
+	mes "Você não precisa dar ouvidos ao cara do quarto ao lado.";
+	mes "Dois anos atrás, ele estava num centro de treinamento de mercenários e caiu de uma árvore";
+	mes "tentando pegar uma noz.";
+	next;
+	mes "[Homem de Aparência Amigável]";
+	mes "Ele fica falando sozinho alto e isso me dá dor de cabeça...";
+	mes "Puxa!";
+	close;
+}
+
+aldeba_in,152,47,4	script	Fussy Man#alde	97,{
+	mes "[Homem Exigente]";
+	mes "Aaaaarrrggghhh... ESTOU ENCRENCADO!";
+	mes "Minha galinha fugiu de mim!";
+	mes "Ai, meu Deus! Ai, meu Deus!";
+	next;
+	if (select("Como você chama a galinha?:. . . . .") == 1) {
+		mes "[Homem Exigente]";
+		mes "Eu a chamava de 'Picky Incrível'...";
+		mes "*Snif* O que eu faço! Como isso foi acontecer!";
+		mes "Por favor, por favor, me ajude a encontrar minha galinhazinha querida!";
+		next;
+		if (select("O quê? Que nome sem graça!:. . . . .") == 1) {
+			mes "[Homem Exigente]";
+			mes "Não seja ridículo!";
+			mes "'Picky Incrível' é o nome mais maravilhoso e mais único";
+			mes "deste mundo, e minha galinha merece esse nome!";
+			close;
+		}
+		mes "[Homem Exigente]";
+		mes "Você não está nem aí, está?";
+		mes "Sou filho único, então sempre considerei minha galinhazinha como um irmão!";
+		mes "Quero minha galinha de volta... *Snif*";
+		close;
+	}
+	mes "[Homem Exigente]";
+	mes "Você não está nem aí, está?";
+	mes "Sou filho único, então sempre considerei minha galinhazinha como um irmão!";
+	mes "Quero minha galinha de volta... *Snif*";
+	close;
+}
+
+aldeba_in,156,179,4	script	Master#alde	61,{
+	mes "[Dono]";
+	mes "A Sede da Corporação Kafra fica aqui em Al De Baran.";
+	mes "Você sabe";
+	mes "o que isso significa?";
+	next;
+	mes "[Dono]";
+	mes "Significa que aquelas Funcionárias Kafra fofas vêm aqui no intervalo do almoço! Não é ótimo?!";
+	next;
+	mes "[Dono]";
+	mes "Muito bem, então!";
+	mes "Hora do Quiz Relâmpago!";
+	mes "Qual é a sua";
+	mes "garota Kafra favorita?";
+	next;
+	if (Sex == SEX_FEMALE) {
+		mes "[Dono]";
+		mes "Ah, e não se preocupe. Sei que as garotas também têm opinião sobre a beleza de outras garotas.";
+		next;
+	}
+	if (select("Demais!:Nem pensar, não sou tarado.") == 1) {
+		mes "[Dono]";
+		mes "Muito bem, lá vamos nós!";
+		mes "Escolha sua Moça Kafra favorita!";
+		next;
+		mes "[Dono]";
+		mes "A Mascote Kafra original, a clássica moça de cabelo azul! Candidata Número Um: ^3355FFPavianne^000000!";
+		next;
+		mes "[Dono]";
+		mes "O rabo de cavalo elegante dela tira o fôlego dos homens! A favorita dos adolescentes! Candidata Número Dois: ^5533FFBlossom^000000!";
+		next;
+		mes "[Dono]";
+		mes "O cabelo longo e liso, como seda do Oriente, é o charme dela. Direto de Payon, a Candidata Número Três: ^555555Jasmine^000000!";
+		next;
+		mes "[Dono]";
+		mes "Uma moleca de cabelo laranja vibrante e curtinho. Candidata Número Quatro: ^1133DDRoxie^000000!";
+		next;
+		mes "[Dono]";
+		mes "Inteligente, sofisticada e nunca vista sem seus óculos luxuosos. É a Candidata Número Cinco: ^33FF55Leilah^000000!";
+		next;
+		mes "[Dono]";
+		mes "Bonita, fofa e com carinha de nova. Apesar de parecer jovem e imatura, ela é a melhor funcionária!";
+		mes "Candidata Número (6) ^AAAA00Curly Sue^000000 !!";
+		next;
+		switch(select("(1) Pavianne:(2) Blossom:(3) Jasmine:(4) Roxie:(5) Leilah:(6) Curly Sue")) {
+		case 1:
+			mes "[Dono]";
+			mes "Oh~";
+			mes "Então você gosta dos clássicos. Respeito muito isso.";
+			next;
+			mes "[Dono]";
+			mes "Também vou chutar que você prefere o filme original às continuações e não gosta de imitações ruins. Acertei?";
+			close;
+		case 2:
+			mes "[Dono]";
+			mes "Hmmm...";
+			mes "A Blossom me parece o tipo garota da casa ao lado. Então acho que é esse tipo de garota que te atrai, né?";
+			close;
+		case 3:
+			mes "[Dono]";
+			mes "Então...";
+			mes "Cabelo longo e luxuoso é importante para você, hmm? Acho que esse tipo de cabelo deixa a mulher bem elegante.";
+			close;
+		case 4:
+			mes "[Dono]";
+			mes "Ah, então você gosta do tipo ativo e espontâneo. Entendo...";
+			next;
+			mes "[Dono]";
+			mes "Como a Roxie não é exatamente o tipo dona de casa recatada, você provavelmente tem a cabeça aberta sobre o que é feminilidade, né?";
+			close;
+		case 5:
+			mes "[Dono]";
+			mes "Ah, então você gosta do tipo intelectual. Bom, bom.";
+			next;
+			mes "[Dono]";
+			mes "Mesmo assim, aquela Leilah às vezes é fria como pedra. Já a vi dispensar muitos rapazes e partir ainda mais corações!";
+			close;
+		case 6:
+			mes "[Dono]";
+			mes "Como é queee?!";
+			mes "Ela é nova demais!";
+			close;
+		}
+	}
+	mes "[Dono]";
+	mes "Mas eu me esforcei tanto nesta pesquisa tão divertida! Vamos, entre na brincadeira! Admirar uma mulher bonita é como apreciar uma obra de arte.";
+	close;
+}
+
+aldeba_in,84,166,4	script	Kafra Service#alde	117,{
+	cutin "kafra_01",2;
+	mes "[Kafra Pavianne]";
+	mes "Bem-vindo! Eu sou a Pavianne,";
+	mes "uma das Funcionárias Kafra mais antigas. O Serviço da Corporação Kafra sempre tenta atender 100% das expectativas dos nossos clientes.";
+	next;
+	mes "[Kafra Pavianne]";
+	mes "Por causa de uma mudança na política de atendimento, não aceitamos mais Kafra Passes. Porém, estamos reembolsando os clientes que ainda têm esses passes.";
+	next;
+	if (select("Vender Kafra Pass:Tudo bem, tchau~") == 1) {
+		if (countitem(1084) == 0) {
+			mes "[Kafra Pavianne]";
+			mes "Sinto muito,";
+			mes "mas você não";
+			mes "tem nenhum Kafra Pass.";
+			close2;
+			cutin "",255;
+			end;
+		}
+		else {
+			set .@kafrapassmoney,countitem(1084)*2000;
+			mes "[Kafra Pavianne]";
+			mes "Deixe-me ver...";
+			if (countitem(1084) == 1) {
+				mes "Você tem 1 Kafra Pass.";
+				mes "Você pode nos vender esse passe por 2000 zeny. Deseja vender este Kafra Pass de volta para a Corporação Kafra?";
+			}
+			else {
+				mes "Você tem "+ countitem(1084) +" Kafra Passes.";
+				mes "Se quiser vendê-los para nós, você vai receber "+ .@kafrapassmoney +" zeny. Deseja vendê-los de volta para a Corporação Kafra?";
+			}
+			next;
+			if (select("Sim:Não") == 1) {
+				if (countitem(1084) == 0) {
+					mes "[Kafra Pavianne]";
+					mes "Desculpe, mas você não tem nenhum Kafra Pass.";
+					close2;
+					cutin "",255;
+					end;
+				}
+				delitem 1084,countitem(1084); //Kapra's_Pass
+				set Zeny,Zeny+.@kafrapassmoney;
+				mes "[Kafra Pavianne]";
+				mes "Obrigado.";
+			}
+			close2;
+			cutin "",255;
+			end;
+		}
+	}
+	mes "[Kafra Pavianne]";
+	mes "Obrigada,";
+	mes "tenha um bom dia.";
+	close2;
+	cutin "",255;
+	end;
+}
+
+aldeba_in,83,245,4	script	Kafra Service#2alde	116,{
+	cutin "kafra_02",2;
+	mes "[Kafra Blossom]";
+	mes "Bem-vindo à";
+	mes "Corporação Kafra.";
+	mes "As Funcionárias Kafra estão";
+	mes "sempre aqui para atendê-lo.";
+	next;
+	mes "[Kafra Blossom]";
+	mes "Agradecemos por continuar usando o Serviço Kafra. Fique à vontade para me perguntar se tiver alguma dúvida.";
+	next;
+	switch(select("Como funciona o Armazém Kafra?:Como vocês teleportam as pessoas?")) {
+	case 1:
+		mes "[Kafra Blossom]";
+		mes "Bem, aventureiros como você podem guardar itens no Armazém Kafra para não ter que carregar tudo o tempo todo.";
+		next;
+		mes "[Kafra Blossom]";
+		mes "A Janela do Armazém Kafra é dividida em três abas, e os itens são organizados nelas automaticamente.";
+		next;
+		mes "[Kafra Blossom]";
+		mes "As abas ^3355FFItem^000000, ^3355FFEquip^000000 e ^3355FFEtc^000000 funcionam igualzinho às abas do Inventário do seu personagem.";
+		next;
+		mes "[Kafra Blossom]";
+		mes "Vários itens do mesmo tipo ocupam só um Slot nas abas Item e Etc. Por exemplo, 324 Jellopies ocupariam só um Slot, e 22 Red Potions ocupariam outro Slot.";
+		next;
+		mes "[Kafra Blossom]";
+		mes "Porém, na aba Equip, cada item ocupa o seu próprio Slot. Acho que é porque cada equipamento pode ser refinado ou receber Cartas de forma única.";
+		next;
+		mes "[Kafra Blossom]";
+		mes "São 300 Slots no total para as três categorias do Armazém Kafra, então talvez seja útil lembrar disso.";
+		next;
+		break;
+	case 2:
+		mes "[Kafra Blossom]";
+		mes "Ah, me perguntam isso o tempo todo. '^CC0066Oh, Blossom, como você faz isso?^000000' Bem...";
+		next;
+		mes "[Kafra Blossom]";
+		mes "Bem, não posso entrar muito em detalhes, claro. É informação confidencial. Mas posso dizer que nosso teleporte funciona com uma mistura de magia e tecnologia.";
+		next;
+		mes "[Kafra Blossom]";
+		mes "Além disso, as garotas Kafra sozinhas não conseguem teleportar os clientes. Nós só recebemos e processamos o seu pedido de teleporte.";
+		next;
+		mes "[Kafra Blossom]";
+		mes "Nos bastidores, profissionais e técnicos habilidosos trabalham 24 horas por dia para garantir que você seja teleportado com rapidez e segurança até o destino.";
+		next;
+		break;
+	}
+	mes "[Kafra Blossom]";
+	mes "Enfim, espero que você aproveite sua visita aqui na Sede da Corporação Kafra.";
+	if (rand(1,11) == 9) {
+		next;
+		mes "[Kafra Blossom]";
+		mes "...";
+		next;
+		mes "[Kafra Blossom]";
+		mes "...";
+		mes "......";
+		next;
+		mes "[Kafra Blossom]";
+		mes "Ah, Mansoo...";
+	}
+	close2;
+	cutin "",255;
+	end;
+}
+
+aldeba_in,24,245,4	script	Kafra Jasmine#alde	115,{
+	cutin "kafra_03",2;
+	mes "[Kafra Jasmine]";
+	mes "Bem-vindo!";
+	mes "O serviço Kafra é";
+	mes "sempre ao seu lado.";
+	next;
+	mes "[Kafra Jasmine]";
+	mes "Obrigada por vir até aqui nos visitar na Sede da Corporação Kafra, em Al De Baran!";
+	next;
+	mes "[Kafra Jasmine]";
+	mes "O Serviço Kafra está sempre ao lado dos nossos clientes, com uma reputação confiável construída ao longo de cinco mil e oitocentos anos...";
+	next;
+	switch(select("O quê?! Não acredito nisso!:Ahh~ Cala a boca!:Seu serviço é ótimo!")) {
+	case 1:
+		mes "["+ strcharinfo(0) +"]";
+		mes "O quê?!";
+		mes "Não acredito";
+		mes "nisso!";
+		next;
+		mes "["+ strcharinfo(0) +"]";
+		mes "CINCO MIL E OITOCENTOS ANOS?! QUE LOUCURA!";
+		next;
+		mes "[Kafra Jasmine]";
+		mes "Aaaargh! Cale a boca e escute! Levei uma semana para decorar tudo isso! Minha memória não é tão boa quanto a das outras Funcionárias Kafra...!";
+		next;
+		mes "[Kafra Jasmine]";
+		mes "Agora, hã...";
+		mes "Como eu dizia, a Corporação Kafra foi fundada há oito mil e quinhentos anos por, hã, Emilio Alexander Kafra... Inventor da palavra 'Kafra?'";
+		next;
+		mes "[Kafra Jasmine]";
+		mes "Ele...";
+		mes "Ele foi um grande homem. Ele... Argh! Não consigo lembrar!";
+		next;
+		mes "[Kafra Jasmine]";
+		mes "Ah, não...!";
+		mes "Essa não pode ser a história certa! Cinco milhões e oitocentos anos?! É impossível!";
+		break;
+	case 2:
+		mes "[Kafra Jasmine]";
+		mes "Escuta...";
+		mes "Moleque.";
+		next;
+		mes "[Kafra Jasmine]";
+		mes "Eu era da Guarnição Kafra antes de entrar na Equipe de Atendimento Kafra. Minha especialidade era ^990000Magnum Break^000000, então, se você sabe o que é bom para você, não mexa comigo.";
+		next;
+		mes "[Kafra Jasmine]";
+		mes "Estou me esforçando ao máximo para viver da forma mais quieta e feminina possível, então não me faça quebrar os seus dedos! Entendeu?!";
+		break;
+	case 3:
+		mes "[Kafra Jasmine]";
+		mes "Viva!";
+		mes "Que ótima notícia. Estamos sempre trabalhando duro para garantir que nossos clientes fiquem satisfeitos com os serviços que oferecemos.";
+		break;
+	}
+	close2;
+	cutin "",255;
+	end;
+}
+
+aldeba_in,142,238,4	script	Kafra Service#3alde	114,{
+	cutin "kafra_04",2;
+	mes "[Kafra Roxie]";
+	mes "Bem-vindo~!";
+	mes "A Corporação Kafra sempre apoiará os aventureiros de Midgard com seus excelentes serviços.";
+	next;
+	mes "[Kafra Roxie]";
+	mes "Meu nome é Roxie!";
+	mes "Espero que você aproveite";
+	mes "sua visita aqui na";
+	mes "Sede da Corporação";
+	mes "Kafra.";
+	next;
+	mes "[Kafra Roxie]";
+	mes "Estou aqui para responder às suas dúvidas sobre as políticas da Corporação Kafra e também anotar suas opiniões.";
+	next;
+	switch(select("Políticas da Kafra:Eu amo a Kafra!")) {
+	case 1:
+		mes "[Kafra Roxie]";
+		mes "Então você quer mais detalhes sobre nossas políticas e os requisitos dos nossos serviços? O que gostaria que eu explicasse?";
+		next;
+		switch(select("Armazém Kafra:Aluguel de Carrinho:Na verdade, deixa pra lá.")) {
+		case 1:
+			mes "[Kafra Roxie]";
+			mes "Como você já deve saber, nossos clientes precisam ter pelo menos a Habilidade Básica nível 6 para usar o Armazém Kafra.";
+			next;
+			mes "[Kafra Roxie]";
+			mes "O motivo dessa política é que tivemos problemas com Aprendizes novatos que colocavam tudo no Armazém.";
+			next;
+			mes "[Kafra Roxie]";
+			mes "Lembre-se dos seus tempos de Aprendiz. Tudo era novo e empolgante, mas o zeny era pouco. Bem, muitos Aprendizes chegavam a colocar as armas e armaduras no Armazém Kafra.";
+			next;
+			mes "[Kafra Roxie]";
+			mes "Só que, a essa altura, eles já tinham gastado o pouco zeny que tinham para abrir o Armazém. E não tinham o suficiente para acessar o Armazém de novo!";
+			next;
+			mes "[Kafra Roxie]";
+			mes "Então esses Aprendizes sem arma e sem armadura tinham que lutar com os monstros com as próprias mãos até juntar o zeny para abrir o Armazém Kafra de novo!";
+			next;
+			mes "[Kafra Roxie]";
+			mes "É um erro bobo, com certeza, mas nós da Corporação Kafra valorizamos a vida humana e decidimos exigir a Habilidade Básica nível 6 para evitar esse tipo de acidente.";
+			break;
+		case 2:
+			mes "[Kafra Roxie]";
+			mes "Como você deve saber, a Corporação Kafra tem uma relação especial com a Guilda dos Mercadores e com as guildas dos Ferreiros e Alquimistas de Midgard.";
+			next;
+			mes "[Kafra Roxie]";
+			mes "A Corporação Kafra só aluga Carrinhos para Mercadores, Ferreiros e Alquimistas, porque essas associações de classe têm um contrato especial conosco.";
+			next;
+			mes "[Kafra Roxie]";
+			mes "Além disso, seria pouco prático alugar carrinhos para quem não consegue criar nem vender mercadorias.";
+			next;
+			mes "[Kafra Roxie]";
+			mes "Quanto aos Super Aprendizes, bem, na verdade não podemos alugar carrinhos para eles, porque a Sociedade dos Super Aprendizes de Al De Baran não tem contrato conosco.";
+			next;
+			mes "[Kafra Roxie]";
+			mes "Se uma Funcionária Kafra alugasse um Carrinho para um Super Aprendiz, provavelmente ia se encrencar feio com a Leilah...";
+			break;
+		case 3:
+			mes "[Kafra Roxie]";
+			mes "Ah, tudo bem~!";
+			mes "Se tiver alguma dúvida,";
+			mes "é só me avisar!";
+			break;
+		}
+		break;
+	case 2:
+		mes "[Kafra Roxie]";
+		mes "Obrigada!";
+		mes "É ótimo saber que nossos clientes nos valorizam! Todas nós estamos nos esforçando para que nosso serviço atenda aos seus padrões de excelência~";
+		break;
+	}
+	close2;
+	cutin "",255;
+	end;
+}
+
+aldeba_in,91,244,4	script	Kafra Service#4alde	112,{
+	cutin "kafra_06",2;
+	mes "[Kafra Curly Sue]";
+	mes "Olá, olá!!";
+	mes "Eu sou a Curly Sue,";
+	mes "a mais nova integrante";
+	mes "da Equipe Kafra!";
+	next;
+	mes "[Kafra Curly Sue]";
+	mes "Talvez eu ainda precise aprender mais sobre atender os clientes, mas estou sempre dando o meu melhor!";
+	next;
+	if (select("Cadê a sua mamãe, menina?:Encerrar conversa.") == 1) {
+		mes "[Kafra Curly Sue]";
+		mes "Buááááá~!";
+		mes "Eu não sou criança!";
+		close2;
+		cutin "",255;
+		end;
+	}
+	mes "[Kafra Curly Sue]";
+	mes "Aqui na Corporação Kafra, todas nós damos o nosso melhor para oferecer o excelente serviço que você espera de nós.";
+	close2;
+	cutin "",255;
+	end;
+}
+
+// Kafra Special Reserve Point NPCs
+//============================================================
+// Special Reserve ----------------------------------------------
+aldeba_in,79,161,7	script	Kafra Employee#reserve1	4_F_KAFRA3,{
+	if (checkweight(1201,1) == 0) {
+		mes "^3355FFEspere um minuto! Agora,";
+		mes "você está carregando itens demais";
+		mes "no inventário. Por favor, volte";
+		mes "depois de guardar algumas";
+		mes "das suas coisas no Armazém Kafra.";
+		close;
+	}
+	mes "[Funcionária Kafra]";
+	mes "Bem-vindo, "+ strcharinfo(0) +"~";
+	mes "Aqui você pode trocar";
+	mes "os Pontos Especiais de Reserva";
+	mes "que ganhou usando os";
+	mes "Serviços Kafra por alguns";
+	mes "prêmios legais e úteis~";
+	next;
+	mes "[Funcionária Kafra]";
+	mes "Lembre-se de que cada janela tem uma quantidade diferente de pontos especiais de reserva que você pode usar";
+	mes "Aqui você pode usar ^7D0781de 100p a 3000p^000000.";
+	next;
+	mes "[Funcionária Kafra]";
+	if ((MaxWeight - Weight) < 11000) {
+		mes "Hã, mas acho que";
+		mes "você não consegue carregar";
+		mes "muita coisa agora.";
+		mes "Parece que você tem";
+		mes "coisas demais no";
+		mes "seu inventário.";
+		next;
+		mes "[Funcionária Kafra]";
+		mes "Por favor, coloque algumas";
+		mes "das suas coisas no Armazém";
+		mes "Kafra. Para usar este";
+		mes "serviço, pedimos que você";
+		mes "tenha cerca de ^FF00001.100^000000 unidades livres";
+		mes "de peso no inventário.";
+		close;
+	}
+	.@total = RESRVPTS;
+	mes "Deixe-me ver...";
+	mes strcharinfo(0) +"...";
+	mes "Ah, você tem um total de";
+	mes .@total +" Pontos Especiais de Reserva.";
+	mes "Agora, pelo que você gostaria";
+	mes "de trocá-los?";
+	next;
+	setarray .@select_price[0], 516, 100,7, 200,15, 300,25, 400,35, 500,50, 600,60, 700,75, 800,85, 900,100, 1000;// <item_id>,<points required>,<item quantity>
+	.@s = select( "100 = Potato 7 un", "200 = Potato 15 un", "300 = Potato 25 un", "400 = Potato 35 un", "500 = Potato 50 un", "600 = Potato 60 un", "700 = Potato 75 un",
+		"800 = Potato 85 ea", "900 = Potato 100 ea", "1000 = 1st Lottery Chance!", "Next Articles", "Cancel" );
+	if (.@s == 11) {
+		setarray .@select_price[0], 501, 1100,7, 1300,15, 1500,25, 1700,35, 1900,50, 2100,60, 2300,75, 2500,85, 2800,100, 3000;
+		.@s = select( "1100 = Red Potion 7 un:1300 = Red Potion 15 un:1500 = Red Potion 25 un:1700 = Red Potion 35 un:1900 = Red Potion 50 un:2100 = Red Potion 60 un:" +
+			"2300 = Red Potion 75 ea:2500 = Red Potion 85 ea:2800 = Red Potion 100 ea:3000 = 2nd Lotery Chance!::Cancel" );
+		.@choose_sub_select = 1;
+	}
+	if (.@s != 12) {// cancel
+		mes "[Funcionária Kafra]";
+		.@index_points = .@s * 2 - 1;
+		.@index_quantity = .@s * 2;
+		if (.@total < .@select_price[.@index_points]) {
+			.@points = .@select_price[.@index_points] - .@total;
+			mes "Desculpe, mas você não";
+			mes "Pontos Especiais de Reserva suficientes";
+			mes "para trocar por este";
+			mes "prêmio. Você precisa de pelo menos";
+			mes "^0000FF"+ .@points +"^000000 pontos a mais.";
+			close;
+		}
+		.@total = .@total - .@select_price[.@index_points];
+		mes "Depois de receber este";
+		mes "prêmio, você vai ficar com";
+		mes "^AC0000"+ .@total +"^000000 Pontos Especiais";
+		mes "de Reserva. Deseja";
+		mes "trocar seus pontos";
+		mes "por este prêmio?";
+		next;
+		if (select( "Trocar.", "Cancelar" ) == 1) {
+			RESRVPTS = .@total;
+			if (.@s < 10)
+				getitem .@select_price[0], .@select_price[.@index_quantity];
+			else {
+				mes "[Funcionária Kafra]";
+				if (.@choose_sub_select == 0) {
+					mes "^0000FF1ª Chance na Loteria!!^000000";
+					mes "Chegou a hora de testar";
+					mes "sua sorte. Prepare-se!";
+				}
+				else {
+					mes "Ih...";
+					mes "Chegou aquela hora de novo~";
+					mes "É Hora da Loteria Kafra!";
+					mes "Vamos ver como está a sua";
+					mes "sorte hoje. Pronto?";
+				}
+				next;
+				mes "[Funcionária Kafra]";
+				mes "Quantas vezes";
+				mes "você quer girar";
+				mes "a máquina da loteria?";
+				mes "Você pode girar de 1 a 5 vezes.";
+				next;
+				while( input(.@input,1,5) != 0 ) {
+					mes "[Funcionária Kafra]";
+					mes "Como é...?";
+					mes "Por favor, escolha";
+					mes "um número de 1 a 5.";
+					next;
+				}
+				.@choose_prize = rand(1,20);
+				while( .@input != .@random_while ) {
+					.@sound_word = rand(1,3);
+					if (.@sound_word == 1) {
+						mes "^3355FFDrrrrrrrrrrrrrrrrrr...";
+						mes "Tum tum tum!^000000";
+					}
+					else if (.@sound_word == 2) {
+						mes "^3355FFChika chika chika";
+						mes "Shuuuuuuuum~^000000";
+					}
+					else if (.@sound_word == 3) {
+						mes "^3355FFTuk tuk tuk tuk";
+						mes "Flaaaaaavaaaaah~^000000";
+					}
+					next;
+					.@random_while++;
+				}
+				mes "[Funcionária Kafra]";
+				if (.@choose_sub_select == 0) {
+					mes "Ooh, saiu alguma";
+					mes "coisa! Vamos ver";
+					mes "o que você ganhou~";
+					mes "Nossa, é...!";
+					next;
+					mes "[Funcionária Kafra]";
+					if (.@choose_prize <= 10) {
+						getitem 516,100;// Sweet_Potato
+						mes "Hm? Q-quarto prêmio?";
+						mes "Você ganhou o 4º prêmio!!";
+						mes "Bem, não é tão ruim.";
+						mes "São 100 Potatoes!";
+						mes "Fatiadas e fritas, elas viram um ótimo petisco para";
+						mes "beber com os amigos~";
+					}
+					else if (.@choose_prize <= 15) {
+						getitem 602,4;// Wing_Of_Butterfly
+						mes "É o Terceiro Prêmio!";
+						mes "4 Butterfly Wings~";
+						mes "Quando estiver em apuros,";
+						mes "é só agitar uma delas";
+						mes "para ser levado...";
+						mes "Ao seu lugar seguro.";
+					}
+					else if (.@choose_prize <= 19) {
+						getitem 2403,1;// Shoes
+						mes "Segundo Prêmio!";
+						mes "Um par novinho em folha";
+						mes "de Shoes! O design elegante";
+						mes "e a durabilidade têm a nossa";
+						mes "maior recomendação. Esperamos";
+						mes "que você aproveite os sapatos novos~";
+					}
+					else if (.@choose_prize == 20) {
+						getitem 2328,1;// Wooden_Mail
+						mes "Uau...!";
+						mes "Primeiro Prêmio!";
+						mes "Um conjunto";
+						next;
+						mes "de Wooden Mail só seu!";
+						mes "Hoje deve ser o seu";
+						mes "dia de sorte, aventureiro!";
+					}
+				}
+				else {
+					mes "Parece que";
+					mes "saiu alguma";
+					mes "coisa! O que será?";
+					mes "Ooh, você acabou de ganhar...";
+					next;
+					mes "[Funcionária Kafra]";
+					if (.@choose_prize <= 10) {
+						getitem 501,100;// Red_Potion
+						mes "O q-quarto prêmio...?!";
+						mes "Buuu! 100 Red Potions.";
+						mes "Espera.. Na verdade é bem";
+						mes "bom! Ebaaa~ Agora você";
+						mes "pode bancar o ricaço";
+						mes "dividindo com os amigos!";
+					}
+					else if (.@choose_prize <= 16) {
+						getitem 2201,1;// Sunglasses
+						mes "Terceiro Prêmio!";
+						mes "Um par de Sunglasses";
+						mes "bem charmosos só seus!";
+						mes "Eles vão te dar vantagem";
+						mes "na guerra de quem é mais legal,";
+						mes "ou jogando pôquer~";
+					}
+					else if (.@choose_prize <= 19) {
+						getitem 2226,1;// Cap
+						mes "Segundo Prêmio!";
+						mes "Um... Cap? Hmmm,";
+						mes "esses têm uma Defesa";
+						mes "bem boa, mas não tenho";
+						mes "certeza se esse chapéu está na moda.";
+						mes "Bem, fazer o quê...";
+					}
+					else if (.@choose_prize == 20) {
+						getitem 505,3;// Blue_Potion
+						mes "Uau...!";
+						mes "Primeiro Prêmio!";
+						mes "3 Blue Potions~";
+						mes "Com bastante delas,";
+						mes "você pode usar suas habilidades";
+						mes "com um pouco mais de tranquilidade~";
+					}
+				}
+			}
+			next;
+		}
+	}
+	mes "[Funcionária Kafra]";
+	mes "Muito bem, então. Por favor,";
+	mes "use nossos serviços para";
+	mes "juntar mais e mais";
+	mes "Pontos Especiais de Reserva";
+	mes "e ganhar prêmios ainda melhores.";
+	mes "Obrigada pela preferência.";
+	close;
+}
+
+aldeba_in,88,161,3	script	Kafra Employee#reserve2	4_F_KAFRA3,{
+	mes "[Funcionária Kafra]";
+	mes "Bem-vindo~ "+ strcharinfo(0) +".";
+	mes "Neste momento, nós da Central Kafra estamos com um evento especial para nossos clientes.";
+	next;
+	mes "[Funcionária Kafra]";
+	mes "Você pode ganhar presentes grátis usando pontos especiais de reserva no ^FF0000Evento Especial ^529DFFde Presentes Kafra!^000000";
+	mes "A Corporação Kafra adicionou novos presentes neste evento.";
+	next;
+	mes "[Funcionária Kafra]";
+	mes "Deseja usar seus pontos?";
+	next;
+	if (select( "Sim, quero","Talvez outra hora" ) == 1) {
+		mes "[Funcionária Kafra]";
+		if ((MaxWeight - Weight) < 11000) {
+			mes "....Ai, ai... Por que você está carregando tanta coisa...?";
+			mes "Acho que você não vai conseguir guardar os itens que receber~";
+			next;
+			mes "[Funcionária Kafra]";
+			mes "Sinto muito~ mas~";
+			mes "Por favor, vá ao Armazém Kafra e guarde seus itens até ter ^0000FF1100^000000 de espaço livre e volte aqui.";
+			mes "Desculpe o transtorno~";
+			close;
+		}
+		mes "Seus pontos especiais de reserva são ^FF0000"+ RESRVPTS +"^000000~";
+		mes "Escolha uma categoria para testar sua sorte.";
+		next;
+		setarray .@points[1],5000,7000,10000;
+		.@s = select( "5000p = 1ª Chance na Loteria!", "7000p = 2ª Chance na Loteria!", "10000p = 3ª Chance na Loteria!", "Cancelar" );
+		if (.@s != 4) {
+			mes "[Funcionária Kafra]";
+			if (RESRVPTS < .@points[.@s]) {
+				mes "Sinto muito~ querido~";
+				mes "Você não pode escolher esta chance porque não tem pontos especiais de reserva suficientes.";
+				mes "Por favor, confira seus pontos especiais de reserva e escolha outra~";
+				close;
+			}
+			RESRVPTS = RESRVPTS - .@points[.@s];
+			mes "^0000FF"+ F_GetNumSuffix(.@s) +" Chance na Loteria!!^000000";
+			next;
+			mes "[Funcionária Kafra]";
+			mes "Chegou a hora de tentar a sorte.";
+			next;
+			mes "[Funcionária Kafra]";
+			mes "Vamos ver quanta sorte você tem. Agora! Prepare-se!";
+			next;
+			.@sound_word = rand(1,3);
+			if (.@sound_word == 1)
+				mes "'Drrrrrr~ Drrrrrr~'";
+			else if (.@sound_word == 2)
+				mes "'Rrrrrrr...'";
+			else if (.@sound_word == 3)
+				mes "'Boing.. Boing.. Clink!'";
+			next;
+			mes "[Funcionária Kafra]";
+			mes "Saiu alguma coisa~ Vamos ver o que você ganhou~";
+			mes "G~ U~ E~ S~ S~ W~ H~ A~ T~";
+			next;
+			mes "[Funcionária Kafra]";
+			mes "^FF0000Ai, meu Deus! É!!^000000";
+			next;
+			mes "[Funcionária Kafra]";
+			.@choose_prize = rand(1,20);
+			if (.@s == 1) {
+				if (.@choose_prize < 15) {
+					getitem 501,150;// Red_Potion
+					mes "Que pena!";
+					mes "Você ganhou o 4º prêmio!!";
+					mes "O prêmio é ^00FF00150 Red Potions~^000000";
+					next;
+					mes "[Funcionária Kafra]";
+					mes "Uau~ 150 poções! Dá para dividir com os amigos~";
+				}
+				else if (.@choose_prize < 18) {
+					getitem 645,15;// Center_Potion
+					mes "O 3º~~";
+					mes "O 3º prêmio!";
+					mes "O prêmio é ^00FF0015 Concentration Potion~^000000";
+					next;
+					mes "[Funcionária Kafra]";
+					mes "Sempre usamos isso quando precisamos nos concentrar em alguma coisa.";
+					mes "Mas exagerar não faz bem para o corpo~";
+				}
+				else if (.@choose_prize < 20) {
+					getitem 505,3;// Blue_Potion
+					mes "O 2º~~";
+					mes "O 3º prêmio~~";
+					mes "O prêmio é ^00FF003 Blue Potions~^000000";
+					next;
+					mes "[Funcionária Kafra]";
+					mes "Experimente quando seu poder espiritual estiver baixo~";
+				}
+				else if (.@choose_prize == 20) {
+					getitem 608,1;// Seed_Of_Yggdrasil
+					mes "Uau~!! O primeiro... O Primeiro!!!";
+					mes "Parabéns~~ Você ganhou o 1º prêmio~";
+					mes "O prêmio é ^00FF001 Yggdrasil Seed~^000000";
+					next;
+					mes "[Funcionária Kafra]";
+					mes "Acho que você gastou toda a sua sorte nesta chance da loteria~";
+				}
+			}
+			else if (.@s == 2) {
+				if (.@choose_prize < 15) {
+					getitem 504,10;// White_Potion
+					mes "Que pena!";
+					mes "Você ganhou o 4º prêmio!!";
+					mes "O prêmio é ^00FF0010 White Potions~^000000";
+					next;
+					mes "[Funcionária Kafra]";
+					mes "A melhor das poções! Use antes de desmaiar~";
+				}
+				else if (.@choose_prize < 18) {
+					getitem 656,15;// Awakening_Potion
+					mes "O 3º~~";
+					mes "O 3º prêmio!";
+					mes "O prêmio é ^00FF0015 Awakening Potions~^000000";
+					next;
+					mes "[Funcionária Kafra]";
+					mes "A awakening potion é melhor que a concentration potion!";
+					mes "Exagerar não faz bem para o corpo~";
+				}
+				else if (.@choose_prize < 20) {
+					getitem 657,10;// Berserk_Potion
+					mes "O 2º~~";
+					mes "O 3º prêmio~~";
+					mes "O prêmio é ^00FF0010 Berserk Potions~^000000";
+					next;
+					mes "[Funcionária Kafra]";
+					mes "Exagerar pode causar loucura~";
+				}
+				else if (.@choose_prize == 20) {
+					getitem 608,1;// Seed_Of_Yggdrasil
+					getitem 607,1;// Yggdrasilberry
+					mes "Uau~!! O primeiro... O Primeiro!!!";
+					mes "Parabéns~~ Você ganhou o 1º prêmio~";
+					mes "O prêmio é ^00FF001 Yggdrasilberry~^000000";
+					mes "O prêmio é ^00FF001 Yggdrasil Seed~^000000";
+					next;
+					mes "[Funcionária Kafra]";
+					mes "Acho que você gastou toda a sua sorte nesta chance da loteria~";
+				}
+			}
+			else if (.@s == 3) {
+				if (.@choose_prize < 15) {
+					getitem 504,30;// White_Potion
+					mes "Que pena!";
+					mes "Você ganhou o 4º prêmio!!";
+					mes "O prêmio é ^00FF0030 White Potions~^000000";
+					next;
+					mes "[Funcionária Kafra]";
+					mes "A melhor das poções! Use antes de desmaiar~";
+				}
+				else if (.@choose_prize < 18) {
+					getitem 505,10;// Blue_Potion
+					mes "O 3º~~";
+					mes "O 3º prêmio!";
+					mes "O prêmio é ^00FF0010 Blue Potions~^000000";
+					next;
+					mes "[Funcionária Kafra]";
+					mes "Experimente quando seu poder espiritual estiver baixo~";
+				}
+				else if (.@choose_prize < 20) {
+					getitem 608,1;// Seed_Of_Yggdrasil
+					getitem 526,10;// Royal_Jelly
+					mes "O 2º~~";
+					mes "O 3º prêmio~~";
+					mes "O prêmio é ^00FF001 Yggdrasil Seed~^000000";
+					mes "O prêmio é ^00FF0010 Royal Jellies~^000000";
+					next;
+					mes "[Funcionária Kafra]";
+					mes "Que kit de presentes~";
+					mes "São comidas muito saudáveis, então ~";
+				}
+				else if (.@choose_prize == 20) {
+					getitem 607,3;// Yggdrasilberry
+					getitem 608,2;// Seed_Of_Yggdrasil
+					mes "Uau~!! O primeiro... O Primeiro!!!";
+					mes "Parabéns~~ Você ganhou o 1º prêmio~";
+					mes "O prêmio é ^00FF003 Yggdrasilberries~^000000";
+					mes "O prêmio é ^00FF002 Yggdrasil Seeds~^000000";
+					next;
+					mes "[Funcionária Kafra]";
+					mes "Acho que você gastou toda a sua sorte nesta chance da loteria~";
+				}
+			}
+			mes "Parabéns~~";
+			close;
+		}
+	}
+	mes "[Funcionária Kafra]";
+	mes "Sem problemas~";
+	mes "Junte mais~ e mais~ pontos especiais de reserva~";
+	mes "Obrigada por usar os serviços da Corporação Kafra~~";
+	close;
+}
+
+// Inside Clock Tower
+//============================================================
+c_tower3,10,249,4	script	Gatekeeper#ct	84,{
+	//Key_Of_Clock_Tower
+	callfunc "F_ClockTowerGate","4th",7026,"c_tower4",185,44;
+}
+
+alde_dun03,264,16,4	script	Gatekeeper#ct1	101,{
+	//Underground_Key
+	callfunc "F_ClockTowerGate","B4th",7027,"alde_dun04",79,267;
+}
+
+function	script	F_ClockTowerGate	{
+	.@floor$ = getarg(0);
+	.@item_req = getarg(1);
+
+	mes "[Menino Porteiro]";
+	mes "Bem-vindo à";
+	mes "Kinase - Blue Gallino";
+	mes "Uma das Especialidades Locais de Aldebaran.";
+	mes "Você não pode passar do "+ .@floor$ +" Andar,";
+	mes "Por favor, volte.";
+	next;
+	switch(select("Sobre a Torre do Relógio:Sobre o "+ .@floor$ +" Andar:Ir para o "+ .@floor$ +" Andar:Encerrar Diálogo")) {
+	case 1:
+		mes "[Menino Porteiro]";
+		mes "Terra natal da Alquimia, Aldebaran!";
+		mes "Há muito tempo, havia";
+		mes "3 Alquimistas Lendários... Eles eram";
+		mes "Bruke Seimer";
+		mes "Philip Warisez";
+		mes "E ..";
+		next;
+		mes "[Menino Porteiro]";
+		mes "Romero Specialre!";
+		mes "Esta construção venerável é";
+		mes "a obra-prima deles.";
+		mes "Imagino que você tenha sentido algo incomum";
+		mes "no caminho até este andar,";
+		mes "Cada detalhe desta Torre do Relógio ";
+		next;
+		mes "[Menino Porteiro]";
+		mes "é feito de Magias Antigas Misteriosas.";
+		mes "Se você simplesmente vagar por aqui";
+		mes " sem nenhuma intenção,";
+		next;
+		mes "[Menino Porteiro]";
+		mes "De qualquer forma,";
+		mes "Você vai sofrer um acidente";
+		mes "com as Criaturas Guardiãs.";
+		mes "Por favor, tome cuidado ..";
+		close;
+	case 2:
+		mes "[Menino Porteiro]";
+		mes "Os Alquimistas Antigos";
+		mes "selaram o Portão do 4º Andar usando um Dispositivo Alquímico ";
+		mes "Para proteger algo";
+		mes "das Criaturas Malignas e dos Inimigos Humanos.";
+		mes "Para passar por esta porta";
+		next;
+		mes "[Menino Porteiro]";
+		mes "É preciso uma Chave.";
+		mes "Dizem que essa Chave está com as Criaturas Guardiãs";
+		mes "que rondam por aqui.";
+		next;
+		mes "[Menino Porteiro]";
+		mes "A Chave é a Essência da Alquimia Antiga,";
+		mes "Dizem que, quando usada uma vez,";
+		mes "Ela perde o encanto";
+		mes "E desaparece.";
+		next;
+		mes "[Menino Porteiro]";
+		mes "Se essa chave";
+		mes "Cair nas suas mãos,";
+		mes "Por favor, mostre para mim.";
+		mes "Quem tiver a Chave";
+		mes "Poderá passar por";
+		mes "Este Portão por vontade própria!";
+		next;
+		mes "[Menino Porteiro]";
+		mes "Vou te dar uma chance.";
+		mes ". . . . .";
+		close;
+	case 3:
+		if (countitem(.@item_req) > 0) {
+			mes "[Menino Porteiro]";
+			mes "Hmm! Eu já tinha sentido que você não é uma pessoa Comum,";
+			mes "Agora parece que acertei no meu palpite.";
+			mes "Por favor, pode entrar.";
+			mes "Que Deus te abençoe ..";
+			close2;
+			delitem .@item_req,1;
+			warp getarg(2),getarg(3),getarg(4);
+			end;
+		}
+		else {
+			mes "[Menino Porteiro]";
+			mes ". . . . . .";
+			mes "Infelizmente você não tem o privilégio";
+			mes "De entrar por este Portão ..";
+			mes "Você não vai conseguir passar";
+			mes "Enquanto os Alquimistas Antigos";
+			mes " Não te concederem permissão.";
+			close;
+		}
+	case 4:
+		mes "[Menino Porteiro]";
+		mes "Esta Torre do Relógio";
+		mes "É o lugar onde os 3 Antigos Alquimistas Lendários";
+		mes "Deixaram seus Espíritos e Habilidades.";
+		mes "Por favor, não Risque nem Danifique o Interior.";
+		close;
+	}
+}
