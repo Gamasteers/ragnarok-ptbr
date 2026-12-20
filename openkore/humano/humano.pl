@@ -292,7 +292,7 @@ sub jobTick {
 	my ($m, $x, $y) = @{ $q->{npc} };
 	my $pos = $char->position;
 	if ($field->baseName ne $m || abs($pos->{x} - $x) + abs($pos->{y} - $y) > 4) {
-		if ($now - $jobMove > 30 || !AI::inQueue('route', 'mapRoute')) { $jobMove = $now; Commands::run("move $m $x $y"); }
+		if (!AI::inQueue('route', 'mapRoute', 'move') && $now - $jobMove > 10) { $jobMove = $now; Commands::run("move $m $x $y"); }
 		return 1;
 	}
 	if ($now - $jobTalk > 15) { $jobTalk = $now; Commands::run("talknpc $x $y"); }
