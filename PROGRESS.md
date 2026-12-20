@@ -44,4 +44,4 @@ Próximo pedido do Gabriel: quests_prontera.txt (~1785) e quests_morocc.txt (~11
 - 6 bots: Lyra (Aprendiz), Kael (Espadachim), Bruno (Mercador), Selene (Mago), Tavi (Arqueiro), Irene (Noviço suporte, segue Gamasteers).
 - Plugins em openkore/: smartloot (Irene: equipa itens dela, entrega itens do dono por troca, divide cura; caça sozinha até o nível do dono) e humano (pausas, vende/compra na cidade, passeia, fala, mapa por nível — tabela humano_bots.txt).
 - Para atualizar plugins: push aqui + subir ARG SMART_REV e a tag da imagem no compose dos bots.
-- Ideia em espera (Gabriel pediu pra segurar): Leiloeiro em Prontera com itens que os bots acham; bots dão lance com zeny real.
+- Leiloeiro: src/leiloeiro.txt (fonte UTF-8) -> overlay/npc/custom/leiloeiro.txt (Latin-1). Prontera 152,92 e Payon 163,99. Anúncios de 12h, lance + arremate, tudo via correio (RODEX). Bots anunciam cartas/equips bons e recolhem o correio; reanunciando, decidem se baixam o preço.
