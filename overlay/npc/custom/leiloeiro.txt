@@ -142,7 +142,7 @@ function	script	F_Leilao_IsBot	{
 // --- valor de referência de um item
 function	script	F_Leilao_Base	{
 	.@nid = getarg(0);
-	if (getiteminfo(.@nid, ITEMINFO_TYPE) == IT_CARD) return 10000;
+	if (getiteminfo(.@nid, ITEMINFO_TYPE) == IT_CARD) return ($@leilao_cv[.@nid] ? $@leilao_cv[.@nid] : 10000);   // tabela leilao_precos.txt
 	return max(1000, getiteminfo(.@nid, ITEMINFO_SELL) * 3);
 }
 
@@ -310,17 +310,18 @@ function	script	F_Leilao_BotConsign	{
 }
 
 // --- a cada minuto, cada bot online tem 10% de chance de olhar um anúncio (que não seja dele)
-//     e decidir: arremata, dá lance ou passa. Teto: 1,3x a 2,5x o lance inicial e no máximo 30% do zeny dele.
+//     e decidir: arremata, dá lance ou passa. Teto: 1,3x a 2,5x o valor de referência e no máximo 30% do zeny dele.
 function	script	F_Leilao_BotBid	{
 	query_sql "SELECT c.account_id,c.char_id,c.name FROM `char` c JOIN login l ON l.account_id=c.account_id WHERE c.online=1 AND l.userid LIKE 'bot\\_%'", .@baid, .@bcid2, .@bname$;
 	for (.@b = 0; .@b < getarraysize(.@baid); .@b++) {
 		if (rand(100) >= 10) continue;
 		.@aid = .@baid[.@b]; .@cid = .@bcid2[.@b]; .@name$ = .@bname$[.@b];
 		.@id = 0;
-		query_sql "SELECT id,start_bid,cur_bid,buyout FROM ptbr_auction WHERE status=1 AND seller_cid<>" + .@cid + " AND bidder_cid<>" + .@cid + " ORDER BY RAND() LIMIT 1", .@id, .@start, .@cur, .@buy;
+		query_sql "SELECT id,nameid,start_bid,cur_bid,buyout FROM ptbr_auction WHERE status=1 AND seller_cid<>" + .@cid + " AND bidder_cid<>" + .@cid + " ORDER BY RAND() LIMIT 1", .@id, .@nid, .@start, .@cur, .@buy;
 		if (!.@id) continue;
 		.@key$ = "$@leilao_cap_" + .@id + "_" + .@cid;
-		if (!getd(.@key$)) setd .@key$, .@start * rand(130, 250) / 100;
+		// o teto vem do valor de referência do item, não do preço pedido: anúncio caro demais não engana o bot
+		if (!getd(.@key$)) setd .@key$, callfunc("F_Leilao_Base", .@nid) * rand(130, 250) / 100;
 		.@cap = getd(.@key$);
 		.@arr = (.@buy && .@buy <= .@cap && rand(100) < 40);
 		.@val = (.@arr ? .@buy : (.@cur ? .@cur + max(100, .@cur / 10) : .@start));
