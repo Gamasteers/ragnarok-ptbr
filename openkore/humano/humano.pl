@@ -22,7 +22,7 @@ Plugins::register('humano', 'comportamento mais humano', \&unload);
 my $hooks = Plugins::addHooks(
 	['start3', \&init],
 	['AI_pre', \&tick],
-	['AI_pre/manual', sub { breakTick(time) if $config{humano} && $char && $field && $breakUntil }],   # acorda da pausa (AI_pre nao roda em manual)
+	['AI_pre/manual', \&wakeTick],   # acorda da pausa (AI_pre nao roda em manual)
 	['player_exist', \&onPlayer],
 	['base_level_changed', \&onLevel],
 	['packet_skilluse', \&onSkill],
@@ -179,6 +179,8 @@ sub townTick {
 }
 
 # --- 1) pausas
+sub wakeTick { breakTick(time) if $config{humano} && $char && $field && $breakUntil; }
+
 sub breakTick {
 	my ($now) = @_;
 	if ($breakUntil) {
