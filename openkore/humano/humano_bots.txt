@@ -4,4 +4,4 @@ bot_kael|1:prt_fild08,12:prt_fild05,16:prt_fild07,22:prt_fild02,28:prt_fild10,36
 bot_bruno|1:prt_fild08,12:prt_fild05,16:prt_fild07,22:prt_fild02,28:prt_fild10,36:prt_fild03,45:mjolnir_10,52:prt_fild09|prt_in 126 76|prontera,prt_in|Bravos de Prontera|Kael
 bot_tavi|1:pay_fild01,14:pay_fild02,20:pay_fild07,25:pay_dun00,30:pay_fild09,38:pay_dun01,45:pay_dun02,55:pay_fild10|payon 159 96|payon,payon_in01,payon_in02,pay_arche|Trilha de Payon|Tavi
 bot_irene|1:pay_fild01,14:pay_fild02,20:pay_fild07,25:pay_dun00,30:pay_fild09,38:pay_dun01,45:pay_dun02,55:pay_fild10|payon 159 96|payon,payon_in01,payon_in02,pay_arche||
-bot_selene|1:gef_fild07,10:gef_fild04,14:gef_fild01,22:gef_fild05,30:gef_fild02,40:gef_fild10,48:orcsdun01|geffen_in 77 167|geffen,geffen_in|Trilha de Payon|Tavi
+bot_selene|1:pay_fild01,14:pay_fild02,20:pay_fild07,25:pay_dun00,30:pay_fild09,38:pay_dun01,45:pay_dun02,55:pay_fild10|payon 159 96|payon,payon_in01,payon_in02,pay_arche|Trilha de Payon|Tavi

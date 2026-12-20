@@ -6,8 +6,8 @@
 -	script	BotSavePoint	-1,{
 	end;
 OnInit:
-	setarray .bot$[0], "Irene";
-	setarray .dono$[0], "Gamasteers";
+	setarray .bot$[0], "Irene", "Selene", "Bruno", "Lyra";
+	setarray .dono$[0], "Gamasteers", "Tavi", "Kael", "Kael";
 	initnpctimer;
 	end;
 OnTimer30000:

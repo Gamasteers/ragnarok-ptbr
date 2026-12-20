@@ -38,6 +38,7 @@ my ($lingerUntil, $lingerDone, $baseMap) = (0, 0, undef);
 my %bots;
 my %leilao;               # ids que valem leilao
 my ($nextLeilao, $nextMail, $talkAt) = (0, 0, 0);
+my $waitUntil = 0;
 my %npcLeilao = (prontera => [146, 94], payon => [163, 99]);
 my %parties;              # grupo => [membros]
 my ($lastParty, $followSet) = (0, 0);
@@ -141,7 +142,7 @@ sub mapTick {
 		return;                                  # o smartloot decide quando usar esse mapa
 	}
 	return if following() || $config{humano_leader} && $config{humano_leader} ne $char->{name};
-	return if $lingerUntil;                    # passeando na cidade
+	return if $lingerUntil || $waitUntil;                    # passeando na cidade
 	if (($config{lockMap} || '') ne $want) {
 		message "[humano] Nivel $char->{lv}: indo cacar em $want\n";
 		configModify('lockMap', $want, 1);
@@ -256,6 +257,69 @@ sub emoteTick {
 }
 
 
+# --- party junta: membro longe do lider vai direto (sem lutar/sentar); lider espera quem ficou em outro mapa
+my ($ptTravel, $lastPt, $waitSave) = (0, 0, undef);
+my %ptSave;
+sub partyMember {
+	my ($name) = @_;
+	return unless $char->{party} && $char->{party}{users};
+	for my $u (values %{ $char->{party}{users} }) { return $u if ($u->{name} || '') eq $name; }
+	return;
+}
+sub partyTravelTick {
+	my ($now) = @_;
+	my $leader = $config{humano_leader} or return;
+	return if $leader eq $char->{name} || $config{smartLoot_owner};
+	return if $now - $lastPt < 1;
+	$lastPt = $now;
+	my $want = 0;
+	my $u = partyMember($leader);
+	if ($u && $u->{online}) {
+		(my $m = $u->{map} // '') =~ s/\.gat$//;
+		if ($m ne $field->baseName) { $want = 1; }
+		elsif ($u->{pos} && $char->{pos_to}) {
+			my $d = abs($char->{pos_to}{x} - $u->{pos}{x}); my $e = abs($char->{pos_to}{y} - $u->{pos}{y}); $d = $e if $e > $d;
+			$want = $d > 14 ? 1 : ($d <= 8 ? 0 : $ptTravel);
+		}
+	}
+	return if $want == $ptTravel;
+	$ptTravel = $want;
+	my @k = qw(attackAuto sitAuto_hp_lower sitAuto_sp_lower);
+	if ($ptTravel) {
+		%ptSave = map { $_ => $config{$_} } @k;
+		configModify($_, 0, 1) for @k;
+		AI::clear('attack', 'sitAuto'); Commands::run('stand') if $char->{sitting};
+		message "[humano] Longe do lider: indo direto ate ele\n";
+	} else {
+		configModify($_, $ptSave{$_} // ($_ eq 'attackAuto' ? 2 : ($_ eq 'sitAuto_hp_lower' ? 40 : 0)), 1) for @k;
+		message "[humano] Junto do lider de novo\n";
+	}
+}
+sub leaderWaitTick {
+	my ($now) = @_;
+	my $party = $config{humano_party} or return;
+	return unless ($config{humano_leader} || '') eq $char->{name};
+	my @longe;
+	for my $n (@{ $parties{$party} || [] }) {
+		next if $n eq $char->{name};
+		my $u = partyMember($n) or next;
+		next unless $u->{online};
+		(my $m = $u->{map} // '') =~ s/\.gat$//;
+		push @longe, $n if $m && $m ne $field->baseName;
+	}
+	if (@longe && !$waitUntil && !busy()) {
+		$waitUntil = $now + 300;   # espera no maximo 5 min
+		$waitSave = $config{lockMap};
+		configModify('lockMap', '', 1); configModify('route_randomWalk', 0, 1);
+		AI::clear('route', 'move');
+		message "[humano] Esperando @longe chegar\n";
+	} elsif ($waitUntil && (!@longe || $now >= $waitUntil)) {
+		$waitUntil = 0;
+		configModify('lockMap', $waitSave || $baseMap || mapForLevel() || '', 1); configModify('route_randomWalk', 1, 1);
+		message "[humano] Grupo reunido, voltando a cacar\n";
+	}
+}
+
 # --- grupos entre bots: o lider cria o grupo e convida; os outros seguem o lider e lutam junto
 sub partyTick {
 	my ($now) = @_;
@@ -281,6 +345,7 @@ sub partyTick {
 		configModify('followTarget', $leader, 1);
 		configModify('followSitAuto', 1, 1);
 		configModify('attackAuto', 2, 1);
+		configModify('route_maxWarpFee', 10000, 1);   # pode usar a Kafra pra alcancar o lider
 		message "[humano] Seguindo o lider $leader\n";
 	}
 }
@@ -337,6 +402,8 @@ sub tick {
 	}
 	@queue = sort { $a->[0] <=> $b->[0] } @queue;
 	partyTick($now);
+	partyTravelTick($now);
+	leaderWaitTick($now);
 	mapTick($now);
 	leilaoTick($now);
 	townTick($now);
