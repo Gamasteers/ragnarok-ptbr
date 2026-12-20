@@ -20,30 +20,25 @@ prontera,152,92,4	script	Leiloeiro#prt	85,{
 	next;
 	switch (select("Ver itens à venda:Anunciar um item:Meus anúncios:Sair")) {
 	case 1:
-		.@cat = select("Todos:Cartas:Armas:Armaduras e acessórios:Voltar");
-		if (.@cat == 5) close;
-		setarray .@filtro$[1], "", " AND nameid BETWEEN 4000 AND 4999", "", "";
-		query_sql "SELECT id,nameid,refine,cur_bid,start_bid,buyout,ends_at,seller_name FROM ptbr_auction WHERE status=1" + .@filtro$[.@cat] + " ORDER BY ends_at LIMIT 60",
-			.@id, .@nid, .@ref, .@cur, .@start, .@buy, .@ends, .@sname$;
-		.@now = gettimetick(2);
-		.@menu$ = "";
-		for (.@i = 0; .@i < getarraysize(.@id); .@i++) {
-			.@t = getiteminfo(.@nid[.@i], ITEMINFO_TYPE);
-			if (.@cat == 3 && .@t != IT_WEAPON) continue;
-			if (.@cat == 4 && .@t != IT_ARMOR) continue;
-			.@sel[.@n] = .@id[.@i];
-			.@menu$ += getitemname(.@nid[.@i]) + (.@ref[.@i] ? " +" + .@ref[.@i] : "") + " [" + .@sname$[.@i] + "] " + F_InsertComma(.@cur[.@i] ? .@cur[.@i] : .@start[.@i]) + "z" + (.@buy[.@i] ? " | arr " + F_InsertComma(.@buy[.@i]) + "z" : "") + " | " + callfunc("F_Leilao_Tempo", .@ends[.@i] - .@now) + ":";
-			.@n++;
-		}
+		// abre como loja de NPC: ícone, nome e preço (arremate, ou o próximo lance se não tiver)
+		query_sql "SELECT nameid,cur_bid,start_bid,buyout FROM ptbr_auction WHERE status=1 ORDER BY ends_at LIMIT 100",
+			.@nid, .@cur, .@start, .@buy;
+		.@n = getarraysize(.@nid);
 		if (!.@n) {
 			mes "[Leiloeiro]";
-			mes "Nada à venda nessa categoria agora.";
+			mes "Nada à venda agora.";
 			close;
 		}
-		.@s = select(.@menu$ + "Voltar") - 1;
-		if (.@s >= .@n) close;
-		callfunc "F_Leilao_Item", .@sel[.@s];
-		close;
+		for (.@i = 0; .@i < .@n; .@i++) {
+			.@lista[.@i * 2] = .@nid[.@i];
+			.@lista[.@i * 2 + 1] = (.@buy[.@i] ? .@buy[.@i] : (.@cur[.@i] ? .@cur[.@i] + max(100, .@cur[.@i] / 10) : .@start[.@i]));
+		}
+		npcshopitem "LeilaoLoja", .@lista[0], .@lista[1];
+		for (.@i = 1; .@i < .@n; .@i++)
+			npcshopadditem "LeilaoLoja", .@lista[.@i * 2], .@lista[.@i * 2 + 1];
+		npcshopattach "LeilaoLoja";
+		callshop "LeilaoLoja", 1;
+		end;
 	case 2:
 		getinventorylist;
 		for (.@i = 0; .@i < @inventorylist_count; .@i++) {
@@ -115,6 +110,31 @@ prontera,152,92,4	script	Leiloeiro#prt	85,{
 	}
 	close;
 
+OnBuyItem:
+	// clicou Comprar na loja: descobre qual anúncio e mostra lance / arremate
+	.@nid = @bought_nameid[0];
+	deletearray @bought_nameid[0], getarraysize(@bought_nameid);
+	deletearray @bought_quantity[0], getarraysize(@bought_quantity);
+	query_sql "SELECT id,refine,cur_bid,start_bid,buyout,seller_name FROM ptbr_auction WHERE status=1 AND nameid=" + .@nid + " ORDER BY ends_at",
+		.@id, .@ref, .@cur, .@start, .@buy, .@sname$;
+	.@n = getarraysize(.@id);
+	if (!.@n) {
+		mes "[Leiloeiro]";
+		mes "Esse anúncio acabou de sair.";
+		close;
+	}
+	.@s = 0;
+	if (.@n > 1) {
+		mes "[Leiloeiro]";
+		mes "Tem mais de um " + mesitemlink(.@nid) + " à venda. Qual deles?";
+		for (.@i = 0; .@i < .@n; .@i++)
+			.@menu$ += getitemname(.@nid) + (.@ref[.@i] ? " +" + .@ref[.@i] : "") + " - " + F_InsertComma(.@buy[.@i] ? .@buy[.@i] : (.@cur[.@i] ? .@cur[.@i] : .@start[.@i])) + "z - " + .@sname$[.@i] + ":";
+		.@s = select(.@menu$ + "Cancelar") - 1;
+		if (.@s >= .@n) close;
+	}
+	callfunc "F_Leilao_Item", .@id[.@s];
+	close;
+
 OnInit:
 	if (strnpcinfo(2) != "prt") end;
 	query_sql "CREATE TABLE IF NOT EXISTS ptbr_auction (id INT AUTO_INCREMENT PRIMARY KEY, nameid INT, refine INT, attribute INT, card0 INT, card1 INT, card2 INT, card3 INT, seller_aid INT, seller_cid INT, seller_name VARCHAR(30), start_bid INT, buyout INT DEFAULT 0, cur_bid INT DEFAULT 0, bidder_aid INT DEFAULT 0, bidder_cid INT DEFAULT 0, bidder_name VARCHAR(30) DEFAULT '', status TINYINT DEFAULT 1, created INT DEFAULT 0, ends_at INT DEFAULT 0, KEY (status), KEY (seller_cid, nameid))";
@@ -133,6 +153,7 @@ OnTimer60000:
 	end;
 }
 payon,163,99,4	duplicate(Leiloeiro#prt)	Leiloeiro#pay	85
+-	shop	LeilaoLoja	-1,501:1
 
 // --- tempo restante legível
 function	script	F_Leilao_Tempo	{
@@ -234,46 +255,40 @@ function	script	F_Leilao_Item	{
 	}
 	.@min = (.@cur ? .@cur + max(100, .@cur / 10) : .@start);
 	query_sql "SELECT created,bidder_name FROM ptbr_auction WHERE id=" + .@id, .@created, .@bname$;
-	.@t = getiteminfo(.@nid, ITEMINFO_TYPE);
 	mes "[Leiloeiro]";
-	mes (.@ref ? "+" + .@ref + " " : "") + mesitemlink(.@nid) + "  ^777777(clique para ver)^000000";
-	if (.@t == IT_CARD) mes "Tipo: Carta";
-	else if (.@t == IT_WEAPON) mes "Tipo: Arma  |  ATK " + getiteminfo(.@nid, ITEMINFO_ATTACK) + (getiteminfo(.@nid, ITEMINFO_MAGICATTACK) > 0 ? "  MATK " + getiteminfo(.@nid, ITEMINFO_MAGICATTACK) : "") + "  |  Nv. arma " + getiteminfo(.@nid, ITEMINFO_WEAPONLEVEL);
-	else mes "Tipo: Armadura/acessório  |  DEF " + getiteminfo(.@nid, ITEMINFO_DEFENSE);
-	if (.@t != IT_CARD) mes "Slots: " + getiteminfo(.@nid, ITEMINFO_SLOT) + "  |  Nível mínimo: " + max(1, getiteminfo(.@nid, ITEMINFO_EQUIPLEVELMIN)) + "  |  Peso: " + (getiteminfo(.@nid, ITEMINFO_WEIGHT) / 10);
+	mes (.@ref ? "+" + .@ref + " " : "") + mesitemlink(.@nid) + " ^777777de^000000 " + .@sname$ + " ^777777· termina em^000000 ^CC7700" + callfunc("F_Leilao_Tempo", .@ends - gettimetick(2)) + "^000000";
 	setarray .@cc[0], .@c0, .@c1, .@c2, .@c3;
 	for (.@i = 0; .@i < 4; .@i++)
-		if (.@cc[.@i] > 0 && getiteminfo(.@cc[.@i], ITEMINFO_TYPE) == IT_CARD) mes "Com carta: " + mesitemlink(.@cc[.@i]);
-	mes "Vendedor: ^0000FF" + .@sname$ + "^000000 (anunciou há " + callfunc("F_Leilao_Tempo", gettimetick(2) - .@created) + ")";
-	mes "Valor de referência: " + F_InsertComma(callfunc("F_Leilao_Base", .@nid)) + "z";
-	mes "Lance atual: " + (.@cur ? "^FF0000" + F_InsertComma(.@cur) + "z^000000 (" + .@bname$ + ")" : "nenhum");
-	mes "Lance mínimo: " + F_InsertComma(.@min) + "z";
-	if (.@buy) mes "Arremate: ^009900" + F_InsertComma(.@buy) + "z^000000";
-	mes "Termina em " + callfunc("F_Leilao_Tempo", .@ends - gettimetick(2));
-	next;
+		if (.@cc[.@i] > 0 && getiteminfo(.@cc[.@i], ITEMINFO_TYPE) == IT_CARD) mes "^777777Com carta:^000000 " + mesitemlink(.@cc[.@i]);
+	mes "^777777Lance atual:^000000 " + (.@cur ? F_InsertComma(.@cur) + "z (" + .@bname$ + ")" : "nenhum");
+	mes "^777777Próximo lance mínimo:^000000 " + F_InsertComma(.@min) + "z";
+	if (.@buy) mes "^777777Arremate:^000000 ^009900" + F_InsertComma(.@buy) + "z^000000";
 	if (.@scid == getcharid(0)) {
-		mes "[Leiloeiro]";
 		mes "Esse anúncio é seu.";
 		return;
 	}
 	if (.@bcid == getcharid(0) && !.@buy) {
-		mes "[Leiloeiro]";
 		mes "Você já tem o maior lance.";
 		return;
 	}
-	.@op = select((.@bcid == getcharid(0) ? "" : "Dar lance") + ":" + (.@buy ? "Arrematar por " + F_InsertComma(.@buy) + "z" : "") + ":Voltar");
-	if (.@op == 3) return;
+	.@eu = (.@bcid == getcharid(0));
+	.@op = select((.@eu ? "" : "Dar lance de " + F_InsertComma(.@min) + "z") + ":" + (.@eu ? "" : "Dar lance com outro valor") + ":" + (.@buy ? "Arrematar por " + F_InsertComma(.@buy) + "z" : "") + ":Cancelar");
+	if (.@op == 4) return;
 	if (.@op == 1) {
+		.@val = .@min;
+		if (.@buy && .@val >= .@buy) { .@val = .@buy; .@op = 3; }
+	} else if (.@op == 2) {
 		input .@val, 0, 1000000000;
 		if (.@val < .@min) {
 			mes "[Leiloeiro]";
 			mes "O lance precisa ser de pelo menos " + F_InsertComma(.@min) + "z.";
 			return;
 		}
-		if (.@buy && .@val >= .@buy) { .@val = .@buy; .@op = 2; }
+		if (.@buy && .@val >= .@buy) { .@val = .@buy; .@op = 3; }
 	} else {
 		.@val = .@buy;
 	}
+	if (.@op == 3) .@op = 2; else .@op = 1;
 	if (Zeny < .@val) {
 		mes "[Leiloeiro]";
 		mes "Você não tem zeny suficiente.";
