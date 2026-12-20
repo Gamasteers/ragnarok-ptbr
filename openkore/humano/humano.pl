@@ -119,9 +119,8 @@ sub init {
 		configModify('buyAuto_0_zeny', '> 1000', 1);
 	}
 	# cura por faixa de HP: 30-45% gasta o que pegou no chao (mais fraco primeiro); abaixo de 30% a mais forte
-	configModify('useSelf_item_0', 'Apple,Carrot,Meat,Red Herb,Yellow Herb,White Herb,Red Potion,Orange Potion', 1);
-	configModify('useSelf_item_0_hp', '30..45%', 1);
-	configModify('useSelf_item_1', 'White Potion,Yellow Potion,Orange Potion,Red Potion', 1);
+	# listas de cura montadas no healTick conforme o HP maximo (ignora cura fraca demais pro nivel)
+	configModify('useSelf_item_0_hp', '30..60%', 1);
 	configModify('useSelf_item_1_hp', '< 30%', 1);
 	message "[humano] ligado\n";
 }
@@ -508,8 +507,8 @@ sub arrowTick {
 
 # --- 7) cura: peso e reabastecimento pelo total de cura na bolsa
 my %healPts = (501 => 55, 502 => 120, 503 => 210, 504 => 375, 512 => 18, 515 => 20, 517 => 85, 507 => 20, 508 => 45, 509 => 105);
-my %food = (517 => 1, 515 => 1, 512 => 1);    # Carne, Cenoura, Maca (pesadas)
-my ($lastHeal, $lastEat, $foodOff) = (0, 0, 0);
+my %healName = (501 => 'Red Potion', 502 => 'Orange Potion', 503 => 'Yellow Potion', 504 => 'White Potion', 512 => 'Apple', 515 => 'Carrot', 517 => 'Meat', 507 => 'Red Herb', 508 => 'Yellow Herb', 509 => 'White Herb');
+my ($lastHeal, %fraco) = (0);
 
 sub setIf { my ($k, $v) = @_; configModify($k, $v, 1) if ($config{$k} // '') ne $v; }
 
@@ -546,16 +545,22 @@ sub healTick {
 	return unless $char->inventory && $char->inventory->isReady;
 	my $hpPct = $char->{hp_max} ? 100 * $char->{hp} / $char->{hp_max} : 100;
 	my $wPct = $char->{weight_max} ? 100 * $char->{weight} / $char->{weight_max} : 0;
-	my $pts = 0; my $foodItem;
+	# cura que vale a pena pro nivel: pelo menos 5% do HP maximo (maca de 18 HP nao serve pra quem tem 2000)
+	my $min = ($char->{hp_max} || 0) * 0.05;
+	my @bons = sort { $healPts{$a} <=> $healPts{$b} } grep { $healPts{$_} >= $min } keys %healPts;
+	setIf('useSelf_item_0', join(',', map { $healName{$_} } @bons) || 'Red Potion');            # 30-60%: mais fraca primeiro
+	setIf('useSelf_item_1', join(',', map { $healName{$_} } reverse @bons) || 'Red Potion');    # <30%: mais forte primeiro
+	for my $id (keys %healPts) {                     # a fraca demais nao pega do chao e vende
+		my $f = $healPts{$id} < $min ? 1 : 0;
+		next if ($fraco{$id} // -1) == $f;
+		$fraco{$id} = $f;
+		$pickupitems{$id} = $f ? 0 : 1 if exists $pickupitems{$id} || $f;
+		$items_control{$id} = $f ? { keep => 0, storage => 0, sell => 1 } : { keep => 99999, storage => 0, sell => 0 };
+	}
+	my $pts = 0;
 	for my $it (@{ $char->inventory->getItems }) {
 		my $v = $healPts{$it->{nameID}} or next;
-		$pts += $v * $it->{amount};
-		$foodItem ||= $it if $food{$it->{nameID}};
-	}
-	# peso perto de 50% trava a regeneracao: come as comidas pesadas antes
-	if ($wPct >= 48 && $hpPct < 80 && $foodItem && $now - $lastEat >= 3 && !AI::inQueue('attack', 'skill_use')) {
-		$lastEat = $now;
-		Commands::run("is $foodItem->{binID}");
+		$pts += $v * $it->{amount} unless $fraco{$it->{nameID}};
 	}
 	return unless $config{humano_shop};
 	my ($name, $max, $zeny, $id) = @{ potTier() };
@@ -582,9 +587,7 @@ sub healTick {
 	my $canSell = !(following() && $field->baseName ne $shopMap);
 	setIf('sellAuto', $canSell ? 1 : 0);
 	AI::clear('sellAuto') if !$canSell && AI::inQueue('sellAuto');
-	# comida pesada: para de pegar perto do limite de carga
-	if ($wPct >= 45 && !$foodOff) { $foodOff = 1; $pickupitems{$_} = 0 for keys %food; }
-	elsif ($wPct < 40 && $foodOff) { $foodOff = 0; $pickupitems{$_} = 1 for grep { exists $pickupitems{$_} } keys %food; }
+
 }
 
 1;
