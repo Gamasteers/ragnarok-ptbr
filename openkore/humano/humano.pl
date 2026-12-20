@@ -867,6 +867,13 @@ sub cLoad {
 }
 sub cSay { my ($t) = @_; Commands::run(($char->{party} && $char->{party}{joined} ? 'p ' : 'c ') . $t); }
 sub cHave { my ($id) = @_; my $n = 0; for my $it (@{ $char->inventory->getItems }) { $n += $it->{amount} if $it->{nameID} == $id; } return $n; }
+sub cWalkable {   # ponto do caminho em cima de NPC/parede: usa a celula livre mais perto
+	my ($x, $y) = @_;
+	return ($x, $y) unless $field && $field->can('isWalkable');
+	return ($x, $y) if $field->isWalkable($x, $y);
+	for my $r (1 .. 4) { for my $dy (-$r .. $r) { for my $dx (-$r .. $r) { return ($x + $dx, $y + $dy) if $field->isWalkable($x + $dx, $y + $dy); } } }
+	return ($x, $y);
+}
 sub cNear { my ($x, $y, $d) = @_; my $p = $char->position or return 0; return abs($p->{x} - $x) <= $d && abs($p->{y} - $y) <= $d; }
 
 # condicao de "etapa feita"
@@ -957,7 +964,7 @@ sub classeTick {
 	}
 	if (my $w = $s->{walk}) {                                  # anda pelos pontos (pisa nos gatilhos)
 		$cWay = $#$w if $cWay > $#$w;
-		my ($x, $y) = @{ $w->[$cWay] };
+		my ($x, $y) = cWalkable(@{ $w->[$cWay] });
 		if (cNear($x, $y, 2)) {
 			if ($cWay < $#$w) { $cWay++; $cMove = 0; }
 			elsif ($now - $cMove > 15) { $cWay-- if $cWay > 0; }   # gatilho nao disparou: sai e pisa de novo
@@ -1038,9 +1045,9 @@ sub pickResp { my ($i, $t) = @_; message "[classe] Respondendo '$t'\n"; Commands
 			{ talk => ['job_prist', 24, 187], done => { map => 'job_prist', ymax => 120, xmax => 60 }, fail => [['prontera', 0]] },        # 1 Peter: comeca o teste
 			{ walk => [[24, 50], [24, 60], [24, 70], [24, 80], [24, 90], [24, 100], [24, 109]], fight => 2,   # 2 corredor dos zumbis
 			  done => { map => 'job_prist', xmin => 120 }, fail => [['prontera', 0]] },
-			{ walk => [[168, 45], [168, 80], [168, 115], [168, 150], [168, 180]], fight => 0, peace => 1,    # 3 tentacoes
+			{ walk => [[168, 45], [168, 80], [168, 115], [168, 150], [168, 177]], fight => 0, peace => 1,    # 3 tentacoes
 			  done => { map => 'job_prist', xmax => 120, ymax => 60 }, fail => [['c_tower2', 0], ['mjolnir_05', 0], ['gef_dun02', 0], ['gl_church', 0], ['glast_01', 0]] },
-			{ walk => [[98, 55], [98, 70], [98, 85], [98, 105]], fight => 1,                                  # 4 mumias
+			{ walk => [[98, 55], [98, 70], [98, 85], [98, 103]], fight => 1,                                  # 4 mumias
 			  done => { map => 'prt_church' } },
 			{ talk => ['prt_church', 27, 24], done => { msg => qr/completed your oath|Bishop Paul is now waiting/ } },   # 5 Irma Cecilia
 			{ talk => ['prt_church', 16, 41], done => { job => 8 } },                                       # 6 Bispo: troca
