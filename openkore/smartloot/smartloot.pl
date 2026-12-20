@@ -94,7 +94,7 @@ sub giftList {
 		next if $it->{equipped};
 		if ($own{$it->{nameID}} && !$tbl{$it->{nameID}}) {
 			push @g, [$it, $it->{amount}];
-		} elsif ($heal{$it->{nameID}}) {
+		} elsif (0 && $heal{$it->{nameID}}) {   # pocoes ficam com ela (nao divide mais no trade)
 			my $k = $keep{$it->{nameID}} || 0;
 			$k = $keep{$it->{nameID}} = $it->{amount} if $k > $it->{amount};
 			my $give = int(($it->{amount} - $k) / 2);
