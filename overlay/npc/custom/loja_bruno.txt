@@ -94,6 +94,7 @@ OnInit:
 	setarray .cidades$, "prontera", "payon", "izlude", "geffen", "morocc", "alberta", "aldebaran", "yuno";
 	for (.@i = 0; .@i < getarraysize(.cidades$); .@i++)
 		setmapflag .cidades$[.@i], MF_LOADEVENT;
+	sleep 5000;   // espera a lista de materiais uteis (bruno_uteis) carregar
 	// arruma a prateleira com o filtro novo: carta/equipamento bom volta pro Bruno pelo correio (ele leva ao Leiloeiro);
 	// lixo sai e ele recebe o preco de NPC
 	freeloop(1);
