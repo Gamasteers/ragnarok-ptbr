@@ -16,7 +16,7 @@ use Misc qw(configModify);
 use Commands;
 
 my (%tbl, %own, %heal, %keep, %keepOld, %leil);
-my ($heavy, $lastSos, $travel, $lastTravel) = (0, 0, 0, 0);
+my ($heavy, $lastSos, $travel, $lastTravel, $spLow) = (0, 0, 0, 0, 0);
 my %travelSave;
 my ($lastEquip, $lastGift, $lastMode) = (0, 0, 0);
 my $mode = '';
@@ -196,6 +196,11 @@ sub onChat {
 	my ($user, $msg, $pm) = @_;
 	my $name = $config{smartLoot_owner} or return;
 	return unless defined $user && $user eq $name && defined $msg;
+	if ($msg =~ /^\s*sp\s*\??\s*$/i && $char->{sp_max}) {     # "sp": responde a porcentagem
+		my $r = sprintf('SP %d%%', int(100 * $char->{sp} / $char->{sp_max}));
+		Commands::run($pm ? "pm \"$name\" $r" : "p $r");
+		return;
+	}
 	return unless $msg =~ /^\s*(vem|vem ca|vem aqui|cola|aqui|irene vem)\s*!*\s*$/i;
 	return if time - $lastCall < 5;
 	$lastCall = time;
@@ -222,6 +227,7 @@ sub tick {
 	modeTick($now);
 	sosTick($now);
 	travelTick($now);
+	spTick();
 	heavyTick();
 
 	# 1) equipar o que for melhor
@@ -324,6 +330,14 @@ sub travelTick {
 		configModify($_, $travelSave{$_} // ($_ =~ /^attack/ ? 1 : ($_ eq 'sitAuto_hp_lower' ? 40 : 20)), 1) for @k;
 		message "[smartloot] Perto do dono de novo\n";
 	}
+}
+
+# com o dono: avisa uma vez quando o SP cai abaixo de 20%, e "bora" quando volta a 100%
+sub spTick {
+	return unless $mode eq 'follow' && $char->{sp_max};
+	my $pct = 100 * $char->{sp} / $char->{sp_max};
+	if (!$spLow && $pct < 20) { $spLow = 1; Commands::run('p to sem sp, vou sentar um pouco'); }
+	elsif ($spLow && $pct >= 100) { $spLow = 0; Commands::run('p bora'); }
 }
 
 # com o dono: Fly Wing/Teleport so em ultimo caso (HP < 15% e sem nenhuma cura)
