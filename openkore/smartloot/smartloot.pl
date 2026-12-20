@@ -18,7 +18,7 @@ use Commands;
 my (%tbl, %own, %heal, %keep, %keepOld);
 my ($lastEquip, $lastGift, $lastMode) = (0, 0, 0);
 my $mode = '';
-my ($lastFly, $flyTries, $ownerLast) = (0, 0, undef);
+my ($lastFly, $ownerLast) = (0, undef);
 my $dealing = 0;
 Plugins::register('smartloot', 'loot inteligente para bots de suporte', \&unload);
 my $hooks = Plugins::addHooks(
@@ -51,8 +51,7 @@ sub load {
 	readIds('smartloot_heal.txt', sub { $heal{$_[0]} = 1 });
 	return unless $config{smartLoot};
 	if ($config{smartLoot_owner}) {
-		configModify('route_teleport', 1, 1);              # usa Teleport/Fly Wing pra andar rapido em mapa grande
-		configModify('route_teleport_minDistance', 60, 1);
+		configModify('route_teleport', 0, 1);              # anda, nao fica pulando de Fly Wing
 		configModify('route_maxWarpFee', 10000, 1);        # pode pagar teleporte da Kafra
 		configModify('buyAuto_1', 'Fly Wing', 1);
 		configModify('buyAuto_1_npc', $config{buyAuto_0_npc} || 'payon 159 96', 1);
@@ -158,20 +157,21 @@ sub ownerPartyPos {
 sub flyTick {
 	my ($now) = @_;
 	return unless $mode eq 'follow' && $field;
-	return if $now - $lastFly < 3;
 	my ($map, $x, $y) = ownerPartyPos();
-	return unless defined $x && defined $map;
+	unless (defined $x && defined $map) { $ownerLast = undef; return; }
 	(my $m = $map) =~ s/\.gat$//;
-	return unless $m eq $field->baseName;
+	my $last = $ownerLast;
+	$ownerLast = [$x, $y, $now, $m];
+	return unless $last && $last->[3] eq $m && $m eq $field->baseName;
+	# o dono "sumiu" de um ponto e apareceu longe em ~2s: usou Fly Wing. Ela usa uma junto (uma so) e depois anda.
+	my $jump = abs($last->[0] - $x) > abs($last->[1] - $y) ? abs($last->[0] - $x) : abs($last->[1] - $y);
+	return unless $jump > 25 && $now - $last->[2] <= 2.5;
+	return if $now - $lastFly < 8;
 	my $me = $char->{pos_to} or return;
 	my $dist = abs($me->{x} - $x) > abs($me->{y} - $y) ? abs($me->{x} - $x) : abs($me->{y} - $y);
-	# dono deu um pulo grande desde a ultima olhada: nova tentativa
-	if ($ownerLast && (abs($ownerLast->[0] - $x) > 30 || abs($ownerLast->[1] - $y) > 30)) { $flyTries = 0; }
-	$ownerLast = [$x, $y];
-	if ($dist <= 40) { $flyTries = 0; return; }
-	return if $flyTries >= 12 || AI::inQueue('attack', 'skill_use');
-	$lastFly = $now; $flyTries++;
-	message "[smartloot] Dono longe ($dist celulas): teleportando ($flyTries)\n";
+	return if $dist <= 20;
+	$lastFly = $now;
+	message "[smartloot] Dono usou Fly Wing: indo junto\n";
 	$char->useTeleport(1);
 }
 
@@ -184,7 +184,6 @@ sub onChat {
 	return unless $msg =~ /^\s*(vem|vem ca|vem aqui|cola|aqui|irene vem)\s*!*\s*$/i;
 	return if time - $lastCall < 5;
 	$lastCall = time;
-	$flyTries = 0; $lastFly = 0; $ownerLast = undef;
 	setMode('follow') if $mode ne 'follow';
 	AI::clear('attack', 'move', 'route', 'mapRoute', 'items_take', 'take', 'sitting');
 	Commands::run('stand');
@@ -193,9 +192,7 @@ sub onChat {
 	if (defined $map && $field) {
 		(my $m = $map) =~ s/\.gat$//;
 		if ($m eq $field->baseName) {
-			my $me = $char->{pos_to};
-			my $d = ($me && defined $x) ? (abs($me->{x}-$x) > abs($me->{y}-$y) ? abs($me->{x}-$x) : abs($me->{y}-$y)) : 99;
-			if ($d > 15 && defined $x) { $lastFly = time; $flyTries = 1; $char->useTeleport(1); $reply = 'Indo! (Fly Wing)'; }
+			Commands::run("move $x $y") if defined $x;
 		} else {
 			Commands::run("move $m");
 			$reply = "Indo pra $m!";
