@@ -642,7 +642,7 @@ sub healTick {
 
 }
 
-# --- suporte: anda com pelo menos 5 Folhas de Yggdrasil (Consumiveis da praca de Prontera, 4.000z)
+# --- suporte: anda com pelo menos 5 Folhas de Yggdrasil (Consumiveis da praca de Prontera, 10.000z)
 #     e revive quem da party cair perto
 my %suporte = (Irene => 1, Lyra => 1);
 my ($lastLeaf, $lastRevive) = (0, 0);
@@ -659,7 +659,7 @@ sub leafTick {
 	my $n = leafCount();
 	my $falta = 5 - $n;
 	# compra so estando em Prontera (unica loja que vende); sem nenhuma e sozinha, vai buscar
-	my $ok = $falta > 0 && ($char->{zeny} || 0) >= 4000 * $falta + 5000
+	my $ok = $falta > 0 && ($char->{zeny} || 0) >= 10000 * $falta + 5000
 		&& ($field->baseName eq 'prontera' || ($n == 0 && !following()));
 	setIf('buyAuto_3', $ok ? 'Yggdrasil Leaf' : '');
 	setIf('buyAuto_3_npc', 'prontera 146 104');
