@@ -179,10 +179,11 @@ sub breakTick {
 	my ($now) = @_;
 	if ($breakUntil) {
 		my $hurt = $char->{hp} < $breakHP;
-		if ($now >= $breakUntil || $hurt) {
+		my $chamado = following();             # dono logou / chamou: para a pausa na hora
+		if ($now >= $breakUntil || $hurt || $chamado) {
 			$breakUntil = 0;
 			Commands::run('ai auto');
-			message "[humano] Fim da pausa" . ($hurt ? " (fui atacado)" : "") . "\n";
+			message "[humano] Fim da pausa" . ($hurt ? " (fui atacado)" : $chamado ? " (dono chegou)" : "") . "\n";
 		}
 		return;
 	}

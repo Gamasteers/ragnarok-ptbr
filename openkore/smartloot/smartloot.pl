@@ -92,7 +92,8 @@ sub giftList {
 }
 
 
-# modo do bot: segue o dono quando ele esta online; sozinho, caca ate o nivel do dono; depois espera.
+# modo do bot: dono online e na party -> segue, ataca o que ele ataca e da buff/cura.
+# dono offline ou fora da party -> joga como os outros bots (humano: mapa por nivel, cidade, pausas) ate o nivel do dono; depois espera.
 sub ownerOnline {
 	my $name = $config{smartLoot_owner} or return 0;
 	return 0 unless $char->{party} && $char->{party}{users};
@@ -107,13 +108,13 @@ sub setMode {
 	return if $m eq $mode;
 	$mode = $m;
 	if ($m eq 'follow') {
-		configModify('follow', 1, 1); configModify('attackAuto', 1, 1);
+		configModify('follow', 1, 1); configModify('attackAuto', 1, 1); configModify('attackAuto_party', 1, 1);
 		configModify('lockMap', '', 1); configModify('route_randomWalk', 0, 1);
 		message "[smartloot] Dono online: seguindo $config{smartLoot_owner}\n";
 	} elsif ($m eq 'hunt') {
-		configModify('follow', 0, 1); configModify('attackAuto', 2, 1);
+		configModify('follow', 0, 1); configModify('attackAuto', 2, 1); configModify('attackAuto_party', 1, 1);
 		configModify('lockMap', $config{smartLoot_huntMap} || '', 1); configModify('route_randomWalk', 1, 1);
-		message "[smartloot] Dono offline: cacando ate o nivel $config{smartLoot_ownerLevel}\n";
+		message "[smartloot] Dono offline ou fora da party: jogando sozinha (ate o nivel $config{smartLoot_ownerLevel})\n";
 	} else {
 		configModify('follow', 0, 1); configModify('attackAuto', 1, 1);
 		configModify('lockMap', $config{smartLoot_waitMap} || 'payon', 1); configModify('route_randomWalk', 0, 1);
@@ -133,7 +134,7 @@ sub modeTick {
 	if ($mode eq 'hunt' && ($config{lockMap} || '') ne ($config{smartLoot_huntMap} || '')) {
 		configModify('lockMap', $config{smartLoot_huntMap} || '', 1);
 	}
-	if (ownerOnline() || $p) { setMode('follow'); }
+	if (ownerOnline()) { setMode('follow'); }          # dono online E na party dela
 	elsif ($char->{lv} < ($config{smartLoot_ownerLevel} || 0)) { setMode('hunt'); }
 	else { setMode('idle'); }
 }
