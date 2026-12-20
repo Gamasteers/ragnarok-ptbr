@@ -578,7 +578,7 @@ sub setIf { my ($k, $v) = @_; configModify($k, $v, 1) if ($config{$k} // '') ne 
 my @shops = (
 	[qr/^(prt_|prontera|mjolnir_0[1-4]|prt_sewb|prt_maze)/, 'prt_in 126 76',      'prontera,prt_in'],
 	[qr/^(izlu|iz_dun|izlude)/,                             'izlude_in 57 110',   'izlude,izlude_in'],
-	[qr/^(pay_|payon)/,                                     'payon 159 96',       'payon,payon_in01,payon_in02,pay_arche'],
+	[qr/^(pay_|payon)/,                                     'payon_in01 5 49',       'payon,payon_in01,payon_in02,pay_arche'],
 	[qr/^(alb|alberta|treasure)/,                           'alberta_in 182 97',  'alberta,alberta_in'],
 	[qr/^(gef_|geffen|glast|orcsdun)/,                      'geffen_in 77 167',   'geffen,geffen_in'],
 	[qr/^(moc_|morocc|anthell|in_sphinx|cmd_)/,             'morocc 146 103',     'morocc,morocc_in'],
@@ -588,8 +588,8 @@ my @shops = (
 sub nearShop {
 	my $m = $field->baseName;
 	for my $s (@shops) { return ($s->[1], $s->[2]) if $m =~ $s->[0]; }
-	my ($t) = split / /, ($config{humano_shop} || 'payon 159 96');
-	return ($config{humano_shop} || 'payon 159 96', $t);
+	my ($t) = split / /, ($config{humano_shop} || 'payon_in01 5 49');
+	return ($config{humano_shop} || 'payon_in01 5 49', $t);
 }
 
 # [nome, peso, zeny minimo, id] da pocao da faixa de nivel
