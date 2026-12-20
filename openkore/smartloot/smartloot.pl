@@ -44,6 +44,7 @@ my $hooks = Plugins::addHooks(
 	['cancelled_deal', \&onCancel],
 	['error_deal', \&onDealError],
 	['base_level_changed', sub { wsp("upei pro " . ($char->{lv} || '') . "!") }],
+	['packet_sysMsg', \&onRadar],
 	['self_died', sub { wsp("morri :( ja volto e te encontro", 1) }],
 	['packet_partyMsg', sub { onChat($_[1]{MsgUser}, $_[1]{Msg}) }],
 	['packet_privMsg', sub { onChat($_[1]{privMsgUser}, $_[1]{privMsg}, 1) }],
@@ -177,8 +178,18 @@ sub modeTick {
 
 
 # --- o dono usou Fly Wing / Kafra e sumiu longe no mesmo mapa: ela tenta se teleportar ate cair perto
+# radar do servidor: "#pos <nome> <mapa> <x> <y>" a cada 2s (posicao mesmo com ele parado)
+our %radar;
+sub onRadar {
+	my (undef, $a) = @_;
+	return unless defined $a->{Msg} && $a->{Msg} =~ /#pos (\S+) (\S+) (\d+) (\d+)/;
+	$radar{$1} = { map => $2, x => $3, y => $4, t => time };
+}
+
 sub ownerPartyPos {
 	my $name = $config{smartLoot_owner} or return;
+	my $r = $radar{$name};
+	return ($r->{map}, $r->{x}, $r->{y}) if $r && time - $r->{t} < 6;
 	return unless $char->{party} && $char->{party}{users};
 	for my $u (values %{ $char->{party}{users} }) {
 		next unless $u->{name} eq $name && $u->{online};

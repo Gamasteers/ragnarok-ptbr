@@ -9,6 +9,7 @@
 #         humano_town  prontera,prt_in                   (mapas da cidade)
 #         humano_bots  Lyra,Kael,...                     (outros bots: nao cumprimenta)
 package humano;
+our %radar;   # posicoes vindas do servidor (#pos)
 use strict;
 use Plugins;
 use Globals qw($char %config $field $accountID %items_control %pickupitems $playersList);
@@ -27,6 +28,7 @@ my $hooks = Plugins::addHooks(
 	['base_level_changed', \&onLevel],
 	['packet_skilluse', \&onSkill],
 	['packet_mapChange', \&onMap],
+	['packet_sysMsg', sub { my $m = $_[1]{Msg}; $radar{$1} = { map => $2, x => $3, y => $4, t => time } if defined $m && $m =~ /#pos (\S+) (\S+) (\d+) (\d+)/; }],
 	['npc_talk_responses', \&onJobMenu],
 );
 sub unload { Plugins::delHooks($hooks); }
@@ -321,6 +323,11 @@ my ($ptTravel, $lastPt, $waitSave) = (0, 0, undef);
 my %ptSave;
 sub partyMember {
 	my ($name) = @_;
+	my $r = $smartloot::radar{$name} // $radar{$name};
+	if ($r && time - $r->{t} < 6) {               # radar do servidor: posicao certa mesmo parado
+		my $u = { name => $name, online => 1, map => $r->{map}, pos => { x => $r->{x}, y => $r->{y} } };
+		return $u;
+	}
 	return unless $char->{party} && $char->{party}{users};
 	for my $u (values %{ $char->{party}{users} }) { return $u if ($u->{name} || '') eq $name; }
 	return;
