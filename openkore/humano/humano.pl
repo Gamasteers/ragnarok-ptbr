@@ -409,7 +409,9 @@ sub healTick {
 	my %inTown = map { $_ => 1 } split /,/, $towns;
 	my $shopMap = $inTown{$field->baseName} ? $field->baseName : '';
 	# seguindo o dono: so compra se ja estiver na cidade da loja, nunca larga ele no mapa
-	$low = 0 if $low && following() && $field->baseName ne $shopMap && $pts > 0;   # emergencia: zerou a cura
+	# emergencia (zerou a cura) so pra quem nao tem Heal; quem cura com skill nunca larga o dono
+	my $temHeal = $char->getSkillLevel(Skill->new(handle => 'AL_HEAL'));
+	$low = 0 if $low && following() && $field->baseName ne $shopMap && ($pts > 0 || $temHeal);
 	# fora da hora de comprar, desliga a compra (com 0 pocoes o OpenKore achava que faltava e ia embora)
 	setIf('buyAuto_0', $low ? $name : '');
 	setIf('buyAuto_0_minAmount', $low ? $max - 1 : 0);
