@@ -10,3 +10,7 @@ izlude 125 257 iz_ac01 99 29
 iz_ac01 100 24 izlude 127 253
 izlude_in 116 46 izlude 128 98
 izlude_in 148 127 izlude 210 161
+izlude 128 148 geffen 120 39 1200 1 c r2 c r0
+izlude 128 148 payon 161 58 1200 1 c r2 c r1
+izlude 128 148 morocc 156 46 1200 1 c r2 c r2
+izlude 128 148 aldebaran 168 112 1800 1 c r2 c r3
