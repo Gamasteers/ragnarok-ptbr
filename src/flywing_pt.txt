@@ -1,0 +1,37 @@
+//===== Fly Wing em grupo ====================================
+// Quem usa Fly Wing leva junto os membros da party que estao
+// no mesmo mapa (inclusive os bots). O item continua sendo
+// consumido normalmente pelo itemskill.
+//============================================================
+function	script	F_FlyWingPT	{
+	getmapxy(@fw_map$, @fw_x, @fw_y, BL_PC);
+	itemskill "AL_TELEPORT", 1;
+	if (getcharid(1)) addtimer 400, "FlyWingPT::OnFly";
+	return;
+}
+
+-	script	FlyWingPT	-1,{
+	end;
+OnFly:
+	getmapxy(.@m$, .@x, .@y, BL_PC);
+	// nao teleportou (mapa bloqueado, etc.)
+	if (.@m$ != @fw_map$ || (.@x == @fw_x && .@y == @fw_y)) end;
+	.@me = getcharid(0);
+	getpartymember getcharid(1), 1;
+	getpartymember getcharid(1), 2;
+	getpartymember getcharid(1), 0;
+	.@n = $@partymembercount;
+	copyarray .@cid[0], $@partymembercid[0], .@n;
+	copyarray .@aid[0], $@partymemberaid[0], .@n;
+	copyarray .@nome$[0], $@partymembername$[0], .@n;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		if (.@cid[.@i] == .@me) continue;
+		if (!isloggedin(.@aid[.@i], .@cid[.@i])) continue;
+		if (getmapxy(.@pm$, .@px, .@py, BL_PC, .@nome$[.@i]) != 0) continue;
+		if (.@pm$ != .@m$) continue;
+		warpchar .@m$, .@x, .@y, .@cid[.@i];
+		.@leva++;
+	}
+	if (.@leva) dispbottom "Fly Wing: " + .@leva + " membro(s) da party vieram junto.";
+	end;
+}

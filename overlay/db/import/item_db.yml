@@ -1,0 +1,10 @@
+# Overrides do servidor (ragnarok-ptbr)
+Header:
+  Type: ITEM_DB
+  Version: 3
+
+Body:
+  # Fly Wing: leva junto quem esta na party no mesmo mapa
+  - Id: 601
+    Script: |
+      callfunc "F_FlyWingPT";

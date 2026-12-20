@@ -53,10 +53,6 @@ sub load {
 	if ($config{smartLoot_owner}) {
 		configModify('route_teleport', 0, 1);              # anda, nao fica pulando de Fly Wing
 		configModify('route_maxWarpFee', 10000, 1);        # pode pagar teleporte da Kafra
-		configModify('buyAuto_1', 'Fly Wing', 1);
-		configModify('buyAuto_1_npc', $config{buyAuto_0_npc} || 'payon 159 96', 1);
-		configModify('buyAuto_1_minAmount', 3, 1);
-		configModify('buyAuto_1_maxAmount', 20, 1);
 	}
 	$pickupitems{$_} = 1 for keys %tbl, keys %heal;
 	if ($config{smartLoot_owner}) {
@@ -205,7 +201,6 @@ sub tick {
 	return unless $config{smartLoot} && $char && $char->inventory && $char->inventory->isReady;
 	my $now = time;
 	modeTick($now);
-	flyTick($now);
 
 	# 1) equipar o que for melhor
 	if ($now - $lastEquip >= 5) {
