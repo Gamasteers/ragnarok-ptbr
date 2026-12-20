@@ -324,6 +324,25 @@ sub onEnd { $dealing = 0; %keepOld = (); }
 sub onDealError { %keep = (%keep, %keepOld); onEnd(); $lastGift = time + 600; message "[smartloot] Troca falhou (peso/espaco?): tento de novo em 10 min\n"; }
 
 # indo encontrar o dono (outro mapa ou longe): nao para pra lutar nem senta no caminho
+# mesmo mapa mas sem saber onde ele esta (ele parado nao manda posicao): anda pelo mapa ate achar
+my ($searchSince, $lastSearch, $searchSaid) = (0, 0, 0);
+sub searchOwner {
+	my ($now) = @_;
+	$searchSince ||= $now;
+	return 0 if $now - $searchSince < 4;            # da um tempinho pra posicao chegar
+	if (!$searchSaid || $now - $searchSaid > 300) { $searchSaid = $now; wsp("cheguei no mapa mas nao te achei, ja to procurando"); }
+	if ($now - $lastSearch > 12 && !AI::inQueue('route', 'move')) {
+		$lastSearch = $now;
+		for (1 .. 30) {
+			my ($rx, $ry) = (int(rand($field->width)), int(rand($field->height)));
+			next unless $field->isWalkable($rx, $ry);
+			Commands::run("move $rx $ry");
+			last;
+		}
+	}
+	return 1;
+}
+
 sub travelTick {
 	my ($now) = @_;
 	return if $now - $lastTravel < 1;
@@ -336,7 +355,11 @@ sub travelTick {
 		elsif (defined $x && $char->{pos_to}) {
 			my $d = abs($char->{pos_to}{x} - $x) > abs($char->{pos_to}{y} - $y) ? abs($char->{pos_to}{x} - $x) : abs($char->{pos_to}{y} - $y);
 			$want = $d > 14 ? 1 : ($d <= 8 ? 0 : $travel);
+			$want = searchOwner($now) if $want == 0 && !owner();   # posicao velha: ele nao esta aqui
+		} else {
+			$want = searchOwner($now);                          # mesmo mapa, sem posicao dele
 		}
+		$searchSince = 0 if owner();
 	}
 	return if $want == $travel;
 	$travel = $want;
