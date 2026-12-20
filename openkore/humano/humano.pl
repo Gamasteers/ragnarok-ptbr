@@ -19,6 +19,7 @@ use Time::HiRes qw(time);
 use AI;
 use Misc qw(configModify);
 use Settings;
+use Skill;
 
 Plugins::register('humano', 'comportamento mais humano', \&unload);
 my $hooks = Plugins::addHooks(
@@ -31,6 +32,7 @@ my $hooks = Plugins::addHooks(
 	['packet_mapChange', \&onMap],
 	['packet_sysMsg', sub { my $m = $_[1]{Msg}; $radar{$1} = { map => $2, x => $3, y => $4, t => time } if defined $m && $m =~ /#pos (\S+) (\S+) (\d+) (\d+)/; }],
 	['npc_talk_responses', \&onJobMenu],
+	['self_died', \&onDied],
 );
 sub unload { Plugins::delHooks($hooks); }
 
@@ -46,6 +48,7 @@ my ($nextLeilao, $nextMail, $talkAt) = (0, 0, 0);
 my $waitUntil = 0;
 my %npcLeilao = (prontera => [146, 94], payon => [163, 99]);
 my %parties;              # grupo => [membros]
+my ($easyUntil, $easyMap) = (0, '');   # mapa mais facil depois de morrer muito
 my ($lastParty, $followSet) = (0, 0);
 
 sub rnd { my ($a, $b) = @_; return $a + rand($b - $a); }
@@ -136,6 +139,7 @@ sub init {
 
 # --- 6) mapa conforme o nivel
 sub mapForLevel {
+	return $easyMap if $easyUntil && $easyMap;
 	my $best;
 	for (split /\s*,\s*/, ($config{humano_maps} || '')) {
 		my ($lv, $map) = split /:/;
@@ -486,6 +490,9 @@ sub tick {
 	breakTick($now);
 	healTick($now);
 	leafTick($now);
+	gearTick($now);
+	cardTick($now);
+	dangerTick($now);
 	arrowTick($now);
 	emoteTick($now) unless $breakUntil;
 }
@@ -687,6 +694,138 @@ sub reviveTick {
 		if (($config{smartLoot_owner} || '') eq $p->{name}) { Commands::run("pm \"$p->{name}\" levanta ai!"); }
 		else { say_later(1, "p levanta ai, $p->{name}!"); }
 		return;
+	}
+}
+
+# --- 5) equipamento: veste o que for melhor (tabela do item_db, por classe e nivel)
+my %jobName = (0 => 'Novice', 1 => 'Swordman', 2 => 'Mage', 3 => 'Archer', 4 => 'Acolyte', 5 => 'Merchant', 6 => 'Thief',
+	7 => 'Knight', 8 => 'Priest', 9 => 'Wizard', 10 => 'Blacksmith', 11 => 'Hunter', 12 => 'Assassin', 14 => 'Crusader',
+	15 => 'Monk', 16 => 'Sage', 17 => 'Rogue', 18 => 'Alchemist', 19 => 'BardDancer', 20 => 'BardDancer', 23 => 'SuperNovice',
+	4046 => 'Taekwon', 4047 => 'StarGladiator', 4049 => 'SoulLinker', 24 => 'Gunslinger', 25 => 'Ninja');
+my %gear;   # id => [slots, atk, matk, def, cartas, nivel, {classes}, tipo]
+my $lastGear = 0;
+sub loadGear {
+	my $f = Settings::getControlFilename('humano_gear.txt') or return;
+	open my $fh, '<', $f or return;
+	while (<$fh>) {
+		next if /^#/;
+		my ($id, $sl, $atk, $matk, $def, $c, $lv, $cl, $t) = split;
+		next unless $t;
+		$gear{$id} = [[split /,/, $sl], $atk, $matk, $def, $c, $lv, { map { $_ => 1 } split /,/, $cl }, $t];
+	}
+	close $fh;
+}
+sub nCards { my $c = $_[0]{cards} // ''; return scalar grep { $_ } unpack('v4', $c . ("\0" x 8)); }
+sub gearScore {
+	my ($it) = @_;
+	my $g = $gear{$it->{nameID}} or return -1;
+	my $mago = ($jobName{$char->{jobID}} // '') =~ /Mage|Wizard|Sage|Acolyte|Priest|Monk|SoulLinker/ ? 1 : 0;
+	my $sc = $g->[3] * 4 + $g->[4] * 2 + nCards($it) * 8 + ($it->{upgrade} || 0) * 3;
+	$sc += $mago ? $g->[2] * 2 + $g->[1] * 0.3 : $g->[1] + $g->[2] * 0.2;
+	return $sc;
+}
+sub canWear {
+	my ($it) = @_;
+	my $g = $gear{$it->{nameID}} or return 0;
+	my $job = $jobName{$char->{jobID}} // return 0;
+	return 0 unless $it->{identified} && $g->[6]{$job} && ($char->{lv} || 1) >= $g->[5];
+	# duas maos: so arco (arqueiro) e cajado (mago); o resto prefere escudo
+	return 0 if grep({ $_ eq 'leftHand' } @{ $g->[0] }) && grep({ $_ eq 'rightHand' } @{ $g->[0] }) && $g->[7] !~ /Bow|Staff/;
+	return 1;
+}
+sub gearTick {
+	my ($now) = @_;
+	return if $config{smartLoot_owner};            # suporte do dono usa a tabela do smartloot
+	return if $now - $lastGear < 20;
+	$lastGear = $now;
+	return if busy() || $char->{dead} || !$char->inventory || !$char->inventory->isReady;
+	loadGear() unless %gear;
+	my %slotKey = (acc => ['leftAccessory', 'rightAccessory']);
+	for my $it (@{ $char->inventory->getItems }) {
+		next if $it->{equipped} || !canWear($it);
+		my $g = $gear{$it->{nameID}};
+		my @keys = map { @{ $slotKey{$_} || [$_] } } @{ $g->[0] };
+		my ($cur, %vi) = (0);
+		if ($g->[0][0] eq 'acc') {        # acessorio: compara com o pior dos dois
+			my @s = map { my $e = $char->{equipment}{$_}; $e ? gearScore($e) : 0 } @keys;
+			$cur = $s[0] < $s[1] ? $s[0] : $s[1];
+		} else {
+			for my $k (@keys) { my $e = $char->{equipment}{$k} or next; next if $vi{$e->{ID}}++; $cur += gearScore($e); }
+		}
+		my $new = gearScore($it);
+		next unless $new > $cur + 2;
+		message "[humano] Equipamento melhor: $it->{name} ($new > $cur)\n";
+		$it->equip;
+		$lastGear = $now + 5;
+		return;
+	}
+}
+
+# --- 6) cartas: encaixa nos equipamentos as cartas mais baratas (as caras vao pro Leiloeiro)
+my (%cardVal, %cardTried); my $cardPending; my $lastCard = 0;
+sub cardTick {
+	my ($now) = @_;
+	return if $config{smartLoot_owner};             # suporte do dono manda carta pra ele
+	return if $now - $lastCard < 8;
+	$lastCard = $now;
+	return if busy() || !$char->inventory || !$char->inventory->isReady;
+	unless (%cardVal) {
+		my $f = Settings::getControlFilename('humano_cartas.txt');
+		if ($f && open my $fh, '<', $f) { while (<$fh>) { next if /^#/; my ($id, $v) = split; $cardVal{$id} = $v if $v; } close $fh; }
+		$cardVal{0} = 1;
+	}
+	if ($cardPending) {                               # resposta do servidor: lista de equipamentos que aceitam a carta
+		my ($card, $t) = @$cardPending;
+		my $cand = $char->{cardMerge} && $char->{cardMerge}{candidates};
+		if ($cand && %$cand) {
+			my @c = sort { ($b->{equipped} ? 1 : 0) <=> ($a->{equipped} ? 1 : 0) } grep { $_ } values %$cand;
+			my $alvo = $c[0];
+			my $cd = $char->inventory->getByID($card);
+			if ($alvo && $cd && $alvo->{equipped}) {
+				message "[humano] Encaixando $cd->{name} em $alvo->{name}\n";
+				$messageSender->sendCardMerge($cd->{ID}, $alvo->{ID});
+			}
+			$cardTried{$cd ? $cd->{nameID} : 0} = $now + ($alvo && $alvo->{equipped} ? 0 : 1800);
+			undef $cardPending; delete $char->{cardMerge};
+		} elsif ($now - $t > 6) {
+			my $cd = $char->inventory->getByID($card);
+			$cardTried{$cd->{nameID}} = $now + 1800 if $cd;   # nao cabe em nada agora: tenta de novo em 30 min
+			undef $cardPending; Commands::run('card mergecancel'); delete $char->{cardMerge};
+		}
+		return;
+	}
+	for my $it (@{ $char->inventory->getItems }) {
+		next unless $it->{nameID} >= 4001 && $it->{nameID} < 4500;
+		next if ($cardTried{$it->{nameID}} || 0) > $now;
+		next if ($cardVal{$it->{nameID}} || 100000) > 150000;   # carta de chefe/cara: vende
+		$cardPending = [$it->{ID}, $now];
+		Commands::run("card use $it->{binID}");
+		return;
+	}
+}
+
+# --- 4) mapa dificil: morreu 2 vezes em 30 min no mesmo mapa -> caca num mapa mais facil por 1 hora
+my @deaths;
+sub onDied {
+	return unless $config{humano} && $field;
+	my $now = time;
+	push @deaths, [$now, $field->baseName];
+	@deaths = grep { $now - $_->[0] < 1800 } @deaths;
+}
+sub dangerTick {
+	my ($now) = @_;
+	return if $config{smartLoot_owner} && following();
+	if ($easyUntil) { ($easyUntil, $easyMap, @deaths) = (0, '') if $now > $easyUntil; return; }
+	my $want = mapForLevel() or return;
+	my $n = grep { $_->[1] eq $want } @deaths;
+	if ($n >= 2 && !$easyUntil) {
+		my @m = map { [split /:/] } split /\s*,\s*/, ($config{humano_maps} || '');
+		my $prev;
+		for my $x (@m) { last if $x->[1] eq $want; $prev = $x->[1]; }
+		return unless $prev;
+		($easyUntil, $easyMap) = ($now + 3600, $prev);
+		message "[humano] $want ta pesado (morri $n vezes): indo pra $prev por 1 hora\n";
+		say_later(rnd(5, 20), "p $want ta pesado demais, vou upar em $prev um pouco");
 	}
 }
 

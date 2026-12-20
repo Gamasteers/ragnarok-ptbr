@@ -1,0 +1,42 @@
+//===== Gamasteers RO =========================================
+//= Extras dos bots
+//= - Irene: com o dono (Gamasteers) online fica na party dele; com ele offline
+//=   entra na party do Kael pra curar/buffar o grupo. Volta sozinha quando ele loga.
+//= - Reset da Lyra (virou Taekwon com atributos de outra classe): uma vez, no login.
+//============================================================
+-	script	BotExtras	-1,{
+OnInit:
+	initnpctimer;
+	end;
+
+OnTimer8000:
+	freeloop(1);
+	query_sql "SELECT account_id, char_id FROM `char` WHERE name='Irene'", .@ia, .@ic;
+	query_sql "SELECT account_id, char_id FROM `char` WHERE name='Gamasteers'", .@da, .@dc;
+	query_sql "SELECT account_id, char_id FROM `char` WHERE name='Kael'", .@ka, .@kc;
+	if (.@ia && isloggedin(.@ia, .@ic)) {
+		.@ipt = getcharid(1, "Irene");
+		.@alvo = 0;
+		if (.@da && isloggedin(.@da, .@dc)) {
+			.@alvo = getcharid(1, "Gamasteers");
+			if (.@alvo) $irene_pt_dono = .@alvo;
+		} else if (.@ka && isloggedin(.@ka, .@kc))
+			.@alvo = getcharid(1, "Kael");
+		if (.@alvo && .@ipt != .@alvo) {
+			// sai num ciclo e entra no proximo (a saida passa pelo char-server)
+			if (.@ipt) party_delmember .@ic, .@ipt;
+			else party_addmember .@alvo, .@ic;
+		}
+	}
+	freeloop(0);
+	initnpctimer;
+	end;
+
+OnPCLoginEvent:
+	if (strcharinfo(0) == "Lyra" && !lyra_reset_tk) {
+		resetstatus;
+		resetskill;
+		lyra_reset_tk = 1;
+	}
+	end;
+}

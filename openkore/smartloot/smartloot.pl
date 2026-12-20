@@ -6,7 +6,7 @@
 package smartloot;
 use strict;
 use Plugins;
-use Globals qw($char $field %config %pickupitems %items_control %currentDeal %incomingDeal %outgoingDeal $playersList);
+use Globals qw($char $field %config %pickupitems %items_control %currentDeal %incomingDeal %outgoingDeal $playersList $messageSender);
 use Log qw(message);
 use Time::HiRes qw(time);
 use Settings;
@@ -14,6 +14,7 @@ use AI;
 use Utils qw(distance);
 use Misc qw(configModify);
 use Commands;
+use Skill;
 
 my (%tbl, %own, %heal, %keep, %keepOld, %leil);
 my ($heavy, $lastSos, $travel, $lastTravel, $spLow) = (0, 0, 0, 0, 0);
@@ -32,6 +33,9 @@ sub wsp {
 }
 my ($lastEquip, $lastGift, $lastMode) = (0, 0, 0);
 my $mode = '';
+my $stay = 0;            # dono mandou ficar
+my $grupo = 'Kael';      # sem o dono: joga com a party do Kael
+sub partyHas { my ($n) = @_; return 0 unless $char->{party} && $char->{party}{users}; for my $u (values %{ $char->{party}{users} }) { return 1 if ($u->{name} // '') eq $n && $u->{online}; } return 0; }
 my ($lastFly, $ownerLast) = (0, undef);
 my $dealing = 0;
 Plugins::register('smartloot', 'loot inteligente para bots de suporte', \&unload);
@@ -141,11 +145,22 @@ sub setMode {
 		my $aqui = $field ? $field->baseName : '';
 		my $upando = $aqui =~ /fild|dun|cave|tower|abbey|maze|sewb/ ? ' upando' : '';
 		wsp($omm && $omm eq $aqui ? "eae! to aqui perto de voce" : "eae! to em $aqui$upando, ja to indo ai", 1);
+		configModify('followTarget', $config{smartLoot_owner}, 1);
 		configModify('follow', 1, 1); configModify('attackAuto', 1, 1); configModify('attackAuto_party', 1, 1);
 		configModify('lockMap', '', 1); configModify('route_randomWalk', 0, 1);
 		# com o dono: nunca foge de Fly Wing/Teleport (a Fly Wing levaria ele junto)
 		configModify($_, 0, 1) for qw(teleportAuto_hp teleportAuto_deadly teleportAuto_maxDmg teleportAuto_maxDmgInLock teleportAuto_totalDmg teleportAuto_minAggressives teleportAuto_minAggressivesInLock teleportAuto_search teleportAuto_idle teleportAuto_unstuck teleportAuto_atkMiss teleportAuto_atkCount teleportAuto_portal);
 		message "[smartloot] Dono online: seguindo $config{smartLoot_owner}\n";
+	} elsif ($m eq 'grupo') {
+		configModify('follow', 1, 1); configModify('followTarget', $grupo, 1); configModify('attackAuto', 1, 1); configModify('attackAuto_party', 1, 1);
+		configModify('lockMap', '', 1); configModify('route_randomWalk', 0, 1);
+		configModify($_, 0, 1) for qw(teleportAuto_hp teleportAuto_deadly);
+		message "[smartloot] Dono offline: jogando com a party do $grupo (cura e buff neles)\n";
+	} elsif ($m eq 'stay') {
+		configModify('follow', 0, 1); configModify('attackAuto', 1, 1); configModify('attackAuto_party', 1, 1);
+		configModify('lockMap', $field ? $field->baseName : '', 1); configModify('route_randomWalk', 0, 1);
+		AI::clear('move', 'route', 'mapRoute');
+		message "[smartloot] Dono mandou ficar: parada aqui\n";
 	} elsif ($m eq 'hunt') {
 		configModify('follow', 0, 1); configModify('attackAuto', 2, 1); configModify('attackAuto_party', 1, 1);
 		configModify('lockMap', $config{smartLoot_huntMap} || '', 1); configModify('route_randomWalk', 1, 1);
@@ -171,8 +186,9 @@ sub modeTick {
 	if ($mode eq 'hunt' && ($config{lockMap} || '') ne ($config{smartLoot_huntMap} || '')) {
 		configModify('lockMap', $config{smartLoot_huntMap} || '', 1);
 	}
-	if (ownerOnline()) { setMode('follow'); }          # dono online E na party dela
-	elsif ($char->{lv} < ($config{smartLoot_ownerLevel} || 0)) { setMode('hunt'); }
+	if (ownerOnline()) { setMode($stay ? 'stay' : 'follow'); }          # dono online E na party dela
+	elsif ($char->{lv} < ($config{smartLoot_ownerLevel} || 0) && partyHas($grupo)) { $stay = 0; setMode('grupo'); }
+	elsif ($char->{lv} < ($config{smartLoot_ownerLevel} || 0)) { $stay = 0; setMode('hunt'); }
 	else { setMode('idle'); }
 }
 
@@ -230,7 +246,45 @@ sub onChat {
 		Commands::run($pm ? "pm \"$name\" $r" : "p $r");
 		return;
 	}
-	return unless $msg =~ /^\s*(vem|vem ca|vem aqui|cola|aqui|irene vem)\s*!*\s*$/i;
+	my $resp = sub { Commands::run($pm ? "pm \"$name\" $_[0]" : "p $_[0]"); };
+	my $o = owner();
+	if ($msg =~ /^\s*(comandos|ajuda)\s*\??\s*$/i) {
+		$resp->("vem, fica, buff, cura, sp, pot, folha, status");
+		return;
+	}
+	if ($msg =~ /^\s*(fica|espera|para)\s*!*\s*$/i) {
+		$stay = 1; setMode('stay') if $mode eq 'follow';
+		$resp->("ok, fico aqui. fala vem quando quiser");
+		return;
+	}
+	if ($msg =~ /^\s*(buff|bufa|benca)\s*!*\s*$/i) {
+		return $resp->("to longe, chega mais perto") unless $o && distance($char->{pos_to}, $o->{pos_to}) <= 9;
+		my $bl = $char->getSkillLevel(Skill->new(handle => 'AL_BLESSING'));
+		my $ag = $char->getSkillLevel(Skill->new(handle => 'AL_INCAGI'));
+		$messageSender->sendSkillUse(34, $bl, $o->{ID}) if $bl;
+		$messageSender->sendSkillUse(29, $ag, $o->{ID}) if $ag;
+		$resp->($bl || $ag ? "ta na mao!" : "ainda nao tenho buff");
+		return;
+	}
+	if ($msg =~ /^\s*(cura|heal|hp)\s*!*\s*$/i) {
+		return $resp->("to longe, chega mais perto") unless $o && distance($char->{pos_to}, $o->{pos_to}) <= 9;
+		my $hl = $char->getSkillLevel(Skill->new(handle => 'AL_HEAL'));
+		$messageSender->sendSkillUse(28, $hl, $o->{ID}) if $hl;
+		$resp->($hl ? "curando!" : "nao tenho heal ainda");
+		return;
+	}
+	if ($msg =~ /^\s*(pot|pots|pocao|pocoes|folha|folhas)\s*\??\s*$/i) {
+		my ($pt, $fl) = (0, 0);
+		for my $it (@{ $char->inventory->getItems }) { $pt += $it->{amount} if $heal{$it->{nameID}}; $fl += $it->{amount} if $it->{nameID} == 610; }
+		$resp->("$pt pocoes e $fl folhas de yggdrasil");
+		return;
+	}
+	if ($msg =~ /^\s*status\s*\??\s*$/i) {
+		$resp->(sprintf('lv %d (job %d), HP %d%%, SP %d%%, em %s', $char->{lv}, $char->{lv_job}, $char->{hp_max} ? 100 * $char->{hp} / $char->{hp_max} : 0, $char->{sp_max} ? 100 * $char->{sp} / $char->{sp_max} : 0, $field ? $field->baseName : '?'));
+		return;
+	}
+	return unless $msg =~ /^\s*(vem|vem ca|vem aqui|cola|aqui|irene vem|segue|bora)\s*!*\s*$/i;
+	$stay = 0;
 	return if time - $lastCall < 5;
 	$lastCall = time;
 	setMode('follow') if $mode ne 'follow';
