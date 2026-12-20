@@ -94,6 +94,16 @@ OnInit:
 	setarray .cidades$, "prontera", "payon", "izlude", "geffen", "morocc", "alberta", "aldebaran", "yuno";
 	for (.@i = 0; .@i < getarraysize(.cidades$); .@i++)
 		setmapflag .cidades$[.@i], MF_LOADEVENT;
+	// limpa o lixo que ja estava na loja: sai da prateleira e o Bruno recebe o preco de NPC
+	freeloop(1);
+	query_sql "SELECT id, nameid, amount FROM ptbr_bruno_loja", .@id, .@nid, .@amt;
+	for (.@i = 0; .@i < getarraysize(.@id); .@i++) {
+		if (!callfunc("F_Bruno_Lixo", .@nid[.@i])) continue;
+		.@z += getiteminfo(.@nid[.@i], ITEMINFO_SELL) * .@amt[.@i];
+		query_sql "DELETE FROM ptbr_bruno_loja WHERE id=" + .@id[.@i];
+	}
+	freeloop(0);
+	if (.@z) callfunc "F_Bruno_Paga", .@z;
 	end;
 
 // --- Bruno entrou numa cidade: descarrega o loot na loja
@@ -111,6 +121,8 @@ OnPCLoadMapEvent:
 		if (.@t != IT_ETC && .@t != IT_CARD && .@t != IT_WEAPON && .@t != IT_ARMOR && .@t != IT_USABLE)
 			continue;
 		if (.@nid == 601 || .@nid == 602)   // asas ele usa
+			continue;
+		if (callfunc("F_Bruno_Lixo", .@nid))   // lixo fica com ele e ele vende no NPC
 			continue;
 		.@amt = @inventorylist_amount[.@i];
 		if (.@t == IT_CARD || .@t == IT_WEAPON || .@t == IT_ARMOR) {
@@ -146,4 +158,18 @@ function	script	F_Bruno_Paga	{
 	} else
 		query_sql "UPDATE `char` SET zeny=LEAST(zeny+" + .@z + ",2000000000) WHERE char_id=" + .@cid;
 	return;
+}
+
+// --- o que NAO vai pra loja do Bruno: item comum barato (Jellopy, Fluff...) e equipamento sem slot barato.
+//     Fica: cartas, equipamento com slot ou de valor, consumiveis, minerios, gemas e material de valor.
+function	script	F_Bruno_Lixo	{
+	.@nid = getarg(0);
+	.@t = getiteminfo(.@nid, ITEMINFO_TYPE);
+	.@v = getiteminfo(.@nid, ITEMINFO_SELL);
+	if (.@t == IT_CARD) return 0;
+	setarray .@bom[0], 984, 985, 756, 757, 1010, 1011, 715, 716, 717, 994, 995, 996, 997, 7134, 713, 523;
+	if (inarray(.@bom, .@nid) >= 0) return 0;
+	if (.@t == IT_ETC) return .@v < 500;
+	if (.@t == IT_WEAPON || .@t == IT_ARMOR) return getiteminfo(.@nid, ITEMINFO_SLOT) == 0 && .@v < 500;
+	return 0;
 }
