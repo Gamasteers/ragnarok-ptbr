@@ -962,6 +962,9 @@ sub classeTick {
 		if ($now - $cTalk > 10) { $cTalk = $now; Commands::run('chat join 0'); }
 		return 1;
 	}
+	if ($s->{on} && $m ne $s->{on}) {                          # caiu fora do mapa do teste (reinicio, morte): recomeca
+		message "[classe] Fora de $s->{on}: recomecando\n"; cGo($s->{restart} // 0); return 1;
+	}
 	if (my $w = $s->{walk}) {                                  # anda pelos pontos (pisa nos gatilhos)
 		$cWay = $#$w if $cWay > $#$w;
 		my ($x, $y) = cWalkable(@{ $w->[$cWay] });
@@ -1043,11 +1046,11 @@ sub pickResp { my ($i, $t) = @_; message "[classe] Respondendo '$t'\n"; Commands
 		steps => [
 			{ talk => ['prt_church', 16, 41], done => { map => 'job_prist' } },                         # 0 Bispo
 			{ talk => ['job_prist', 24, 187], done => { map => 'job_prist', ymax => 120, xmax => 60 }, fail => [['prontera', 0]] },        # 1 Peter: comeca o teste
-			{ walk => [[24, 50], [24, 60], [24, 70], [24, 80], [24, 90], [24, 100], [24, 109]], fight => 2,   # 2 corredor dos zumbis
+			{ on => 'job_prist', walk => [[24, 50], [24, 60], [24, 70], [24, 80], [24, 90], [24, 100], [24, 109]], fight => 2,   # 2 corredor dos zumbis
 			  done => { map => 'job_prist', xmin => 120 }, fail => [['prontera', 0]] },
-			{ walk => [[168, 45], [168, 80], [168, 115], [168, 150], [168, 177]], fight => 0, peace => 1,    # 3 tentacoes
+			{ on => 'job_prist', walk => [[168, 45], [168, 80], [168, 115], [168, 150], [168, 177]], fight => 0, peace => 1,    # 3 tentacoes
 			  done => { map => 'job_prist', xmax => 120, ymax => 60 }, fail => [['c_tower2', 0], ['mjolnir_05', 0], ['gef_dun02', 0], ['gl_church', 0], ['glast_01', 0]] },
-			{ walk => [[98, 55], [98, 70], [98, 85], [98, 103]], fight => 1,                                  # 4 mumias
+			{ walk => [[98, 55], [98, 70], [98, 85], [98, 103]], fight => 1, on => 'job_prist', restart => 0,                                  # 4 mumias
 			  done => { map => 'prt_church' } },
 			{ talk => ['prt_church', 27, 24], done => { msg => qr/completed your oath|Bishop Paul is now waiting/ } },   # 5 Irma Cecilia
 			{ talk => ['prt_church', 16, 41], done => { job => 8 } },                                       # 6 Bispo: troca
