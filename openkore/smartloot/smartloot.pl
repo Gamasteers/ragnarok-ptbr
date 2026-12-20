@@ -18,6 +18,18 @@ use Commands;
 my (%tbl, %own, %heal, %keep, %keepOld, %leil);
 my ($heavy, $lastSos, $travel, $lastTravel, $spLow) = (0, 0, 0, 0, 0);
 my %travelSave;
+my ($lastWsp, $travelStart, $lastStatus, $wasBuy, $wasSell, %ownCount) = (0, 0, 0, 0, 0);
+
+# --- conversa com o dono por whisper (so com ele online; no maximo 1 por minuto, menos urgente)
+sub wsp {
+	my ($t, $urgente) = @_;
+	my $name = $config{smartLoot_owner} or return;
+	return unless ownerOnline();
+	my $now = time;
+	return if !$urgente && $now - $lastWsp < 60;
+	$lastWsp = $now;
+	Commands::run("pm \"$name\" $t");
+}
 my ($lastEquip, $lastGift, $lastMode) = (0, 0, 0);
 my $mode = '';
 my ($lastFly, $ownerLast) = (0, undef);
@@ -31,6 +43,8 @@ my $hooks = Plugins::addHooks(
 	['complete_deal', \&onEnd],
 	['cancelled_deal', \&onCancel],
 	['error_deal', \&onDealError],
+	['base_level_changed', sub { wsp("upei pro " . ($char->{lv} || '') . "!") }],
+	['self_died', sub { wsp("morri :( ja volto e te encontro", 1) }],
 	['packet_partyMsg', sub { onChat($_[1]{MsgUser}, $_[1]{Msg}) }],
 	['packet_privMsg', sub { onChat($_[1]{privMsgUser}, $_[1]{privMsg}, 1) }],
 	['packet_pubMsg', sub { onChat($_[1]{pubMsgUser}, $_[1]{pubMsg}) }],
@@ -122,6 +136,9 @@ sub setMode {
 	return if $m eq $mode;
 	$mode = $m;
 	if ($m eq 'follow') {
+		my ($om) = ownerPartyPos(); (my $omm = $om // '') =~ s/\.gat$//;
+		my $aqui = $field ? $field->baseName : '';
+		wsp($omm && $omm eq $aqui ? "eae! to aqui perto de voce" : "eae! to em $aqui upando, ja to indo ai", 1);
 		configModify('follow', 1, 1); configModify('attackAuto', 1, 1); configModify('attackAuto_party', 1, 1);
 		configModify('lockMap', '', 1); configModify('route_randomWalk', 0, 1);
 		# com o dono: nunca foge de Fly Wing/Teleport (a Fly Wing levaria ele junto)
@@ -226,6 +243,7 @@ sub tick {
 	my $now = time;
 	modeTick($now);
 	sosTick($now);
+	talkTick($now);
 	travelTick($now);
 	spTick();
 	heavyTick();
@@ -246,6 +264,7 @@ sub tick {
 			}
 			if ($t->[1] > $cur) {
 				message "[smartloot] Equipando $it->{name}\n";
+				wsp("equipei $it->{name}");
 				$it->equip;
 				last;
 			}
@@ -326,10 +345,47 @@ sub travelTick {
 		configModify($_, 0, 1) for @k;
 		AI::clear('attack', 'sitAuto') ; Commands::run('stand') if $char->{sitting};
 		message "[smartloot] Indo ate o dono: sem parar no caminho\n";
+		$travelStart = $now;
+		my ($om) = ownerPartyPos(); (my $omm = $om // '') =~ s/\.gat$//;
+		wsp("to indo te encontrar" . ($omm && $omm ne $field->baseName ? " em $omm" : ""));
 	} elsif ($mode eq 'follow') {
 		configModify($_, $travelSave{$_} // ($_ =~ /^attack/ ? 1 : ($_ eq 'sitAuto_hp_lower' ? 40 : 20)), 1) for @k;
 		message "[smartloot] Perto do dono de novo\n";
+		if ($travelStart && $now - $travelStart > 20) { $lastWsp = 0; wsp("cheguei"); }
+		$travelStart = 0;
 	}
+}
+
+# --- avisos por whisper: item pra ele, compra/venda na cidade, status a cada 10 min
+sub talkTick {
+	my ($now) = @_;
+	return unless $mode eq 'follow';
+	return if $now - ($ownCount{_t} // 0) < 2;
+	my $t0 = $now;
+	# 3) pegou item que e do dono
+	my %c;
+	for my $it (@{ $char->inventory->getItems }) { $c{$it->{nameID}} += $it->{amount} if $own{$it->{nameID}} && !$tbl{$it->{nameID}}; }
+	if (%ownCount || !$lastStatus) {
+		for my $id (keys %c) {
+			next unless $c{$id} > ($ownCount{$id} || 0) && exists $ownCount{_t};
+			my $it = $char->inventory->getByNameID($id);
+			wsp("peguei " . ($it ? $it->{name} : 'um item') . " pra voce, ja te passo no trade") if $lastStatus;
+			last;
+		}
+	}
+	%ownCount = (%c, _t => $t0);
+	# 8) comprando / vendendo (so acontece na cidade com ele)
+	my $b = AI::inQueue('buyAuto') ? 1 : 0; my $sv = AI::inQueue('sellAuto') ? 1 : 0;
+	wsp("vou comprar pocao rapidinho") if $b && !$wasBuy;
+	wsp("vou vender o loot rapidinho") if $sv && !$wasSell;
+	($wasBuy, $wasSell) = ($b, $sv);
+	# 9) status a cada 10 min
+	if (!$lastStatus) { $lastStatus = $now; return; }
+	return if $now - $lastStatus < 600 || !$char->{sp_max} || !$char->{weight_max};
+	$lastStatus = $now;
+	my $pots = 0; for my $it (@{ $char->inventory->getItems }) { $pots += $it->{amount} if $heal{$it->{nameID}}; }
+	$lastWsp = 0;
+	wsp(sprintf("SP %d%%, %d pocoes, bolsa %d%%", 100 * $char->{sp} / $char->{sp_max}, $pots, 100 * $char->{weight} / $char->{weight_max}));
 }
 
 # com o dono: avisa uma vez quando o SP cai abaixo de 20%, e "bora" quando volta a 100%
@@ -350,6 +406,7 @@ sub sosTick {
 	for my $it (@{ $char->inventory->getItems }) { return if $heal{$it->{nameID}}; }
 	$lastSos = $now;
 	message "[smartloot] HP critico e sem cura: fugindo\n";
+	wsp("tava morrendo sem cura, tive que fugir", 1);
 	$char->useTeleport(1);
 }
 

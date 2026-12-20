@@ -224,6 +224,7 @@ sub onPlayer {
 my ($lastTalk, $lastEmo, $lastUp) = (0, 0, 0);
 sub onLevel {
 	return unless $config{humano} && $char;
+	return if $config{smartLoot_owner};   # bot do dono: avisa por whisper (smartloot)
 	return if time - $lastUp < 600;   # comemora no maximo 1x a cada 10 min
 	$lastUp = time;
 	return if rand() > 0.7;
