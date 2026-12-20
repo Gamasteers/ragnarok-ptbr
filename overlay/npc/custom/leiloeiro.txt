@@ -20,21 +20,29 @@ prontera,152,92,4	script	Leiloeiro#prt	85,{
 	next;
 	switch (select("Ver itens à venda:Anunciar um item:Meus anúncios:Sair")) {
 	case 1:
-		query_sql "SELECT id,nameid,refine,cur_bid,start_bid,buyout,ends_at,seller_name FROM ptbr_auction WHERE status=1 ORDER BY ends_at LIMIT 30",
+		.@cat = select("Todos:Cartas:Armas:Armaduras e acessórios:Voltar");
+		if (.@cat == 5) close;
+		setarray .@filtro$[1], "", " AND nameid BETWEEN 4000 AND 4999", "", "";
+		query_sql "SELECT id,nameid,refine,cur_bid,start_bid,buyout,ends_at,seller_name FROM ptbr_auction WHERE status=1" + .@filtro$[.@cat] + " ORDER BY ends_at LIMIT 60",
 			.@id, .@nid, .@ref, .@cur, .@start, .@buy, .@ends, .@sname$;
-		.@n = getarraysize(.@id);
-		if (!.@n) {
-			mes "[Leiloeiro]";
-			mes "Não tem nada à venda agora. Volte mais tarde!";
-			close;
-		}
 		.@now = gettimetick(2);
 		.@menu$ = "";
-		for (.@i = 0; .@i < .@n; .@i++)
-			.@menu$ += getitemname(.@nid[.@i]) + (.@ref[.@i] ? " +" + .@ref[.@i] : "") + " - " + F_InsertComma(.@cur[.@i] ? .@cur[.@i] : .@start[.@i]) + "z" + (.@buy[.@i] ? " / arremate " + F_InsertComma(.@buy[.@i]) + "z" : "") + " (" + callfunc("F_Leilao_Tempo", .@ends[.@i] - .@now) + "):";
+		for (.@i = 0; .@i < getarraysize(.@id); .@i++) {
+			.@t = getiteminfo(.@nid[.@i], ITEMINFO_TYPE);
+			if (.@cat == 3 && .@t != IT_WEAPON) continue;
+			if (.@cat == 4 && .@t != IT_ARMOR) continue;
+			.@sel[.@n] = .@id[.@i];
+			.@menu$ += getitemname(.@nid[.@i]) + (.@ref[.@i] ? " +" + .@ref[.@i] : "") + " [" + .@sname$[.@i] + "] " + F_InsertComma(.@cur[.@i] ? .@cur[.@i] : .@start[.@i]) + "z" + (.@buy[.@i] ? " | arr " + F_InsertComma(.@buy[.@i]) + "z" : "") + " | " + callfunc("F_Leilao_Tempo", .@ends[.@i] - .@now) + ":";
+			.@n++;
+		}
+		if (!.@n) {
+			mes "[Leiloeiro]";
+			mes "Nada à venda nessa categoria agora.";
+			close;
+		}
 		.@s = select(.@menu$ + "Voltar") - 1;
 		if (.@s >= .@n) close;
-		callfunc "F_Leilao_Item", .@id[.@s];
+		callfunc "F_Leilao_Item", .@sel[.@s];
 		close;
 	case 2:
 		getinventorylist;
@@ -225,14 +233,21 @@ function	script	F_Leilao_Item	{
 		return;
 	}
 	.@min = (.@cur ? .@cur + max(100, .@cur / 10) : .@start);
+	query_sql "SELECT created,bidder_name FROM ptbr_auction WHERE id=" + .@id, .@created, .@bname$;
+	.@t = getiteminfo(.@nid, ITEMINFO_TYPE);
 	mes "[Leiloeiro]";
-	mes "^0000FF" + getitemname(.@nid) + (.@ref ? " +" + .@ref : "") + "^000000";
+	mes (.@ref ? "+" + .@ref + " " : "") + mesitemlink(.@nid) + "  ^777777(clique para ver)^000000";
+	if (.@t == IT_CARD) mes "Tipo: Carta";
+	else if (.@t == IT_WEAPON) mes "Tipo: Arma  |  ATK " + getiteminfo(.@nid, ITEMINFO_ATTACK) + (getiteminfo(.@nid, ITEMINFO_MAGICATTACK) > 0 ? "  MATK " + getiteminfo(.@nid, ITEMINFO_MAGICATTACK) : "") + "  |  Nv. arma " + getiteminfo(.@nid, ITEMINFO_WEAPONLEVEL);
+	else mes "Tipo: Armadura/acessório  |  DEF " + getiteminfo(.@nid, ITEMINFO_DEFENSE);
+	if (.@t != IT_CARD) mes "Slots: " + getiteminfo(.@nid, ITEMINFO_SLOT) + "  |  Nível mínimo: " + max(1, getiteminfo(.@nid, ITEMINFO_EQUIPLEVELMIN)) + "  |  Peso: " + (getiteminfo(.@nid, ITEMINFO_WEIGHT) / 10);
 	setarray .@cc[0], .@c0, .@c1, .@c2, .@c3;
 	for (.@i = 0; .@i < 4; .@i++)
-		if (.@cc[.@i] > 0 && getiteminfo(.@cc[.@i], ITEMINFO_TYPE) == IT_CARD) mes "  com " + getitemname(.@cc[.@i]);
-	mes "Vendedor: " + .@sname$;
-	mes "Lance atual: " + (.@cur ? F_InsertComma(.@cur) + "z" : "nenhum");
-	mes "Lance mínimo: ^FF0000" + F_InsertComma(.@min) + "z^000000";
+		if (.@cc[.@i] > 0 && getiteminfo(.@cc[.@i], ITEMINFO_TYPE) == IT_CARD) mes "Com carta: " + mesitemlink(.@cc[.@i]);
+	mes "Vendedor: ^0000FF" + .@sname$ + "^000000 (anunciou há " + callfunc("F_Leilao_Tempo", gettimetick(2) - .@created) + ")";
+	mes "Valor de referência: " + F_InsertComma(callfunc("F_Leilao_Base", .@nid)) + "z";
+	mes "Lance atual: " + (.@cur ? "^FF0000" + F_InsertComma(.@cur) + "z^000000 (" + .@bname$ + ")" : "nenhum");
+	mes "Lance mínimo: " + F_InsertComma(.@min) + "z";
 	if (.@buy) mes "Arremate: ^009900" + F_InsertComma(.@buy) + "z^000000";
 	mes "Termina em " + callfunc("F_Leilao_Tempo", .@ends - gettimetick(2));
 	next;

@@ -3,22 +3,110 @@
 //= - Comando @mvp (qualquer jogador) ou NPC "Localizador" em Prontera e Payon.
 //= - Lista MVPs e mini-chefes, onde ficam e se estão vivos.
 //= - Quando alguém (jogador ou bot) mata um deles, anota a hora e calcula a volta.
+//= - Avisa quando nasce/morre (MVP no chat geral, mini-chefe só no mapa).
+//= - Ao entrar no mapa, mostra quem vive ali; chegando perto, alerta com direção e marca no minimapa.
 //= Dados: localizador_dados.txt (gerado dos spawns renewal).
 //============================================================
 -	script	Localizador	-1,{
 OnInit:
 	bindatcmd "mvp", strnpcinfo(3) + "::OnCmd", 0, 99;
+	// mapas com MVP/mini-chefe avisam quem entra
+	for (.@i = 0; .@i < $@lz_n; .@i++) setmapflag $@lz_map$[.@i], MF_LOADEVENT;
+	initnpctimer;
 	end;
 
 OnCmd:
 	callfunc "F_Localizador";
 	end;
 
+// --- alguém (jogador ou bot) matou um MVP/mini-chefe
 OnNPCKillEvent:
 	if (!$@lz_track[killedrid]) end;
-	setd "$@lzk_" + strcharinfo(3) + "_" + killedrid, gettimetick(2);
-	setd "$@lzq_" + strcharinfo(3) + "_" + killedrid + "$", strcharinfo(0);
+	.@map$ = strcharinfo(3);
+	setd "$@lzk_" + .@map$ + "_" + killedrid, gettimetick(2);
+	setd "$@lzq_" + .@map$ + "_" + killedrid + "$", strcharinfo(0);
+	if (getmonsterinfo(killedrid, MOB_MVPEXP) > 0)
+		announce "[Localizador] " + strcharinfo(0) + " derrotou o MVP " + getmonsterinfo(killedrid, MOB_NAME) + " em " + .@map$ + "!", bc_all, 0xFFAA00;
+	else
+		mapannounce .@map$, "[Localizador] " + strcharinfo(0) + " derrotou " + getmonsterinfo(killedrid, MOB_NAME) + ".", bc_map, 0xFFAA00;
 	end;
+
+// --- a cada 30s: confere quem já devia ter voltado e avisa quando nasce
+OnTimer30000:
+	stopnpctimer;
+	.@now = gettimetick(2);
+	for (.@i = 0; .@i < $@lz_n; .@i++) {
+		.@k = getd("$@lzk_" + $@lz_map$[.@i] + "_" + $@lz_mob[.@i]);
+		if (!.@k || .@now < .@k + $@lz_d1[.@i] / 1000) continue;
+		if (!callfunc("F_Lz_Vivo", .@i)) continue;
+		setd "$@lzk_" + $@lz_map$[.@i] + "_" + $@lz_mob[.@i], 0;
+		if ($@lz_tipo[.@i] == 0)
+			announce "[Localizador] O MVP " + getmonsterinfo($@lz_mob[.@i], MOB_NAME) + " apareceu em " + $@lz_map$[.@i] + "!", bc_all, 0xFF5555;
+		else
+			mapannounce $@lz_map$[.@i], "[Localizador] " + getmonsterinfo($@lz_mob[.@i], MOB_NAME) + " apareceu neste mapa!", bc_map, 0xFF5555;
+	}
+	initnpctimer;
+	end;
+
+// --- jogador entrou num mapa com MVP/mini-chefe
+OnPCLoadMapEvent:
+	if (callfunc("F_Leilao_IsBot")) end;
+	.@map$ = strcharinfo(3);
+	.@msg$ = "";
+	for (.@i = 0; .@i < $@lz_n; .@i++) {
+		if ($@lz_map$[.@i] != .@map$) continue;
+		.@msg$ += (.@msg$ == "" ? "" : " | ") + getmonsterinfo($@lz_mob[.@i], MOB_NAME) + ($@lz_tipo[.@i] == 0 ? " (MVP)" : "") + ": " + (callfunc("F_Lz_Vivo", .@i) ? "vivo" : "morto");
+	}
+	if (.@msg$ == "") end;
+	dispbottom "[Localizador] Neste mapa: " + .@msg$, 0xFFAA00;
+	@lz_alerta = 0;
+	deltimer strnpcinfo(3) + "::OnProx";
+	addtimer 3000, strnpcinfo(3) + "::OnProx";
+	end;
+
+// --- enquanto estiver no mapa: alerta conforme chega perto
+OnProx:
+	.@map$ = strcharinfo(3);
+	.@best = 9999;
+	for (.@i = 0; .@i < $@lz_n; .@i++) {
+		if ($@lz_map$[.@i] != .@map$) continue;
+		.@tem = 1;
+		.@mob[getarraysize(.@mob)] = $@lz_mob[.@i];
+	}
+	if (!.@tem) end;   // saiu do mapa: para de vigiar
+	getmapxy(.@m$, .@px, .@py, BL_PC);
+	.@cnt = getmapunits(BL_MOB, .@map$, .@u);
+	for (.@j = 0; .@j < .@cnt; .@j++) {
+		getunitdata .@u[.@j], .@d;
+		if (inarray(.@mob, .@d[UMOB_MOBID]) < 0) continue;
+		.@dx = .@d[UMOB_X] - .@px; .@dy = .@d[UMOB_Y] - .@py;
+		.@dist = max(abs(.@dx), abs(.@dy));
+		if (.@dist < .@best) { .@best = .@dist; .@bx = .@dx; .@by = .@dy; .@bid = .@d[UMOB_MOBID]; .@ax = .@d[UMOB_X]; .@ay = .@d[UMOB_Y]; }
+	}
+	.@nivel = (.@best <= 10 ? 3 : (.@best <= 20 ? 2 : (.@best <= 40 ? 1 : 0)));
+	if (.@nivel > @lz_alerta) {
+		.@dir$ = (.@by > 5 ? "norte" : (.@by < -5 ? "sul" : "")) + (.@bx > 5 ? (.@by > 5 || .@by < -5 ? "-" : "") + "leste" : (.@bx < -5 ? (.@by > 5 || .@by < -5 ? "-" : "") + "oeste" : ""));
+		if (.@dir$ == "") .@dir$ = "bem aqui";
+		setarray .@txt$[1], "sentindo a presença de", "está perto:", "MUITO PERTO:";
+		setarray .@cor[1], 0xFFFF00, 0xFF8800, 0xFF0000;
+		dispbottom "[Localizador] " + .@txt$[.@nivel] + " " + getmonsterinfo(.@bid, MOB_NAME) + " (" + .@dir$ + ", ~" + .@best + " células)", .@cor[.@nivel];
+		viewpoint 1, .@ax, .@ay, 9, .@cor[.@nivel];
+	}
+	if (.@nivel == 0 && @lz_alerta) viewpoint 2, 0, 0, 9, 0;
+	@lz_alerta = .@nivel;
+	addtimer 3000, strnpcinfo(3) + "::OnProx";
+	end;
+}
+
+// --- está vivo agora no mapa?
+function	script	F_Lz_Vivo	{
+	.@i = getarg(0);
+	.@cnt = getmapunits(BL_MOB, $@lz_map$[.@i], .@u);
+	for (.@j = 0; .@j < .@cnt; .@j++) {
+		getunitdata .@u[.@j], .@d;
+		if (.@d[UMOB_MOBID] == $@lz_mob[.@i]) return 1;
+	}
+	return 0;
 }
 
 prontera,155,92,4	script	Localizador#prt	4_M_ORIENT01,{
