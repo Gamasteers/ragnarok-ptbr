@@ -78,9 +78,10 @@ OnProx:
 	.@cnt = getmapunits(BL_MOB, .@map$, .@u);
 	for (.@j = 0; .@j < .@cnt; .@j++) {
 		getunitdata .@u[.@j], .@d;
-		if (inarray(.@mob, .@d[UMOB_MOBID]) < 0) continue;
+		if (inarray(.@mob[0], .@d[UMOB_MOBID]) < 0) continue;
 		.@dx = .@d[UMOB_X] - .@px; .@dy = .@d[UMOB_Y] - .@py;
-		.@dist = max(abs(.@dx), abs(.@dy));
+		.@ax2 = (.@dx < 0 ? -.@dx : .@dx); .@ay2 = (.@dy < 0 ? -.@dy : .@dy);
+		.@dist = max(.@ax2, .@ay2);
 		if (.@dist < .@best) { .@best = .@dist; .@bx = .@dx; .@by = .@dy; .@bid = .@d[UMOB_MOBID]; .@ax = .@d[UMOB_X]; .@ay = .@d[UMOB_Y]; }
 	}
 	.@nivel = (.@best <= 10 ? 3 : (.@best <= 20 ? 2 : (.@best <= 40 ? 1 : 0)));
