@@ -130,6 +130,7 @@ sub mapTick {
 		configModify('smartLoot_huntMap', $want, 1) if ($config{smartLoot_huntMap} || '') ne $want;
 		return;                                  # o smartloot decide quando usar esse mapa
 	}
+	return if following() || $config{humano_leader} && $config{humano_leader} ne $char->{name};
 	return if $lingerUntil;                    # passeando na cidade
 	if (($config{lockMap} || '') ne $want) {
 		message "[humano] Nivel $char->{lv}: indo cacar em $want\n";
