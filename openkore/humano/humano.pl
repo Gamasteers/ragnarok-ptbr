@@ -116,6 +116,15 @@ sub init {
 	}
 	$items_control{$_} = $keep for keys %leilao;
 	$items_control{$_} = $keep for (501 .. 699, 4001 .. 4499, 1750 .. 1775, 601, 602);
+	# bau (Kafra): carta e equipamento bom vao pro armazem quando a bolsa enche; o servidor anuncia de la no Leiloeiro
+	if ($config{humano_bau}) {
+		my $bau = { keep => 0, storage => 1, sell => 0 };
+		$items_control{$_} = $bau for (keys %leilao, 4001 .. 4499);
+		configModify('storageAuto', 1, 1);
+		configModify('storageAuto_npc', $config{humano_bau_npc} || 'prontera 146 89', 1);
+		configModify('storageAuto_npc_type', 3, 1);
+		configModify('storageAuto_npc_steps', 'c r1', 1);
+	}
 
 	if (my $shop = $config{humano_shop}) {
 		configModify('sellAuto', 1, 1);

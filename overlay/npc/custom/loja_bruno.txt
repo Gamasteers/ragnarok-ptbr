@@ -154,6 +154,7 @@ OnPCLoadMapEvent:
 		.@k += .@amt;
 	}
 	if (.@k) $bruno_ultima = .@now;
+	callfunc "F_Bruno_DoBau";
 	freeloop(0);
 	end;
 }
@@ -199,4 +200,24 @@ function	script	F_Bruno_Leilao	{
 	.@t = getiteminfo(.@nid, ITEMINFO_TYPE);
 	if (.@t == IT_CARD) return 1;
 	return (.@t == IT_WEAPON || .@t == IT_ARMOR) && (getiteminfo(.@nid, ITEMINFO_SLOT) > 0 || getiteminfo(.@nid, ITEMINFO_SELL) >= 1000);
+}
+
+// --- bau do Bruno (armazem da Kafra): com vaga no Leiloeiro, anuncia de la cartas e equipamentos bons
+function	script	F_Bruno_DoBau	{
+	query_sql "SELECT COUNT(*) FROM ptbr_auction WHERE status=1 AND seller_cid=" + getcharid(0), .@ativos;
+	.@vagas = 10 - .@ativos;
+	if (.@vagas <= 0) return;
+	query_sql "SELECT nameid, refine, attribute, card0, card1, card2, card3 FROM storage WHERE account_id=" + getcharid(3) + " AND identify=1 LIMIT 200",
+		.@nid, .@ref, .@att, .@c0, .@c1, .@c2, .@c3;
+	for (.@i = 0; .@i < getarraysize(.@nid) && .@n < .@vagas; .@i++) {
+		if (!callfunc("F_Bruno_Leilao", .@nid[.@i])) continue;
+		if (storagecountitem2(.@nid[.@i], 1, .@ref[.@i], .@att[.@i], .@c0[.@i], .@c1[.@i], .@c2[.@i], .@c3[.@i]) < 1) continue;
+		storagedelitem2 .@nid[.@i], 1, 1, .@ref[.@i], .@att[.@i], .@c0[.@i], .@c1[.@i], .@c2[.@i], .@c3[.@i];
+		.@base = callfunc("F_Leilao_Base", .@nid[.@i]);
+		.@start = .@base * rand(90, 140) / 100;
+		.@buy = (rand(100) < 70 ? .@start * rand(180, 260) / 100 : 0);
+		callfunc "F_Leilao_Add", .@nid[.@i], .@ref[.@i], .@att[.@i], .@c0[.@i], .@c1[.@i], .@c2[.@i], .@c3[.@i], getcharid(3), getcharid(0), strcharinfo(0), .@start, .@buy;
+		.@n++;
+	}
+	return;
 }
