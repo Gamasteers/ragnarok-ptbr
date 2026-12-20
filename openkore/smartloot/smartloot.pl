@@ -13,6 +13,7 @@ use Settings;
 use AI;
 use Utils qw(distance);
 use Misc qw(configModify);
+use Commands;
 
 my (%tbl, %own, %heal, %keep, %keepOld);
 my ($lastEquip, $lastGift, $lastMode) = (0, 0, 0);
@@ -28,6 +29,9 @@ my $hooks = Plugins::addHooks(
 	['complete_deal', \&onEnd],
 	['cancelled_deal', \&onCancel],
 	['error_deal', \&onEnd],
+	['packet_partyMsg', sub { onChat($_[1]{MsgUser}, $_[1]{Msg}) }],
+	['packet_privMsg', sub { onChat($_[1]{privMsgUser}, $_[1]{privMsg}, 1) }],
+	['packet_pubMsg', sub { onChat($_[1]{pubMsgUser}, $_[1]{pubMsg}) }],
 );
 
 sub unload { Plugins::delHooks($hooks); }
@@ -169,6 +173,35 @@ sub flyTick {
 	$lastFly = $now; $flyTries++;
 	message "[smartloot] Dono longe ($dist celulas): teleportando ($flyTries)\n";
 	$char->useTeleport(1);
+}
+
+# --- "vem" no chat (party, PM ou normal): ela larga o que esta fazendo e vai ate o dono
+my $lastCall = 0;
+sub onChat {
+	my ($user, $msg, $pm) = @_;
+	my $name = $config{smartLoot_owner} or return;
+	return unless defined $user && $user eq $name && defined $msg;
+	return unless $msg =~ /^\s*(vem|vem ca|vem aqui|cola|aqui|irene vem)\s*!*\s*$/i;
+	return if time - $lastCall < 5;
+	$lastCall = time;
+	$flyTries = 0; $lastFly = 0; $ownerLast = undef;
+	setMode('follow') if $mode ne 'follow';
+	AI::clear('attack', 'move', 'route', 'mapRoute', 'items_take', 'take', 'sitting');
+	Commands::run('stand');
+	my ($map, $x, $y) = ownerPartyPos();
+	my $reply = 'Indo!';
+	if (defined $map && $field) {
+		(my $m = $map) =~ s/\.gat$//;
+		if ($m eq $field->baseName) {
+			my $me = $char->{pos_to};
+			my $d = ($me && defined $x) ? (abs($me->{x}-$x) > abs($me->{y}-$y) ? abs($me->{x}-$x) : abs($me->{y}-$y)) : 99;
+			if ($d > 15 && defined $x) { $lastFly = time; $flyTries = 1; $char->useTeleport(1); $reply = 'Indo! (Fly Wing)'; }
+		} else {
+			Commands::run("move $m");
+			$reply = "Indo pra $m!";
+		}
+	}
+	Commands::run($pm ? "pm \"$name\" $reply" : "p $reply");
 }
 
 sub tick {
