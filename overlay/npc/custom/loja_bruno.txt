@@ -1,0 +1,149 @@
+//===== Gamasteers RO =========================================
+//= Loja do Bruno (Prontera) - o bot Bruno deixa aqui o que juntou caçando.
+//= - Quando o Bruno entra numa cidade (inclusive depois de morrer), o loot dele
+//=   (itens comuns, cartas, equipamentos não equipados) vai pro estoque da loja.
+//= - Cartas/equipamentos: um pouco abaixo do valor de referência do Leiloeiro.
+//=   Itens comuns: preço normal de loja.
+//= - O zeny das vendas vai direto pro Bruno.
+//============================================================
+prontera,146,109,6	script	Loja do Bruno#prt	1_M_MERCHANT,{
+	query_sql "SELECT IFNULL(SUM(amount),0) FROM ptbr_bruno_loja", .@total;
+	mes "[Loja do Bruno]";
+	mes "Tudo aqui o Bruno juntou caçando por aí.";
+	mes "Estoque atual: ^0000FF" + .@total + "^000000 itens - última entrega: " + ($bruno_ultima ? "há " + callfunc("F_Leilao_Tempo", gettimetick(2) - $bruno_ultima) : "ainda nenhuma");
+	next;
+	switch (select("Ver itens:O que o Bruno anda vendendo?:Sair")) {
+	case 1:
+		query_sql "SELECT nameid, MIN(price) FROM ptbr_bruno_loja GROUP BY nameid ORDER BY MAX(created) DESC LIMIT 100", .@nid, .@preco;
+		.@n = getarraysize(.@nid);
+		if (!.@n) {
+			mes "[Loja do Bruno]";
+			mes "A prateleira tá vazia. O Bruno ainda não passou por aqui.";
+			close;
+		}
+		npcshopitem "BrunoLoja", .@nid[0], .@preco[0];
+		for (.@i = 1; .@i < .@n; .@i++)
+			npcshopadditem "BrunoLoja", .@nid[.@i], .@preco[.@i];
+		npcshopattach "BrunoLoja";
+		callshop "BrunoLoja", 1;
+		end;
+	case 2:
+		query_sql "SELECT nameid, SUM(amount) FROM ptbr_bruno_loja GROUP BY nameid ORDER BY MAX(created) DESC LIMIT 8", .@nid, .@qtd;
+		mes "[Loja do Bruno]";
+		if (!getarraysize(.@nid)) {
+			mes "Nada por enquanto.";
+			close;
+		}
+		mes "Chegou por último:";
+		for (.@i = 0; .@i < getarraysize(.@nid); .@i++)
+			mes "- " + .@qtd[.@i] + "x " + mesitemlink(.@nid[.@i]);
+		close;
+	}
+	close;
+
+OnBuyItem:
+	// confere estoque, zeny e peso antes de entregar
+	.@n = getarraysize(@bought_nameid);
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@nid = @bought_nameid[.@i];
+		.@q = @bought_quantity[.@i];
+		.@custo = 0;
+		.@falta = .@q;
+		query_sql "SELECT id, amount, price FROM ptbr_bruno_loja WHERE nameid=" + .@nid + " ORDER BY price, id", .@rid, .@ramt, .@rpr;
+		for (.@j = 0; .@j < getarraysize(.@rid) && .@falta > 0; .@j++) {
+			.@tira = min(.@falta, .@ramt[.@j]);
+			.@custo += .@tira * .@rpr[.@j];
+			.@falta -= .@tira;
+		}
+		if (.@falta > 0) {
+			dispbottom "Loja do Bruno: não tem " + .@q + "x " + getitemname(.@nid) + " no estoque.";
+			end;
+		}
+		if (!checkweight(.@nid, .@q)) {
+			dispbottom "Loja do Bruno: você não aguenta carregar isso.";
+			end;
+		}
+		.@totalz += .@custo;
+	}
+	if (Zeny < .@totalz) {
+		dispbottom "Loja do Bruno: zeny insuficiente (" + F_InsertComma(.@totalz) + "z).";
+		end;
+	}
+	Zeny -= .@totalz;
+	for (.@i = 0; .@i < .@n; .@i++) {
+		.@nid = @bought_nameid[.@i];
+		.@falta = @bought_quantity[.@i];
+		query_sql "SELECT id, amount, refine, attribute, card0, card1, card2, card3 FROM ptbr_bruno_loja WHERE nameid=" + .@nid + " ORDER BY price, id",
+			.@rid, .@ramt, .@ref, .@att, .@c0, .@c1, .@c2, .@c3;
+		for (.@j = 0; .@j < getarraysize(.@rid) && .@falta > 0; .@j++) {
+			.@tira = min(.@falta, .@ramt[.@j]);
+			getitem2 .@nid, .@tira, 1, .@ref[.@j], .@att[.@j], .@c0[.@j], .@c1[.@j], .@c2[.@j], .@c3[.@j];
+			if (.@tira >= .@ramt[.@j])
+				query_sql "DELETE FROM ptbr_bruno_loja WHERE id=" + .@rid[.@j];
+			else
+				query_sql "UPDATE ptbr_bruno_loja SET amount=amount-" + .@tira + " WHERE id=" + .@rid[.@j];
+			.@falta -= .@tira;
+		}
+	}
+	callfunc "F_Bruno_Paga", .@totalz;
+	dispbottom "Loja do Bruno: obrigado! (" + F_InsertComma(.@totalz) + "z)";
+	end;
+
+OnInit:
+	query_sql "CREATE TABLE IF NOT EXISTS ptbr_bruno_loja (id INT AUTO_INCREMENT PRIMARY KEY, nameid INT, amount INT, refine INT DEFAULT 0, attribute INT DEFAULT 0, card0 INT DEFAULT 0, card1 INT DEFAULT 0, card2 INT DEFAULT 0, card3 INT DEFAULT 0, price INT, created INT, KEY (nameid))";
+	setarray .cidades$, "prontera", "payon", "izlude", "geffen", "morocc", "alberta", "aldebaran", "yuno";
+	for (.@i = 0; .@i < getarraysize(.cidades$); .@i++)
+		setmapflag .cidades$[.@i], MF_LOADEVENT;
+	end;
+
+// --- Bruno entrou numa cidade: descarrega o loot na loja
+OnPCLoadMapEvent:
+	if (strcharinfo(0) != "Bruno") end;
+	if (inarray(.cidades$, strcharinfo(3)) < 0) end;
+	freeloop(1);
+	getinventorylist;
+	.@now = gettimetick(2);
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		.@nid = @inventorylist_id[.@i];
+		.@t = getiteminfo(.@nid, ITEMINFO_TYPE);
+		if (@inventorylist_equip[.@i] || !@inventorylist_identify[.@i] || @inventorylist_bound[.@i] || !@inventorylist_tradable[.@i])
+			continue;
+		if (.@t != IT_ETC && .@t != IT_CARD && .@t != IT_WEAPON && .@t != IT_ARMOR && .@t != IT_USABLE)
+			continue;
+		if (.@nid == 601 || .@nid == 602)   // asas ele usa
+			continue;
+		.@amt = @inventorylist_amount[.@i];
+		if (.@t == IT_CARD || .@t == IT_WEAPON || .@t == IT_ARMOR) {
+			.@preco = callfunc("F_Leilao_Base", .@nid);
+			setarray .@cds[0], @inventorylist_card1[.@i], @inventorylist_card2[.@i], @inventorylist_card3[.@i], @inventorylist_card4[.@i];
+			for (.@c = 0; .@c < 4; .@c++)
+				if (.@cds[.@c] > 4000 && .@cds[.@c] < 5000) .@preco += callfunc("F_Leilao_Base", .@cds[.@c]);
+			.@preco = .@preco * 90 / 100;
+		} else
+			.@preco = max(10, getiteminfo(.@nid, ITEMINFO_BUY));
+		delitem2 .@nid, .@amt, 1, @inventorylist_refine[.@i], @inventorylist_attribute[.@i], @inventorylist_card1[.@i], @inventorylist_card2[.@i], @inventorylist_card3[.@i], @inventorylist_card4[.@i];
+		query_sql "INSERT INTO ptbr_bruno_loja (nameid,amount,refine,attribute,card0,card1,card2,card3,price,created) VALUES (" + .@nid + "," + .@amt + "," + @inventorylist_refine[.@i] + "," + @inventorylist_attribute[.@i] + "," + @inventorylist_card1[.@i] + "," + @inventorylist_card2[.@i] + "," + @inventorylist_card3[.@i] + "," + @inventorylist_card4[.@i] + "," + .@preco + "," + .@now + ")";
+		.@k += .@amt;
+	}
+	if (.@k) $bruno_ultima = .@now;
+	freeloop(0);
+	end;
+}
+-	shop	BrunoLoja	-1,501:1
+
+// --- zeny da venda vai pro Bruno (online: na hora; offline: direto no banco)
+function	script	F_Bruno_Paga	{
+	.@z = getarg(0);
+	query_sql "SELECT account_id, char_id FROM `char` WHERE name='Bruno'", .@aid, .@cid;
+	if (!.@aid) return;
+	if (isloggedin(.@aid, .@cid)) {
+		.@me = getcharid(3);
+		detachrid;
+		attachrid(.@aid);
+		Zeny += .@z;
+		detachrid;
+		attachrid(.@me);
+	} else
+		query_sql "UPDATE `char` SET zeny=LEAST(zeny+" + .@z + ",2000000000) WHERE char_id=" + .@cid;
+	return;
+}
