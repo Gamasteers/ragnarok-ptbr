@@ -11,7 +11,7 @@
 package humano;
 use strict;
 use Plugins;
-use Globals qw($char %config $field $accountID %items_control $playersList);
+use Globals qw($char %config $field $accountID %items_control %pickupitems $playersList);
 use Log qw(message);
 use Time::HiRes qw(time);
 use AI;
@@ -221,8 +221,11 @@ sub onPlayer {
 	say_later(rnd(8, 14), 'c ' . pick('eae', 'opa', 'oi', 'salve', 'eae, bom up')) if rand() < 0.5;
 }
 
+my ($lastTalk, $lastEmo, $lastUp) = (0, 0, 0);
 sub onLevel {
 	return unless $config{humano} && $char;
+	return if time - $lastUp < 600;   # comemora no maximo 1x a cada 10 min
+	$lastUp = time;
 	return if rand() > 0.7;
 	my $chan = ($char->{party} && %{ $char->{party} }) ? 'p' : 'c';
 	say_later(rnd(1, 4), 'e ' . pick(qw(e11 no1 heh ho)));
@@ -248,7 +251,7 @@ sub emoteTick {
 	return if $now < $nextEmote;
 	$nextEmote = $now + rnd(300, 900);
 	return if busy() || rand() > 0.6;
-	Commands::run('e ' . pick(qw(heh hmm ho ok swt ... e15 e10)));
+	say_later(0, 'e ' . pick(qw(heh hmm ho ok swt ... e15 e10)));
 }
 
 
@@ -326,6 +329,9 @@ sub tick {
 	my $now = time;
 	while (@queue && $queue[0][0] <= $now) {
 		my $q = shift @queue;
+		# cooldown: no maximo 1 fala a cada 3 min e 1 emote por minuto
+		if ($q->[1] =~ /^(p|c) /) { next if $now - $lastTalk < 180; $lastTalk = $now; }
+		elsif ($q->[1] =~ /^e /) { next if $now - $lastEmo < 60; $lastEmo = $now; }
 		Commands::run($q->[1]);
 	}
 	@queue = sort { $a->[0] <=> $b->[0] } @queue;
@@ -341,9 +347,27 @@ sub tick {
 # --- 7) cura: peso e reabastecimento pelo total de cura na bolsa
 my %healPts = (501 => 55, 502 => 120, 503 => 210, 504 => 375, 512 => 18, 515 => 20, 517 => 85, 507 => 20, 508 => 45, 509 => 105);
 my %food = (517 => 1, 515 => 1, 512 => 1);    # Carne, Cenoura, Maca (pesadas)
-my ($lastHeal, $lastEat) = (0, 0);
+my ($lastHeal, $lastEat, $foodOff) = (0, 0, 0);
 
 sub setIf { my ($k, $v) = @_; configModify($k, $v, 1) if ($config{$k} // '') ne $v; }
+
+# loja de pocao/venda da cidade mais perto do mapa atual: [npc, mapas que contam como "essa cidade"]
+my @shops = (
+	[qr/^(prt_|prontera|mjolnir_0[1-4]|prt_sewb|prt_maze)/, 'prt_in 126 76',      'prontera,prt_in'],
+	[qr/^(izlu|iz_dun|izlude)/,                             'izlude_in 57 110',   'izlude,izlude_in'],
+	[qr/^(pay_|payon)/,                                     'payon 159 96',       'payon,payon_in01,payon_in02,pay_arche'],
+	[qr/^(alb|alberta|treasure)/,                           'alberta_in 182 97',  'alberta,alberta_in'],
+	[qr/^(gef_|geffen|glast|orcsdun)/,                      'geffen_in 77 167',   'geffen,geffen_in'],
+	[qr/^(moc_|morocc|anthell|in_sphinx|cmd_)/,             'morocc 146 103',     'morocc,morocc_in'],
+	[qr/^(mjolnir|aldeba|alde_|c_tower)/,                   'aldeba_in 94 56',    'aldebaran,aldeba_in'],
+	[qr/^(yuno|juno)/,                                      'yuno 218 97',        'yuno,yuno_in01'],
+);
+sub nearShop {
+	my $m = $field->baseName;
+	for my $s (@shops) { return ($s->[1], $s->[2]) if $m =~ $s->[0]; }
+	my ($t) = split / /, ($config{humano_shop} || 'payon 159 96');
+	return ($config{humano_shop} || 'payon 159 96', $t);
+}
 
 sub potTier {
 	my $lv = $char->{lv} || 1;
@@ -377,13 +401,26 @@ sub healTick {
 	setIf('buyAuto_0_zeny', "> $zeny");
 	# compra quando o total de cura na bolsa cai abaixo de ~8 pocoes do nivel dele
 	my $low = $pts < 8 * $healPts{$id};
-	(my $shopMap = $config{humano_shop}) =~ s/\s.*//;
+	my ($shopNpc, $towns) = nearShop();
+	unless (AI::inQueue('buyAuto', 'sellAuto')) {        # nao troca de loja no meio do caminho
+		setIf('sellAuto_npc', $shopNpc);
+		setIf('buyAuto_0_npc', $shopNpc);
+	}
+	my %inTown = map { $_ => 1 } split /,/, $towns;
+	my $shopMap = $inTown{$field->baseName} ? $field->baseName : '';
 	# seguindo o dono: so compra se ja estiver na cidade da loja, nunca larga ele no mapa
-	$low = 0 if $low && following() && $field->baseName ne $shopMap;
+	$low = 0 if $low && following() && $field->baseName ne $shopMap && $pts > 0;   # emergencia: zerou a cura
 	# fora da hora de comprar, desliga a compra (com 0 pocoes o OpenKore achava que faltava e ia embora)
 	setIf('buyAuto_0', $low ? $name : '');
 	setIf('buyAuto_0_minAmount', $low ? $max - 1 : 0);
 	AI::clear('buyAuto') if !$low && AI::inQueue('buyAuto') && following();
+	# vender: seguindo o dono, so quando estiver na cidade da loja (nunca larga ele no mapa)
+	my $canSell = !(following() && $field->baseName ne $shopMap);
+	setIf('sellAuto', $canSell ? 1 : 0);
+	AI::clear('sellAuto') if !$canSell && AI::inQueue('sellAuto');
+	# comida pesada: para de pegar perto do limite de carga
+	if ($wPct >= 45 && !$foodOff) { $foodOff = 1; $pickupitems{$_} = 0 for keys %food; }
+	elsif ($wPct < 40 && $foodOff) { $foodOff = 0; $pickupitems{$_} = 1 for grep { exists $pickupitems{$_} } keys %food; }
 }
 
 1;

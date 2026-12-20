@@ -15,7 +15,8 @@ use Utils qw(distance);
 use Misc qw(configModify);
 use Commands;
 
-my (%tbl, %own, %heal, %keep, %keepOld);
+my (%tbl, %own, %heal, %keep, %keepOld, %leil);
+my ($heavy, $lastSos) = (0, 0);
 my ($lastEquip, $lastGift, $lastMode) = (0, 0, 0);
 my $mode = '';
 my ($lastFly, $ownerLast) = (0, undef);
@@ -28,7 +29,7 @@ my $hooks = Plugins::addHooks(
 	['finalized_deal', \&onFinalized],
 	['complete_deal', \&onEnd],
 	['cancelled_deal', \&onCancel],
-	['error_deal', \&onEnd],
+	['error_deal', \&onDealError],
 	['packet_partyMsg', sub { onChat($_[1]{MsgUser}, $_[1]{Msg}) }],
 	['packet_privMsg', sub { onChat($_[1]{privMsgUser}, $_[1]{privMsg}, 1) }],
 	['packet_pubMsg', sub { onChat($_[1]{pubMsgUser}, $_[1]{pubMsg}) }],
@@ -62,7 +63,7 @@ sub load {
 	}
 	$pickupitems{$_} = 1 for keys %tbl, keys %heal;
 	if ($config{smartLoot_owner}) {
-		readIds('smartloot_leilao.txt', sub { $pickupitems{$_[0]} = 1 });   # bom pra outros: leiloar
+		readIds('smartloot_leilao.txt', sub { $pickupitems{$_[0]} = 1; $leil{$_[0]} = 1 });   # bom pra outros: leiloar
 		$pickupitems{$_} = 1 for keys %own;
 		$items_control{$_} = { keep => 0, storage => 0, sell => 0 } for keys %own;   # nao vender o que e do dono
 	}
@@ -91,6 +92,7 @@ sub giftList {
 			my $k = $keep{$it->{nameID}} || 0;
 			$k = $keep{$it->{nameID}} = $it->{amount} if $k > $it->{amount};
 			my $give = int(($it->{amount} - $k) / 2);
+			$give = $it->{amount} - 8 if $it->{amount} - $give < 8;   # reserva minima de 8 de cada
 			push @g, [$it, $give] if $give > 0;
 		}
 	}
@@ -211,6 +213,8 @@ sub tick {
 	return unless $config{smartLoot} && $char && $char->inventory && $char->inventory->isReady;
 	my $now = time;
 	modeTick($now);
+	sosTick($now);
+	heavyTick();
 
 	# 1) equipar o que for melhor
 	if ($now - $lastEquip >= 5) {
@@ -281,6 +285,37 @@ sub onFinalized {
 }
 
 sub onEnd { $dealing = 0; %keepOld = (); }
+
+# troca recusada pelo jogo (peso ou bolsa cheia do dono): espera 10 min pra tentar de novo
+sub onDealError { %keep = (%keep, %keepOld); onEnd(); $lastGift = time + 600; message "[smartloot] Troca falhou (peso/espaco?): tento de novo em 10 min\n"; }
+
+# com o dono: Fly Wing/Teleport so em ultimo caso (HP < 15% e sem nenhuma cura)
+sub sosTick {
+	my ($now) = @_;
+	return unless $mode eq 'follow' && $char->{hp_max};
+	return if $now - $lastSos < 15;
+	return unless 100 * $char->{hp} / $char->{hp_max} < 15;
+	return if $char->{sp} >= 40 && $char->getSkillLevel(Skill->new(handle => 'AL_HEAL'));
+	for my $it (@{ $char->inventory->getItems }) { return if $heal{$it->{nameID}}; }
+	$lastSos = $now;
+	message "[smartloot] HP critico e sem cura: fugindo\n";
+	$char->useTeleport(1);
+}
+
+# com o dono e bolsa perto de 50%: para de pegar o que e so pra vender/leiloar (cartas e itens do dono continuam)
+sub heavyTick {
+	return unless $char->{weight_max};
+	my $w = 100 * $char->{weight} / $char->{weight_max};
+	my $want = ($mode eq 'follow' && $w >= 46) ? 1 : ($w < 40 ? 0 : $heavy);
+	return if $want == $heavy;
+	$heavy = $want;
+	for my $id (keys %leil, keys %heal) {
+		next if $id >= 4001 && $id <= 4499;
+		next if $own{$id} || $tbl{$id};
+		$pickupitems{$id} = $heavy ? 0 : 1;
+	}
+	message $heavy ? "[smartloot] Bolsa pesada: pegando so o que vale\n" : "[smartloot] Bolsa leve de novo\n";
+}
 
 sub onCancel { %keep = (%keep, %keepOld); onEnd(); }
 
