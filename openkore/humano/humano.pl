@@ -124,7 +124,7 @@ sub init {
 	configModify('useSelf_item_1_hp', '< 30%', 1);
 	# F) SP em luta: fraco primeiro abaixo de 30%, forte (Blue Potion/Royal Jelly) so abaixo de 15%; fora de luta senta
 	configModify('useSelf_item_2', 'Grape,Grape Juice,Blue Herb', 1);
-	configModify('useSelf_item_2_sp', '< 30%', 1);
+	configModify('useSelf_item_2_sp', '< 45%', 1);
 	configModify('useSelf_item_2_onAction', 'attack,skill_use', 1);
 	configModify('useSelf_item_3', 'Blue Potion,Royal Jelly', 1);
 	configModify('useSelf_item_3_sp', '< 15%', 1);
@@ -619,10 +619,10 @@ sub healTick {
 	# fora da hora de comprar, desliga a compra (com 0 pocoes o OpenKore achava que faltava e ia embora)
 	setIf('buyAuto_0', $low ? $name : '');
 	setIf('buyAuto_0_minAmount', $low ? $max - 1 : 0);
-	# G) Butterfly Wing: aproveita a viagem pra ter 2 na bolsa; sem cura nenhuma longe da cidade, volta voando
+	# G) Butterfly Wing: aproveita a viagem pra ter ate 15 na bolsa; sem cura nenhuma longe da cidade, volta voando
 	setIf('buyAuto_2', $low ? 'Butterfly Wing' : '');
 	setIf('buyAuto_2_npc', $shopNpc) unless AI::inQueue('buyAuto');
-	setIf('buyAuto_2_minAmount', 1); setIf('buyAuto_2_maxAmount', 2);
+	setIf('buyAuto_2_minAmount', 3); setIf('buyAuto_2_maxAmount', 15);
 	flyHome($now) if $low && $pts == 0 && !following() && !$shopMap;
 	AI::clear('buyAuto') if !$low && AI::inQueue('buyAuto') && following();
 	# vender: seguindo o dono, so quando estiver na cidade da loja (nunca larga ele no mapa)
