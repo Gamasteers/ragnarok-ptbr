@@ -39,7 +39,7 @@ function	script	F_CoolEventCorp	{
 		mes getarg(1)+".";
 		mes "Obrigada por usar o";
 		mes "serviço da Cool Event Corp.~";
-		savepoint getarg(2),getarg(3),getarg(4),1,1;
+		callfunc "F_KafSalvaAqui",getarg(2),getarg(3),getarg(4);
 		close2;
 		break;
 	case 2:

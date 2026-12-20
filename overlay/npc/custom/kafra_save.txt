@@ -1,0 +1,19 @@
+//===== Gamasteers RO =========================================
+//= Salvar na Kafra: o ponto de retorno fica do lado da própria Kafra
+//= (em vez do ponto fixo oficial, que às vezes é longe dos NPCs).
+//============================================================
+function	script	F_KafSalvaAqui	{
+	getmapxy(.@m$, .@x, .@y, BL_NPC);
+	if (.@m$ != "") {
+		setarray .@dx[0], 0, 0, -2, 2, 1, -1, 1, -1, 0, 0, -3, 3;
+		setarray .@dy[0], -2, 2, 0, 0, -1, -1, 1, 1, -3, 3, 0, 0;
+		for (.@i = 0; .@i < getarraysize(.@dx); .@i++) {
+			if (checkcell(.@m$, .@x + .@dx[.@i], .@y + .@dy[.@i], cell_chkpass)) {
+				savepoint .@m$, .@x + .@dx[.@i], .@y + .@dy[.@i];
+				return;
+			}
+		}
+	}
+	savepoint getarg(0), getarg(1), getarg(2), 1, 1;   // fallback: ponto oficial
+	return;
+}

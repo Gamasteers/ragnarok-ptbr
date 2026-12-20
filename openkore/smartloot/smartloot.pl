@@ -106,7 +106,7 @@ sub owner {
 sub giftList {
 	my @g;
 	for my $it (@{ $char->inventory->getItems }) {
-		next if $it->{equipped};
+		next if $it->{equipped} || $it->{nameID} == 610;   # Folha de Yggdrasil fica com ela
 		if ($own{$it->{nameID}} && !$tbl{$it->{nameID}}) {
 			push @g, [$it, $it->{amount}];
 		} elsif (0 && $heal{$it->{nameID}}) {   # pocoes ficam com ela (nao divide mais no trade)

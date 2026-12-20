@@ -12,7 +12,8 @@ package humano;
 our %radar;   # posicoes vindas do servidor (#pos)
 use strict;
 use Plugins;
-use Globals qw($char %config $field $accountID %items_control %pickupitems $playersList);
+use Globals qw($char %config $field $accountID %items_control %pickupitems $playersList $messageSender);
+use Utils qw(distance);
 use Log qw(message);
 use Time::HiRes qw(time);
 use AI;
@@ -474,6 +475,7 @@ sub tick {
 		Commands::run($q->[1]);
 	}
 	@queue = sort { $a->[0] <=> $b->[0] } @queue;
+	reviveTick($now);
 	if (jobTick($now)) { healTick($now); return; }   # fazendo a quest de classe: o resto espera
 	partyTick($now);
 	partyTravelTick($now);
@@ -483,6 +485,7 @@ sub tick {
 	townTick($now);
 	breakTick($now);
 	healTick($now);
+	leafTick($now);
 	arrowTick($now);
 	emoteTick($now) unless $breakUntil;
 }
@@ -630,6 +633,61 @@ sub healTick {
 	setIf('sellAuto', $canSell ? 1 : 0);
 	AI::clear('sellAuto') if !$canSell && AI::inQueue('sellAuto');
 
+}
+
+# --- suporte: anda com pelo menos 5 Folhas de Yggdrasil (Consumiveis da praca de Prontera, 4.000z)
+#     e revive quem da party cair perto
+my %suporte = (Irene => 1, Lyra => 1);
+my ($lastLeaf, $lastRevive) = (0, 0);
+my $reviveTarget;
+sub leafCount { my $n = 0; for my $it (@{ $char->inventory->getItems }) { $n += $it->{amount} if $it->{nameID} == 610; } return $n; }
+sub leafTick {
+	my ($now) = @_;
+	return unless $suporte{$char->{name}};
+	return if $now - $lastLeaf < 5;
+	$lastLeaf = $now;
+	return unless $char->inventory && $char->inventory->isReady;
+	$items_control{610} = { keep => 99999, storage => 0, sell => 0 };
+	$pickupitems{610} = 2;
+	my $n = leafCount();
+	my $falta = 5 - $n;
+	# compra so estando em Prontera (unica loja que vende); sem nenhuma e sozinha, vai buscar
+	my $ok = $falta > 0 && ($char->{zeny} || 0) >= 4000 * $falta + 5000
+		&& ($field->baseName eq 'prontera' || ($n == 0 && !following()));
+	setIf('buyAuto_3', $ok ? 'Yggdrasil Leaf' : '');
+	setIf('buyAuto_3_npc', 'prontera 146 104');
+	setIf('buyAuto_3_minAmount', $ok ? 4 : 0);
+	setIf('buyAuto_3_maxAmount', 5);
+}
+sub reviveTick {
+	my ($now) = @_;
+	return unless $suporte{$char->{name}};
+	return if $now - $lastRevive < 2 || $char->{dead};
+	return unless $char->inventory && $char->inventory->isReady && $playersList;
+	my $leaf = $char->inventory->getByNameID(610) or return;
+	my $users = ($char->{party} && $char->{party}{users}) || {};
+	my $res = $char->getSkillLevel(Skill->new(handle => 'ALL_RESURRECTION'));
+	for my $p (@{ $playersList->getItems }) {
+		next unless $p->{dead} && $users->{$p->{ID}};
+		my $d = distance($char->{pos_to}, $p->{pos_to});
+		if ($d > 7) {
+			main::ai_route($field->baseName, $p->{pos_to}{x}, $p->{pos_to}{y}, distFromGoal => 2, attackOnRoute => 0, noSitAuto => 1)
+				unless AI::inQueue('route') && ($reviveTarget // '') eq $p->{ID};
+			$reviveTarget = $p->{ID};
+			return;
+		}
+		$lastRevive = $now + 3;
+		if ($res && $char->{sp} >= 60) {
+			$messageSender->sendSkillUse(54, $res, $p->{ID});
+		} else {
+			$leaf->use;                                  # abre o alvo da Folha
+			$messageSender->sendSkillUse(54, 1, $p->{ID});
+		}
+		message "[humano] Revivendo $p->{name}\n";
+		if (($config{smartLoot_owner} || '') eq $p->{name}) { Commands::run("pm \"$p->{name}\" levanta ai!"); }
+		else { say_later(1, "p levanta ai, $p->{name}!"); }
+		return;
+	}
 }
 
 1;
