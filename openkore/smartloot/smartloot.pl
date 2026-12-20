@@ -16,7 +16,8 @@ use Misc qw(configModify);
 use Commands;
 
 my (%tbl, %own, %heal, %keep, %keepOld, %leil);
-my ($heavy, $lastSos) = (0, 0);
+my ($heavy, $lastSos, $travel, $lastTravel) = (0, 0, 0, 0);
+my %travelSave;
 my ($lastEquip, $lastGift, $lastMode) = (0, 0, 0);
 my $mode = '';
 my ($lastFly, $ownerLast) = (0, undef);
@@ -214,6 +215,7 @@ sub tick {
 	my $now = time;
 	modeTick($now);
 	sosTick($now);
+	travelTick($now);
 	heavyTick();
 
 	# 1) equipar o que for melhor
@@ -288,6 +290,35 @@ sub onEnd { $dealing = 0; %keepOld = (); }
 
 # troca recusada pelo jogo (peso ou bolsa cheia do dono): espera 10 min pra tentar de novo
 sub onDealError { %keep = (%keep, %keepOld); onEnd(); $lastGift = time + 600; message "[smartloot] Troca falhou (peso/espaco?): tento de novo em 10 min\n"; }
+
+# indo encontrar o dono (outro mapa ou longe): nao para pra lutar nem senta no caminho
+sub travelTick {
+	my ($now) = @_;
+	return if $now - $lastTravel < 1;
+	$lastTravel = $now;
+	my $want = 0;
+	if ($mode eq 'follow' && $field) {
+		my ($map, $x, $y) = ownerPartyPos();
+		(my $m = $map // '') =~ s/\.gat$//;
+		if (!$map || $m ne $field->baseName) { $want = 1; }
+		elsif (defined $x && $char->{pos_to}) {
+			my $d = abs($char->{pos_to}{x} - $x) > abs($char->{pos_to}{y} - $y) ? abs($char->{pos_to}{x} - $x) : abs($char->{pos_to}{y} - $y);
+			$want = $d > 14 ? 1 : ($d <= 8 ? 0 : $travel);
+		}
+	}
+	return if $want == $travel;
+	$travel = $want;
+	my @k = qw(attackAuto attackAuto_party sitAuto_hp_lower sitAuto_sp_lower);
+	if ($travel) {
+		%travelSave = map { $_ => $config{$_} } @k;
+		configModify($_, 0, 1) for @k;
+		AI::clear('attack', 'sitAuto') ; Commands::run('stand') if $char->{sitting};
+		message "[smartloot] Indo ate o dono: sem parar no caminho\n";
+	} elsif ($mode eq 'follow') {
+		configModify($_, $travelSave{$_} // ($_ =~ /^attack/ ? 1 : ($_ eq 'sitAuto_hp_lower' ? 40 : 20)), 1) for @k;
+		message "[smartloot] Perto do dono de novo\n";
+	}
+}
 
 # com o dono: Fly Wing/Teleport so em ultimo caso (HP < 15% e sem nenhuma cura)
 sub sosTick {
