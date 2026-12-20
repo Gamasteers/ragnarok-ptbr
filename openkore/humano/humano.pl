@@ -107,7 +107,7 @@ sub init {
 	if (my $shop = $config{humano_shop}) {
 		configModify('sellAuto', 1, 1);
 		configModify('sellAuto_npc', $shop, 1);
-		configModify('buyAuto_0', 'Red Potion', 1);
+		configModify('buyAuto_0', '', 1);              # o healTick liga a compra so quando precisa
 		configModify('buyAuto_0_npc', $shop, 1);
 		configModify('buyAuto_0_minAmount', 2, 1);
 		configModify('buyAuto_0_maxAmount', 15, 1);

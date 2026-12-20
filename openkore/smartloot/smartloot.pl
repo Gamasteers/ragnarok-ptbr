@@ -52,6 +52,11 @@ sub load {
 	readIds('smartloot_owner.txt', sub { $own{$_[0]} = 1 });
 	readIds('smartloot_heal.txt', sub { $heal{$_[0]} = 1 });
 	return unless $config{smartLoot};
+	# nivel do dono guardado da ultima vez que ela viu ele (sobrevive a reinicio do bot)
+	if (open my $fh, '<', Settings::getControlFilename('config.txt') =~ s/config\.txt$/owner_level.txt/r) {
+		my $lv = <$fh>; close $fh; chomp $lv if defined $lv;
+		configModify('smartLoot_ownerLevel', $lv, 1) if $lv && $lv > ($config{smartLoot_ownerLevel} || 0);
+	}
 	# Heal de manutencao: 70% de HP, mas so com SP > 25% (sobra mana pra se salvar e buffar)
 	for my $k (keys %config) {
 		next unless $k =~ /^(useSelf_skill|partySkill)_\d+$/ && ($config{$k} || '') eq 'Heal';
@@ -140,8 +145,9 @@ sub modeTick {
 	return if $now - $lastMode < 10;
 	$lastMode = $now;
 	my $p = owner();
-	if ($p && $p->{lv} && $p->{lv} != ($config{smartLoot_ownerLevel} || 0)) {
+	if ($p && $p->{lv} && $p->{lv} > ($config{smartLoot_ownerLevel} || 0)) {
 		configModify('smartLoot_ownerLevel', $p->{lv}, 1);
+		if (open my $fh, '>', Settings::getControlFilename('config.txt') =~ s/config\.txt$/owner_level.txt/r) { print $fh $p->{lv}; close $fh; }
 	}
 	if ($mode eq 'hunt' && ($config{lockMap} || '') ne ($config{smartLoot_huntMap} || '')) {
 		configModify('lockMap', $config{smartLoot_huntMap} || '', 1);
