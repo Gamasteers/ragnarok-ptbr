@@ -1,15 +1,15 @@
 //===== Gamasteers RO =========================================
 //= Zeny extra por monstro (além do zeny_from_mobs do servidor)
-//= normal: nível x 1~3 z | MVP: nível x 50~150 z  (vai para quem deu o golpe final)
+//= normal: nível x 3~6 z | MVP: nível x 100~300 z  (vai para quem deu o golpe final)
 //============================================================
 -	script	ZenyExtra	-1,{
 OnNPCKillEvent:
 	.@lv = getmonsterinfo(killedrid, MOB_LV);
 	if (.@lv <= 0) end;
 	if (getmonsterinfo(killedrid, MOB_MVPEXP) > 0)
-		.@z = .@lv * rand(50, 150);
+		.@z = .@lv * rand(100, 300);
 	else
-		.@z = .@lv * rand(1, 3);
+		.@z = .@lv * rand(3, 6);
 	Zeny += .@z;
 	end;
 }
