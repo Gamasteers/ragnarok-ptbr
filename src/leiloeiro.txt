@@ -142,7 +142,7 @@ function	script	F_Leilao_IsBot	{
 // --- valor de referência de um item
 function	script	F_Leilao_Base	{
 	.@nid = getarg(0);
-	if (getiteminfo(.@nid, ITEMINFO_TYPE) == IT_CARD) return ($@leilao_cv[.@nid] ? $@leilao_cv[.@nid] : 10000);   // tabela leilao_precos.txt
+	if (getiteminfo(.@nid, ITEMINFO_TYPE) == IT_CARD) return ($@leilao_cv[.@nid] ? $@leilao_cv[.@nid] : 100000);   // tabela leilao_precos.txt
 	return max(1000, getiteminfo(.@nid, ITEMINFO_SELL) * 3);
 }
 
