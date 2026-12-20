@@ -138,7 +138,8 @@ sub setMode {
 	if ($m eq 'follow') {
 		my ($om) = ownerPartyPos(); (my $omm = $om // '') =~ s/\.gat$//;
 		my $aqui = $field ? $field->baseName : '';
-		wsp($omm && $omm eq $aqui ? "eae! to aqui perto de voce" : "eae! to em $aqui upando, ja to indo ai", 1);
+		my $upando = $aqui =~ /fild|dun|cave|tower|abbey|maze|sewb/ ? ' upando' : '';
+		wsp($omm && $omm eq $aqui ? "eae! to aqui perto de voce" : "eae! to em $aqui$upando, ja to indo ai", 1);
 		configModify('follow', 1, 1); configModify('attackAuto', 1, 1); configModify('attackAuto_party', 1, 1);
 		configModify('lockMap', '', 1); configModify('route_randomWalk', 0, 1);
 		# com o dono: nunca foge de Fly Wing/Teleport (a Fly Wing levaria ele junto)
