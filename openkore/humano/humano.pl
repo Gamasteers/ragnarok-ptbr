@@ -38,7 +38,7 @@ my ($lingerUntil, $lingerDone, $baseMap) = (0, 0, undef);
 my %bots;
 my %leilao;               # ids que valem leilao
 my ($nextLeilao, $nextMail, $talkAt) = (0, 0, 0);
-my %npcLeilao = (prontera => [152, 92], payon => [163, 99]);
+my %npcLeilao = (prontera => [146, 94], payon => [163, 99]);
 my %parties;              # grupo => [membros]
 my ($lastParty, $followSet) = (0, 0);
 

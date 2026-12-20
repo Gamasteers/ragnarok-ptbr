@@ -110,7 +110,7 @@ function	script	F_Lz_Vivo	{
 	return 0;
 }
 
-prontera,155,92,4	script	Localizador#prt	4_M_ORIENT01,{
+prontera,146,99,6	script	Localizador#prt	4_M_ORIENT01,{
 	callfunc "F_Localizador";
 	end;
 }

@@ -8,7 +8,7 @@
 //= - Bots online dão lances / arrematam com o próprio zeny. Ao reanunciar algo que
 //=   não vendeu, o bot decide se baixa o preço.
 //============================================================
-prontera,152,92,4	script	Leiloeiro#prt	85,{
+prontera,146,94,6	script	Leiloeiro#prt	85,{
 	if (callfunc("F_Leilao_IsBot")) {
 		callfunc "F_Leilao_BotConsign";
 		end;
