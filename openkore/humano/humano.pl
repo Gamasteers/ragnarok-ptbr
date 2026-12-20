@@ -113,8 +113,9 @@ sub init {
 		configModify('buyAuto_0_maxAmount', 15, 1);
 		configModify('buyAuto_0_zeny', '> 1000', 1);
 	}
-	unless ($config{useSelf_item_0}) {
-		configModify('useSelf_item_0', 'Red Potion', 1);
+	if (!$config{useSelf_item_0} || $config{useSelf_item_0} eq 'Red Potion') {
+		# usa a pocao mais fraca que tiver primeiro (as que pega no chao tambem)
+		configModify('useSelf_item_0', 'Red Potion,Orange Potion,Yellow Potion,White Potion,Apple,Carrot,Meat,Red Herb,Yellow Herb,White Herb', 1);
 		configModify('useSelf_item_0_hp', '< 35%', 1);
 	}
 	message "[humano] ligado\n";
