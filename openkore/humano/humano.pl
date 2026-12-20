@@ -1,0 +1,244 @@
+# humano - deixa os bots menos "quadrados":
+#  1) ritmo de gente: pausas curtas e longas, emotes a esmo
+#  3) vida na cidade: vende o loot, compra poção, passeia um pouco na cidade antes de voltar
+#  4) fala: cumprimenta, comemora level up, agradece cura/buff
+#  6) troca o mapa de caça conforme o nível
+# config: humano 1
+#         humano_maps  1:prt_fild08,12:prt_fild05,...   (nivel:mapa)
+#         humano_shop  prt_in 126 76                     (NPC de utilidades: mapa x y)
+#         humano_town  prontera,prt_in                   (mapas da cidade)
+#         humano_bots  Lyra,Kael,...                     (outros bots: nao cumprimenta)
+package humano;
+use strict;
+use Plugins;
+use Globals qw($char %config $field $accountID %items_control $playersList);
+use Log qw(message);
+use Time::HiRes qw(time);
+use AI;
+use Misc qw(configModify);
+use Settings;
+
+Plugins::register('humano', 'comportamento mais humano', \&unload);
+my $hooks = Plugins::addHooks(
+	['start3', \&init],
+	['AI_pre', \&tick],
+	['player_exist', \&onPlayer],
+	['base_level_changed', \&onLevel],
+	['packet_skilluse', \&onSkill],
+	['packet_mapChange', \&onMap],
+);
+sub unload { Plugins::delHooks($hooks); }
+
+my @queue;               # [hora, comando]
+my %greeted;             # nome => hora
+my $lastThanks = 0;
+my ($nextShort, $nextLong, $nextEmote, $lastMapCheck) = (0, 0, 0, 0);
+my ($breakUntil, $breakHP) = (0, 0);
+my ($lingerUntil, $lingerDone, $baseMap) = (0, 0, undef);
+my %bots;
+
+sub rnd { my ($a, $b) = @_; return $a + rand($b - $a); }
+sub pick { return $_[int rand @_]; }
+sub say_later { my ($delay, $cmd) = @_; push @queue, [time + $delay, $cmd]; }
+sub following { return $config{follow} ? 1 : 0; }
+sub busy {
+	return 1 if AI::inQueue('attack', 'skill_use', 'items_take', 'take', 'sellAuto', 'buyAuto', 'storageAuto', 'deal', 'NPC');
+	return 0;
+}
+sub inTown {
+	return 0 unless $field;
+	my $m = $field->baseName;
+	return scalar grep { $_ eq $m } split /\s*,\s*/, ($config{humano_town} || '');
+}
+
+sub loadBotTable {
+	my $f = Settings::getControlFilename('humano_bots.txt');
+	open my $fh, '<', $f or return;
+	my @names;
+	while (<$fh>) {
+		chomp; next if /^\s*(#|$)/;
+		my ($user, $maps, $shop, $town) = split /\|/;
+		(my $n = $user) =~ s/^bot_//; push @names, ucfirst $n;
+		next unless $config{username} && $user eq $config{username};
+		configModify('humano', 1, 1);
+		configModify('humano_maps', $maps, 1);
+		configModify('humano_shop', $shop, 1);
+		configModify('humano_town', $town, 1);
+	}
+	close $fh;
+	configModify('humano_bots', join(',', @names), 1) if @names;
+}
+
+sub init {
+	loadBotTable();
+	return unless $config{humano};
+	%bots = map { $_ => 1 } split /\s*,\s*/, ($config{humano_bots} || '');
+	my $now = time;
+	$nextShort = $now + rnd(300, 900);
+	$nextLong  = $now + rnd(2400, 4800);
+	$nextEmote = $now + rnd(240, 720);
+
+	# vender tudo que nao estiver equipado, menos: pocoes/curas, cartas, flechas
+	$items_control{all} = { keep => 0, storage => 0, sell => 1 };
+	my $keep = { keep => 0, storage => 0, sell => 0 };
+	$items_control{$_} = $keep for (501 .. 699, 4001 .. 4499, 1750 .. 1775, 601, 602);
+
+	if (my $shop = $config{humano_shop}) {
+		configModify('sellAuto', 1, 1);
+		configModify('sellAuto_npc', $shop, 1);
+		configModify('buyAuto_0', 'Red Potion', 1);
+		configModify('buyAuto_0_npc', $shop, 1);
+		configModify('buyAuto_0_minAmount', 2, 1);
+		configModify('buyAuto_0_maxAmount', 15, 1);
+		configModify('buyAuto_0_zeny', '> 1000', 1);
+	}
+	unless ($config{useSelf_item_0}) {
+		configModify('useSelf_item_0', 'Red Potion', 1);
+		configModify('useSelf_item_0_hp', '< 35%', 1);
+	}
+	message "[humano] ligado\n";
+}
+
+# --- 6) mapa conforme o nivel
+sub mapForLevel {
+	my $best;
+	for (split /\s*,\s*/, ($config{humano_maps} || '')) {
+		my ($lv, $map) = split /:/;
+		$best = $map if defined $map && $char->{lv} >= $lv;
+	}
+	return $best;
+}
+
+sub mapTick {
+	my ($now) = @_;
+	return if $now - $lastMapCheck < 30;
+	$lastMapCheck = $now;
+	my $want = mapForLevel() or return;
+	if ($config{smartLoot_owner}) {          # bot de suporte: so muda o mapa de caca solo
+		configModify('smartLoot_huntMap', $want, 1) if ($config{smartLoot_huntMap} || '') ne $want;
+		return if following();
+	}
+	return if $lingerUntil;                    # passeando na cidade
+	if (($config{lockMap} || '') ne $want) {
+		message "[humano] Nivel $char->{lv}: indo cacar em $want\n";
+		configModify('lockMap', $want, 1);
+	}
+	$baseMap = $want;
+}
+
+# --- 3) passear na cidade depois de vender/comprar ou de renascer
+sub onMap { $lingerDone = 0; }
+
+sub townTick {
+	my ($now) = @_;
+	return if following();
+	if ($lingerUntil) {
+		if ($now >= $lingerUntil || !inTown()) {
+			$lingerUntil = 0;
+			configModify('route_randomWalk', 1, 1);
+			configModify('lockMap', $baseMap || mapForLevel() || '', 1);
+			message "[humano] Voltando a cacar\n";
+		}
+		return;
+	}
+	return unless inTown() && !$lingerDone && !busy();
+	$lingerDone = 1;
+	return if rand() < 0.25;                   # as vezes passa direto
+	$baseMap = $config{lockMap} || mapForLevel();
+	$lingerUntil = $now + rnd(60, 240);
+	configModify('lockMap', '', 1);
+	configModify('route_randomWalk', 1, 1);
+	message "[humano] Passeando na cidade um pouco\n";
+	say_later(rnd(5, 30), 'e ' . pick(qw(heh ok hmm yawn ho))) if rand() < 0.4;
+}
+
+# --- 1) pausas
+sub breakTick {
+	my ($now) = @_;
+	if ($breakUntil) {
+		my $hurt = $char->{hp} < $breakHP;
+		if ($now >= $breakUntil || $hurt) {
+			$breakUntil = 0;
+			Commands::run('ai auto');
+			message "[humano] Fim da pausa" . ($hurt ? " (fui atacado)" : "") . "\n";
+		}
+		return;
+	}
+	return if following() || busy() || inTown();
+	my $long = $now >= $nextLong;
+	return unless $long || $now >= $nextShort;
+	my $dur = $long ? rnd(300, 720) : rnd(20, 90);
+	$nextShort = $now + rnd(300, 900);
+	$nextLong = $now + rnd(2400, 4800) if $long;
+	$breakUntil = $now + $dur;
+	$breakHP = $char->{hp};
+	Commands::run('ai manual');
+	Commands::run('sit');
+	message sprintf("[humano] Pausa de %d s\n", $dur);
+	say_later(rnd(2, 8), 'e ' . pick(qw(yawn sweat swt2 hmm ... e7))) if rand() < 0.5;
+}
+
+# --- 4) fala
+sub onPlayer {
+	my (undef, $a) = @_;
+	return unless $config{humano} && $a->{player};
+	my $name = $a->{player}{name} or return;
+	return if $bots{$name} || $name eq $char->{name};
+	my $now = time;
+	return if $greeted{$name} && $now - $greeted{$name} < 900;
+	$greeted{$name} = $now;
+	if ($config{smartLoot_owner} && $name eq $config{smartLoot_owner}) {
+		say_later(rnd(2, 6), 'p ' . pick('opa, cheguei', 'eae', 'to aqui', 'bora', 'oi oi'));
+		say_later(rnd(7, 10), 'e ' . pick(qw(wav ho heh)));
+		return;
+	}
+	return if rand() > 0.35;
+	say_later(rnd(2, 7), 'e ' . pick(qw(wav ho heh ok)));
+	say_later(rnd(8, 14), 'c ' . pick('eae', 'opa', 'oi', 'salve', 'eae, boa caça')) if rand() < 0.5;
+}
+
+sub onLevel {
+	return unless $config{humano} && $char;
+	return if rand() > 0.7;
+	my $chan = ($char->{party} && %{ $char->{party} }) ? 'p' : 'c';
+	say_later(rnd(1, 4), 'e ' . pick(qw(e11 no1 heh ho)));
+	say_later(rnd(5, 9), "$chan " . pick('upei!', 'upei \o/', "lvl $char->{lv} finalmente", 'mais um', 'up!'));
+}
+
+my %support = map { $_ => 1 } (28, 29, 33, 34);   # Heal, Inc AGI, Angelus, Blessing
+sub onSkill {
+	my (undef, $a) = @_;
+	return unless $config{humano} && $char;
+	return unless $a->{targetID} && $a->{targetID} eq $accountID;
+	return if !$a->{sourceID} || $a->{sourceID} eq $accountID;
+	return unless $support{$a->{skillID}};
+	my $now = time;
+	return if $now - $lastThanks < 120 || rand() > 0.6;
+	$lastThanks = $now;
+	say_later(rnd(1, 3), 'e thx');
+	say_later(rnd(3, 6), 'c ' . pick('vlw', 'valeu!', 'obg', 'brigado')) if rand() < 0.6;
+}
+
+sub emoteTick {
+	my ($now) = @_;
+	return if $now < $nextEmote;
+	$nextEmote = $now + rnd(300, 900);
+	return if busy() || rand() > 0.6;
+	Commands::run('e ' . pick(qw(heh hmm ho ok swt ... e15 e10)));
+}
+
+sub tick {
+	return unless $config{humano} && $char && $field;
+	my $now = time;
+	while (@queue && $queue[0][0] <= $now) {
+		my $q = shift @queue;
+		Commands::run($q->[1]);
+	}
+	@queue = sort { $a->[0] <=> $b->[0] } @queue;
+	mapTick($now);
+	townTick($now);
+	breakTick($now);
+	emoteTick($now) unless $breakUntil;
+}
+
+1;

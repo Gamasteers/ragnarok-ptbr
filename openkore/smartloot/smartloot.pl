@@ -6,7 +6,7 @@
 package smartloot;
 use strict;
 use Plugins;
-use Globals qw($char %config %pickupitems %currentDeal %incomingDeal %outgoingDeal $playersList);
+use Globals qw($char %config %pickupitems %items_control %currentDeal %incomingDeal %outgoingDeal $playersList);
 use Log qw(message);
 use Time::HiRes qw(time);
 use Settings;
@@ -46,7 +46,10 @@ sub load {
 	readIds('smartloot_heal.txt', sub { $heal{$_[0]} = 1 });
 	return unless $config{smartLoot};
 	$pickupitems{$_} = 1 for keys %tbl, keys %heal;
-	if ($config{smartLoot_owner}) { $pickupitems{$_} = 1 for keys %own; }
+	if ($config{smartLoot_owner}) {
+		$pickupitems{$_} = 1 for keys %own;
+		$items_control{$_} = { keep => 0, storage => 0, sell => 0 } for keys %own;   # nao vender o que e do dono
+	}
 	message sprintf("[smartloot] proprios %d, dono %d, cura %d\n", scalar(keys %tbl), scalar(keys %own), scalar(keys %heal));
 }
 
