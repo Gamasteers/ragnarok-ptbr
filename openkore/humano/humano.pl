@@ -36,6 +36,9 @@ my ($nextShort, $nextLong, $nextEmote, $lastMapCheck) = (0, 0, 0, 0);
 my ($breakUntil, $breakHP) = (0, 0);
 my ($lingerUntil, $lingerDone, $baseMap) = (0, 0, undef);
 my %bots;
+my %leilao;               # ids que valem leilao
+my ($nextLeilao, $nextMail, $talkAt) = (0, 0, 0);
+my %npcLeilao = (prontera => [152, 92], payon => [163, 99]);
 my %parties;              # grupo => [membros]
 my ($lastParty, $followSet) = (0, 0);
 
@@ -93,6 +96,12 @@ sub init {
 	# vender tudo que nao estiver equipado, menos: pocoes/curas, cartas, flechas
 	$items_control{all} = { keep => 0, storage => 0, sell => 1 };
 	my $keep = { keep => 0, storage => 0, sell => 0 };
+	my $lf = Settings::getControlFilename($config{smartLoot_owner} ? 'smartloot_leilao.txt' : 'humano_leilao.txt');
+	if ($lf && open my $fh, '<', $lf) {
+		while (<$fh>) { next if /^\s*#/; my ($id) = split; $leilao{$id} = 1 if $id; }
+		close $fh;
+	}
+	$items_control{$_} = $keep for keys %leilao;
 	$items_control{$_} = $keep for (501 .. 699, 4001 .. 4499, 1750 .. 1775, 601, 602);
 
 	if (my $shop = $config{humano_shop}) {
@@ -270,6 +279,46 @@ sub partyTick {
 	}
 }
 
+
+# --- leilao: leva cartas/equipamentos bons ao Leiloeiro; recolhe o correio
+sub leilaoItems {
+	my @l;
+	for my $it (@{ $char->inventory->getItems }) {
+		next if $it->{equipped} || !$it->{identified};
+		my $card = ($it->{type} == 6) && !$config{smartLoot_owner};   # suporte manda carta pro dono
+		push @l, $it if $card || $leilao{$it->{nameID}};
+	}
+	return @l;
+}
+
+sub leilaoTick {
+	my ($now) = @_;
+	return if $config{follow} || busy() || !$field;
+	my $npc = $npcLeilao{$field->baseName} or return;
+	# correio: zeny de vendas, lances devolvidos, itens que voltaram
+	if ($now >= $nextMail) {
+		$nextMail = $now + rnd(600, 1200);
+		Commands::run('rodex open');
+		say_later(5, 'rodex getall');
+		say_later(45, 'rodex close');
+		return;
+	}
+	return if $now < $nextLeilao;
+	my @l = leilaoItems() or return;
+	my $pos = $char->position;
+	my $d = abs($pos->{x} - $npc->[0]) + abs($pos->{y} - $npc->[1]);
+	if ($d > 5) {
+		return if $talkAt && $now - $talkAt < 30;   # ja esta indo
+		$talkAt = $now;
+		Commands::run("move $npc->[0] $npc->[1]");
+		return;
+	}
+	$talkAt = 0;
+	$nextLeilao = $now + rnd(600, 1500);
+	message "[humano] Levando " . scalar(@l) . " item(ns) ao Leiloeiro\n";
+	Commands::run("talknpc $npc->[0] $npc->[1] c n");
+}
+
 sub tick {
 	return unless $config{humano} && $char && $field;
 	my $now = time;
@@ -280,6 +329,7 @@ sub tick {
 	@queue = sort { $a->[0] <=> $b->[0] } @queue;
 	partyTick($now);
 	mapTick($now);
+	leilaoTick($now);
 	townTick($now);
 	breakTick($now);
 	emoteTick($now) unless $breakUntil;

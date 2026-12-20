@@ -47,6 +47,7 @@ sub load {
 	return unless $config{smartLoot};
 	$pickupitems{$_} = 1 for keys %tbl, keys %heal;
 	if ($config{smartLoot_owner}) {
+		readIds('smartloot_leilao.txt', sub { $pickupitems{$_[0]} = 1 });   # bom pra outros: leiloar
 		$pickupitems{$_} = 1 for keys %own;
 		$items_control{$_} = { keep => 0, storage => 0, sell => 0 } for keys %own;   # nao vender o que e do dono
 	}

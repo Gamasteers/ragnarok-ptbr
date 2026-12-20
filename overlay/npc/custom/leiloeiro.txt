@@ -1,0 +1,334 @@
+//===== Gamasteers RO =========================================
+//= Leiloeiro (Prontera e Payon) - casa de leilões
+//= - Qualquer um (jogador ou bot) anuncia cartas/equipamentos com lance inicial e, se quiser, arremate.
+//= - Vários anúncios ao mesmo tempo. Cada um dura até 12 horas.
+//= - Maior lance no fim leva; arremate compra na hora.
+//= - Tudo volta pelo correio (RODEX): item ao comprador, zeny ao vendedor,
+//=   zeny de lance coberto e item não vendido ao dono.
+//= - Bots online dão lances / arrematam com o próprio zeny. Ao reanunciar algo que
+//=   não vendeu, o bot decide se baixa o preço.
+//============================================================
+prontera,152,92,4	script	Leiloeiro#prt	85,{
+	if (callfunc("F_Leilao_IsBot")) {
+		callfunc "F_Leilao_BotConsign";
+		end;
+	}
+	mes "[Leiloeiro]";
+	mes "Bem-vindo à Casa de Leilões!";
+	mes "Os itens ficam anunciados por até 12 horas. Dá pra dar lance ou arrematar na hora.";
+	mes "Tudo o que você ganhar ou receber chega pelo ^0000FFcorreio^000000.";
+	next;
+	switch (select("Ver itens à venda:Anunciar um item:Meus anúncios:Sair")) {
+	case 1:
+		query_sql "SELECT id,nameid,refine,cur_bid,start_bid,buyout,ends_at,seller_name FROM ptbr_auction WHERE status=1 ORDER BY ends_at LIMIT 30",
+			.@id, .@nid, .@ref, .@cur, .@start, .@buy, .@ends, .@sname$;
+		.@n = getarraysize(.@id);
+		if (!.@n) {
+			mes "[Leiloeiro]";
+			mes "Não tem nada à venda agora. Volte mais tarde!";
+			close;
+		}
+		.@now = gettimetick(2);
+		.@menu$ = "";
+		for (.@i = 0; .@i < .@n; .@i++)
+			.@menu$ += getitemname(.@nid[.@i]) + (.@ref[.@i] ? " +" + .@ref[.@i] : "") + " - " + F_InsertComma(.@cur[.@i] ? .@cur[.@i] : .@start[.@i]) + "z" + (.@buy[.@i] ? " / arremate " + F_InsertComma(.@buy[.@i]) + "z" : "") + " (" + callfunc("F_Leilao_Tempo", .@ends[.@i] - .@now) + "):";
+		.@s = select(.@menu$ + "Voltar") - 1;
+		if (.@s >= .@n) close;
+		callfunc "F_Leilao_Item", .@id[.@s];
+		close;
+	case 2:
+		getinventorylist;
+		for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+			.@t = getiteminfo(@inventorylist_id[.@i], ITEMINFO_TYPE);
+			if (@inventorylist_equip[.@i] || !@inventorylist_identify[.@i] || @inventorylist_bound[.@i] || !@inventorylist_tradable[.@i])
+				continue;
+			if (.@t != IT_CARD && .@t != IT_WEAPON && .@t != IT_ARMOR)
+				continue;
+			.@idx[.@k] = .@i;
+			.@menu$ += getitemname(@inventorylist_id[.@i]) + (@inventorylist_refine[.@i] ? " +" + @inventorylist_refine[.@i] : "") + ":";
+			.@k++;
+		}
+		if (!.@k) {
+			mes "[Leiloeiro]";
+			mes "Eu só aceito cartas e equipamentos identificados que não estejam equipados.";
+			close;
+		}
+		mes "[Leiloeiro]";
+		mes "Qual item você quer anunciar?";
+		next;
+		.@s = select(.@menu$ + "Cancelar") - 1;
+		if (.@s >= .@k) close;
+		.@i = .@idx[.@s];
+		.@sug = callfunc("F_Leilao_Base", @inventorylist_id[.@i]);
+		mes "[Leiloeiro]";
+		mes "Lance inicial? (sugestão: " + F_InsertComma(.@sug) + "z)";
+		next;
+		input .@start, 100, 1000000000;
+		mes "[Leiloeiro]";
+		mes "Preço de arremate (compra na hora)?";
+		mes "Digite 0 para não ter arremate.";
+		next;
+		input .@buy, 0, 1000000000;
+		if (.@buy && .@buy <= .@start) {
+			mes "[Leiloeiro]";
+			mes "O arremate precisa ser maior que o lance inicial.";
+			close;
+		}
+		delitem2 @inventorylist_id[.@i], 1, @inventorylist_identify[.@i], @inventorylist_refine[.@i], @inventorylist_attribute[.@i], @inventorylist_card1[.@i], @inventorylist_card2[.@i], @inventorylist_card3[.@i], @inventorylist_card4[.@i];
+		callfunc "F_Leilao_Add", @inventorylist_id[.@i], @inventorylist_refine[.@i], @inventorylist_attribute[.@i], @inventorylist_card1[.@i], @inventorylist_card2[.@i], @inventorylist_card3[.@i], @inventorylist_card4[.@i], getcharid(3), getcharid(0), strcharinfo(0), .@start, .@buy;
+		mes "[Leiloeiro]";
+		mes "Anunciado por 12 horas! Se não vender, o item volta pelo correio.";
+		close;
+	case 3:
+		query_sql "SELECT id,nameid,cur_bid,start_bid,buyout,ends_at FROM ptbr_auction WHERE status=1 AND seller_cid=" + getcharid(0) + " ORDER BY ends_at",
+			.@id, .@nid, .@cur, .@start, .@buy, .@ends;
+		.@n = getarraysize(.@id);
+		mes "[Leiloeiro]";
+		if (!.@n) {
+			mes "Você não tem nada anunciado.";
+			close;
+		}
+		.@now = gettimetick(2);
+		for (.@i = 0; .@i < .@n; .@i++)
+			.@menu$ += getitemname(.@nid[.@i]) + " - " + (.@cur[.@i] ? "lance " + F_InsertComma(.@cur[.@i]) + "z" : "sem lances") + " (" + callfunc("F_Leilao_Tempo", .@ends[.@i] - .@now) + "):";
+		mes "Escolha um anúncio para retirar (só dá se ainda não tiver lance).";
+		next;
+		.@s = select(.@menu$ + "Voltar") - 1;
+		if (.@s >= .@n) close;
+		if (.@cur[.@s]) {
+			mes "[Leiloeiro]";
+			mes "Esse já tem lance, não dá mais para retirar.";
+			close;
+		}
+		callfunc "F_Leilao_Devolve", .@id[.@s], "Anúncio retirado";
+		mes "[Leiloeiro]";
+		mes "Anúncio retirado. O item volta pelo correio.";
+		close;
+	}
+	close;
+
+OnInit:
+	if (strnpcinfo(2) != "prt") end;
+	query_sql "CREATE TABLE IF NOT EXISTS ptbr_auction (id INT AUTO_INCREMENT PRIMARY KEY, nameid INT, refine INT, attribute INT, card0 INT, card1 INT, card2 INT, card3 INT, seller_aid INT, seller_cid INT, seller_name VARCHAR(30), start_bid INT, buyout INT DEFAULT 0, cur_bid INT DEFAULT 0, bidder_aid INT DEFAULT 0, bidder_cid INT DEFAULT 0, bidder_name VARCHAR(30) DEFAULT '', status TINYINT DEFAULT 1, created INT DEFAULT 0, ends_at INT DEFAULT 0, KEY (status), KEY (seller_cid, nameid))";
+	initnpctimer;
+	end;
+
+OnTimer60000:
+	stopnpctimer;
+	// encerrar anúncios vencidos (12h)
+	query_sql "SELECT id FROM ptbr_auction WHERE status=1 AND ends_at<=" + gettimetick(2) + " LIMIT 20", .@id;
+	for (.@i = 0; .@i < getarraysize(.@id); .@i++)
+		callfunc "F_Leilao_Fecha", .@id[.@i];
+	// bots dão lance / arrematam de vez em quando
+	if (rand(100) < 25) callfunc "F_Leilao_BotBid";
+	initnpctimer;
+	end;
+}
+payon,163,99,4	duplicate(Leiloeiro#prt)	Leiloeiro#pay	85
+
+// --- tempo restante legível
+function	script	F_Leilao_Tempo	{
+	.@s = max(0, getarg(0));
+	if (.@s >= 3600) return (.@s / 3600) + "h" + ((.@s % 3600) / 60) + "m";
+	return (.@s / 60) + "m";
+}
+
+// --- é bot? (contas bot_*)
+function	script	F_Leilao_IsBot	{
+	query_sql "SELECT COUNT(*) FROM login WHERE account_id=" + getcharid(3) + " AND userid LIKE 'bot\\_%'", .@b;
+	return .@b;
+}
+
+// --- valor de referência de um item
+function	script	F_Leilao_Base	{
+	.@nid = getarg(0);
+	if (getiteminfo(.@nid, ITEMINFO_TYPE) == IT_CARD) return 10000;
+	return max(1000, getiteminfo(.@nid, ITEMINFO_SELL) * 3);
+}
+
+// --- novo anúncio (12h)
+function	script	F_Leilao_Add	{
+	.@now = gettimetick(2);
+	query_sql "INSERT INTO ptbr_auction (nameid,refine,attribute,card0,card1,card2,card3,seller_aid,seller_cid,seller_name,start_bid,buyout,created,ends_at) VALUES (" + getarg(0) + "," + getarg(1) + "," + getarg(2) + "," + getarg(3) + "," + getarg(4) + "," + getarg(5) + "," + getarg(6) + "," + getarg(7) + "," + getarg(8) + ",'" + escape_sql(getarg(9)) + "'," + getarg(10) + "," + getarg(11) + "," + .@now + "," + (.@now + 43200) + ")";
+	announce "[Leiloeiro] " + getarg(9) + " anunciou " + getitemname(getarg(0)) + " (lance " + F_InsertComma(getarg(10)) + "z" + (getarg(11) ? ", arremate " + F_InsertComma(getarg(11)) + "z" : "") + ").", bc_all, 0x00FFFF;
+	return;
+}
+
+// --- correio: manda 1 item (ou só zeny) para um personagem
+function	script	F_Leilao_Mail	{
+	// cid, titulo, corpo, zeny, nameid, refine, attribute, c0..c3
+	.@cid = getarg(0);
+	if (getarg(4)) {
+		setarray .@ids[0], getarg(4);
+		setarray .@amt[0], 1;
+		setarray .@c0[0], getarg(7);
+		setarray .@c1[0], getarg(8);
+		setarray .@c2[0], getarg(9);
+		setarray .@c3[0], getarg(10);
+		setarray .@ref[0], getarg(5);
+		setarray .@bnd[0], 0;
+		mail .@cid, "Leiloeiro", getarg(1), getarg(2), getarg(3), .@ids, .@amt, .@ref, .@bnd, .@c0, .@c1, .@c2, .@c3;
+	} else {
+		mail .@cid, "Leiloeiro", getarg(1), getarg(2), getarg(3);
+	}
+	return;
+}
+
+// --- devolve o item ao dono (sem venda) e encerra o anúncio
+function	script	F_Leilao_Devolve	{
+	query_sql "SELECT nameid,refine,attribute,card0,card1,card2,card3,seller_cid FROM ptbr_auction WHERE status=1 AND id=" + getarg(0), .@nid, .@ref, .@att, .@c0, .@c1, .@c2, .@c3, .@scid;
+	if (!.@nid) return;
+	query_sql "UPDATE ptbr_auction SET status=3 WHERE id=" + getarg(0);
+	callfunc "F_Leilao_Mail", .@scid, getarg(1), "Seu " + getitemname(.@nid) + " está de volta.", 0, .@nid, .@ref, .@att, .@c0, .@c1, .@c2, .@c3;
+	return;
+}
+
+// --- fim de prazo: vende para o maior lance ou devolve
+function	script	F_Leilao_Fecha	{
+	.@id = getarg(0);
+	query_sql "SELECT nameid,refine,attribute,card0,card1,card2,card3,seller_cid,seller_name,cur_bid,bidder_cid,bidder_name FROM ptbr_auction WHERE status=1 AND id=" + .@id,
+		.@nid, .@ref, .@att, .@c0, .@c1, .@c2, .@c3, .@scid, .@sname$, .@cur, .@bcid, .@bname$;
+	if (!.@nid) return;
+	if (!.@bcid) {
+		callfunc "F_Leilao_Devolve", .@id, "Não vendeu no leilão";
+		return;
+	}
+	query_sql "UPDATE ptbr_auction SET status=2 WHERE id=" + .@id;
+	callfunc "F_Leilao_Mail", .@bcid, "Você arrematou!", "Você venceu o leilão de " + getitemname(.@nid) + " por " + F_InsertComma(.@cur) + "z.", 0, .@nid, .@ref, .@att, .@c0, .@c1, .@c2, .@c3;
+	callfunc "F_Leilao_Mail", .@scid, "Item vendido", .@bname$ + " comprou seu " + getitemname(.@nid) + " por " + F_InsertComma(.@cur) + "z.", .@cur, 0, 0, 0, 0, 0, 0, 0;
+	announce "[Leiloeiro] " + .@bname$ + " levou " + getitemname(.@nid) + " por " + F_InsertComma(.@cur) + "z!", bc_all, 0x00FFFF;
+	return;
+}
+
+// --- lance (zeny já descontado). Devolve o lance anterior pelo correio.
+//     arg: id, aid, cid, nome, valor, arremate(1/0)
+function	script	F_Leilao_Bid	{
+	.@id = getarg(0);
+	query_sql "SELECT bidder_cid,cur_bid,nameid FROM ptbr_auction WHERE status=1 AND id=" + .@id, .@ocid, .@ocur, .@nid;
+	if (.@ocid)
+		callfunc "F_Leilao_Mail", .@ocid, "Lance coberto", "Cobriram seu lance em " + getitemname(.@nid) + ". Seu zeny voltou.", .@ocur, 0, 0, 0, 0, 0, 0, 0;
+	query_sql "UPDATE ptbr_auction SET bidder_aid=" + getarg(1) + ", bidder_cid=" + getarg(2) + ", bidder_name='" + escape_sql(getarg(3)) + "', cur_bid=" + getarg(4) + " WHERE id=" + .@id;
+	if (getarg(5)) {
+		callfunc "F_Leilao_Fecha", .@id;
+	} else {
+		announce "[Leiloeiro] " + getarg(3) + " deu lance de " + F_InsertComma(getarg(4)) + "z em " + getitemname(.@nid) + ".", bc_all, 0x00FFFF;
+	}
+	return;
+}
+
+// --- tela de um anúncio para o jogador: lance ou arremate
+function	script	F_Leilao_Item	{
+	.@id = getarg(0);
+	query_sql "SELECT nameid,refine,card0,card1,card2,card3,cur_bid,start_bid,buyout,bidder_cid,seller_cid,seller_name,ends_at FROM ptbr_auction WHERE status=1 AND id=" + .@id,
+		.@nid, .@ref, .@c0, .@c1, .@c2, .@c3, .@cur, .@start, .@buy, .@bcid, .@scid, .@sname$, .@ends;
+	if (!.@nid) {
+		mes "[Leiloeiro]";
+		mes "Esse anúncio acabou de sair.";
+		return;
+	}
+	.@min = (.@cur ? .@cur + max(100, .@cur / 10) : .@start);
+	mes "[Leiloeiro]";
+	mes "^0000FF" + getitemname(.@nid) + (.@ref ? " +" + .@ref : "") + "^000000";
+	setarray .@cc[0], .@c0, .@c1, .@c2, .@c3;
+	for (.@i = 0; .@i < 4; .@i++)
+		if (.@cc[.@i] > 0 && getiteminfo(.@cc[.@i], ITEMINFO_TYPE) == IT_CARD) mes "  com " + getitemname(.@cc[.@i]);
+	mes "Vendedor: " + .@sname$;
+	mes "Lance atual: " + (.@cur ? F_InsertComma(.@cur) + "z" : "nenhum");
+	mes "Lance mínimo: ^FF0000" + F_InsertComma(.@min) + "z^000000";
+	if (.@buy) mes "Arremate: ^009900" + F_InsertComma(.@buy) + "z^000000";
+	mes "Termina em " + callfunc("F_Leilao_Tempo", .@ends - gettimetick(2));
+	next;
+	if (.@scid == getcharid(0)) {
+		mes "[Leiloeiro]";
+		mes "Esse anúncio é seu.";
+		return;
+	}
+	if (.@bcid == getcharid(0) && !.@buy) {
+		mes "[Leiloeiro]";
+		mes "Você já tem o maior lance.";
+		return;
+	}
+	.@op = select((.@bcid == getcharid(0) ? "" : "Dar lance") + ":" + (.@buy ? "Arrematar por " + F_InsertComma(.@buy) + "z" : "") + ":Voltar");
+	if (.@op == 3) return;
+	if (.@op == 1) {
+		input .@val, 0, 1000000000;
+		if (.@val < .@min) {
+			mes "[Leiloeiro]";
+			mes "O lance precisa ser de pelo menos " + F_InsertComma(.@min) + "z.";
+			return;
+		}
+		if (.@buy && .@val >= .@buy) { .@val = .@buy; .@op = 2; }
+	} else {
+		.@val = .@buy;
+	}
+	if (Zeny < .@val) {
+		mes "[Leiloeiro]";
+		mes "Você não tem zeny suficiente.";
+		return;
+	}
+	// confere de novo: o anúncio pode ter mudado enquanto você digitava
+	query_sql "SELECT cur_bid,status FROM ptbr_auction WHERE id=" + .@id, .@cur2, .@st;
+	if (.@st != 1 || (.@op == 1 && .@cur2 && .@val < .@cur2 + max(100, .@cur2 / 10))) {
+		mes "[Leiloeiro]";
+		mes "Opa, o anúncio mudou enquanto você pensava. Tente de novo.";
+		return;
+	}
+	Zeny -= .@val;
+	callfunc "F_Leilao_Bid", .@id, getcharid(3), getcharid(0), strcharinfo(0), .@val, (.@op == 2);
+	mes "[Leiloeiro]";
+	if (.@op == 2) mes "Arrematado! O item chega pelo correio.";
+	else mes "Lance registrado! Se alguém cobrir, o zeny volta pelo correio.";
+	return;
+}
+
+// --- bot que fala com o Leiloeiro: anuncia cartas/equipamentos bons (até 5 por visita).
+//     Se o mesmo item já voltou sem vender, o bot decide se baixa o preço.
+function	script	F_Leilao_BotConsign	{
+	getinventorylist;
+	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
+		.@nid = @inventorylist_id[.@i];
+		.@t = getiteminfo(.@nid, ITEMINFO_TYPE);
+		if (@inventorylist_equip[.@i] || !@inventorylist_identify[.@i] || @inventorylist_bound[.@i] || !@inventorylist_tradable[.@i])
+			continue;
+		if (!(.@t == IT_CARD || ((.@t == IT_WEAPON || .@t == IT_ARMOR) && (getiteminfo(.@nid, ITEMINFO_SLOT) > 0 || getiteminfo(.@nid, ITEMINFO_SELL) >= 1000))))
+			continue;
+		.@base = callfunc("F_Leilao_Base", .@nid);
+		// quantas vezes esse bot já tentou vender esse item sem sucesso (últimos 3 dias)
+		query_sql "SELECT COUNT(*), MIN(start_bid) FROM ptbr_auction WHERE status=3 AND seller_cid=" + getcharid(0) + " AND nameid=" + .@nid + " AND created>" + (gettimetick(2) - 259200), .@fails, .@last;
+		.@start = .@base * rand(90, 140) / 100;
+		if (.@fails) {
+			.@start = .@last;
+			if (rand(100) < 65) .@start = .@last * rand(70, 90) / 100;   // baixa 10% a 30%
+			.@start = max(.@start, getiteminfo(.@nid, ITEMINFO_SELL) + 100);
+		}
+		.@buy = (rand(100) < 70 ? .@start * rand(180, 260) / 100 : 0);
+		delitem2 .@nid, 1, @inventorylist_identify[.@i], @inventorylist_refine[.@i], @inventorylist_attribute[.@i], @inventorylist_card1[.@i], @inventorylist_card2[.@i], @inventorylist_card3[.@i], @inventorylist_card4[.@i];
+		callfunc "F_Leilao_Add", .@nid, @inventorylist_refine[.@i], @inventorylist_attribute[.@i], @inventorylist_card1[.@i], @inventorylist_card2[.@i], @inventorylist_card3[.@i], @inventorylist_card4[.@i], getcharid(3), getcharid(0), strcharinfo(0), .@start, .@buy;
+		if (++.@n >= 5) break;
+	}
+	mes "[Leiloeiro]";
+	mes (.@n ? "Anunciado!" : "Nada para anunciar.");
+	close;
+}
+
+// --- um bot online sorteado olha um anúncio sorteado e decide: arremata, dá lance ou passa
+function	script	F_Leilao_BotBid	{
+	query_sql "SELECT id,start_bid,cur_bid,buyout,bidder_cid,seller_cid FROM ptbr_auction WHERE status=1 ORDER BY RAND() LIMIT 1", .@id, .@start, .@cur, .@buy, .@bcid, .@scid;
+	if (!.@id) return;
+	query_sql "SELECT c.account_id,c.char_id,c.name FROM `char` c JOIN login l ON l.account_id=c.account_id WHERE c.online=1 AND l.userid LIKE 'bot\\_%' AND c.char_id<>" + .@bcid + " AND c.char_id<>" + .@scid + " ORDER BY RAND() LIMIT 1", .@aid, .@cid, .@name$;
+	if (!.@aid) return;
+	// teto deste bot para este anúncio: 1,3x a 3x o lance inicial (sorteado uma vez)
+	.@key$ = "$@leilao_cap_" + .@id + "_" + .@cid;
+	if (!getd(.@key$)) setd .@key$, .@start * rand(130, 300) / 100;
+	.@cap = getd(.@key$);
+	.@arr = (.@buy && .@buy <= .@cap && rand(100) < 40);
+	.@val = (.@arr ? .@buy : (.@cur ? .@cur + max(100, .@cur / 10) : .@start));
+	if (.@val > .@cap) return;
+	if (.@buy && .@val >= .@buy) { .@val = .@buy; .@arr = 1; }
+	if (!attachrid(.@aid)) return;
+	if (Zeny < .@val + 2000) { detachrid; return; }
+	Zeny -= .@val;
+	detachrid;
+	callfunc "F_Leilao_Bid", .@id, .@aid, .@cid, .@name$, .@val, .@arr;
+	return;
+}
