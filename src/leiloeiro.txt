@@ -312,7 +312,11 @@ function	script	F_Leilao_Item	{
 // --- bot que fala com o Leiloeiro: anuncia cartas/equipamentos bons (até 5 por visita).
 //     Se o mesmo item já voltou sem vender, o bot decide se baixa o preço.
 function	script	F_Leilao_BotConsign	{
+	// cada bot mantém até 10 anúncios ativos
+	query_sql "SELECT COUNT(*) FROM ptbr_auction WHERE status=1 AND seller_cid=" + getcharid(0), .@ativos;
+	.@vagas = 10 - .@ativos;
 	getinventorylist;
+	if (.@vagas > 0)
 	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
 		.@nid = @inventorylist_id[.@i];
 		.@t = getiteminfo(.@nid, ITEMINFO_TYPE);
@@ -332,7 +336,7 @@ function	script	F_Leilao_BotConsign	{
 		.@buy = (rand(100) < 70 ? .@start * rand(180, 260) / 100 : 0);
 		delitem2 .@nid, 1, @inventorylist_identify[.@i], @inventorylist_refine[.@i], @inventorylist_attribute[.@i], @inventorylist_card1[.@i], @inventorylist_card2[.@i], @inventorylist_card3[.@i], @inventorylist_card4[.@i];
 		callfunc "F_Leilao_Add", .@nid, @inventorylist_refine[.@i], @inventorylist_attribute[.@i], @inventorylist_card1[.@i], @inventorylist_card2[.@i], @inventorylist_card3[.@i], @inventorylist_card4[.@i], getcharid(3), getcharid(0), strcharinfo(0), .@start, .@buy;
-		if (++.@n >= 2) break;
+		if (++.@n >= .@vagas) break;
 	}
 	mes "[Leiloeiro]";
 	mes (.@n ? "Anunciado!" : "Nada para anunciar.");
