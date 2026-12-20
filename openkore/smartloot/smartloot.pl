@@ -17,6 +17,7 @@ use Misc qw(configModify);
 my (%tbl, %own, %heal, %keep, %keepOld);
 my ($lastEquip, $lastGift, $lastMode) = (0, 0, 0);
 my $mode = '';
+my ($lastFly, $flyTries, $ownerLast) = (0, 0, undef);
 my $dealing = 0;
 Plugins::register('smartloot', 'loot inteligente para bots de suporte', \&unload);
 my $hooks = Plugins::addHooks(
@@ -45,6 +46,15 @@ sub load {
 	readIds('smartloot_owner.txt', sub { $own{$_[0]} = 1 });
 	readIds('smartloot_heal.txt', sub { $heal{$_[0]} = 1 });
 	return unless $config{smartLoot};
+	if ($config{smartLoot_owner}) {
+		configModify('route_teleport', 1, 1);              # usa Teleport/Fly Wing pra andar rapido em mapa grande
+		configModify('route_teleport_minDistance', 60, 1);
+		configModify('route_maxWarpFee', 10000, 1);        # pode pagar teleporte da Kafra
+		configModify('buyAuto_1', 'Fly Wing', 1);
+		configModify('buyAuto_1_npc', $config{buyAuto_0_npc} || 'payon 159 96', 1);
+		configModify('buyAuto_1_minAmount', 3, 1);
+		configModify('buyAuto_1_maxAmount', 20, 1);
+	}
 	$pickupitems{$_} = 1 for keys %tbl, keys %heal;
 	if ($config{smartLoot_owner}) {
 		readIds('smartloot_leilao.txt', sub { $pickupitems{$_[0]} = 1 });   # bom pra outros: leiloar
@@ -129,10 +139,43 @@ sub modeTick {
 	else { setMode('idle'); }
 }
 
+
+# --- o dono usou Fly Wing / Kafra e sumiu longe no mesmo mapa: ela tenta se teleportar ate cair perto
+sub ownerPartyPos {
+	my $name = $config{smartLoot_owner} or return;
+	return unless $char->{party} && $char->{party}{users};
+	for my $u (values %{ $char->{party}{users} }) {
+		next unless $u->{name} eq $name && $u->{online};
+		return ($u->{map}, $u->{pos}{x}, $u->{pos}{y});
+	}
+	return;
+}
+
+sub flyTick {
+	my ($now) = @_;
+	return unless $mode eq 'follow' && $field;
+	return if $now - $lastFly < 3;
+	my ($map, $x, $y) = ownerPartyPos();
+	return unless defined $x && defined $map;
+	(my $m = $map) =~ s/\.gat$//;
+	return unless $m eq $field->baseName;
+	my $me = $char->{pos_to} or return;
+	my $dist = abs($me->{x} - $x) > abs($me->{y} - $y) ? abs($me->{x} - $x) : abs($me->{y} - $y);
+	# dono deu um pulo grande desde a ultima olhada: nova tentativa
+	if ($ownerLast && (abs($ownerLast->[0] - $x) > 30 || abs($ownerLast->[1] - $y) > 30)) { $flyTries = 0; }
+	$ownerLast = [$x, $y];
+	if ($dist <= 40) { $flyTries = 0; return; }
+	return if $flyTries >= 12 || AI::inQueue('attack', 'skill_use');
+	$lastFly = $now; $flyTries++;
+	message "[smartloot] Dono longe ($dist celulas): teleportando ($flyTries)\n";
+	$char->useTeleport(1);
+}
+
 sub tick {
 	return unless $config{smartLoot} && $char && $char->inventory && $char->inventory->isReady;
 	my $now = time;
 	modeTick($now);
+	flyTick($now);
 
 	# 1) equipar o que for melhor
 	if ($now - $lastEquip >= 5) {
