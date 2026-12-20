@@ -22,6 +22,7 @@ Plugins::register('humano', 'comportamento mais humano', \&unload);
 my $hooks = Plugins::addHooks(
 	['start3', \&init],
 	['AI_pre', \&tick],
+	['AI_pre/manual', sub { breakTick(time) if $config{humano} && $char && $field && $breakUntil }],   # acorda da pausa (AI_pre nao roda em manual)
 	['player_exist', \&onPlayer],
 	['base_level_changed', \&onLevel],
 	['packet_skilluse', \&onSkill],
@@ -466,7 +467,34 @@ sub tick {
 	townTick($now);
 	breakTick($now);
 	healTick($now);
+	arrowTick($now);
 	emoteTick($now) unless $breakUntil;
+}
+
+# --- arqueiro: equipa flecha, compra quando acaba e nao fica atirando sem flecha
+my ($lastArrow, $noArrow) = (0, 0);
+sub arrowTick {
+	my ($now) = @_;
+	return if $now - $lastArrow < 3;
+	$lastArrow = $now;
+	return unless $char->getSkillLevel(Skill->new(handle => 'AC_DOUBLE')) || ($char->{jobID} // -1) == 3;
+	return unless $char->inventory && $char->inventory->isReady;
+	my ($eq, $best, $n) = (undef, undef, 0);
+	for my $it (@{ $char->inventory->getItems }) {
+		next unless $it->{nameID} >= 1750 && $it->{nameID} <= 1775;
+		$n += $it->{amount};
+		$eq = $it if $it->{equipped};
+		$best = $it if !$best || $it->{amount} > $best->{amount};
+	}
+	Commands::run("eq $best->{binID}") if $best && !$eq;
+	my ($shopNpc) = nearShop();
+	setIf('buyAuto_1', 'Arrow');
+	setIf('buyAuto_1_npc', $shopNpc) unless AI::inQueue('buyAuto');
+	setIf('buyAuto_1_minAmount', 150);
+	setIf('buyAuto_1_maxAmount', 1500);
+	setIf('buyAuto_1_zeny', '> 500');
+	if (!$n && !$noArrow) { $noArrow = 1; configModify('attackAuto', 0, 1); AI::clear('attack', 'skill_use'); message "[humano] Sem flecha: indo comprar\n"; }
+	elsif ($n && $noArrow) { $noArrow = 0; configModify('attackAuto', following() ? 2 : 2, 1); message "[humano] Flechas compradas\n"; }
 }
 
 # --- 7) cura: peso e reabastecimento pelo total de cura na bolsa
