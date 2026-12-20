@@ -113,11 +113,11 @@ sub init {
 		configModify('buyAuto_0_maxAmount', 15, 1);
 		configModify('buyAuto_0_zeny', '> 1000', 1);
 	}
-	if (!$config{useSelf_item_0} || $config{useSelf_item_0} eq 'Red Potion') {
-		# usa a pocao mais fraca que tiver primeiro (as que pega no chao tambem)
-		configModify('useSelf_item_0', 'Red Potion,Orange Potion,Yellow Potion,White Potion,Apple,Carrot,Meat,Red Herb,Yellow Herb,White Herb', 1);
-		configModify('useSelf_item_0_hp', '< 35%', 1);
-	}
+	# cura por faixa de HP: 30-45% gasta o que pegou no chao (mais fraco primeiro); abaixo de 30% a mais forte
+	configModify('useSelf_item_0', 'Apple,Carrot,Meat,Red Herb,Yellow Herb,White Herb,Red Potion,Orange Potion', 1);
+	configModify('useSelf_item_0_hp', '30..45%', 1);
+	configModify('useSelf_item_1', 'White Potion,Yellow Potion,Orange Potion,Red Potion', 1);
+	configModify('useSelf_item_1_hp', '< 30%', 1);
 	message "[humano] ligado\n";
 }
 
@@ -334,7 +334,54 @@ sub tick {
 	leilaoTick($now);
 	townTick($now);
 	breakTick($now);
+	healTick($now);
 	emoteTick($now) unless $breakUntil;
+}
+
+# --- 7) cura: peso e reabastecimento pelo total de cura na bolsa
+my %healPts = (501 => 55, 502 => 120, 503 => 210, 504 => 375, 512 => 18, 515 => 20, 517 => 85, 507 => 20, 508 => 45, 509 => 105);
+my %food = (517 => 1, 515 => 1, 512 => 1);    # Carne, Cenoura, Maca (pesadas)
+my ($lastHeal, $lastEat) = (0, 0);
+
+sub setIf { my ($k, $v) = @_; configModify($k, $v, 1) if ($config{$k} // '') ne $v; }
+
+sub potTier {
+	my $lv = $char->{lv} || 1;
+	return ['Red Potion', 20, 1500, 501]    if $lv < 40;
+	return ['Orange Potion', 15, 8000, 502] if $lv < 60;
+	return ['Yellow Potion', 15, 8000, 503] if $lv <= 75;
+	return ['White Potion', 15, 20000, 504];
+}
+
+sub healTick {
+	my ($now) = @_;
+	return if $now - $lastHeal < 2;
+	$lastHeal = $now;
+	return unless $char->inventory && $char->inventory->isReady;
+	my $hpPct = $char->{hp_max} ? 100 * $char->{hp} / $char->{hp_max} : 100;
+	my $wPct = $char->{weight_max} ? 100 * $char->{weight} / $char->{weight_max} : 0;
+	my $pts = 0; my $foodItem;
+	for my $it (@{ $char->inventory->getItems }) {
+		my $v = $healPts{$it->{nameID}} or next;
+		$pts += $v * $it->{amount};
+		$foodItem ||= $it if $food{$it->{nameID}};
+	}
+	# peso perto de 50% trava a regeneracao: come as comidas pesadas antes
+	if ($wPct >= 48 && $hpPct < 80 && $foodItem && $now - $lastEat >= 3 && !AI::inQueue('attack', 'skill_use')) {
+		$lastEat = $now;
+		Commands::run("is $foodItem->{binID}");
+	}
+	return unless $config{humano_shop};
+	my ($name, $max, $zeny, $id) = @{ potTier() };
+	setIf('buyAuto_0', $name);
+	setIf('buyAuto_0_maxAmount', $max);
+	setIf('buyAuto_0_zeny', "> $zeny");
+	# compra quando o total de cura na bolsa cai abaixo de ~8 pocoes do nivel dele
+	my $low = $pts < 8 * $healPts{$id};
+	(my $shopMap = $config{humano_shop}) =~ s/\s.*//;
+	# seguindo o dono: so compra se ja estiver na cidade da loja, nunca larga ele no mapa
+	$low = 0 if $low && following() && $field->baseName ne $shopMap;
+	setIf('buyAuto_0_minAmount', $low ? $max - 1 : 0);
 }
 
 1;

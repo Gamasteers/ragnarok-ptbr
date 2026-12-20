@@ -50,6 +50,12 @@ sub load {
 	readIds('smartloot_owner.txt', sub { $own{$_[0]} = 1 });
 	readIds('smartloot_heal.txt', sub { $heal{$_[0]} = 1 });
 	return unless $config{smartLoot};
+	# Heal de manutencao: 70% de HP, mas so com SP > 25% (sobra mana pra se salvar e buffar)
+	for my $k (keys %config) {
+		next unless $k =~ /^(useSelf_skill|partySkill)_\d+$/ && ($config{$k} || '') eq 'Heal';
+		configModify($1 eq 'partySkill' ? "${k}_target_hp" : "${k}_hp", '< 70%', 1);
+		configModify("${k}_sp", '> 25%', 1);
+	}
 	if ($config{smartLoot_owner}) {
 		configModify('route_teleport', 0, 1);              # anda, nao fica pulando de Fly Wing
 		configModify('route_maxWarpFee', 10000, 1);        # pode pagar teleporte da Kafra
