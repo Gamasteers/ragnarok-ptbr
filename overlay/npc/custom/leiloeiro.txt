@@ -312,9 +312,9 @@ function	script	F_Leilao_Item	{
 // --- bot que fala com o Leiloeiro: anuncia cartas/equipamentos bons (até 5 por visita).
 //     Se o mesmo item já voltou sem vender, o bot decide se baixa o preço.
 function	script	F_Leilao_BotConsign	{
-	// cada bot mantém até 10 anúncios ativos
+	// cada bot mantém até 15 anúncios ativos
 	query_sql "SELECT COUNT(*) FROM ptbr_auction WHERE status=1 AND seller_cid=" + getcharid(0), .@ativos;
-	.@vagas = 10 - .@ativos;
+	.@vagas = 15 - .@ativos;
 	getinventorylist;
 	if (.@vagas > 0)
 	for (.@i = 0; .@i < @inventorylist_count; .@i++) {

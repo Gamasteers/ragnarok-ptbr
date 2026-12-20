@@ -119,7 +119,7 @@ OnPCLoadMapEvent:
 	if (inarray(.cidades$, strcharinfo(3)) < 0) end;
 	freeloop(1);
 	query_sql "SELECT COUNT(*) FROM ptbr_auction WHERE status=1 AND seller_cid=" + getcharid(0), .@ativos;
-	.@cheio = (.@ativos >= 10 || Weight * 100 / MaxWeight >= 50);
+	.@cheio = (.@ativos >= 15 || Weight * 100 / MaxWeight >= 50);
 	getinventorylist;
 	.@now = gettimetick(2);
 	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
@@ -132,7 +132,7 @@ OnPCLoadMapEvent:
 		if (.@nid == 601 || .@nid == 602)   // asas ele usa
 			continue;
 		// lixo fica com ele e ele vende no NPC; carta/equip bom fica pro Leiloeiro,
-		// a nao ser que ele ja tenha 10 anuncios ou esteja com a bolsa pesada: ai vai pra prateleira
+		// a nao ser que ele ja tenha 15 anuncios ou esteja com a bolsa pesada: ai vai pra prateleira
 		if (callfunc("F_Bruno_Lixo", .@nid) && !(.@cheio && callfunc("F_Bruno_Leilao", .@nid)))
 			continue;
 		.@amt = @inventorylist_amount[.@i];
@@ -205,7 +205,7 @@ function	script	F_Bruno_Leilao	{
 // --- bau do Bruno (armazem da Kafra): com vaga no Leiloeiro, anuncia de la cartas e equipamentos bons
 function	script	F_Bruno_DoBau	{
 	query_sql "SELECT COUNT(*) FROM ptbr_auction WHERE status=1 AND seller_cid=" + getcharid(0), .@ativos;
-	.@vagas = 10 - .@ativos;
+	.@vagas = 15 - .@ativos;
 	if (.@vagas <= 0) return;
 	query_sql "SELECT nameid, refine, attribute, card0, card1, card2, card3 FROM storage WHERE account_id=" + getcharid(3) + " AND identify=1 LIMIT 200",
 		.@nid, .@ref, .@att, .@c0, .@c1, .@c2, .@c3;
