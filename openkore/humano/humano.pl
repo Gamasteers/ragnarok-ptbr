@@ -194,7 +194,7 @@ sub onPlayer {
 	}
 	return if rand() > 0.35;
 	say_later(rnd(2, 7), 'e ' . pick(qw(wav ho heh ok)));
-	say_later(rnd(8, 14), 'c ' . pick('eae', 'opa', 'oi', 'salve', 'eae, boa caça')) if rand() < 0.5;
+	say_later(rnd(8, 14), 'c ' . pick('eae', 'opa', 'oi', 'salve', 'eae, bom up')) if rand() < 0.5;
 }
 
 sub onLevel {
