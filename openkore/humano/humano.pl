@@ -314,7 +314,7 @@ sub leilaoTick {
 		return;
 	}
 	$talkAt = 0;
-	$nextLeilao = $now + rnd(600, 1500);
+	$nextLeilao = $now + rnd(2700, 4500);   # no maximo ~1 visita por hora (2 itens)
 	message "[humano] Levando " . scalar(@l) . " item(ns) ao Leiloeiro\n";
 	Commands::run("talknpc $npc->[0] $npc->[1] c n");
 }

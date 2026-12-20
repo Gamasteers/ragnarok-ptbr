@@ -120,7 +120,7 @@ OnTimer60000:
 	for (.@i = 0; .@i < getarraysize(.@id); .@i++)
 		callfunc "F_Leilao_Fecha", .@id[.@i];
 	// bots dão lance / arrematam de vez em quando
-	if (rand(100) < 25) callfunc "F_Leilao_BotBid";
+	callfunc "F_Leilao_BotBid";
 	initnpctimer;
 	end;
 }
@@ -201,7 +201,7 @@ function	script	F_Leilao_Fecha	{
 }
 
 // --- lance (zeny já descontado). Devolve o lance anterior pelo correio.
-//     arg: id, aid, cid, nome, valor, arremate(1/0)
+//     arg: id, aid, cid, nome, valor, arremate(1/0)  -- lances não vão pro chat geral (só anúncio e venda)
 function	script	F_Leilao_Bid	{
 	.@id = getarg(0);
 	query_sql "SELECT bidder_cid,cur_bid,nameid FROM ptbr_auction WHERE status=1 AND id=" + .@id, .@ocid, .@ocur, .@nid;
@@ -210,8 +210,6 @@ function	script	F_Leilao_Bid	{
 	query_sql "UPDATE ptbr_auction SET bidder_aid=" + getarg(1) + ", bidder_cid=" + getarg(2) + ", bidder_name='" + escape_sql(getarg(3)) + "', cur_bid=" + getarg(4) + " WHERE id=" + .@id;
 	if (getarg(5)) {
 		callfunc "F_Leilao_Fecha", .@id;
-	} else {
-		announce "[Leiloeiro] " + getarg(3) + " deu lance de " + F_InsertComma(getarg(4)) + "z em " + getitemname(.@nid) + ".", bc_all, 0x00FFFF;
 	}
 	return;
 }
@@ -304,31 +302,35 @@ function	script	F_Leilao_BotConsign	{
 		.@buy = (rand(100) < 70 ? .@start * rand(180, 260) / 100 : 0);
 		delitem2 .@nid, 1, @inventorylist_identify[.@i], @inventorylist_refine[.@i], @inventorylist_attribute[.@i], @inventorylist_card1[.@i], @inventorylist_card2[.@i], @inventorylist_card3[.@i], @inventorylist_card4[.@i];
 		callfunc "F_Leilao_Add", .@nid, @inventorylist_refine[.@i], @inventorylist_attribute[.@i], @inventorylist_card1[.@i], @inventorylist_card2[.@i], @inventorylist_card3[.@i], @inventorylist_card4[.@i], getcharid(3), getcharid(0), strcharinfo(0), .@start, .@buy;
-		if (++.@n >= 5) break;
+		if (++.@n >= 2) break;
 	}
 	mes "[Leiloeiro]";
 	mes (.@n ? "Anunciado!" : "Nada para anunciar.");
 	close;
 }
 
-// --- um bot online sorteado olha um anúncio sorteado e decide: arremata, dá lance ou passa
+// --- a cada minuto, cada bot online tem 10% de chance de olhar um anúncio (que não seja dele)
+//     e decidir: arremata, dá lance ou passa. Teto: 1,3x a 2,5x o lance inicial e no máximo 30% do zeny dele.
 function	script	F_Leilao_BotBid	{
-	query_sql "SELECT id,start_bid,cur_bid,buyout,bidder_cid,seller_cid FROM ptbr_auction WHERE status=1 ORDER BY RAND() LIMIT 1", .@id, .@start, .@cur, .@buy, .@bcid, .@scid;
-	if (!.@id) return;
-	query_sql "SELECT c.account_id,c.char_id,c.name FROM `char` c JOIN login l ON l.account_id=c.account_id WHERE c.online=1 AND l.userid LIKE 'bot\\_%' AND c.char_id<>" + .@bcid + " AND c.char_id<>" + .@scid + " ORDER BY RAND() LIMIT 1", .@aid, .@cid, .@name$;
-	if (!.@aid) return;
-	// teto deste bot para este anúncio: 1,3x a 3x o lance inicial (sorteado uma vez)
-	.@key$ = "$@leilao_cap_" + .@id + "_" + .@cid;
-	if (!getd(.@key$)) setd .@key$, .@start * rand(130, 300) / 100;
-	.@cap = getd(.@key$);
-	.@arr = (.@buy && .@buy <= .@cap && rand(100) < 40);
-	.@val = (.@arr ? .@buy : (.@cur ? .@cur + max(100, .@cur / 10) : .@start));
-	if (.@val > .@cap) return;
-	if (.@buy && .@val >= .@buy) { .@val = .@buy; .@arr = 1; }
-	if (!attachrid(.@aid)) return;
-	if (Zeny < .@val + 2000) { detachrid; return; }
-	Zeny -= .@val;
-	detachrid;
-	callfunc "F_Leilao_Bid", .@id, .@aid, .@cid, .@name$, .@val, .@arr;
+	query_sql "SELECT c.account_id,c.char_id,c.name FROM `char` c JOIN login l ON l.account_id=c.account_id WHERE c.online=1 AND l.userid LIKE 'bot\\_%'", .@baid, .@bcid2, .@bname$;
+	for (.@b = 0; .@b < getarraysize(.@baid); .@b++) {
+		if (rand(100) >= 10) continue;
+		.@aid = .@baid[.@b]; .@cid = .@bcid2[.@b]; .@name$ = .@bname$[.@b];
+		.@id = 0;
+		query_sql "SELECT id,start_bid,cur_bid,buyout FROM ptbr_auction WHERE status=1 AND seller_cid<>" + .@cid + " AND bidder_cid<>" + .@cid + " ORDER BY RAND() LIMIT 1", .@id, .@start, .@cur, .@buy;
+		if (!.@id) continue;
+		.@key$ = "$@leilao_cap_" + .@id + "_" + .@cid;
+		if (!getd(.@key$)) setd .@key$, .@start * rand(130, 250) / 100;
+		.@cap = getd(.@key$);
+		.@arr = (.@buy && .@buy <= .@cap && rand(100) < 40);
+		.@val = (.@arr ? .@buy : (.@cur ? .@cur + max(100, .@cur / 10) : .@start));
+		if (.@val > .@cap) continue;
+		if (.@buy && .@val >= .@buy) { .@val = .@buy; .@arr = 1; }
+		if (!attachrid(.@aid)) continue;
+		if (.@val > Zeny * 30 / 100) { detachrid; continue; }
+		Zeny -= .@val;
+		detachrid;
+		callfunc "F_Leilao_Bid", .@id, .@aid, .@cid, .@name$, .@val, .@arr;
+	}
 	return;
 }
