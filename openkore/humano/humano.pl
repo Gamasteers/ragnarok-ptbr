@@ -438,6 +438,8 @@ sub partyTick {
 		configModify('followSitAuto', 1, 1);
 		configModify('attackAuto', 2, 1);
 		configModify('route_maxWarpFee', 10000, 1);   # pode usar a Kafra pra alcancar o lider
+		configModify('lockMap', '', 1);                # quem manda no mapa e o lider
+		configModify('route_randomWalk', 0, 1);
 		message "[humano] Seguindo o lider $leader\n";
 	}
 }
