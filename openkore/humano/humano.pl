@@ -331,6 +331,18 @@ sub jobTick {
 sub onJobMenu {
 	my (undef, $a) = @_;
 	return classeMenu($a->{responses} || []) if $classeOn;
+	# conversa que o NPC puxou sozinho (pisou perto, tipo o Busy Boy de Prontera): sai dela
+	if (!$config{jobQuest} && AI::is('NPC')) {
+		my $t = AI::args();
+		if (ref $t && ($t->{type} // '') eq 'autotalk') {
+			my @r = @{ $a->{responses} || [] };
+			my ($i) = grep { $r[$_] =~ /cancel|sair|leave|nao|no thanks/i } reverse 0 .. $#r;
+			$i //= $#r;
+			message "[humano] NPC puxou conversa: saindo ($r[$i])\n";
+			Commands::run("talk resp $i");
+			return;
+		}
+	}
 	my $q = $jobQuest{$config{jobChange} || ''} or return;
 	my @r = @{ $a->{responses} || [] };
 	for my $re (@{ $q->{want} }) {
