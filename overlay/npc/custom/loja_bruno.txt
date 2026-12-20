@@ -118,6 +118,8 @@ OnPCLoadMapEvent:
 	if (strcharinfo(0) != "Bruno") end;
 	if (inarray(.cidades$, strcharinfo(3)) < 0) end;
 	freeloop(1);
+	query_sql "SELECT COUNT(*) FROM ptbr_auction WHERE status=1 AND seller_cid=" + getcharid(0), .@ativos;
+	.@cheio = (.@ativos >= 10 || Weight * 100 / MaxWeight >= 50);
 	getinventorylist;
 	.@now = gettimetick(2);
 	for (.@i = 0; .@i < @inventorylist_count; .@i++) {
@@ -129,7 +131,9 @@ OnPCLoadMapEvent:
 			continue;
 		if (.@nid == 601 || .@nid == 602)   // asas ele usa
 			continue;
-		if (callfunc("F_Bruno_Lixo", .@nid))   // lixo fica com ele e ele vende no NPC
+		// lixo fica com ele e ele vende no NPC; carta/equip bom fica pro Leiloeiro,
+		// a nao ser que ele ja tenha 10 anuncios ou esteja com a bolsa pesada: ai vai pra prateleira
+		if (callfunc("F_Bruno_Lixo", .@nid) && !(.@cheio && callfunc("F_Bruno_Leilao", .@nid)))
 			continue;
 		.@amt = @inventorylist_amount[.@i];
 		if (.@t == IT_ETC) {                       // no maximo 30 de cada material na prateleira
