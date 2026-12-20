@@ -9,10 +9,11 @@
 #         humano_town  prontera,prt_in                   (mapas da cidade)
 #         humano_bots  Lyra,Kael,...                     (outros bots: nao cumprimenta)
 package humano;
-our %radar;   # posicoes vindas do servidor (#pos)
+our %radar;
+our $classeOn = 0;   # fazendo a quest de 2a classe   # posicoes vindas do servidor (#pos)
 use strict;
 use Plugins;
-use Globals qw($char %config $field $accountID %items_control %pickupitems $playersList $messageSender);
+use Globals qw($char %config $field $accountID %items_control %pickupitems $playersList $messageSender %talk %mon_control %items_lut);
 use Utils qw(distance);
 use Log qw(message);
 use Time::HiRes qw(time);
@@ -33,6 +34,9 @@ my $hooks = Plugins::addHooks(
 	['packet_sysMsg', sub { my $m = $_[1]{Msg}; $radar{$1} = { map => $2, x => $3, y => $4, t => time } if defined $m && $m =~ /#pos (\S+) (\S+) (\d+) (\d+)/; }],
 	['npc_talk_responses', \&onJobMenu],
 	['self_died', \&onDied],
+	['npc_talk', \&onNpcTalk],
+	['npc_talk_done', \&onNpcDone],
+	['packet_sysMsg', \&onClasseSys],
 );
 sub unload { Plugins::delHooks($hooks); }
 
@@ -317,6 +321,7 @@ sub jobTick {
 }
 sub onJobMenu {
 	my (undef, $a) = @_;
+	return classeMenu($a->{responses} || []) if $classeOn;
 	my $q = $jobQuest{$config{jobChange} || ''} or return;
 	my @r = @{ $a->{responses} || [] };
 	for my $re (@{ $q->{want} }) {
@@ -480,6 +485,7 @@ sub tick {
 	}
 	@queue = sort { $a->[0] <=> $b->[0] } @queue;
 	reviveTick($now);
+	if (classeTick($now)) { healTick($now); return; }
 	if (jobTick($now)) { healTick($now); return; }   # fazendo a quest de classe: o resto espera
 	partyTick($now);
 	partyTravelTick($now);
@@ -828,5 +834,216 @@ sub dangerTick {
 		say_later(rnd(5, 20), "p $want ta pesado demais, vou upar em $prev um pouco");
 	}
 }
+
+# =====================================================================
+# --- 2a classe: quest oficial completa, passo a passo, como um jogador
+#     espera o nivel de classe 50 (quests mais curtas) e todos os pontos de skill gastos
+# =====================================================================
+
+my %segunda = (Irene => 'Priest', Kael => 'Crusader', Tavi => 'Hunter', Bruno => 'Alchemist', Selene => 'Wizard', Lyra => 'SoulLinker');
+my %QD;
+my ($cq, $cStep, $cStart, $cTalk, $cMove, $cLog, $cTalked, $cSaid, $cWay, $cFight, $cItemSaid) = ('', 0, 0, 0, 0, '', 0, 0, 0, -1, 0);
+my (@quiz, %drops);
+sub cFile { return Settings::getControlFilename('config.txt') =~ s/config\.txt$/humano_classe.txt/r; }
+sub cSave { if (open my $fh, '>', cFile()) { print $fh "$cq $cStep\n"; close $fh; } }
+sub cLoad {
+	if (open my $fh, '<', cFile()) { my $l = <$fh> // ''; close $fh; ($cq, $cStep) = split ' ', $l; $cq //= ''; $cStep ||= 0; }
+	my $f = Settings::getControlFilename('humano_quiz.txt');
+	if ($f && open my $q, '<', $f) { while (<$q>) { chomp; next if /^#/; my ($p, $o, $n) = split /\t/; push @quiz, [$p, $o, $n] if $n; } close $q; }
+	$f = Settings::getControlFilename('humano_drops.txt');
+	if ($f && open my $d, '<', $f) { while (<$d>) { chomp; next if /^#/; my ($id, $l) = split /\t/; $drops{$id} = [map { [split / /] } split /;/, ($l // '')]; } close $d; }
+}
+sub cSay { my ($t) = @_; Commands::run(($char->{party} && $char->{party}{joined} ? 'p ' : 'c ') . $t); }
+sub cHave { my ($id) = @_; my $n = 0; for my $it (@{ $char->inventory->getItems }) { $n += $it->{amount} if $it->{nameID} == $id; } return $n; }
+sub cNear { my ($x, $y, $d) = @_; my $p = $char->position or return 0; return abs($p->{x} - $x) <= $d && abs($p->{y} - $y) <= $d; }
+
+# condicao de "etapa feita"
+sub cDone {
+	my ($c) = @_;
+	return 0 unless $c;
+	return $c->() if ref $c eq 'CODE';
+	my $m = $field ? $field->baseName : '';
+	my $p = $char->position || {};
+	return 0 if defined $c->{map} && $m ne $c->{map};
+	return 0 if defined $c->{notmap} && $m eq $c->{notmap};
+	return 0 if defined $c->{msg} && $cLog !~ $c->{msg};
+	return 0 if defined $c->{job} && ($char->{jobID} // -1) != $c->{job};
+	return 0 if defined $c->{talked} && $cTalked < $c->{talked};
+	return 0 if defined $c->{xmin} && ($p->{x} // 0) < $c->{xmin};
+	return 0 if defined $c->{xmax} && ($p->{x} // 999) > $c->{xmax};
+	return 0 if defined $c->{ymin} && ($p->{y} // 0) < $c->{ymin};
+	return 0 if defined $c->{ymax} && ($p->{y} // 999) > $c->{ymax};
+	if ($c->{items}) { for my $i (@{ $c->{items} }) { return 0 if cHave($i->[0]) < $i->[1]; } }
+	return 1;
+}
+sub cGo { my ($i) = @_; $cStep = $i; $cStart = time; $cLog = ''; $cTalked = 0; $cWay = 0; $cItemSaid = 0; cSave(); message "[classe] $cq: etapa $i\n"; }
+sub cFightMode {
+	my ($f) = @_;
+	return if $cFight == $f;
+	$cFight = $f;
+	configModify('attackAuto', $f, 1);
+	configModify('route_randomWalk', 0, 1);
+	configModify('lockMap', '', 1);
+	configModify('follow', 0, 1);
+}
+
+sub classeTick {
+	my ($now) = @_;
+	my $qn = $segunda{$char->{name}} or return 0;
+	my $q = $QD{$qn} or return 0;
+	cLoad() unless @quiz || %drops;
+	if (($char->{jobID} // -1) == $q->{to}) {                  # virou!
+		if ($classeOn) {
+			$classeOn = 0; $cq = ''; $cStep = 0; cSave();
+			configModify('skillsAddAuto_list', $q->{skills}, 1);
+			configModify('attackAuto', 2, 1);
+			configModify('follow', $config{humano_leader} && $config{humano_leader} ne $char->{name} ? 1 : 0, 1);
+			$mon_control{all} = undef;
+			cSay($q->{pronto});
+			message "[classe] Troca de classe concluida: $qn\n";
+		}
+		return 0;
+	}
+	return 0 unless ($char->{jobID} // -1) == $q->{from} && ($char->{lv_job} || 0) >= 50;
+	return 0 if ($char->{points_skill} || 0) > 0;           # a quest exige todos os pontos gastos
+	if (!$classeOn) {
+		$classeOn = 1;
+		($cq, $cStep) = ($qn, 0) if $cq ne $qn;
+		cGo($cStep);
+		cSay($q->{fala}) unless $cSaid++;
+		AI::clear('route', 'move', 'attack', 'follow');
+	}
+	return 1 if AI::inQueue('NPC');
+	my $steps = $q->{steps};
+	$cStep = 0 if $cStep > $#$steps;
+	my $s = $steps->[$cStep];
+	# caiu fora do teste (falhou, morreu, acabou o tempo): volta pra etapa indicada
+	if ($s->{fail} && $field) {
+		for my $f (@{ $s->{fail} }) { if ($field->baseName eq $f->[0]) { message "[classe] Fora do teste ($f->[0]): recomecando da etapa $f->[1]\n"; cGo($f->[1]); return 1; } }
+	}
+	if (cDone($s->{done})) { cGo($cStep + 1 > $#$steps ? $#$steps : $cStep + 1); return 1; }
+	cFightMode($s->{fight} // 1);
+	# monstros: so ataca os do nome certo (teste do cacador)
+	if ($s->{only}) { %mon_control = (all => { attack_auto => 0 }, map { lc($_) => { attack_auto => 1 } } @{ $s->{only} }); }
+	elsif ($s->{peace}) { $mon_control{all} = { attack_auto => 0 }; }
+	else { delete $mon_control{all}; }
+	return 1 if AI::inQueue('attack', 'skill_use') && ($s->{fight} // 1);
+	my $m = $field->baseName;
+	if (my $t = $s->{talk}) {
+		my ($tm, $x, $y) = @$t;
+		if ($m ne $tm || !cNear($x, $y, 4)) {
+			if (!AI::inQueue('route', 'mapRoute', 'move') && $now - $cMove > 8) { $cMove = $now; Commands::run("move $tm $x $y"); }
+			return 1;
+		}
+		if ($now - $cTalk > ($s->{every} || 12)) { $cTalk = $now; Commands::run("talknpc $x $y"); }
+		return 1;
+	}
+	if (my $c = $s->{chat}) {                                  # sala de espera do teste
+		if (!cNear($c->[0], $c->[1], 3)) { Commands::run("move $c->[0] $c->[1]") if !AI::inQueue('route', 'move') && $now - $cMove > 6 && ($cMove = $now); return 1; }
+		if ($now - $cTalk > 10) { $cTalk = $now; Commands::run('chat join 0'); }
+		return 1;
+	}
+	if (my $w = $s->{walk}) {                                  # anda pelos pontos (pisa nos gatilhos)
+		$cWay = $#$w if $cWay > $#$w;
+		my ($x, $y) = @{ $w->[$cWay] };
+		if (cNear($x, $y, 2)) {
+			if ($cWay < $#$w) { $cWay++; $cMove = 0; }
+			elsif ($now - $cMove > 15) { $cWay-- if $cWay > 0; }   # gatilho nao disparou: sai e pisa de novo
+			return 1;
+		}
+		if (!AI::inQueue('route', 'move') && $now - $cMove > 4) { $cMove = $now; Commands::run("move $x $y"); }
+		return 1;
+	}
+	if (my $its = $s->{items}) { return itemsStep($now, $its); }
+	return 1;
+}
+
+# --- juntar itens cacando (so o que da pra cacar no nivel atual; o resto espera upar)
+my $lastItemsMap = '';
+sub itemsStep {
+	my ($now, $its) = @_;
+	for my $i (@$its) {
+		my ($id, $n) = @$i;
+		next if cHave($id) >= $n;
+		$pickupitems{$id} = 2;
+		$items_control{$id} = { keep => 99999, storage => 0, sell => 0 };
+		my @ok = grep { $_->[2] <= ($char->{lv} || 1) + 5 && $_->[3] !~ /^(job_|gld|guild|.*_pvp|que_|1@|2@)/ } @{ $drops{$id} || [] };
+		if (!@ok) {
+			if ($now - $cItemSaid > 1800) { $cItemSaid = $now; cSay("preciso de " . itemName($id) . " pra quest, mas ainda nao aguento o monstro que dropa. vou upar mais"); }
+			# continua cacando no mapa normal do nivel
+			configModify('lockMap', mapForLevel() || '', 1) if ($config{lockMap} || '') ne (mapForLevel() || '');
+			configModify('attackAuto', 2, 1); configModify('route_randomWalk', 1, 1);
+			return 0;                                          # deixa o resto do bot jogar normal
+		}
+		my $mp = $ok[0][3];
+		if ($lastItemsMap ne $mp) { $lastItemsMap = $mp; cSay("vou cacar " . itemName($id) . " em $mp pra quest"); }
+		configModify('lockMap', $mp, 1) if ($config{lockMap} || '') ne $mp;
+		configModify('attackAuto', 2, 1); configModify('route_randomWalk', 1, 1);
+		return 0;
+	}
+	return 1;
+}
+sub itemName { my ($id) = @_; return $items_lut{$id} || "item $id"; }
+
+# --- menus da quest: quiz oficial (pergunta + opcoes), regras por contexto, preferencias
+sub onNpcTalk { my (undef, $a) = @_; $cLog .= "\n" . ($a->{msg} // '') if $classeOn; $cLog = substr($cLog, -4000) if length $cLog > 4000; }
+sub onNpcDone { $cTalked++ if $classeOn; }
+sub onClasseSys { my (undef, $a) = @_; $cLog .= "\n" . ($a->{Msg} // '') if $classeOn; }
+sub classeMenu {
+	my ($r) = @_;
+	my $q = $QD{$cq} or return 0;
+	my @r = @$r;
+	my $ctx = substr($talk{msg} // '', -700);
+	(my $flat = $ctx) =~ s/\^[0-9a-fA-F]{6}//g;
+	my $opts = join(':', @r);
+	for my $z (@quiz) {                                         # quiz oficial
+		next unless $z->[1] eq $opts && index($flat, substr($z->[0], 0, 40)) >= 0;
+		return pickResp($z->[2] - 1, $r[$z->[2] - 1]);
+	}
+	for my $z (@quiz) { return pickResp($z->[2] - 1, $r[$z->[2] - 1]) if $z->[1] eq $opts; }
+	for my $rule (@{ $q->{ask} || [] }) {                      # [pergunta, resposta]
+		next unless $flat =~ $rule->[0];
+		for my $i (0 .. $#r) { return pickResp($i, $r[$i]) if $r[$i] =~ $rule->[1]; }
+	}
+	for my $re (@{ $q->{want} || [] }) {
+		for my $i (0 .. $#r) { return pickResp($i, $r[$i]) if $r[$i] =~ $re; }
+	}
+	return pickResp($#r, $r[-1]);                               # desconhecido: sai
+}
+sub pickResp { my ($i, $t) = @_; message "[classe] Respondendo '$t'\n"; Commands::run("talk resp $i"); return 1; }
+
+%QD = (
+	Priest => { from => 4, to => 8, fala => 'vou fazer a quest de sacerdotisa, ja volto', pronto => 'virei sacerdotisa!',
+		skills => 'MG_SRECOVERY 4, PR_STRECOVERY 1, ALL_RESURRECTION 4, AL_DP 3, AL_ANGELUS 2, PR_KYRIE 10, PR_MAGNIFICAT 5, PR_GLORIA 5, PR_IMPOSITIO 5, PR_SUFFRAGIUM 3, AL_HEAL 1, PR_SANCTUARY 7, MG_SRECOVERY 10, AL_HOLYWATER 1, PR_ASPERSIO 5',
+		want => [qr/^I want to be a Priest/, qr/^Yes, I do/, qr/^I am ready|^I'm ready|^I'll try again/, qr/^Out of my sight|^No deal|^I'll never listen|^God will protect|^Begone|^No, Baphomet|^Silence/],
+		ask => [
+			[qr/give your life to God\?\s*$/, qr/^Yes/], [qr/selfish, destructive or greedy/, qr/^No/], [qr/help aid others/, qr/^Yes/],
+			[qr/sacrifice yourself for the sake/, qr/^Yes/], [qr/repeatly say the same phrase/, qr/^No/], [qr/lure many monsters/, qr/^No/],
+			[qr/demands you to kill yourself/, qr/^Yes/], [qr/swear to adhere/, qr/^I do/],
+		],
+		steps => [
+			{ talk => ['prt_church', 16, 41], done => { map => 'job_prist' } },                         # 0 Bispo
+			{ talk => ['job_prist', 24, 187], done => { map => 'job_prist', ymax => 120, xmax => 60 }, fail => [['prontera', 0]] },        # 1 Peter: comeca o teste
+			{ walk => [[24, 50], [24, 60], [24, 70], [24, 80], [24, 90], [24, 100], [24, 109]], fight => 2,   # 2 corredor dos zumbis
+			  done => { map => 'job_prist', xmin => 120 }, fail => [['prontera', 0]] },
+			{ walk => [[168, 45], [168, 80], [168, 115], [168, 150], [168, 180]], fight => 0, peace => 1,    # 3 tentacoes
+			  done => { map => 'job_prist', xmax => 120, ymax => 60 }, fail => [['c_tower2', 0], ['mjolnir_05', 0], ['gef_dun02', 0], ['gl_church', 0], ['glast_01', 0]] },
+			{ walk => [[98, 55], [98, 70], [98, 85], [98, 105]], fight => 1,                                  # 4 mumias
+			  done => { map => 'prt_church' } },
+			{ talk => ['prt_church', 27, 24], done => { msg => qr/completed your oath|Bishop Paul is now waiting/ } },   # 5 Irma Cecilia
+			{ talk => ['prt_church', 16, 41], done => { job => 8 } },                                       # 6 Bispo: troca
+		] },
+	Wizard => { from => 2, to => 9, fala => 'vou fazer a quest de bruxa, ja volto', pronto => 'virei bruxa!',
+		skills => 'MG_STONECURSE 1, WZ_EARTHSPIKE 5, WZ_HEAVENDRIVE 5, MG_NAPALMBEAT 1, MG_LIGHTNINGBOLT 1, WZ_JUPITEL 10, MG_SIGHT 1, WZ_SIGHTRASHER 10, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 1, WZ_METEOR 10, MG_COLDBOLT 5, MG_FROSTDIVER 1, WZ_STORMGUST 10, WZ_ICEWALL 1, WZ_FROSTNOVA 5, WZ_QUAGMIRE 5',
+		want => [qr/^I want to become a Wizard/, qr/^Yes, I do/, qr/^I would like to continue with the tests/, qr/^No, it's ok, I'm ready/, qr/^Continue testing|^Continue the test|^Continue with the test|^Begin the test/, qr/^I want to try again on my own/],
+		steps => [
+			{ talk => ['gef_tower', 111, 37], done => { talked => 1 } },                                   # 0 Guilda
+			{ talk => ['gef_tower', 102, 24], done => { map => 'job_wiz' } },                               # 1 Bruxo Sombrio: quiz e teste
+			{ chat => [50, 162], done => sub { $field->baseName ne 'job_wiz' || ($char->position->{y} // 0) < 175 && ($char->position->{x} // 0) > 70 }, fail => [['geffen', 1]] },   # 2 sala de espera
+			{ fight => 2, done => { map => 'gef_tower' }, fail => [['geffen', 1]] },                          # 3 salas: agua, terra, fogo (o teste leva de sala em sala)
+			{ talk => ['gef_tower', 111, 37], done => { job => 9 } },                                      # 4 Guilda: troca
+		] },
+);
+
 
 1;

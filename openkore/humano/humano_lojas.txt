@@ -1,0 +1,374 @@
+# item <TAB> lojas (mapa x y);...
+501	moro_vol 95 96;auction_03 145 47;dewata 182 164;izlude_in 57 110;moc_ruins 91 128;moc_ruins 114 63;morocc 146 103;morocc 151 241;ma_in01 22 23;turbo_room 124 86;izlude_in 115 61;moc_ruins 91 128;moc_ruins 114 63;alb2trea 87 65;alberta_in 182 97;aldeba_in 94 56;ama_in01 24 30;ayo_in01 18 182;cmd_in01 79 182;cmd_fild07 257 126;ein_in01 189 15;einbroch 82 199;geffen_in 77 167;gonryun 147 84;hu_in01 241 368;yuno 218 97;yuno_in01 25 34;lhz_in03 239 106;lou_in02 239 176;xmas_in 40 38;mosk_in 21 254;payon_in01 5 49;payon_in02 87 34;payon 159 96;prt_fild05 290 221;prt_in 126 76;ra_in01 257 269;tur_dun01 158 54;ve_in 243 303
+502	moro_vol 95 96;auction_03 145 47;dewata 182 164;izlude_in 57 110;moc_ruins 91 128;moc_ruins 114 63;morocc 146 103;morocc 151 241;ma_in01 22 23;turbo_room 124 86;izlude_in 115 61;moc_ruins 91 128;moc_ruins 114 63;alb2trea 87 65;alberta_in 182 97;aldeba_in 94 56;ama_in01 24 30;ayo_in01 18 182;cmd_in01 79 182;cmd_fild07 257 126;ein_in01 189 15;geffen_in 77 167;gonryun 147 84;hu_in01 241 368;yuno 218 97;yuno_in01 25 34;lhz_in03 239 106;lou_in02 239 176;xmas_in 40 38;mosk_in 21 254;payon_in01 5 49;payon_in02 87 34;prt_fild05 290 221;prt_in 126 76;ra_in01 257 269;tur_dun01 158 54;ve_in 243 303
+503	moro_vol 95 96;auction_03 145 47;dewata 182 164;izlude_in 57 110;moc_ruins 91 128;moc_ruins 114 63;morocc 146 103;morocc 151 241;ma_in01 22 23;turbo_room 124 86;izlude_in 115 61;moc_ruins 91 128;moc_ruins 114 63;alb2trea 87 65;alberta_in 182 97;aldeba_in 94 56;ama_in01 24 30;ayo_in01 18 182;cmd_in01 79 182;cmd_fild07 257 126;ein_in01 189 15;geffen_in 77 167;gonryun 147 84;hu_in01 241 368;yuno 218 97;yuno_in01 25 34;lhz_in02 31 145;lou_in02 239 176;xmas_in 40 38;mosk_in 21 254;payon_in01 5 49;payon_in02 87 34;prt_in 126 76;ra_in01 257 269;tur_dun01 158 54;ve_in 243 303
+504	moro_vol 95 96;verus04 144 239;auction_03 145 47;dewata 182 164;izlude_in 57 110;moc_ruins 91 128;moc_ruins 114 63;morocc 146 103;morocc 151 241;ma_in01 22 23;turbo_room 124 86;izlude_in 115 61;moc_ruins 91 128;moc_ruins 114 63;alb2trea 87 65;alberta_in 182 97;aldeba_in 94 56;ama_in01 24 30;ayo_in01 18 182;cmd_in01 79 182;cmd_fild07 257 126;ein_in01 189 15;geffen_in 77 167;gonryun 147 84;hu_in01 241 368;yuno 218 97;yuno_in01 25 34;lhz_in02 31 145;lou_in02 239 176;xmas_in 40 38;mosk_in 21 254;payon_in01 5 49;payon_in02 87 34;prt_in 126 76;ra_in01 257 269;tur_dun01 158 54;ve_in 243 303
+506	auction_03 145 47;izlude_in 57 110;moc_ruins 114 63;morocc 146 103;morocc 151 241;izlude_in 115 61;moc_ruins 91 128;moc_ruins 114 63;alb2trea 87 65;alberta_in 182 97;aldeba_in 94 56;ama_in01 24 30;ayo_in01 18 182;ein_in01 189 15;geffen_in 77 167;gonryun 147 84;hu_in01 241 368;yuno 218 97;yuno_in01 25 34;lhz_in02 31 145;lhz_in03 239 106;lou_in02 239 176;xmas_in 40 38;mosk_in 21 254;payon_in01 5 49;payon_in02 87 34;prt_fild05 290 221;prt_in 126 76;ra_in01 257 269;tur_dun01 158 54;ve_in 243 303
+512	dewata 145 267;izlude 124 165;malaya 150 261;izlude 94 98;einbroch 82 199;hugel 77 167;lighthalzen 69 75;lhz_in02 21 220;moscovia 152 71;prontera 104 49;ra_in01 254 300;um_in 104 124;ve_in 253 304
+513	dewata 145 267;izlude 124 165;morocc 140 90;morocc 140 90;morocc 140 90;morocc 140 90;morocc 140 90;morocc 140 90;malaya 150 261;izlude 94 98;brasilis 221 128;hugel 77 167;lighthalzen 69 75;lhz_in02 21 220;moc_ruins 90 149;moc_ruins 90 149;moc_ruins 90 149;moc_ruins 90 149;moc_ruins 90 149;moc_ruins 90 149;moscovia 152 71;prontera 104 49;ra_in01 254 300;um_in 104 124;ve_in 253 304
+515	dewata 145 267;izlude 124 165;malaya 150 261;izlude 94 98;hugel 77 167;lighthalzen 124 129;lhz_in02 17 220;moscovia 152 71;prontera 48 58;rachel 65 80;um_in 104 124
+516	dewata 145 267;izlude 124 165;malaya 150 261;izlude 94 98;hugel 77 167;lighthalzen 124 129;lhz_in02 17 220;moscovia 152 71;prontera 48 58;rachel 65 80;um_in 104 124
+517	izlude 160 186;morocc 156 76;izlude 105 99;lhz_in02 32 219;moc_ruins 87 109;prontera 64 125;um_in 104 124
+519	izlude 128 158;izlude 105 92;hugel 105 169;lighthalzen 220 122;moscovia 199 110;prontera 73 134
+522	hugel 77 167
+528	morocc 171 103;morocc 205 247;alberta_in 165 96;hu_in01 252 368;lhz_in03 249 24;moc_ruins 93 53;moc_ruins 81 113;prontera 64 125;um_in 104 124
+535	dewata 145 267;malaya 150 261;hugel 77 167;lighthalzen 124 129;lhz_in02 17 220;nif_in 145 23;prontera 48 58;rachel 65 80;um_in 104 124
+536	jawaii 186 174;jawaii 186 174;jawaii 186 174;jawaii 186 174;jawaii 186 174;jawaii 186 174;jawaii 186 174
+537	izlude_in 72 98;moc_ruins 118 170;morocc 203 87;izlude 164 138;moc_ruins 118 170;brasilis 201 309;geffen 193 152;yuno 197 114;lighthalzen 222 191;nif_in 145 23;payon 177 131;prontera 218 211;um_in 104 124
+554	izlude_in 72 98;moc_ruins 118 170;morocc 203 87;izlude 164 138;moc_ruins 118 170;geffen 193 152;yuno 197 114;lighthalzen 222 191;payon 177 131;prontera 218 211
+577	umbala 102 154;louyang 256 123;ayothaya 203 178;xmas 152 137
+579	alberta 167 135;comodo 225 164;amatsu 206 150
+580	prontera 156 212;moc_ruins 115 123;geffen 196 111;alberta 167 135;payon 206 119;prontera 156 212;aldebaran 165 107;gonryun 147 101
+581	prontera 156 212;moc_ruins 115 123;geffen 196 111;alberta 167 135;payon 206 119;niflheim 209 180
+601	moro_vol 95 96;verus04 144 239;auction_03 145 47;dewata 182 164;dic_in01 238 107;izlude_in 57 110;malangdo 232 163;mora 100 118;moc_ruins 91 128;moc_ruins 114 63;morocc 146 103;morocc 151 241;ma_in01 22 23;har_in01 34 84;izlude_in 115 61;moc_ruins 91 128;moc_ruins 114 63;alberta_in 182 97;aldeba_in 94 56;ama_in01 24 30;ayo_in01 18 182;brasilis 252 257;cmd_in01 79 182;cmd_fild07 257 126;ein_in01 189 15;geffen_in 77 167;gonryun 147 84;hu_in01 241 368;yuno 218 97;yuno_in01 25 34;lhz_in02 31 145;lhz_in03 239 106;lou_in02 239 176;xmas_in 40 38;mosk_in 21 254;payon_in01 5 49;payon_in02 87 34;payon 159 96;prt_fild05 290 221;prt_in 126 76;ra_in01 257 269;tur_dun01 158 54;um_in 104 124;ve_in 243 303
+602	moro_vol 95 96;verus04 144 239;auction_03 145 47;dewata 182 164;dic_in01 238 107;izlude_in 57 110;malangdo 232 163;mora 100 118;moc_ruins 91 128;moc_ruins 114 63;morocc 146 103;morocc 151 241;ma_in01 22 23;har_in01 34 84;izlude_in 115 61;moc_ruins 91 128;moc_ruins 114 63;alberta_in 182 97;aldeba_in 94 56;ama_in01 24 30;ayo_in01 18 182;brasilis 252 257;cmd_in01 79 182;cmd_fild07 257 126;ein_in01 189 15;geffen_in 77 167;gonryun 147 84;hu_in01 241 368;yuno 218 97;yuno_in01 25 34;lhz_in02 31 145;lhz_in03 239 106;lou_in02 239 176;xmas_in 40 38;mosk_in 21 254;payon_in01 5 49;payon_in02 87 34;payon 159 96;prt_fild05 290 221;prt_in 126 76;ra_in01 257 269;tur_dun01 158 54;um_in 104 124;ve_in 243 303
+610	verus04 144 239;dic_in01 238 107;har_in01 34 84;aldeba_in 94 56;brasilis 252 257;lhz_in02 31 145;xmas_in 40 38;ra_in01 257 269;um_in 104 124;ve_in 243 303
+611	dali 109 94;moro_vol 95 96;verus04 144 239;auction_03 145 47;dewata 182 164;dic_in01 238 107;izlude_in 57 110;malangdo 232 163;mora 100 118;moc_ruins 91 128;moc_ruins 114 63;morocc 146 103;morocc 151 241;ma_in01 22 23;har_in01 34 84;izlude_in 115 61;moc_ruins 91 128;moc_ruins 114 63;alberta_in 182 97;aldeba_in 94 56;ama_in01 24 30;ayo_in01 18 182;brasilis 252 257;cmd_in01 79 182;cmd_fild07 257 126;ein_in01 189 15;geffen_in 77 167;gonryun 147 84;hu_in01 241 368;yuno 218 97;yuno_in01 25 34;lhz_in02 31 145;lhz_in03 239 106;lou_in02 239 176;xmas_in 40 38;mosk_in 21 254;payon_in01 5 49;payon_in02 87 34;prt_fild05 290 221;prt_in 126 76;ra_in01 257 269;ve_in 243 303
+643	izlude_in 72 98;moc_ruins 118 170;morocc 203 87;izlude 164 138;moc_ruins 118 170;brasilis 201 309;geffen 193 152;yuno 197 114;lighthalzen 222 191;payon 177 131;prontera 218 211
+645	moro_vol 95 96;auction_03 145 47;dewata 182 164;izlude_in 57 110;malangdo 232 163;moc_ruins 91 128;moc_ruins 114 63;morocc 146 103;morocc 151 241;ma_in01 22 23;har_in01 34 84;turbo_room 124 86;izlude_in 115 61;moc_ruins 91 128;moc_ruins 114 63;alb2trea 87 65;alberta_in 182 97;aldeba_in 94 56;ama_in01 24 30;ayo_in01 18 182;brasilis 252 257;cmd_in01 79 182;cmd_fild07 257 126;ein_in01 189 15;einbroch 82 199;geffen_in 77 167;gonryun 147 84;hu_in01 241 368;yuno 218 97;yuno_in01 25 34;lhz_in03 239 106;lou_in02 239 176;xmas_in 40 38;mosk_in 21 254;payon_in01 5 49;payon_in02 87 34;payon 159 96;prt_fild05 290 221;prt_in 126 76;ra_in01 257 269;tur_dun01 158 54;um_in 104 124;ve_in 243 303
+656	moro_vol 95 96;verus04 144 239;auction_03 145 47;dewata 182 164;izlude_in 57 110;malangdo 232 163;moc_ruins 91 128;moc_ruins 114 63;morocc 146 103;morocc 151 241;ma_in01 22 23;har_in01 34 84;turbo_room 124 86;izlude_in 115 61;moc_ruins 91 128;moc_ruins 114 63;alb2trea 87 65;alberta_in 182 97;aldeba_in 94 56;ama_in01 24 30;ayo_in01 18 182;brasilis 252 257;cmd_in01 79 182;cmd_fild07 257 126;ein_in01 189 15;geffen_in 77 167;gonryun 147 84;hu_in01 241 368;yuno 218 97;yuno_in01 25 34;lhz_in02 31 145;lhz_in03 239 106;lou_in02 239 176;xmas_in 40 38;mosk_in 21 254;payon_in01 5 49;payon_in02 87 34;prt_in 126 76;ra_in01 257 269;tur_dun01 158 54;um_in 104 124;ve_in 243 303
+657	auction_03 145 47;cmd_in01 79 182;lhz_in02 31 145
+712	cave 76 39;lighthalzen 112 44;prontera 58 182;prontera 113 42
+713	auction_03 145 47;dewata 182 164;malangdo 232 163;moc_ruins 91 128
+717	auction_03 145 47;geffen_in 77 173;hu_in01 252 368;yuno 163 187;ve_in 252 313
+721	morocc 166 54;lhz_in02 105 21;moc_ruins 110 105
+723	morocc 166 54;lhz_in02 105 21;moc_ruins 110 105
+726	morocc 166 54;lhz_in02 105 21;moc_ruins 110 105
+728	morocc 166 54;lhz_in02 105 21;moc_ruins 110 105
+729	morocc 166 54;lhz_in02 105 21;moc_ruins 110 105
+730	morocc 154 55;lhz_in02 105 21;moc_ruins 52 85
+734	lhz_in02 38 145;prontera 105 87
+735	lhz_in02 38 145;prontera 105 87
+736	lhz_in02 38 145;xmas_in 169 34;prontera 105 87
+737	lhz_in02 38 145;prontera 105 87
+740	lhz_in02 85 216;xmas_in 169 34;prontera 248 153
+741	lhz_in02 85 216;prontera 248 153
+742	lhz_in02 85 216;prontera 248 153
+744	lighthalzen 112 44;lhz_in02 47 148;xmas_in 169 34;prontera 58 182;prontera 113 42;prt_in 211 169
+745	lhz_in02 47 148;prt_in 211 169
+746	lhz_in02 38 145;xmas_in 169 34;prontera 105 87
+747	moc_ruins 113 126
+748	morocc 34 68;lighthalzen 112 44;xmas_in 169 34;moc_ruins 131 138
+902	nif_in 145 23
+910	auction_03 145 47;geffen_in 74 144;hu_in01 252 368;yuno 226 107;lhz_in03 249 24
+911	auction_03 145 47;morocc 171 103;morocc 205 247;alberta_in 165 96;geffen_in 74 144;yuno 226 107;lhz_in03 249 24;moc_ruins 93 53;moc_ruins 81 113
+912	geffen_in 74 144;yuno 226 107;lhz_in03 249 24
+919	morocc 171 103;morocc 205 247;moc_ruins 93 53;moc_ruins 81 113
+925	morocc 171 103;morocc 205 247;moc_ruins 93 53;moc_ruins 81 113
+934	nif_in 145 23
+964	comodo 296 125
+965	comodo 296 125
+1052	nif_in 145 23
+1062	nif_in 145 23
+1065	dali 109 94;moro_vol 95 96;auction_03 145 47;dewata 182 164;izlude_in 57 110;malangdo 232 163;moc_ruins 91 128;moc_ruins 114 63;morocc 146 103;morocc 151 241;ma_in01 22 23;har_in01 34 84;turbo_room 124 86;izlude_in 115 61;moc_ruins 91 128;moc_ruins 114 63;ama_in01 24 30;ayo_in01 18 182;brasilis 252 257;cmd_in01 79 182;cmd_fild07 257 126;ein_in01 189 15;gonryun 147 84;hu_in01 241 368;lhz_in02 31 145;lhz_in03 239 106;lou_in02 239 176;mosk_in 21 254;payon_in01 5 49;payon_in02 87 34;prt_in 126 76;ra_in01 257 269;ve_in 243 303
+1092	auction_03 145 47;geffen_in 171 123
+1093	auction_03 145 47;geffen_in 171 123
+1101	alberta_in 188 21;ein_in01 106 27;geffen_in 30 178;izlude_in 60 127;yuno_in01 103 35;payon_in01 15 119;prt_in 172 130
+1104	alberta_in 188 21;ein_in01 106 27;izlude_in 60 127;payon_in01 15 119;prt_in 172 130
+1107	dewata 218 164;ma_in01 73 22;alberta_in 188 21;ama_in01 102 28;ayo_in01 90 192;ein_in01 106 27;gonryun 174 101;izlude_in 60 127;lhz_in02 276 99;lou_in02 130 182;mosk_in 31 180;payon_in01 15 119;prt_in 172 130;ra_in01 176 389;ve_in 386 245
+1110	ein_in01 106 27;prt_in 172 130
+1113	ein_in01 106 27;prt_in 172 130
+1116	dewata 218 164;ma_in01 73 22;ama_in01 102 28;ayo_in01 90 192;ein_in01 109 27;gonryun 174 101;hu_in01 94 390;izlude_in 60 127;lhz_in02 276 99;lou_in02 130 182;mosk_in 31 180;prt_in 172 130;ra_in01 176 389;ve_in 386 245
+1119	ein_in01 106 27;prt_in 172 130
+1122	dewata 218 164;ma_in01 73 22;ama_in01 102 28;ayo_in01 90 192;ein_in01 106 27;gonryun 174 101;lhz_in02 276 99;lou_in02 130 182;mosk_in 31 180;prt_in 172 130;ra_in01 176 389;ve_in 386 245
+1123	ein_in01 106 27;prt_in 172 130
+1126	ein_in01 106 27;prt_in 172 130
+1129	ein_in01 106 27;prt_in 172 130
+1146	alberta_in 175 97;aldeba_in 22 47;geffen_in 22 171;morocc_in 132 57;payon_in01 5 129;prt_in 165 140
+1151	ein_in01 109 27;izlude_in 60 127
+1154	dewata 218 164;ma_in01 73 22;ama_in01 102 28;ayo_in01 90 192;ein_in01 109 27;gonryun 174 101;hu_in01 94 390;izlude_in 60 127;lhz_in02 276 99;lou_in02 130 182;mosk_in 31 180;ra_in01 176 389;ve_in 386 245
+1157	ein_in01 109 27;izlude_in 60 127
+1160	ein_in01 109 27;izlude_in 60 127
+1201	alberta_in 188 21;aldeba_in 28 54;ein_in01 106 27;geffen_in 30 178;hu_in01 94 390;izlude_in 60 127;yuno_in01 103 35;lhz_in02 276 99;xmas_in 174 98;morocc_in 141 67;payon_in01 15 119;prt_in 172 130;ra_in01 176 389;ve_in 386 245
+1204	alberta_in 188 21;aldeba_in 28 54;ein_in01 106 27;geffen_in 30 178;izlude_in 60 127;yuno_in01 103 35;xmas_in 174 98;morocc_in 141 67;payon_in01 15 119;prt_in 172 130
+1207	dewata 218 164;ma_in01 73 22;alberta_in 188 21;aldeba_in 28 54;ama_in01 102 28;ayo_in01 90 192;ein_in01 106 27;geffen_in 30 178;gonryun 174 101;izlude_in 60 127;yuno_in01 103 35;lhz_in02 276 99;lou_in02 130 182;xmas_in 174 98;morocc_in 141 67;mosk_in 31 180;payon_in01 15 119;prt_in 172 130;ra_in01 176 389;ve_in 386 245
+1210	aldeba_in 28 54;ein_in01 106 27;geffen_in 30 178;yuno_in01 103 35;xmas_in 174 98;morocc_in 141 67
+1213	aldeba_in 28 54;ein_in01 106 27;geffen_in 30 178;yuno_in01 103 35;xmas_in 174 98;morocc_in 141 67
+1216	dewata 218 164;ma_in01 73 22;aldeba_in 28 54;ama_in01 102 28;ayo_in01 90 192;ein_in01 106 27;geffen_in 30 178;gonryun 174 101;yuno_in01 103 35;lhz_in02 276 99;lou_in02 130 182;xmas_in 174 98;morocc_in 141 67;mosk_in 31 180;ra_in01 176 389;ve_in 386 245
+1219	aldeba_in 28 54;ein_in01 106 27;xmas_in 174 98;morocc_in 141 67
+1222	aldeba_in 28 54;ein_in01 106 27;xmas_in 174 98;morocc_in 141 67
+1245	alberta_in 175 97;aldeba_in 22 47;geffen_in 22 171;morocc_in 132 57;payon_in01 5 129;prt_in 165 140
+1247	ein_in01 119 26
+1248	ein_in01 119 26
+1249	ein_in01 119 26
+1250	ein_in01 109 27;morocc_in 141 67
+1252	ein_in01 109 27;morocc_in 141 67
+1254	ein_in01 109 27;morocc_in 141 67
+1301	alberta_in 188 21;ein_in01 106 27;izlude_in 60 127;nif_in 37 93;prt_in 172 130
+1351	alberta_in 188 21;ein_in01 109 27;nif_in 37 93
+1354	dewata 218 164;ma_in01 73 22;alberta_in 188 21;ama_in01 102 28;ayo_in01 90 192;brasilis 244 243;ein_in01 109 27;gonryun 174 101;hu_in01 94 390;lhz_in02 276 99;lou_in02 130 182;mosk_in 31 180;nif_in 37 93;ra_in01 176 389;ve_in 336 243
+1357	alberta_in 188 21;ein_in01 109 27;nif_in 37 93
+1360	alberta_in 188 21;ein_in01 109 27;nif_in 37 93
+1401	cmd_fild07 250 98;ein_in01 106 27;prt_in 171 140
+1404	cmd_fild07 250 98;ein_in01 106 27;prt_in 171 140
+1407	dewata 218 164;ma_in01 73 22;ama_in01 102 28;ayo_in01 90 192;brasilis 244 243;cmd_fild07 250 98;ein_in01 106 27;gonryun 174 101;lhz_in02 276 99;lou_in02 130 182;mosk_in 31 180;prt_in 171 140;ra_in01 176 389;ve_in 336 243
+1410	cmd_fild07 250 98;ein_in01 109 27;prt_in 171 140
+1451	cmd_fild07 250 98;ein_in01 109 27;prt_in 171 140
+1454	cmd_fild07 250 98;ein_in01 109 27;prt_in 171 140
+1457	dewata 218 164;ma_in01 73 22;ama_in01 102 28;ayo_in01 90 192;brasilis 244 243;cmd_fild07 250 98;ein_in01 109 27;gonryun 174 101;lhz_in02 276 99;lou_in02 130 182;mosk_in 31 180;prt_in 171 140;ra_in01 176 389;ve_in 336 243
+1460	cmd_fild07 250 98;ein_in01 109 27;prt_in 171 140
+1463	cmd_fild07 250 98;ein_in01 109 27;prt_in 171 140
+1501	ein_in01 106 27;prt_church 108 124;um_in 160 125
+1504	ein_in01 106 27;prt_church 108 124;um_in 160 125
+1507	ein_in01 106 27;prt_church 108 124;um_in 160 125
+1510	ein_in01 106 27;prt_church 108 124;um_in 160 125
+1513	ein_in01 106 27;prt_church 108 124;um_in 160 125
+1516	morocc 269 193;ein_in01 106 27;moc_ruins 125 135
+1519	dewata 218 164;ma_in01 73 22;ama_in01 102 28;ayo_in01 90 192;brasilis 244 243;ein_in01 106 27;gonryun 174 101;lhz_in02 276 99;lou_in02 130 182;mosk_in 31 180;prt_church 108 124;ra_in01 176 389;um_in 160 125;ve_in 336 243
+1522	morocc 269 193;ein_in01 106 27;moc_ruins 125 135
+1601	alberta_in 188 21;geffen_in 30 178;geffen_in 77 173;izlude_in 60 127;yuno 163 187;yuno_in01 103 35;lhz_in02 273 35;morocc_in 141 67;payon_in01 15 119;prt_in 172 130;ra_in01 176 389;ve_in 252 313
+1604	geffen_in 30 178;geffen_in 77 173;yuno 163 187;yuno_in01 103 35;lhz_in02 273 35;ra_in01 176 389;ve_in 252 313
+1607	geffen_in 30 178;geffen_in 77 173;yuno 163 187;yuno_in01 103 35;lhz_in02 273 35;ra_in01 176 389;ve_in 252 313
+1610	geffen_in 30 178;geffen_in 77 173;yuno 163 187;yuno_in01 103 35;ve_in 252 313
+1617	lhz_in02 273 35
+1619	lhz_in02 273 35
+1701	alberta_in 188 21;geffen_in 30 178;hu_in01 100 390;izlude_in 60 127;yuno_in01 103 35;morocc_in 141 67;payon_in01 15 119;prt_in 172 130
+1704	payon_in01 15 119
+1707	hu_in01 100 390;payon_in01 15 119
+1710	payon_in01 15 119
+1713	payon_in01 15 119
+1714	hu_in01 100 390;payon_in01 15 119
+1718	hu_in01 100 390;payon_in01 15 119
+1721	yuno 205 103
+1750	dali 109 94;moro_vol 95 96;dewata 182 164;izlude_in 57 110;malangdo 232 163;moc_ruins 91 128;moc_ruins 114 63;morocc 146 103;morocc 151 241;ma_in01 22 23;turbo_room 124 86;izlude_in 115 61;moc_ruins 91 128;moc_ruins 114 63;alb2trea 87 65;alberta_in 182 97;alberta_in 188 21;ama_in01 24 30;ayo_in01 18 182;ein_in01 189 15;einbroch 82 199;geffen_in 30 178;geffen_in 77 167;gonryun 147 84;hu_in01 241 368;izlude_in 60 127;yuno 218 97;yuno_in01 25 34;yuno_in01 103 35;lhz_in03 258 101;lou_in02 239 176;morocc_in 141 67;mosk_in 21 254;payon_in01 15 119;payon_in01 5 49;payon_in02 87 34;payon 159 96;prt_fild05 290 221;prt_in 126 76;prt_in 172 130;tur_dun01 158 54
+1751	alb2trea 87 65;alberta_in 188 21;ein_in01 189 15;geffen_in 30 178;izlude_in 60 127;yuno_in01 103 35;lhz_in03 258 101;morocc_in 141 67;payon_in01 15 119;payon_in02 87 34;prt_in 172 130
+1752	alb2trea 87 65;ein_in01 189 15;lhz_in03 258 101
+1770	ama_in01 24 30;ayo_in01 18 182;cmd_in01 79 182;cmd_fild07 257 126;gonryun 147 84;lhz_in02 31 145;lhz_in03 258 101;lou_in02 239 176
+1771	in_moc_16 22 20
+1773	mora 100 118
+1774	mora 100 118
+1801	ein_in01 106 27;prt_monk 135 263
+1803	ein_in01 106 27;prt_monk 135 263
+1805	ein_in01 106 27;prt_monk 135 263
+1807	ein_in01 106 27;um_in 160 125
+1809	ein_in01 106 27;um_in 160 125
+1811	ein_in01 106 27;um_in 160 125
+1901	cmd_in01 128 165
+1903	cmd_in01 128 165
+1905	cmd_in01 128 165
+1907	cmd_in01 128 165
+1909	cmd_in01 128 165
+1911	cmd_in01 128 165
+1950	cmd_in01 128 165
+1952	cmd_in01 128 165
+1954	cmd_in01 128 165
+1956	cmd_in01 128 165
+1958	cmd_in01 128 165
+1960	cmd_in01 128 165
+2101	dewata 158 182;ma_in01 67 13;alberta_in 180 15;ama_in01 89 28;ayo_in01 90 160;geffen_in 26 178;gonryun 173 84;hu_in01 94 313;yuno_in01 112 26;lhz_in02 271 99;lou_in02 121 182;morocc_in 141 60;mosk_in 79 178;prt_in 172 132;ra_in01 175 364;ve_in 374 230
+2103	dewata 158 182;ma_in01 67 13;alberta_in 180 15;aldeba_in 20 60;ama_in01 89 28;ayo_in01 90 160;cmd_in01 117 165;cmd_fild07 277 85;gonryun 173 84;hu_in01 94 313;izlude_in 70 127;lhz_in02 271 99;lou_in02 121 182;xmas_in 168 104;morocc_in 141 60;mosk_in 79 178;prt_in 172 132;ra_in01 175 364;ve_in 374 230
+2105	aldeba_in 20 60;cmd_in01 117 165;cmd_fild07 277 85;hu_in01 94 313;izlude_in 70 127;xmas_in 168 104
+2107	geffen_in 26 178;yuno_in01 112 26
+2113	lhz_in02 286 95
+2117	que_ng 73 26;prontera 178 244;que_ng 73 26
+2139	einbroch 122 250;lhz_in03 181 17;mid_camp 184 263;prt_in 175 137;ra_in01 257 266
+2171	que_ng 73 26;prontera 178 244
+2201	alberta_in 180 15;hu_in01 252 368
+2203	alberta_in 180 15
+2205	alberta_in 180 15
+2206	lhz_in02 47 148;prt_in 211 169
+2208	payon_in01 7 119
+2211	dewata 158 182;ma_in01 67 13;ama_in01 89 28;ayo_in01 90 160;gonryun 173 84;lou_in02 121 182;mosk_in 79 178;payon_in01 7 119
+2212	lhz_in02 87 208;payon_in01 7 119
+2216	prt_church 108 124
+2218	einbroch 138 66;morocc_in 141 60
+2220	prt_in 172 132
+2222	yuno 205 103
+2224	hu_in01 94 313
+2226	alberta_in 180 15;cmd_in01 117 165;cmd_fild07 277 85;hu_in01 94 313;izlude_in 70 127;prt_in 172 132
+2228	aldeba_in 20 60;cmd_in01 117 165;cmd_fild07 277 85;izlude_in 70 127;xmas_in 168 104
+2230	geffen_in 26 178;yuno 205 103;yuno_in01 112 26
+2232	geffen_in 77 173;hu_in01 94 313;yuno 163 187;ve_in 252 313
+2239	dewata 182 164;ma_in01 22 23;prt_in 126 76
+2241	geffen_in 77 167;lhz_in02 87 208
+2242	moc_ruins 114 63;lhz_in02 87 208;tur_dun01 158 54
+2243	alberta_in 182 97;lhz_in02 87 208
+2301	alberta_in 180 15;geffen_in 26 178;yuno_in01 112 26;morocc_in 141 60;payon_in01 7 119;prt_in 172 132
+2303	alberta_in 180 15;geffen_in 26 178;izlude_in 70 127;yuno_in01 112 26;morocc_in 141 60;payon_in01 7 119;prt_in 172 132
+2305	dewata 158 182;ma_in01 67 13;alberta_in 180 15;ama_in01 89 28;ayo_in01 90 160;cmd_in01 117 165;cmd_fild07 277 85;geffen_in 26 178;gonryun 173 84;izlude_in 70 127;yuno_in01 112 26;lou_in02 121 182;morocc_in 141 60;mosk_in 79 178;payon_in01 7 119;prt_in 172 132
+2307	alberta_in 180 15;aldeba_in 20 60;cmd_in01 117 165;cmd_fild07 277 85;hu_in01 94 313;izlude_in 70 127;xmas_in 168 104;morocc_in 141 60;payon_in01 7 119;prt_in 172 132
+2309	alberta_in 180 15;aldeba_in 20 60;cmd_in01 117 165;cmd_fild07 277 85;izlude_in 70 127;lhz_in02 271 99;xmas_in 168 104;morocc_in 141 60;payon_in01 7 119;prt_in 172 132;ra_in01 175 364;ve_in 374 230
+2312	alberta_in 180 15;aldeba_in 20 60;cmd_in01 117 165;cmd_fild07 277 85;izlude_in 70 127;xmas_in 168 104;prt_in 172 132
+2314	alberta_in 180 15;aldeba_in 20 60;cmd_in01 117 165;cmd_fild07 277 85;izlude_in 70 127;lhz_in02 271 99;xmas_in 168 104;prt_in 172 132;ra_in01 175 364;ve_in 374 230
+2316	aldeba_in 20 60;cmd_in01 117 165;cmd_fild07 277 85;izlude_in 70 127;xmas_in 168 104
+2321	dewata 158 182;ma_in01 67 13;alberta_in 180 15;ama_in01 89 28;ayo_in01 90 160;cmd_in01 117 165;cmd_fild07 277 85;geffen_in 26 178;geffen_in 77 173;gonryun 173 84;yuno 163 187;yuno_in01 112 26;lhz_in02 271 99;lou_in02 121 182;morocc_in 141 60;mosk_in 79 178;payon_in01 7 119;ra_in01 175 364;ve_in 374 230;ve_in 252 313
+2323	prt_church 108 124
+2325	prt_church 108 124
+2328	dewata 158 182;ma_in01 67 13;alberta_in 180 15;ama_in01 89 28;ayo_in01 90 160;gonryun 173 84;izlude_in 70 127;lou_in02 121 182;morocc_in 141 60;mosk_in 79 178;payon_in01 7 119;prt_in 172 132
+2330	payon_in01 7 119
+2332	dewata 158 182;ma_in01 67 13;alberta_in 180 15;ama_in01 89 28;ayo_in01 90 160;geffen_in 26 178;geffen_in 77 173;gonryun 173 84;yuno 163 187;yuno_in01 112 26;lou_in02 121 182;morocc_in 141 60;mosk_in 79 178;payon_in01 7 119;ve_in 252 313
+2335	cmd_in01 117 165;cmd_fild07 277 85;lhz_in02 271 99;morocc_in 141 60;ra_in01 175 364;ve_in 374 230
+2338	lhz_in02 47 148;prt_in 211 169
+2340	yuno 205 103
+2341	yuno 205 103
+2401	dewata 158 182;ma_in01 67 13;alberta_in 180 15;ama_in01 89 28;ayo_in01 90 160;geffen_in 26 178;gonryun 173 84;hu_in01 94 313;yuno_in01 112 26;lou_in02 121 182;morocc_in 141 60;mosk_in 79 178;payon_in01 7 119;prt_in 172 132
+2403	dewata 158 182;ma_in01 67 13;alberta_in 180 15;ama_in01 89 28;ayo_in01 90 160;gonryun 173 84;izlude_in 70 127;lhz_in02 271 99;lou_in02 121 182;morocc_in 141 60;mosk_in 79 178;payon_in01 7 119;prt_in 172 132;ra_in01 175 364;ve_in 374 230
+2405	alberta_in 180 15;aldeba_in 20 60;cmd_in01 117 165;cmd_fild07 277 85;izlude_in 70 127;lhz_in02 271 99;xmas_in 168 104;morocc_in 141 60;payon_in01 7 119;ra_in01 175 364;ve_in 374 230
+2411	yuno 205 103
+2416	lhz_in02 286 95
+2501	dewata 158 182;ma_in01 67 13;alberta_in 180 15;ama_in01 89 28;ayo_in01 90 160;geffen_in 26 178;gonryun 173 84;hu_in01 94 313;yuno_in01 112 26;lou_in02 121 182;morocc_in 141 60;mosk_in 79 178;nif_in 37 84;nif_in 37 84;payon_in01 7 119;prt_in 172 132
+2503	dewata 158 182;ma_in01 67 13;alberta_in 180 15;ama_in01 89 28;ayo_in01 90 160;cmd_in01 117 165;cmd_fild07 277 85;gonryun 173 84;izlude_in 70 127;lhz_in02 271 99;lou_in02 121 182;morocc_in 141 60;mosk_in 79 178;nif_in 37 84;nif_in 37 84;payon_in01 7 119;prt_in 172 132;ra_in01 175 364;ve_in 374 230
+2505	alberta_in 180 15;aldeba_in 20 60;cmd_in01 117 165;cmd_fild07 277 85;izlude_in 70 127;xmas_in 168 104;nif_in 37 84;nif_in 37 84;payon_in01 7 119
+2512	lhz_in02 286 95
+2608	prt_church 108 124
+2609	morocc 269 193;moc_ruins 125 135
+2612	morocc 256 191;xmas_in 169 34;moc_ruins 71 139
+2613	morocc 154 55;lhz_in02 105 21;xmas_in 169 34;moc_ruins 52 85
+2627	dewata 158 182;ma_in01 67 13;aldeba_in 20 60;ama_in01 89 28;ayo_in01 90 160;gonryun 173 84;lou_in02 121 182;mosk_in 79 178;prt_in 172 132
+2628	alberta_in 180 15;aldeba_in 20 60;geffen_in 26 178;izlude_in 70 127;yuno_in01 112 26;lhz_in02 271 99;morocc_in 141 60;payon_in01 7 119;prt_in 172 132;ra_in01 175 364;ve_in 374 230
+2800	einbroch 122 250;lhz_in03 181 17;mid_camp 184 263;prt_in 175 137;ra_in01 257 266
+2801	einbroch 122 250;lhz_in03 181 17;mid_camp 184 263;prt_in 175 137;ra_in01 257 266
+2802	einbroch 122 250;lhz_in03 181 17;mid_camp 184 263;prt_in 175 137;ra_in01 257 266
+2803	einbroch 122 250;lhz_in03 181 17;mid_camp 184 263;prt_in 175 137;ra_in01 257 266
+2804	einbroch 122 250;lhz_in03 181 17;mid_camp 184 263;prt_in 175 137;ra_in01 257 266
+2805	einbroch 122 250;lhz_in03 181 17;mid_camp 184 263;prt_in 175 137;ra_in01 257 266
+2806	einbroch 122 250;lhz_in03 181 17;mid_camp 184 263;prt_in 175 137;ra_in01 257 266
+2807	einbroch 122 250;lhz_in03 181 17;mid_camp 184 263;prt_in 175 137;ra_in01 257 266
+2808	einbroch 122 250;lhz_in03 181 17;mid_camp 184 263;prt_in 175 137;ra_in01 257 266
+5092	prt_church 108 124
+5112	lhz_in02 286 95
+5114	einbroch 138 66
+6094	moc_ruins 118 170;morocc 203 87;payon 177 131;prontera 218 211
+6095	moc_ruins 118 170;morocc 203 87;yuno 197 114;payon 177 131;prontera 218 211
+6096	moc_ruins 118 170;morocc 203 87;yuno 197 114;payon 177 131;prontera 218 211
+6097	moc_ruins 118 170;morocc 203 87;yuno 197 114;payon 177 131;prontera 218 211
+6098	moc_ruins 118 170;morocc 203 87;yuno 197 114;payon 177 131;prontera 218 211
+6099	moc_ruins 118 170;morocc 203 87;yuno 197 114;payon 177 131;prontera 218 211
+6100	moc_ruins 118 170;morocc 203 87;yuno 197 114;payon 177 131;prontera 218 211
+6104	moc_ruins 118 170;morocc 203 87;yuno 197 114;payon 177 131;prontera 218 211
+6108	moc_ruins 118 170;morocc 203 87;yuno 197 114;payon 177 131;prontera 218 211
+6110	moc_ruins 118 170;morocc 203 87;yuno 197 114;payon 177 131;prontera 218 211
+6111	moc_ruins 118 170;morocc 203 87;yuno 197 114;payon 177 131;prontera 218 211
+6112	moc_ruins 118 170;morocc 203 87;yuno 197 114;payon 177 131;prontera 218 211
+6113	izlude_in 72 98;moc_ruins 118 170;morocc 203 87;izlude 164 138;moc_ruins 118 170;geffen 193 152;yuno 197 114;lighthalzen 222 191;payon 177 131;prontera 218 211
+6114	izlude_in 72 98;moc_ruins 118 170;morocc 203 87;izlude 164 138;moc_ruins 118 170;geffen 193 152;yuno 197 114;lighthalzen 222 191;payon 177 131;prontera 218 211
+6115	izlude_in 72 98;moc_ruins 118 170;morocc 203 87;izlude 164 138;moc_ruins 118 170;geffen 193 152;yuno 197 114;yuno 197 114;lighthalzen 222 191;payon 177 131;prontera 218 211
+6120	s_atelier 114 117;s_atelier 15 65;s_atelier 17 110;s_atelier 137 60
+6123	s_atelier 114 117;s_atelier 15 65;s_atelier 17 110;s_atelier 137 60
+6144	comodo 196 162
+6145	einbroch 122 250;lhz_in03 181 17;mid_camp 184 263;prt_in 175 137;ra_in01 257 266
+6146	einbroch 122 250;lhz_in03 181 17;mid_camp 184 263;prt_in 175 137;ra_in01 257 266
+6147	einbroch 122 250;lhz_in03 181 17;mid_camp 184 263;prt_in 175 137;ra_in01 257 266
+6186	einbroch 122 250;lhz_in03 181 17;mid_camp 184 263;prt_in 175 137;ra_in01 257 266
+6248	alde_alche 38 184
+6250	alde_alche 38 184
+6251	alde_alche 38 184
+6255	alde_alche 38 184
+6258	comodo 106 213
+6261	alde_alche 38 184
+6262	alde_alche 38 184
+6297	alde_alche 38 184
+6360	dicastes01 207 200
+6361	dicastes01 207 200
+6362	dicastes01 207 200
+6363	dicastes01 207 200
+6493	que_ng 72 31;prontera 178 244
+6512	que_ng 73 26;prontera 178 244
+6513	que_ng 73 26;prontera 178 244
+6514	que_ng 73 26;prontera 178 244
+6515	que_ng 73 26;prontera 178 244
+7106	nif_in 145 23
+7140	alde_alche 38 184;alde_alche 38 184
+7141	alde_alche 38 184;alde_alche 38 184
+7143	alde_alche 38 184;alde_alche 38 184
+7154	nif_in 145 23
+7170	lhz_in02 47 148;prt_in 211 169
+7433	yuno_in03 176 22
+7452	moc_ruins 115 123;aldebaran 165 107;lighthalzen 126 126;gonryun 147 101
+7453	moc_ruins 115 123;comodo 225 164;amatsu 206 150
+7454	prontera 156 212;moc_ruins 115 123;comodo 225 164;louyang 256 123
+7455	prontera 156 212;moc_ruins 115 123;geffen 196 111;alberta 167 135;payon 206 119;moc_ruins 115 123;payon 206 119;comodo 225 164;ayothaya 203 178
+7456	prontera 156 212;moc_ruins 115 123;aldebaran 165 107;umbala 102 154;lighthalzen 126 126
+7457	prontera 156 212;moc_ruins 115 123;geffen 196 111;alberta 167 135;payon 206 119;yuno 130 173;einbroch 224 207;xmas 152 137
+7472	prontera 156 212
+7473	prontera 156 212
+7474	prontera 156 212
+7475	prontera 156 212
+7476	prontera 156 212
+7482	prontera 156 212;moc_ruins 115 123;geffen 196 111;alberta 167 135;payon 206 119;prontera 156 212;geffen 196 111;yuno 130 173
+7521	que_ng 73 26;prontera 178 244;que_ng 73 26
+7522	que_ng 73 26;prontera 178 244;que_ng 73 26
+7523	que_ng 73 26;prontera 178 244;que_ng 73 26
+7524	que_ng 73 26;prontera 178 244;que_ng 73 26
+7663	job_gun 220 138;prontera 96 209
+7664	job_gun 220 138;prontera 96 209
+7665	job_gun 220 138;prontera 96 209
+7940	lighthalzen 337 240;mid_camp 129 284;payon 123 109;prt_in 109 68;prontera 96 209;ra_in01 263 281
+10013	izlude_in 72 98;moc_ruins 118 170;morocc 203 87;izlude 164 138;moc_ruins 118 170;geffen 193 152;yuno 197 114;lighthalzen 222 191;payon 177 131;prontera 218 211
+10014	izlude_in 72 98;moc_ruins 118 170;morocc 203 87;izlude 164 138;moc_ruins 118 170;geffen 193 152;yuno 197 114;lighthalzen 222 191;payon 177 131;prontera 218 211
+11513	comodo 196 162
+11515	brasilis 221 128
+11516	brasilis 221 128
+11519	mora 138 110
+11522	mora 100 118
+11523	mora 100 118
+11524	mora 100 118
+11557	te_prt_gld 114 153
+11558	te_prt_gld 114 153
+11621	alberta_in 176 97;aldeba_in 99 56;geffen_in 78 169;izlude_in 59 113;morocc 149 245;morocc 170 84;payon 157 96;payon_in01 12 53;payon_in02 85 38;prt_in 129 68
+11622	alberta_in 176 97;aldeba_in 99 56;geffen_in 78 169;izlude_in 59 113;morocc 149 245;morocc 170 84;payon 157 96;payon_in01 12 53;payon_in02 85 38;prt_in 129 68
+11623	alberta_in 176 97;aldeba_in 99 56;geffen_in 78 169;izlude_in 59 113;morocc 149 245;morocc 170 84;payon 157 96;payon_in01 12 53;payon_in02 85 38;prt_in 129 68
+11624	alberta_in 176 97;aldeba_in 99 56;geffen_in 78 169;izlude_in 59 113;morocc 149 245;morocc 170 84;payon 157 96;payon_in01 12 53;payon_in02 85 38;prt_in 129 68
+12127	prontera 156 212;moc_ruins 115 123;geffen 196 111;alberta 167 135;payon 206 119
+12341	lighthalzen 337 240;mid_camp 129 284;payon 123 109;prt_in 109 68;ra_in01 263 281
+12392	einbroch 122 250;lhz_in03 181 17;mid_camp 184 263;prt_in 175 137;ra_in01 257 266
+12393	einbroch 122 250;lhz_in03 181 17;mid_camp 184 263;prt_in 175 137;ra_in01 257 266
+12394	einbroch 122 250;lhz_in03 181 17;mid_camp 184 263;prt_in 175 137;ra_in01 257 266
+12849	prontera 156 212;moc_ruins 115 123;geffen 196 111;alberta 167 135;payon 206 119
+13000	ein_in01 119 26
+13003	brasilis 244 243;lhz_in02 276 99;ra_in01 176 389;ve_in 336 243
+13102	alberta_in 176 81;izlude_in 72 102;alberta_in 176 81;izlude_in 121 64;que_ng 179 91
+13120	prontera 92 209
+13122	prontera 92 209
+13150	alberta_in 176 81;izlude_in 72 102;alberta_in 176 81;izlude_in 121 64;que_ng 179 91
+13151	alberta_in 176 81;izlude_in 72 102;alberta_in 176 81;izlude_in 121 64;que_ng 179 91
+13154	alberta_in 176 81;izlude_in 72 102;alberta_in 176 81;izlude_in 121 64;que_ng 179 91
+13155	alberta_in 176 81;izlude_in 72 102;alberta_in 176 81;izlude_in 121 64;que_ng 179 91
+13163	alberta_in 176 81;izlude_in 72 102;alberta_in 176 81;izlude_in 121 64;que_ng 179 91
+13165	alberta_in 176 81;izlude_in 72 102;alberta_in 176 81;izlude_in 121 64;que_ng 179 91
+13168	alberta_in 176 81;izlude_in 72 102;alberta_in 176 81;izlude_in 121 64;que_ng 179 91
+13189	prontera 92 209
+13192	prontera 92 209
+13193	prontera 92 209
+13194	prontera 92 209
+13195	prontera 92 209
+13197	prontera 92 209
+13198	prontera 92 209
+13200	alberta_in 176 81;que_ng 180 79;izlude_in 72 102;prontera 96 209;alberta_in 176 81;que_ng 180 79;izlude_in 121 64
+13201	alberta_in 176 81;que_ng 180 79;izlude_in 121 64
+13202	alberta_in 176 81;que_ng 180 79;izlude_in 121 64
+13210	job_gun 220 138
+13211	job_gun 220 138
+13212	job_gun 220 138
+13213	job_gun 220 138
+13214	job_gun 220 138
+13215	prontera 96 209
+13216	prontera 96 209
+13217	prontera 96 209
+13218	prontera 96 209
+13219	prontera 96 209
+13220	prontera 96 209
+13221	alberta_in 176 81;que_ng 180 79;izlude_in 72 102;prontera 96 209
+13222	alberta_in 176 81;que_ng 180 79;izlude_in 72 102;prontera 96 209
+13228	prontera 96 209
+13229	prontera 96 209
+13230	prontera 96 209
+13231	prontera 96 209
+13232	prontera 96 209
+13250	que_ng 72 31;prontera 178 244;que_ng 72 31
+13251	que_ng 72 31;prontera 178 244;que_ng 72 31
+13252	que_ng 72 31;prontera 178 244;que_ng 72 31
+13253	que_ng 72 31;prontera 178 244;que_ng 72 31
+13254	que_ng 72 31;prontera 178 244;que_ng 72 31
+13294	que_ng 72 31;prontera 178 244
+15053	que_ng 73 26;prontera 178 244
+18000	einbroch 122 250;lhz_in03 181 17;mid_camp 184 263;prt_in 175 137;ra_in01 257 266
+18001	einbroch 122 250;lhz_in03 181 17;mid_camp 184 263;prt_in 175 137;ra_in01 257 266
+18002	einbroch 122 250;lhz_in03 181 17;mid_camp 184 263;prt_in 175 137;ra_in01 257 266
+18003	einbroch 122 250;lhz_in03 181 17;mid_camp 184 263;prt_in 175 137;ra_in01 257 266
+18004	einbroch 122 250;lhz_in03 181 17;mid_camp 184 263;prt_in 175 137;ra_in01 257 266
+23280	moc_ruins 91 128;moc_ruins 114 63;morocc 146 103;morocc 151 241
+23288	moc_ruins 91 128;moc_ruins 114 63;morocc 146 103;morocc 151 241
+25187	prontera 96 209
+28200	prontera 92 209
+28201	prontera 92 209

@@ -1,0 +1,88 @@
+# pergunta <TAB> opcoes separadas por : <TAB> resposta certa (gerado dos scripts oficiais)
+1. Which of the following is not necessary to learn Fire Wall?	Fire Bolt Lv 4:Fire Ball Lv 5:Sight Lv 1:Napalm Beat Lv 4	4
+2. Regaurdless of it's previous attribute, What does the monster's attribute change to when you cast Frost Diver on it?	Water:Earth:Fire:Wind	1
+3. When you completely master Napalm Beat, what is the ratio of the increased MATK using that spell?	1.6 times:1.7 times:2 times:20 times	2
+4. What item do you need when casting Stone Curse?	Red Blood:Blue Gemstone:Yellow Gemstone:Red Gemstone	4
+5. Which of the following is not required to master Safety Wall?	Napalm Beat Lv 4:Soul Strike Lv 5:Increase SP Recovery Lv 6:Safety Wall Lv 7	3
+6. Without the INT bonus, what amount of SP is recovered every 10 seconds when you have learned Increase SP Recovery Lv 7?	14:21:28:35	2
+7. Using Energy Coat, when you have 50% of your SP remaining, how much SP is used when hit, and what percentage is damage reduced by?	Damage 18% SP1.5%:Damage 18% SP2%:Damage 24% SP1.5%:Damage 24% SP2%	2
+8. How much SP is consumed and how many times can you avoid attacks when using Safety Wall Lv 6?	SP 40, 6 times:SP 35, 6 times:SP 40, 7 times:SP 35, 7 times	3
+9. How much SP is needed when using Lv 10 Thunderstorm?	84:74:64:54	2
+10. Which skill is most useful training in the Byalan Dungeon?	Lightning Bolt:Fire Bolt:Cold Bolt:Sight	1
+1. Which monster can you obtain a slotted Guard from?	Thief Bug:PecoPeco:Pupa:Kobold (Hammer)	3
+2. Which of the following is the easiest monster for a low level Mage to hunt?	Flora:Giearth:Golem:Myst	1
+3. Which monster will not be affected by Stone Curse?	Elder Willow:Evil Druid:Magnolia:Marc	2
+4. When attacking a Lv 3 water attribute monster with a wind attribute weapon, what is the damage percentage?	125%:150%:175%:200%	4
+5. If a Baby Desert Wolf and a Familiar fought, which one would win?	Baby Desert Wolf:Familiar:Neither:I don't know	1
+6. Which of the following cannot be a Cute Pet?	Poporing:Roda Frog:Smokie:Poison Spore	2
+7. Choose the monster that is weak against a fire attribute attack.	Dagger Goblin:Mace Goblin:Morningstar Goblin:Hammer Goblin	4
+8. Which of the following has the highest defense?	Horn:Chonchon:Andre:Caramel	4
+9. Choose the monster that's of a different species.	Poring:Mastering:Ghostring:Spore	3
+10. Which of the following is not an Undead monster?	Drake:Megalodon:Deviace:Khalitzburg	3
+1. Which stat is the most important for a Mage?	INT:AGI:DEX:VIT	1
+2. Which attribute does not have a 'Bolt' type attack?	Water:Earth:Fire:Wind	2
+3. Choose the one that does not relate to a Mage.	Weak physical strength.:Attacks at a distance.:Good at selling stuff.:Magic Defense is high.	3
+4. Which town is the home of Mages?	Prontera:Morocc:Alberta:Geffen	4
+5. Which of the following cards has nothing to do with INT?	Andre Egg Card:Soldier Andre Card:Baby Desert Wolf Card:Elder Willow Card	2
+6. What is the Mage good at compared to other job classes?	Exceptional Vocal Ability:Exceptional Acting Ability:Exceptional Dance Skills:Exceptional Magic Skills	4
+7. What is the INT bonus at Job Lv 40 for a Mage?	8:7:6:5	4
+8. Which item can a Mage not equip?	Knife:Boys Cap:Sandle:Eye of Dullahan	2
+9. Which of the following is the catalyst when making the Mage test solution 3?	Blue Gemstone:Red Gemstone:Yellow Gemstone:Red Blood	1
+10. Which card is irrelevant to magic?	Marduk Card:Magnolia Card:Willow Card:Maya Card	2
+1. Choose the monster with a different attribute than the others.	Mantis:Cornutus:Giearth:Caramel	2
+2. Choose the monster that is not a looting one.	Yoyo:Magnolia:Metaller:Zerom	4
+3. Which of these monsters does not recognize casting?	Marina:Vitata:Scorpion:Giearth	1
+4. Choose the spell that would be efficient against a Marine Sphere.	Cold Bolt:Fire Bolt:Lightning Bolt:Stone Curse	3
+5. Choose the monster that can move.	Hydra:Madragora:Greatest General:Frilldora	4
+1. Which attribute is the most effective in atttacking the Undead?	Neutral:Earth:Undead:Holy	4
+2. If the monster is a Level 2 Undead, how much more damage does a Holy attack do compared to Fire?	25 %:50 %:75 %:100 %	1
+3. What item can you not get from an Evil Druid?	Monk Hat:Yggdrasil leaf:White Herb:Amulet 	1
+has the highest HP?	Ghoul:Skeleton Prisoner:Wraith:Zombie Prisoner	4
+5. Which of the following monsters is a different size than the others?	Wraith:Khalitzburg:Drake:Evil Druid	3
+6. Which card grants you tolerance to Undead property attacks?	Orc Skeleton Card:Orc Zombie Card:Ghoul Card:Skel Worker Card	2
+7. What was the relationship between Munak and Bongun before they passed away?	Big Brother and Little Sister:Childhood friends in the same village:Stepbrother and sister:Complete strangers	2
+8. Which of the following monsters is not aggressive?	Soldier Skeleton:Orc Skeleton:Skeleton:Skel Worker	3
+9. What is the name of the shield in which a Munak Card has been inserted?	Atomic Shield:Amulet Shield:Hypnotic Shield:Homeroth Shield	2
+10. Which of the following monsters does not drop Memento?	Munak:Ghoul:Mummy:Soldier Skeleton	1
+1. Which of the following monsters is a different attribute than the others?	Carat:Wind Ghost:Isis:Wanderer	3
+2. Which sword is effective in attacking Demon monsters?	Decussate Tsurugi:Hollowed Tsurugi:Damned Tsurugi:Drowsy Tsurugi	1
+3. Which item is NOT dropped by Dokebi?	Rough Elunium:Golden Hammer:Sword Mace:Mighty Staff	2
+4. Which Demon monster has the most HP?	Giearth:Magnolia:Dokebi:Marionette	4
+5. Which Demon monster is a different size than the others?	Ghostring:Whisper:Deviruchi:Baphomet Junior	1
+6. Which shield reduces damage inflicted by Demon monsters?	Satanic Shield:Shield from Hell:Amulet Shield:Excellent Shield	2
+7. Which attribute is the most effective on the Wind Ghost?	Water:Earth:Fire:Wind	2
+8. Which monster is different from the other Demon monsters?	Sohee:Isis:Dokebi:Whisper	4
+9. What effect does the Marionette Card have?	Increase defense against Shadow attacks by 30 %:Increase defense against poison attacks by 30 %:Increase defense against Ghost attacks by 30 %:Increase defense against Neutral attacks by 30 %	3
+10. Which of the following is an effective way to react when encountering a demon monster?	Scream, 'Evil one, go away!':Offer your soul and get a deal.:Put Holy Water on a weapon and attack.:Put on a Deviruchi hat.	3
+1. What level of 'Divine Protection' do you need to learn 'Demon Bane?'	Level 1:Level 2:Level 3:Level 4	3
+2. If your INT is 30, including INT bonuses from quipment, at level 55, how much HP does Level 5 Heal recover?	396:440:484:528	2
+3. With Level 7 Divine Protection, by how much is your defense against the Undead increased?	21:22:23:24	1
+4. Which of the following spears can attack Nightmare, which is endowed with the Ghost attribute?	Lance:Bill Guisarme:Cresent scythe:Zephyrus	4
+5. What level of 'Heal' do you need to learn 'Cure?'	Level 1:Level 2:Level 3:Level 4	2
+6. What is the attack speed when Level 3 Cavalier Mastery is learned?	70 % of normal speed:80 % of normal speed:90 % of normal speed:100 % of normal speed	2
+7. Which of the following is not correct of the Demon Bane skill?	Increase attack on Undead:Only Acolytes can learn the skill:When mastered, + 30 increase:Passive Skill	2
+8. How much SP does Level 7 Heal use?	30:31:33:35	2
+cured with the Cure skill?	Curse:Silence:Chaos:Blind	1
+10. What best describes a Crusader?	One preparing for matrimony.:One preparing for the Holy War.:One preparing consummation.:One preparing potions.	2
+You are an Archer, and you don't know where you should go to hunt. What do you do?	Scream out loud asking where you should go.:Quietly ask a person passing by.:Wander around alone and search for a place.	2
+How do you go to the desert?	Ask a Priest to open a free warp portal.:Use the Kafra service.:Walk with a friend.	2
+Zeny that you need?	Beg here and there.:Sell items I do not need.:Hunt at a nearby field.	2
+situation?	Attack a Hode from the top of a hill.:Go back to town.:Attack someone else's Hode.	2
+Let's say you were having too much trouble hunting Hodes and returned to town. Now you are out of HP and a Priest happens to be around. How would you ask for a Heal?	Would it be possible to get a Heal, please?:Heal, please.:Heal me.	1
+sell your item?	Scream out loud to everyone in sight.:Open a chatroom and wait.:Look to see if anyone already wants it.	2
+While you are waiting, someone is begging for items and Zeny. What should you do?	Give some of my items and Zeny.:Ignore and walk away.:Tell the person about a good place to hunt.	1
+What should you do?	Tell them which way to go.:Guide them to their destination.:Ignore.	1
+What should you do?	Watch, then attack when asked for help.:Attack and see what happens.:Just go back to town.	1
+But what's this!? You find an expensive item lying on the floor! What should you do with it?	Pick it up and keep it.:Try to find the owner.:Just walk by.	2
+t m y a n y e o b n e g p r i	Brake:Brass:Bug:Broken:Brigan?	5
+o n c u t a p j l e r s v m u	vendor:storage:weapon:simple:streetshop	1
+t v a r m e g p h e u b o y l	molasses:party:leader:sweets:treacle	2
+q z a h n a i n b r d p t n c	partisan:partizan:pato:paros:pack	2
+m p d i c f a r o g n k w a s	packman:sunshine:ragnarok:wonderland:frost	1
+g b n o p r e f a r e t a s k	purple:smoker:ragnarok:bolt:burnt wood	3
+u g n i s j e k c e o g n d p	scab:kinship:donate:source:opening	5
+r o e h n r o m c a i n p t t	forgemerchant:potionmerchant:dcmerchant:vendingmerchant:battlemerchant	2
+s m i e x b w u n e t a g l r	tiger:wolf:pumpkin:tripped:tore	1
+n i e g b o p d s o a u w r v	bash:provoke:endure:stun:abracadabra	3
+l r m g r e x t a v i n e d e	alberta:latifoliate:crimson:maple:evergreen	5
+r o e h n r o m c a i n p t t	forgemerchant:potionmerchant:dcmerchant:vendingmerchant:battlemerchant	2

@@ -306,6 +306,7 @@ sub onChat {
 
 sub tick {
 	return unless $config{smartLoot} && $char && $char->inventory && $char->inventory->isReady;
+	return if $humano::classeOn;   # fazendo a quest de classe
 	my $now = time;
 	modeTick($now);
 	sosTick($now);
