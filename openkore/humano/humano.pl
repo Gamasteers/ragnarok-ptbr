@@ -447,7 +447,8 @@ sub leilaoItems {
 
 sub leilaoTick {
 	my ($now) = @_;
-	return if $config{follow} || busy() || !$field;
+	return if busy() || !$field;
+	return if following() && ($config{smartLoot_owner} || !inTown());   # quem segue o lider vai quando o grupo passa na cidade
 	my $npc = $npcLeilao{$field->baseName} or return;
 	# correio: zeny de vendas, lances devolvidos, itens que voltaram
 	if ($now >= $nextMail) {
@@ -468,7 +469,7 @@ sub leilaoTick {
 		return;
 	}
 	$talkAt = 0;
-	$nextLeilao = $now + rnd(2700, 4500);   # no maximo ~1 visita por hora (2 itens)
+	$nextLeilao = $now + rnd(1200, 2400);   # no maximo ~1 visita a cada 20-40 min
 	message "[humano] Levando " . scalar(@l) . " item(ns) ao Leiloeiro\n";
 	Commands::run("talknpc $npc->[0] $npc->[1] c n");
 }

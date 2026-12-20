@@ -94,12 +94,19 @@ OnInit:
 	setarray .cidades$, "prontera", "payon", "izlude", "geffen", "morocc", "alberta", "aldebaran", "yuno";
 	for (.@i = 0; .@i < getarraysize(.cidades$); .@i++)
 		setmapflag .cidades$[.@i], MF_LOADEVENT;
-	// limpa o lixo que ja estava na loja: sai da prateleira e o Bruno recebe o preco de NPC
+	// arruma a prateleira com o filtro novo: carta/equipamento bom volta pro Bruno pelo correio (ele leva ao Leiloeiro);
+	// lixo sai e ele recebe o preco de NPC
 	freeloop(1);
-	query_sql "SELECT id, nameid, amount FROM ptbr_bruno_loja", .@id, .@nid, .@amt;
+	query_sql "SELECT char_id FROM `char` WHERE name='Bruno'", .@bcid;
+	query_sql "SELECT id, nameid, amount, refine, attribute, card0, card1, card2, card3 FROM ptbr_bruno_loja", .@id, .@nid, .@amt, .@ref, .@att, .@c0, .@c1, .@c2, .@c3;
 	for (.@i = 0; .@i < getarraysize(.@id); .@i++) {
 		if (!callfunc("F_Bruno_Lixo", .@nid[.@i])) continue;
-		.@z += getiteminfo(.@nid[.@i], ITEMINFO_SELL) * .@amt[.@i];
+		.@t = getiteminfo(.@nid[.@i], ITEMINFO_TYPE);
+		if (.@bcid && (.@t == IT_CARD || .@t == IT_WEAPON || .@t == IT_ARMOR) && callfunc("F_Bruno_Leilao", .@nid[.@i]))
+			for (.@k = 0; .@k < .@amt[.@i]; .@k++)
+				callfunc "F_Leilao_Mail", .@bcid, "Loja do Bruno", "Esse vai pro Leiloeiro.", 0, .@nid[.@i], .@ref[.@i], .@att[.@i], .@c0[.@i], .@c1[.@i], .@c2[.@i], .@c3[.@i];
+		else
+			.@z += getiteminfo(.@nid[.@i], ITEMINFO_SELL) * .@amt[.@i];
 		query_sql "DELETE FROM ptbr_bruno_loja WHERE id=" + .@id[.@i];
 	}
 	freeloop(0);
@@ -125,6 +132,11 @@ OnPCLoadMapEvent:
 		if (callfunc("F_Bruno_Lixo", .@nid))   // lixo fica com ele e ele vende no NPC
 			continue;
 		.@amt = @inventorylist_amount[.@i];
+		if (.@t == IT_ETC) {                       // no maximo 30 de cada material na prateleira
+			query_sql "SELECT IFNULL(SUM(amount),0) FROM ptbr_bruno_loja WHERE nameid=" + .@nid, .@tem;
+			.@amt = min(.@amt, 30 - .@tem);
+			if (.@amt <= 0) continue;
+		}
 		if (.@t == IT_CARD || .@t == IT_WEAPON || .@t == IT_ARMOR) {
 			.@preco = callfunc("F_Leilao_Base", .@nid);
 			setarray .@cds[0], @inventorylist_card1[.@i], @inventorylist_card2[.@i], @inventorylist_card3[.@i], @inventorylist_card4[.@i];
@@ -160,16 +172,27 @@ function	script	F_Bruno_Paga	{
 	return;
 }
 
-// --- o que NAO vai pra loja do Bruno: item comum barato (Jellopy, Fluff...) e equipamento sem slot barato.
-//     Fica: cartas, equipamento com slot ou de valor, consumiveis, minerios, gemas e material de valor.
+// --- o que NAO vai pra prateleira do Bruno:
+//     - carta e equipamento bom (com slot ou que vale 1.000z+): ele leva pro Leiloeiro
+//     - item comum que nao serve pra nada (nem quest, nem chapeu, nem forja/pocao, nem pet, nem refino)
+//     - equipamento ruim (sem slot e barato)
 function	script	F_Bruno_Lixo	{
 	.@nid = getarg(0);
 	.@t = getiteminfo(.@nid, ITEMINFO_TYPE);
 	.@v = getiteminfo(.@nid, ITEMINFO_SELL);
-	if (.@t == IT_CARD) return 0;
-	setarray .@bom[0], 984, 985, 756, 757, 1010, 1011, 715, 716, 717, 994, 995, 996, 997, 7134, 713, 523;
-	if (inarray(.@bom, .@nid) >= 0) return 0;
-	if (.@t == IT_ETC) return .@v < 500;
-	if (.@t == IT_WEAPON || .@t == IT_ARMOR) return getiteminfo(.@nid, ITEMINFO_SLOT) == 0 && .@v < 500;
+	if (.@t == IT_CARD) return 1;                                       // Leiloeiro
+	if (.@t == IT_WEAPON || .@t == IT_ARMOR) {
+		if (getiteminfo(.@nid, ITEMINFO_SLOT) > 0 || .@v >= 1000) return 1;   // Leiloeiro
+		return .@v < 500;                                               // ruim: vende no NPC
+	}
+	if (.@t == IT_ETC) return !$@bruno_util[.@nid];
 	return 0;
+}
+
+// --- vale Leiloeiro: carta, ou equipamento com slot / que vale 1.000z+
+function	script	F_Bruno_Leilao	{
+	.@nid = getarg(0);
+	.@t = getiteminfo(.@nid, ITEMINFO_TYPE);
+	if (.@t == IT_CARD) return 1;
+	return (.@t == IT_WEAPON || .@t == IT_ARMOR) && (getiteminfo(.@nid, ITEMINFO_SLOT) > 0 || getiteminfo(.@nid, ITEMINFO_SELL) >= 1000);
 }
