@@ -1,6 +1,7 @@
 //===== Gamasteers RO =========================================
 //= Radar dos bots: a cada 2s manda pro bot (só ele vê, no console)
 //= a posição de quem ele segue, mesmo parado. O OpenKore lê "#pos".
+//= Se o dono troca de mapa (NPC/Kafra/teleporte) com o bot do lado, leva o bot junto.
 //============================================================
 -	script	BotRadar	-1,{
 	end;
@@ -17,6 +18,17 @@ OnTimer2000:
 		query_sql "SELECT account_id, char_id FROM `char` WHERE name='" + escape_sql(.bot$[.@i]) + "' AND online=1", .@ba, .@bc;
 		if (!.@da || !.@ba || !isloggedin(.@da, .@dc) || !isloggedin(.@ba, .@bc)) continue;
 		if (getmapxy(.@m$, .@x, .@y, BL_PC, .dono$[.@i]) != 0) continue;
+		getmapxy(.@bm$, .@bx, .@by, BL_PC, .bot$[.@i]);
+		// dono trocou de mapa (NPC, Kafra, teleporte, portal) com o bot do lado: o bot vai junto
+		if (.lm$[.@i] != "" && .@m$ != .lm$[.@i] && .@bm$ == .lm$[.@i] && .lhp[.@i] > 0) {
+			.@dx = .@bx - .lx[.@i]; .@dy = .@by - .ly[.@i];
+			if (.@dx < 0) .@dx = -.@dx; if (.@dy < 0) .@dy = -.@dy;
+			if (.@dx <= 20 && .@dy <= 20) {
+				warpchar .@m$, .@x, .@y, .@bc;
+				.@bm$ = .@m$;
+			}
+		}
+		.lm$[.@i] = .@m$; .lx[.@i] = .@x; .ly[.@i] = .@y; .lhp[.@i] = readparam(HP, .dono$[.@i]);
 		if (!attachrid(.@ba)) continue;
 		announce "#pos " + .dono$[.@i] + " " + .@m$ + " " + .@x + " " + .@y, bc_self;
 		detachrid;
