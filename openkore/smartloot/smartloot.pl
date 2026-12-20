@@ -37,7 +37,7 @@ my $stay = 0;            # dono mandou ficar
 my $solta;               # dono mandou "tchau": joga sozinha ou com outra party
 sub soltaFile { return Settings::getControlFilename('config.txt') =~ s/config\.txt$/irene_solta.txt/r; }
 sub soltaGet { unless (defined $solta) { $solta = 0; if (open my $fh, '<', soltaFile()) { $solta = (<$fh> // 0) + 0; close $fh; } } return $solta; }
-sub soltaSet { $solta = $_[0]; if (open my $fh, '>', soltaFile()) { print $fh $solta; close $fh; } Commands::run('pm "npc:BotExtras" ' . ($solta ? 'solta' : 'volta')); }
+sub soltaSet { $solta = $_[0]; if (open my $fh, '>', soltaFile()) { print $fh $solta; close $fh; } Commands::run('c @ireneparty ' . ($solta ? 'solta' : 'volta')); }
 my $grupo = 'Kael';      # sem o dono: joga com a party do Kael
 sub partyHas { my ($n) = @_; return 0 unless $char->{party} && $char->{party}{users}; for my $u (values %{ $char->{party}{users} }) { return 1 if ($u->{name} // '') eq $n && $u->{online}; } return 0; }
 my ($lastFly, $ownerLast) = (0, undef);
