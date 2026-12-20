@@ -373,7 +373,6 @@ sub healTick {
 	}
 	return unless $config{humano_shop};
 	my ($name, $max, $zeny, $id) = @{ potTier() };
-	setIf('buyAuto_0', $name);
 	setIf('buyAuto_0_maxAmount', $max);
 	setIf('buyAuto_0_zeny', "> $zeny");
 	# compra quando o total de cura na bolsa cai abaixo de ~8 pocoes do nivel dele
@@ -381,7 +380,10 @@ sub healTick {
 	(my $shopMap = $config{humano_shop}) =~ s/\s.*//;
 	# seguindo o dono: so compra se ja estiver na cidade da loja, nunca larga ele no mapa
 	$low = 0 if $low && following() && $field->baseName ne $shopMap;
+	# fora da hora de comprar, desliga a compra (com 0 pocoes o OpenKore achava que faltava e ia embora)
+	setIf('buyAuto_0', $low ? $name : '');
 	setIf('buyAuto_0_minAmount', $low ? $max - 1 : 0);
+	AI::clear('buyAuto') if !$low && AI::inQueue('buyAuto') && following();
 }
 
 1;
