@@ -13,13 +13,15 @@ OnInit:
 OnTimer30000:
 	stopnpctimer;
 	for (.@i = 0; .@i < getarraysize(.bot$); .@i++) {
-		.@daid = getcharid(3, .dono$[.@i]);
-		if (!.@daid || !attachrid(.@daid)) continue;
+		.@daid = 0; .@dcid = 0;
+		query_sql "SELECT account_id, char_id FROM `char` WHERE name='" + escape_sql(.dono$[.@i]) + "' AND online=1", .@daid, .@dcid;
+		if (!.@daid || !isloggedin(.@daid, .@dcid) || !attachrid(.@daid)) continue;
 		.@m$ = getsavepoint(0); .@x = getsavepoint(1); .@y = getsavepoint(2);
 		detachrid;
 		if (.@m$ == "") continue;
-		.@baid = getcharid(3, .bot$[.@i]);
-		if (.@baid && attachrid(.@baid)) {
+		.@baid = 0; .@bcid = 0;
+		query_sql "SELECT account_id, char_id FROM `char` WHERE name='" + escape_sql(.bot$[.@i]) + "' AND online=1", .@baid, .@bcid;
+		if (.@baid && isloggedin(.@baid, .@bcid) && attachrid(.@baid)) {
 			if (getsavepoint(0) != .@m$ || getsavepoint(1) != .@x || getsavepoint(2) != .@y)
 				savepoint .@m$, .@x, .@y;
 			detachrid;

@@ -34,6 +34,7 @@ OnNPCKillEvent:
 // --- a cada 30s: confere quem já devia ter voltado e avisa quando nasce
 OnTimer30000:
 	stopnpctimer;
+	freeloop(1);   // varre muitos monstros: sem o limite de loop do servidor
 	.@now = gettimetick(2);
 	for (.@i = 0; .@i < $@lz_n; .@i++) {
 		.@k = getd("$@lzk_" + $@lz_map$[.@i] + "_" + $@lz_mob[.@i]);
@@ -45,12 +46,14 @@ OnTimer30000:
 		else
 			mapannounce $@lz_map$[.@i], "[Localizador] " + getmonsterinfo($@lz_mob[.@i], MOB_NAME) + " apareceu neste mapa!", bc_map, 0xFF5555;
 	}
+	freeloop(0);
 	initnpctimer;
 	end;
 
 // --- jogador entrou num mapa com MVP/mini-chefe
 OnPCLoadMapEvent:
 	if (callfunc("F_Leilao_IsBot")) end;
+	freeloop(1);
 	.@map$ = strcharinfo(3);
 	.@msg$ = "";
 	for (.@i = 0; .@i < $@lz_n; .@i++) {
@@ -66,6 +69,7 @@ OnPCLoadMapEvent:
 
 // --- enquanto estiver no mapa: alerta conforme chega perto
 OnProx:
+	freeloop(1);
 	.@map$ = strcharinfo(3);
 	.@best = 9999;
 	for (.@i = 0; .@i < $@lz_n; .@i++) {
@@ -101,6 +105,7 @@ OnProx:
 
 // --- está vivo agora no mapa?
 function	script	F_Lz_Vivo	{
+	freeloop(1);
 	.@i = getarg(0);
 	.@cnt = getmapunits(BL_MOB, $@lz_map$[.@i], .@u);
 	for (.@j = 0; .@j < .@cnt; .@j++) {
