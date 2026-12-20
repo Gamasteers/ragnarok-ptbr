@@ -357,7 +357,7 @@ sub travelTick {
 			$want = $d > 14 ? 1 : ($d <= 8 ? 0 : $travel);
 			$want = searchOwner($now) if $want == 0 && !owner();   # posicao velha: ele nao esta aqui
 		} else {
-			$want = searchOwner($now);                          # mesmo mapa, sem posicao dele
+			$want = owner() ? 0 : searchOwner($now);            # mesmo mapa, sem posicao dele
 		}
 		$searchSince = 0 if owner();
 	}
