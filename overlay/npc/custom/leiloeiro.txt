@@ -310,7 +310,7 @@ function	script	F_Leilao_BotConsign	{
 }
 
 // --- a cada minuto, cada bot online tem 10% de chance de olhar um anúncio (que não seja dele)
-//     e decidir: arremata, dá lance ou passa. Teto: 1,3x a 2,5x o valor de referência e no máximo 30% do zeny dele.
+//     e decidir: arremata, dá lance ou passa. Teto: 1,3x a 2,5x o valor de referência e no máximo 5% do zeny dele.
 function	script	F_Leilao_BotBid	{
 	query_sql "SELECT c.account_id,c.char_id,c.name FROM `char` c JOIN login l ON l.account_id=c.account_id WHERE c.online=1 AND l.userid LIKE 'bot\\_%'", .@baid, .@bcid2, .@bname$;
 	for (.@b = 0; .@b < getarraysize(.@baid); .@b++) {
@@ -328,7 +328,7 @@ function	script	F_Leilao_BotBid	{
 		if (.@val > .@cap) continue;
 		if (.@buy && .@val >= .@buy) { .@val = .@buy; .@arr = 1; }
 		if (!attachrid(.@aid)) continue;
-		if (.@val > Zeny * 30 / 100) { detachrid; continue; }
+		if (.@val > Zeny * 5 / 100) { detachrid; continue; }
 		Zeny -= .@val;
 		detachrid;
 		callfunc "F_Leilao_Bid", .@id, .@aid, .@cid, .@name$, .@val, .@arr;
