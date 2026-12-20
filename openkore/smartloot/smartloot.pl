@@ -110,10 +110,13 @@ sub setMode {
 	if ($m eq 'follow') {
 		configModify('follow', 1, 1); configModify('attackAuto', 1, 1); configModify('attackAuto_party', 1, 1);
 		configModify('lockMap', '', 1); configModify('route_randomWalk', 0, 1);
+		# com o dono: nunca foge de Fly Wing/Teleport (a Fly Wing levaria ele junto)
+		configModify($_, 0, 1) for qw(teleportAuto_hp teleportAuto_deadly teleportAuto_maxDmg teleportAuto_maxDmgInLock teleportAuto_totalDmg teleportAuto_minAggressives teleportAuto_minAggressivesInLock teleportAuto_search teleportAuto_idle teleportAuto_unstuck teleportAuto_atkMiss teleportAuto_atkCount teleportAuto_portal);
 		message "[smartloot] Dono online: seguindo $config{smartLoot_owner}\n";
 	} elsif ($m eq 'hunt') {
 		configModify('follow', 0, 1); configModify('attackAuto', 2, 1); configModify('attackAuto_party', 1, 1);
 		configModify('lockMap', $config{smartLoot_huntMap} || '', 1); configModify('route_randomWalk', 1, 1);
+		configModify('teleportAuto_hp', 10, 1); configModify('teleportAuto_deadly', 1, 1);   # sozinha pode fugir
 		message "[smartloot] Dono offline ou fora da party: jogando sozinha (ate o nivel $config{smartLoot_ownerLevel})\n";
 	} else {
 		configModify('follow', 0, 1); configModify('attackAuto', 1, 1);
