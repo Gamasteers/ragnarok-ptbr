@@ -36,11 +36,18 @@ my ($nextShort, $nextLong, $nextEmote, $lastMapCheck) = (0, 0, 0, 0);
 my ($breakUntil, $breakHP) = (0, 0);
 my ($lingerUntil, $lingerDone, $baseMap) = (0, 0, undef);
 my %bots;
+my %parties;              # grupo => [membros]
+my ($lastParty, $followSet) = (0, 0);
 
 sub rnd { my ($a, $b) = @_; return $a + rand($b - $a); }
 sub pick { return $_[int rand @_]; }
 sub say_later { my ($delay, $cmd) = @_; push @queue, [time + $delay, $cmd]; }
-sub following { return $config{follow} ? 1 : 0; }
+sub following {
+	return 1 if $config{follow};
+	# bot de suporte (smartloot): so age sozinho quando esta no modo caca (attackAuto 2)
+	return 1 if $config{smartLoot_owner} && ($config{attackAuto} || 0) != 2;
+	return 0;
+}
 sub busy {
 	return 1 if AI::inQueue('attack', 'skill_use', 'items_take', 'take', 'sellAuto', 'buyAuto', 'storageAuto', 'deal', 'NPC');
 	return 0;
@@ -57,8 +64,13 @@ sub loadBotTable {
 	my @names;
 	while (<$fh>) {
 		chomp; next if /^\s*(#|$)/;
-		my ($user, $maps, $shop, $town) = split /\|/;
+		my ($user, $maps, $shop, $town, $party, $leader) = split /\|/;
 		(my $n = $user) =~ s/^bot_//; push @names, ucfirst $n;
+		push @{ $parties{$party} }, ucfirst $n if $party;
+		if ($config{username} && $user eq $config{username}) {
+			configModify('humano_party', $party || '', 1);
+			configModify('humano_leader', $leader || '', 1);
+		}
 		next unless $config{username} && $user eq $config{username};
 		configModify('humano', 1, 1);
 		configModify('humano_maps', $maps, 1);
@@ -116,7 +128,7 @@ sub mapTick {
 	my $want = mapForLevel() or return;
 	if ($config{smartLoot_owner}) {          # bot de suporte: so muda o mapa de caca solo
 		configModify('smartLoot_huntMap', $want, 1) if ($config{smartLoot_huntMap} || '') ne $want;
-		return if following();
+		return;                                  # o smartloot decide quando usar esse mapa
 	}
 	return if $lingerUntil;                    # passeando na cidade
 	if (($config{lockMap} || '') ne $want) {
@@ -227,6 +239,36 @@ sub emoteTick {
 	Commands::run('e ' . pick(qw(heh hmm ho ok swt ... e15 e10)));
 }
 
+
+# --- grupos entre bots: o lider cria o grupo e convida; os outros seguem o lider e lutam junto
+sub partyTick {
+	my ($now) = @_;
+	my $party = $config{humano_party} or return;
+	my $leader = $config{humano_leader} or return;
+	return if $now - $lastParty < 45;
+	$lastParty = $now;
+	if ($leader eq $char->{name}) {
+		if (!$char->{party} || !$char->{party}{joined}) {
+			message "[humano] Criando o grupo $party\n";
+			Commands::run("party create $party");
+			return;
+		}
+		my %in = map { ($_->{name} || '') => 1 } values %{ $char->{party}{users} || {} };
+		for my $m (@{ $parties{$party} || [] }) {
+			next if $m eq $char->{name} || $in{$m};
+			Commands::run("party request $m");
+			last;
+		}
+	} elsif (!$followSet) {
+		$followSet = 1;
+		configModify('follow', 1, 1);
+		configModify('followTarget', $leader, 1);
+		configModify('followSitAuto', 1, 1);
+		configModify('attackAuto', 2, 1);
+		message "[humano] Seguindo o lider $leader\n";
+	}
+}
+
 sub tick {
 	return unless $config{humano} && $char && $field;
 	my $now = time;
@@ -235,6 +277,7 @@ sub tick {
 		Commands::run($q->[1]);
 	}
 	@queue = sort { $a->[0] <=> $b->[0] } @queue;
+	partyTick($now);
 	mapTick($now);
 	townTick($now);
 	breakTick($now);

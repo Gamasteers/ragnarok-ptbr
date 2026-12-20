@@ -106,8 +106,8 @@ sub setMode {
 		message "[smartloot] Dono offline: cacando ate o nivel $config{smartLoot_ownerLevel}\n";
 	} else {
 		configModify('follow', 0, 1); configModify('attackAuto', 1, 1);
-		configModify('lockMap', '', 1); configModify('route_randomWalk', 0, 1);
-		message "[smartloot] Chegou no nivel do dono: esperando\n";
+		configModify('lockMap', $config{smartLoot_waitMap} || 'payon', 1); configModify('route_randomWalk', 0, 1);
+		message "[smartloot] Chegou no nivel do dono: esperando na cidade\n";
 	}
 }
 
@@ -119,6 +119,9 @@ sub modeTick {
 	my $p = owner();
 	if ($p && $p->{lv} && $p->{lv} != ($config{smartLoot_ownerLevel} || 0)) {
 		configModify('smartLoot_ownerLevel', $p->{lv}, 1);
+	}
+	if ($mode eq 'hunt' && ($config{lockMap} || '') ne ($config{smartLoot_huntMap} || '')) {
+		configModify('lockMap', $config{smartLoot_huntMap} || '', 1);
 	}
 	if (ownerOnline() || $p) { setMode('follow'); }
 	elsif ($char->{lv} < ($config{smartLoot_ownerLevel} || 0)) { setMode('hunt'); }
