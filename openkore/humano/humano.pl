@@ -26,6 +26,7 @@ my $hooks = Plugins::addHooks(
 	['base_level_changed', \&onLevel],
 	['packet_skilluse', \&onSkill],
 	['packet_mapChange', \&onMap],
+	['npc_talk_responses', \&onJobMenu],
 );
 sub unload { Plugins::delHooks($hooks); }
 
@@ -257,6 +258,61 @@ sub emoteTick {
 }
 
 
+# --- troca de classe pela quest oficial, como um jogador (config jobChange <classe>)
+#     cada classe: NPC (mapa x y), respostas desejadas nos menus (regex, em ordem de preferencia), id da classe nova
+my %jobQuest = (
+	Taekwon => { npc => ['payon_in01', 62, 10], want => [qr/join you|junto/i, qr/head on|de frente/i, qr/Accept differences|aceito/i, qr/^Yes|^Sim/i], id => 4046,
+	             fala => 'vou virar taekwon, ja volto', pronto => 'virei taekwon!' },
+);
+my ($jobOn, $jobTalk, $jobMove, $jobSaid) = (0, 0, 0, 0);
+sub jobTick {
+	my ($now) = @_;
+	my $q = $jobQuest{$config{jobChange} || ''} or return 0;
+	if (($char->{jobID} // -1) == $q->{id}) {           # conseguiu
+		configModify('jobChange', '', 1);
+		configModify('skillsAddAuto_list', $config{jobChange_skills}, 1) if $config{jobChange_skills};
+		configModify('statsAddAuto_list', $config{jobChange_stats}, 1) if $config{jobChange_stats};
+		configModify('follow', $config{humano_leader} && $config{humano_leader} ne $char->{name} ? 1 : 0, 1);
+		configModify('attackAuto', 2, 1); configModify('autoTalkCont', 0, 1);
+		Commands::run(($char->{party} && %{ $char->{party} } ? 'p ' : 'c ') . $q->{pronto});
+		message "[humano] Troca de classe concluida\n";
+		$jobOn = 0;
+		return 0;
+	}
+	return 0 unless ($char->{jobID} // -1) == 0 && ($char->{lv_job} || 0) >= 10;   # Novice com nivel de classe 10
+	if (!$jobOn) {
+		$jobOn = 1;
+		configModify('follow', 0, 1); configModify('lockMap', '', 1); configModify('route_randomWalk', 0, 1);
+		configModify('attackAuto', 1, 1); configModify('autoTalkCont', 1, 1); configModify('route_maxWarpFee', 10000, 1);
+		AI::clear('route', 'move', 'attack');
+		Commands::run(($char->{party} && %{ $char->{party} } ? 'p ' : 'c ') . $q->{fala}) unless $jobSaid++;
+		message "[humano] Indo fazer a quest de $config{jobChange}\n";
+	}
+	return 1 if AI::inQueue('NPC', 'attack');
+	my ($m, $x, $y) = @{ $q->{npc} };
+	my $pos = $char->position;
+	if ($field->baseName ne $m || abs($pos->{x} - $x) + abs($pos->{y} - $y) > 4) {
+		if ($now - $jobMove > 30 || !AI::inQueue('route', 'mapRoute')) { $jobMove = $now; Commands::run("move $m $x $y"); }
+		return 1;
+	}
+	if ($now - $jobTalk > 15) { $jobTalk = $now; Commands::run("talknpc $x $y"); }
+	return 1;
+}
+sub onJobMenu {
+	my (undef, $a) = @_;
+	my $q = $jobQuest{$config{jobChange} || ''} or return;
+	my @r = @{ $a->{responses} || [] };
+	for my $re (@{ $q->{want} }) {
+		for my $i (0 .. $#r) {
+			next unless $r[$i] =~ $re;
+			message "[humano] Quest: escolhendo '$r[$i]'\n";
+			Commands::run("talk resp $i");
+			return;
+		}
+	}
+	Commands::run("talk resp $#r");   # nada conhecido: sai da conversa
+}
+
 # --- party junta: membro longe do lider vai direto (sem lutar/sentar); lider espera quem ficou em outro mapa
 my ($ptTravel, $lastPt, $waitSave) = (0, 0, undef);
 my %ptSave;
@@ -401,6 +457,7 @@ sub tick {
 		Commands::run($q->[1]);
 	}
 	@queue = sort { $a->[0] <=> $b->[0] } @queue;
+	if (jobTick($now)) { healTick($now); return; }   # fazendo a quest de classe: o resto espera
 	partyTick($now);
 	partyTravelTick($now);
 	leaderWaitTick($now);
