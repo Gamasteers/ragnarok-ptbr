@@ -122,6 +122,14 @@ sub init {
 	# listas de cura montadas no healTick conforme o HP maximo (ignora cura fraca demais pro nivel)
 	configModify('useSelf_item_0_hp', '30..60%', 1);
 	configModify('useSelf_item_1_hp', '< 30%', 1);
+	# F) SP em luta: fraco primeiro abaixo de 30%, forte (Blue Potion/Royal Jelly) so abaixo de 15%; fora de luta senta
+	configModify('useSelf_item_2', 'Grape,Grape Juice,Blue Herb', 1);
+	configModify('useSelf_item_2_sp', '< 30%', 1);
+	configModify('useSelf_item_2_onAction', 'attack,skill_use', 1);
+	configModify('useSelf_item_3', 'Blue Potion,Royal Jelly', 1);
+	configModify('useSelf_item_3_sp', '< 15%', 1);
+	configModify('useSelf_item_3_onAction', 'attack,skill_use', 1);
+	$pickupitems{$_} = 1 for (505, 510, 514, 526, 533);
 	message "[humano] ligado\n";
 }
 
@@ -479,8 +487,21 @@ sub tick {
 	emoteTick($now) unless $breakUntil;
 }
 
+# volta pra cidade com Butterfly Wing (no maximo 1 vez a cada 2 min)
+my $lastWing = 0;
+sub flyHome {
+	my ($now) = @_;
+	return if $now - $lastWing < 120;
+	my $w = $char->inventory->getByNameID(602) or return;
+	$lastWing = $now;
+	message "[humano] Sem suprimento longe da cidade: Butterfly Wing\n";
+	say_later(1, 'p acabou meu suprimento, volto ja');
+	Commands::run("is $w->{binID}");
+}
+
 # --- arqueiro: equipa flecha, compra quando acaba e nao fica atirando sem flecha
 my ($lastArrow, $noArrow) = (0, 0);
+my $inTownNow = sub { my (undef, $t) = nearShop(); my %c = map { $_ => 1 } split /,/, $t; return $c{$field->baseName}; };
 sub arrowTick {
 	my ($now) = @_;
 	return if $now - $lastArrow < 3;
@@ -501,6 +522,7 @@ sub arrowTick {
 	setIf('buyAuto_1_minAmount', 150);
 	setIf('buyAuto_1_maxAmount', 1500);
 	setIf('buyAuto_1_zeny', '> 500');
+	flyHome($now) if !$n && !following() && !$inTownNow->();
 	if (!$n && !$noArrow) { $noArrow = 1; configModify('attackAuto', 0, 1); AI::clear('attack', 'skill_use'); message "[humano] Sem flecha: indo comprar\n"; }
 	elsif ($n && $noArrow) { $noArrow = 0; configModify('attackAuto', following() ? 2 : 2, 1); message "[humano] Flechas compradas\n"; }
 }
@@ -530,12 +552,20 @@ sub nearShop {
 	return ($config{humano_shop} || 'payon 159 96', $t);
 }
 
+# [nome, peso, zeny minimo, id] da pocao da faixa de nivel
 sub potTier {
 	my $lv = $char->{lv} || 1;
-	return ['Red Potion', 20, 1500, 501]    if $lv < 40;
-	return ['Orange Potion', 15, 8000, 502] if $lv < 60;
-	return ['Yellow Potion', 15, 8000, 503] if $lv <= 75;
+	return ['Red Potion', 7, 1500, 501]     if $lv < 40;
+	return ['Orange Potion', 10, 8000, 502] if $lv < 60;
+	return ['Yellow Potion', 13, 8000, 503] if $lv <= 75;
 	return ['White Potion', 15, 20000, 504];
+}
+# estoque alvo: ate 250 pocoes, usando no maximo 25% da carga (margem grande como a do dono)
+sub potTarget {
+	my ($peso) = @_;
+	my $cap = int(($char->{weight_max} || 2000) * 0.25 / $peso);
+	$cap = 250 if $cap > 250;
+	return $cap < 20 ? 20 : $cap;
 }
 
 sub healTick {
@@ -563,11 +593,18 @@ sub healTick {
 		$pts += $v * $it->{amount} unless $fraco{$it->{nameID}};
 	}
 	return unless $config{humano_shop};
-	my ($name, $max, $zeny, $id) = @{ potTier() };
+	my ($name, $peso, $zeny, $id) = @{ potTier() };
+	my $max = potTarget($peso);
+	# cabe no bolso: gasta no maximo 60% do zeny (o resto fica de reserva), nunca deixa de comprar por falta
+	my %preco = (501 => 50, 502 => 200, 503 => 550, 504 => 1200);
+	my $tem = 0; for my $it (@{ $char->inventory->getItems }) { $tem += $it->{amount} if $it->{nameID} == $id; }
+	my $pode = $tem + int(($char->{zeny} || 0) * 0.6 / $preco{$id});
+	$max = $pode if $pode < $max;
+	$max = $tem + 1 if $max <= $tem;
 	setIf('buyAuto_0_maxAmount', $max);
-	setIf('buyAuto_0_zeny', "> $zeny");
-	# compra quando o total de cura na bolsa cai abaixo de ~8 pocoes do nivel dele
-	my $low = $pts < 8 * $healPts{$id};
+	setIf('buyAuto_0_zeny', "> " . $preco{$id} * 2);
+	# compra quando a cura na bolsa cai abaixo de 30% do estoque alvo
+	my $low = $pts < 0.3 * $max * $healPts{$id};
 	my ($shopNpc, $towns) = nearShop();
 	unless (AI::inQueue('buyAuto', 'sellAuto')) {        # nao troca de loja no meio do caminho
 		setIf('sellAuto_npc', $shopNpc);
@@ -582,6 +619,11 @@ sub healTick {
 	# fora da hora de comprar, desliga a compra (com 0 pocoes o OpenKore achava que faltava e ia embora)
 	setIf('buyAuto_0', $low ? $name : '');
 	setIf('buyAuto_0_minAmount', $low ? $max - 1 : 0);
+	# G) Butterfly Wing: aproveita a viagem pra ter 2 na bolsa; sem cura nenhuma longe da cidade, volta voando
+	setIf('buyAuto_2', $low ? 'Butterfly Wing' : '');
+	setIf('buyAuto_2_npc', $shopNpc) unless AI::inQueue('buyAuto');
+	setIf('buyAuto_2_minAmount', 1); setIf('buyAuto_2_maxAmount', 2);
+	flyHome($now) if $low && $pts == 0 && !following() && !$shopMap;
 	AI::clear('buyAuto') if !$low && AI::inQueue('buyAuto') && following();
 	# vender: seguindo o dono, so quando estiver na cidade da loja (nunca larga ele no mapa)
 	my $canSell = !(following() && $field->baseName ne $shopMap);
