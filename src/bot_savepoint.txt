@@ -1,0 +1,32 @@
+//===== Gamasteers RO =========================================
+//= Ponto de retorno dos bots que seguem alguém = o mesmo do dono.
+//= A cada 30s confere o ponto salvo do dono; se mudou, copia pro bot
+//= (bot online: savepoint; bot offline: direto no banco).
+//============================================================
+-	script	BotSavePoint	-1,{
+	end;
+OnInit:
+	setarray .bot$[0], "Irene";
+	setarray .dono$[0], "Gamasteers";
+	initnpctimer;
+	end;
+OnTimer30000:
+	stopnpctimer;
+	for (.@i = 0; .@i < getarraysize(.bot$); .@i++) {
+		.@daid = getcharid(3, .dono$[.@i]);
+		if (!.@daid || !attachrid(.@daid)) continue;
+		.@m$ = getsavepoint(0); .@x = getsavepoint(1); .@y = getsavepoint(2);
+		detachrid;
+		if (.@m$ == "") continue;
+		.@baid = getcharid(3, .bot$[.@i]);
+		if (.@baid && attachrid(.@baid)) {
+			if (getsavepoint(0) != .@m$ || getsavepoint(1) != .@x || getsavepoint(2) != .@y)
+				savepoint .@m$, .@x, .@y;
+			detachrid;
+		} else {
+			query_sql "UPDATE `char` SET save_map='" + escape_sql(.@m$) + "', save_x=" + .@x + ", save_y=" + .@y + " WHERE name='" + escape_sql(.bot$[.@i]) + "' AND online=0";
+		}
+	}
+	initnpctimer;
+	end;
+}
