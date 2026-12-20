@@ -1,2 +1,12 @@
 payon 256 285 payon_in01 45 11
 payon_in01 42 11 payon 253 285
+izlude 20 98 prt_fild08 367 212
+prt_fild08 371 212 izlude 24 98
+izlude 110 182 izlude_in 65 87
+izlude_in 65 84 izlude 112 179
+izlude 52 172 izlude_in 74 161
+izlude_in 74 158 izlude 52 168
+izlude 125 257 iz_ac01 99 29
+iz_ac01 100 24 izlude 127 253
+izlude_in 116 46 izlude 128 98
+izlude_in 148 127 izlude 210 161
