@@ -1,0 +1,107 @@
+//===== Gamasteers RO =========================================
+//= Localizador de MVPs e mini-chefes
+//= - Comando @mvp (qualquer jogador) ou NPC "Localizador" em Prontera e Payon.
+//= - Lista MVPs e mini-chefes, onde ficam e se estão vivos.
+//= - Quando alguém (jogador ou bot) mata um deles, anota a hora e calcula a volta.
+//= Dados: localizador_dados.txt (gerado dos spawns renewal).
+//============================================================
+-	script	Localizador	-1,{
+OnInit:
+	bindatcmd "mvp", strnpcinfo(3) + "::OnCmd", 0, 99;
+	end;
+
+OnCmd:
+	callfunc "F_Localizador";
+	end;
+
+OnNPCKillEvent:
+	if (!$@lz_track[killedrid]) end;
+	setd "$@lzk_" + strcharinfo(3) + "_" + killedrid, gettimetick(2);
+	setd "$@lzq_" + strcharinfo(3) + "_" + killedrid + "$", strcharinfo(0);
+	end;
+}
+
+prontera,155,92,4	script	Localizador#prt	4_M_ORIENT01,{
+	callfunc "F_Localizador";
+	end;
+}
+payon,166,99,4	duplicate(Localizador#prt)	Localizador#pay	4_M_ORIENT01
+
+// --- status de uma entrada (sem varrer o mapa): 0 vivo, 1 morto (com tempo), 2 talvez já voltou
+function	script	F_Lz_Status	{
+	.@i = getarg(0);
+	.@k = getd("$@lzk_" + $@lz_map$[.@i] + "_" + $@lz_mob[.@i]);
+	if (!.@k) return 0;
+	.@min = .@k + $@lz_d1[.@i] / 1000;
+	.@max = .@min + $@lz_d2[.@i] / 1000;
+	.@now = gettimetick(2);
+	if (.@now < .@min) return 1;
+	if (.@now < .@max) return 2;
+	return 0;
+}
+
+function	script	F_Lz_Min	{
+	.@s = max(0, getarg(0));
+	if (.@s >= 3600) return (.@s / 3600) + "h" + ((.@s % 3600) / 60) + "m";
+	return ((.@s + 59) / 60) + "min";
+}
+
+function	script	F_Localizador	{
+	mes "[Localizador]";
+	mes "Eu acompanho os monstros mais perigosos do mundo.";
+	mes "Quem você está procurando?";
+	next;
+	.@tipo = select("MVPs:Mini-chefes:Sair") - 1;
+	if (.@tipo == 2) close;
+	.@now = gettimetick(2);
+	.@menu$ = "";
+	for (.@i = 0; .@i < $@lz_n; .@i++) {
+		if ($@lz_tipo[.@i] != .@tipo) continue;
+		.@st = callfunc("F_Lz_Status", .@i);
+		.@k = getd("$@lzk_" + $@lz_map$[.@i] + "_" + $@lz_mob[.@i]);
+		if (.@st == 1) .@s$ = "^FF0000morto^000000, volta em " + callfunc("F_Lz_Min", .@k + $@lz_d1[.@i] / 1000 - .@now) + (($@lz_d2[.@i]) ? "~" + callfunc("F_Lz_Min", .@k + ($@lz_d1[.@i] + $@lz_d2[.@i]) / 1000 - .@now) : "");
+		else if (.@st == 2) .@s$ = "^FF8800pode já ter voltado^000000";
+		else .@s$ = "^009900vivo^000000";
+		.@idx[.@n] = .@i;
+		.@menu$ += getmonsterinfo($@lz_mob[.@i], MOB_NAME) + " (" + $@lz_map$[.@i] + ") - " + .@s$ + ":";
+		.@n++;
+	}
+	.@s = select(.@menu$ + "Voltar") - 1;
+	if (.@s >= .@n) close;
+	.@i = .@idx[.@s];
+	.@map$ = $@lz_map$[.@i];
+	.@mob = $@lz_mob[.@i];
+	// confere de verdade no mapa
+	.@cnt = getmapunits(BL_MOB, .@map$, .@u);
+	for (.@j = 0; .@j < .@cnt; .@j++) {
+		getunitdata .@u[.@j], .@d;
+		if (.@d[UMOB_MOBID] != .@mob) continue;
+		.@vx[.@v] = .@d[UMOB_X];
+		.@vy[.@v] = .@d[UMOB_Y];
+		.@v++;
+	}
+	mes "[Localizador]";
+	mes "^0000FF" + getmonsterinfo(.@mob, MOB_NAME) + "^000000 (nível " + getmonsterinfo(.@mob, MOB_LV) + ")";
+	mes "Mapa: " + .@map$;
+	if (.@v) {
+		mes "Está ^009900vivo^000000!";
+		for (.@j = 0; .@j < .@v; .@j++)
+			mes "Visto perto de " + .@vx[.@j] + ", " + .@vy[.@j];
+		if (strcharinfo(3) == .@map$)
+			for (.@j = 0; .@j < .@v; .@j++) viewpoint 1, .@vx[.@j], .@vy[.@j], .@j, 0xFF0000;
+	} else {
+		.@k = getd("$@lzk_" + .@map$ + "_" + .@mob);
+		if (.@k) {
+			mes "Está ^FF0000morto^000000.";
+			mes "Foi derrotado há " + callfunc("F_Lz_Min", .@now - .@k) + " por " + getd("$@lzq_" + .@map$ + "_" + .@mob + "$") + ".";
+			.@a = .@k + $@lz_d1[.@i] / 1000 - .@now;
+			.@b = .@a + $@lz_d2[.@i] / 1000;
+			if (.@b > 0) mes "Volta em " + callfunc("F_Lz_Min", .@a) + (.@b > .@a ? " a " + callfunc("F_Lz_Min", .@b) : "") + ".";
+			else mes "Já deve estar para nascer.";
+		} else {
+			mes "Não está no mapa agora, e eu não vi quem o derrotou.";
+		}
+	}
+	mes "Respawn: " + callfunc("F_Lz_Min", $@lz_d1[.@i] / 1000) + ($@lz_d2[.@i] ? " + até " + callfunc("F_Lz_Min", $@lz_d2[.@i] / 1000) : "") + ".";
+	close;
+}
