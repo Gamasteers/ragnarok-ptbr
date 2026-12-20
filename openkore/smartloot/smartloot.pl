@@ -34,6 +34,10 @@ sub wsp {
 my ($lastEquip, $lastGift, $lastMode) = (0, 0, 0);
 my $mode = '';
 my $stay = 0;            # dono mandou ficar
+my $solta;               # dono mandou "tchau": joga sozinha ou com outra party
+sub soltaFile { return Settings::getControlFilename('config.txt') =~ s/config\.txt$/irene_solta.txt/r; }
+sub soltaGet { unless (defined $solta) { $solta = 0; if (open my $fh, '<', soltaFile()) { $solta = (<$fh> // 0) + 0; close $fh; } } return $solta; }
+sub soltaSet { $solta = $_[0]; if (open my $fh, '>', soltaFile()) { print $fh $solta; close $fh; } Commands::run('pm "npc:BotExtras" ' . ($solta ? 'solta' : 'volta')); }
 my $grupo = 'Kael';      # sem o dono: joga com a party do Kael
 sub partyHas { my ($n) = @_; return 0 unless $char->{party} && $char->{party}{users}; for my $u (values %{ $char->{party}{users} }) { return 1 if ($u->{name} // '') eq $n && $u->{online}; } return 0; }
 my ($lastFly, $ownerLast) = (0, undef);
@@ -186,6 +190,7 @@ sub modeTick {
 	if ($mode eq 'hunt' && ($config{lockMap} || '') ne ($config{smartLoot_huntMap} || '')) {
 		configModify('lockMap', $config{smartLoot_huntMap} || '', 1);
 	}
+	if (soltaGet()) { $stay = 0; setMode(partyHas($grupo) ? 'grupo' : 'hunt'); return; }   # dono mandou tchau
 	if (ownerOnline()) { setMode($stay ? 'stay' : 'follow'); }          # dono online E na party dela
 	elsif ($char->{lv} < ($config{smartLoot_ownerLevel} || 0) && partyHas($grupo)) { $stay = 0; setMode('grupo'); }
 	elsif ($char->{lv} < ($config{smartLoot_ownerLevel} || 0)) { $stay = 0; setMode('hunt'); }
@@ -248,8 +253,18 @@ sub onChat {
 	}
 	my $resp = sub { Commands::run($pm ? "pm \"$name\" $_[0]" : "p $_[0]"); };
 	my $o = owner();
+	if ($msg =~ /^\s*(tchau|xau|vaza|pode ir|vai upar)\s*!*\s*$/i) {
+		soltaSet(1);
+		$resp->(partyHas($grupo) ? "falou! vou jogar com a party do $grupo. quando quiser me chama com vem" : "falou! vou upar por ai. quando quiser me chama com vem");
+		return;
+	}
+	if (soltaGet() && $msg =~ /^\s*(vem|vem ca|vem aqui|cola|aqui|irene vem|segue|bora|volta)\s*!*\s*$/i) {
+		soltaSet(0);
+		$resp->("bora! voltando pra sua party, ja te acho");
+		return;
+	}
 	if ($msg =~ /^\s*(comandos|ajuda)\s*\??\s*$/i) {
-		$resp->("vem, fica, buff, cura, sp, pot, folha, status");
+		$resp->("vem, fica, tchau, buff, cura, sp, pot, folha, status");
 		return;
 	}
 	if ($msg =~ /^\s*(fica|espera|para)\s*!*\s*$/i) {

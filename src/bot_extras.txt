@@ -2,6 +2,7 @@
 //= Extras dos bots
 //= - Irene: com o dono (Gamasteers) online fica na party dele; com ele offline
 //=   entra na party do Kael pra curar/buffar o grupo. Volta sozinha quando ele loga.
+//= - "tchau" (whisper do dono pra Irene): ela sai da party dele e joga sozinha ou com a do Kael; "vem" traz de volta.
 //= - Reset da Lyra (virou Taekwon com atributos de outra classe): uma vez, no login.
 //============================================================
 -	script	BotExtras	-1,{
@@ -17,11 +18,14 @@ OnTimer8000:
 	if (.@ia && isloggedin(.@ia, .@ic)) {
 		.@ipt = getcharid(1, "Irene");
 		.@alvo = 0;
-		if (.@da && isloggedin(.@da, .@dc)) {
+		if (!$irene_solta && .@da && isloggedin(.@da, .@dc)) {
 			.@alvo = getcharid(1, "Gamasteers");
 			if (.@alvo) $irene_pt_dono = .@alvo;
 		} else if (.@ka && isloggedin(.@ka, .@kc))
 			.@alvo = getcharid(1, "Kael");
+		// dono mandou "tchau" e o Kael nao ta online: sai da party do dono e joga sozinha
+		if (!.@alvo && $irene_solta && .@ipt && .@ipt == $irene_pt_dono)
+			party_delmember .@ic, .@ipt;
 		if (.@alvo && .@ipt != .@alvo) {
 			// sai num ciclo e entra no proximo (a saida passa pelo char-server)
 			if (.@ipt) party_delmember .@ic, .@ipt;
@@ -30,6 +34,13 @@ OnTimer8000:
 	}
 	freeloop(0);
 	initnpctimer;
+	end;
+
+// a Irene avisa o servidor quando o dono manda "tchau" (solta) ou "vem" (volta)
+OnWhisperGlobal:
+	if (strcharinfo(0) != "Irene") end;
+	if (@whispervar0$ == "solta") $irene_solta = 1;
+	else if (@whispervar0$ == "volta") $irene_solta = 0;
 	end;
 
 OnPCLoginEvent:
