@@ -6,7 +6,7 @@
 package smartloot;
 use strict;
 use Plugins;
-use Globals qw($char %config %pickupitems %items_control %currentDeal %incomingDeal %outgoingDeal $playersList);
+use Globals qw($char $field %config %pickupitems %items_control %currentDeal %incomingDeal %outgoingDeal $playersList);
 use Log qw(message);
 use Time::HiRes qw(time);
 use Settings;
