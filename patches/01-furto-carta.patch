@@ -1,0 +1,71 @@
+diff --git a/src/map/pc.cpp b/src/map/pc.cpp
+index 751ad6e..7f717cf 100755
+--- a/src/map/pc.cpp
++++ b/src/map/pc.cpp
+@@ -6811,6 +6811,41 @@ int32 pc_show_steal(block_list *bl,va_list ap)
+  * @param skill_lv: Level of skill used
+  * @return True on success or false otherwise
+  */
++// [ptbr] Furto (so a skill, nao o Arrebatar): 1 em 50 de pegar a carta do monstro
++bool pc_steal_card(map_session_data *sd, block_list *bl)
++{
++	if (!sd || !bl || bl->type != BL_MOB)
++		return false;
++	mob_data *md = (TBL_MOB *)bl;
++	if (md->state.steal_flag == UCHAR_MAX || (md->sc.opt1 && md->sc.opt1 != OPT1_BURNING))
++		return false;
++	status_data* md_status = status_get_status_data(*bl);
++	if (md->master_id || status_has_mode(md_status, MD_STATUSIMMUNE) || util::vector_exists(status_get_race2(md), RC2_TREASURE) || map_getmapflag(bl->m, MF_NOMOBLOOT))
++		return false;
++	std::shared_ptr<s_mob_drop> card = nullptr;
++	for (std::shared_ptr<s_mob_drop>& entry : md->db->dropitem) {
++		std::shared_ptr<item_data> id = item_db.find(entry->nameid);
++		if (id != nullptr && id->type == IT_CARD) {
++			card = entry;
++			break;
++		}
++	}
++	if (card == nullptr || rnd() % 50 != 0)
++		return false;
++	struct item tmp_item = {};
++	tmp_item.nameid = card->nameid;
++	tmp_item.amount = 1;
++	tmp_item.identify = 1;
++	if (pc_additem(sd, &tmp_item, 1, LOG_TYPE_PICKDROP_PLAYER))
++		return false; // sem espaco: segue o furto normal
++	md->state.steal_flag = UCHAR_MAX;
++	log_pick_mob(md, LOG_TYPE_STEAL, -1, &tmp_item);
++	char message[CHAT_SIZE_MAX];
++	safesnprintf(message, sizeof(message), "Voce furtou %s do %s!", item_db.find(card->nameid)->ename.c_str(), md->name);
++	clif_messagecolor(sd, color_table[COLOR_LIGHT_GREEN], message, false, SELF);
++	return true;
++}
++
+ bool pc_steal_item(map_session_data *sd,block_list *bl, uint16 skill_lv)
+ {
+ 	t_itemid itemid;
+diff --git a/src/map/pc.hpp b/src/map/pc.hpp
+index 4cb5e93..405e374 100644
+--- a/src/map/pc.hpp
++++ b/src/map/pc.hpp
+@@ -1496,6 +1496,7 @@ int32 pc_insert_card(map_session_data *sd,int32 idx_card,int32 idx_equip);
+ int32 pc_identifyall(map_session_data *sd, bool identify_item);
+ 
+ bool pc_steal_item(map_session_data *sd,block_list *bl, uint16 skill_lv);
++bool pc_steal_card(map_session_data *sd, block_list *bl); // [ptbr]
+ 
+ int32 pc_modifybuyvalue( const map_session_data*, int32 orig_value );
+ int32 pc_modifysellvalue( const map_session_data*,int32 orig_value );
+diff --git a/src/map/skills/thief/steal.cpp b/src/map/skills/thief/steal.cpp
+index 40ce6cd..e39af5a 100644
+--- a/src/map/skills/thief/steal.cpp
++++ b/src/map/skills/thief/steal.cpp
+@@ -14,7 +14,7 @@ void SkillSteal::castendNoDamageId(block_list *src, block_list *bl, uint16 skill
+ 	map_session_data *sd = BL_CAST(BL_PC, src);
+ 
+ 	if (sd) {
+-		if (pc_steal_item(sd, bl, skill_lv))
++		if (pc_steal_card(sd, bl) || pc_steal_item(sd, bl, skill_lv))   // [ptbr] Furto pode pegar a carta (1 em 50)
+ 			clif_skill_nodamage(src, *bl, getSkillId(), skill_lv);
+ 		else
+ 			clif_skill_fail(*sd, getSkillId(), USESKILL_FAIL);
