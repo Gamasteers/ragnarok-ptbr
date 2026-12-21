@@ -252,6 +252,14 @@ sub onChat {
 	}
 	my $resp = sub { Commands::run($pm ? "pm \"$name\" $_[0]" : "p $_[0]"); };
 	my $o = owner();
+	if ($msg =~ /^\s*(vem\s*tp|tp|teleporta|vem teleporta)\s*!*\s*$/i) {
+		soltaSet(0) if soltaGet() || !ownerOnline();
+		$stay = 0;
+		AI::clear('attack', 'move', 'route', 'mapRoute', 'items_take', 'take', 'sitting');
+		Commands::run('c @ireneparty tp');
+		$resp->("indo!");
+		return;
+	}
 	if ($msg =~ /^\s*(tchau|xau|vaza|pode ir|vai upar)\s*!*\s*$/i) {
 		soltaSet(1);
 		$resp->(partyHas($grupo) ? "falou! vou jogar com a party do $grupo. quando quiser me chama com vem" : "falou! vou upar por ai. quando quiser me chama com vem");
@@ -263,7 +271,7 @@ sub onChat {
 		return;
 	}
 	if ($msg =~ /^\s*(comandos|ajuda)\s*\??\s*$/i) {
-		$resp->("vem, fica, tchau, buff, cura, sp, pot, folha, status");
+		$resp->("vem, vem tp, fica, tchau, buff, cura, sp, pot, folha, status");
 		return;
 	}
 	if ($msg =~ /^\s*(fica|espera|para)\s*!*\s*$/i) {

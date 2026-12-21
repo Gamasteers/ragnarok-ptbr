@@ -42,6 +42,12 @@ OnCmd:
 	if (strcharinfo(0) != "Irene") end;
 	if (.@atcmd_parameters$[0] == "solta") $irene_solta = 1;
 	else if (.@atcmd_parameters$[0] == "volta") $irene_solta = 0;
+	else if (.@atcmd_parameters$[0] == "tp") {   // dono mandou "vem tp": aparece do lado dele
+		query_sql "SELECT account_id, char_id FROM `char` WHERE name='Gamasteers'", .@da, .@dc;
+		if (!.@da || !isloggedin(.@da, .@dc)) end;
+		getmapxy(.@m$, .@x, .@y, BL_PC, "Gamasteers");
+		if (.@m$ != "") { specialeffect2 EF_TELEPORTATION; warp .@m$, .@x, .@y; }
+	}
 	end;
 
 OnPCLoginEvent:
