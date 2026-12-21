@@ -424,9 +424,47 @@ sub leaderWaitTick {
 	}
 }
 
+# --- dono (Gamasteers) chamou o pessoal: com ele na minha party, sigo ele em vez do lider
+my ($ownerMode, $lastOwner, $ownerRw) = (0, 0, 0);
+sub ownerTick {
+	my ($now) = @_;
+	return if $config{smartLoot_owner} || !$config{humano_party} || $classeOn || $jobOn;
+	return if $now - $lastOwner < 10;
+	$lastOwner = $now;
+	my $dono = $config{humano_dono} || 'Gamasteers';
+	my $com = 0;
+	$com = scalar grep { ($_->{name} || '') eq $dono } values %{ $char->{party}{users} || {} }
+		if $char->{party} && $char->{party}{joined};
+	if ($com && !$ownerMode) {
+		$ownerMode = 1;
+		$ownerRw = $config{route_randomWalk} || 0;
+		configModify('follow', 1, 1);
+		configModify('followTarget', $dono, 1);
+		configModify('followSitAuto', 1, 1);
+		configModify('attackAuto', 2, 1);
+		configModify('route_maxWarpFee', 10000, 1);
+		configModify('lockMap', '', 1);
+		configModify('route_randomWalk', 0, 1);
+		$lingerUntil = 0;
+		AI::clear('route', 'mapRoute', 'move');
+		message "[humano] Dono chamou: seguindo $dono\n";
+	} elsif (!$com && $ownerMode) {
+		$ownerMode = 0;
+		$followSet = 0; $lastParty = 0;             # volta pro grupo dos bots
+		if (($config{humano_leader} || '') eq $char->{name}) {
+			configModify('follow', 0, 1);
+			configModify('route_randomWalk', $ownerRw, 1);
+		}
+		AI::clear('route', 'mapRoute', 'move', 'follow');
+		message "[humano] Dono dispensou: voltando pro meu grupo\n";
+	}
+}
+
 # --- grupos entre bots: o lider cria o grupo e convida; os outros seguem o lider e lutam junto
 sub partyTick {
 	my ($now) = @_;
+	ownerTick($now);
+	return if $ownerMode;
 	my $party = $config{humano_party} or return;
 	my $leader = $config{humano_leader} or return;
 	return if $now - $lastParty < 45;
