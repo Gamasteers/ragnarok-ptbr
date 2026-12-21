@@ -1,4 +1,4 @@
-# Overrides do servidor (ragnarok-ptbr): @warp liberado pra todo jogador
+# Overrides do servidor (ragnarok-ptbr): @warp e ver equipamento de outros jogadores/bots liberados pra todo jogador
 Header:
   Type: PLAYER_GROUP_DB
   Version: 1
@@ -9,3 +9,5 @@ Body:
     Level: 0
     Commands:
       warp: true
+    Permissions:
+      view_equipment: true
