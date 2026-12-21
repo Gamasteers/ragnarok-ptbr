@@ -1,18 +1,18 @@
 diff --git a/src/map/pc.cpp b/src/map/pc.cpp
-index 751ad6e..7f717cf 100755
+index 751ad6e..e486325 100755
 --- a/src/map/pc.cpp
 +++ b/src/map/pc.cpp
-@@ -6811,6 +6811,41 @@ int32 pc_show_steal(block_list *bl,va_list ap)
+@@ -6811,6 +6811,40 @@ int32 pc_show_steal(block_list *bl,va_list ap)
   * @param skill_lv: Level of skill used
   * @return True on success or false otherwise
   */
-+// [ptbr] Furto (so a skill, nao o Arrebatar): 1 em 50 de pegar a carta do monstro
++// [ptbr] Furto (so a skill, nao o Arrebatar): 1 em 50 de pegar a carta do monstro, quantas vezes quiser no mesmo monstro
 +bool pc_steal_card(map_session_data *sd, block_list *bl)
 +{
 +	if (!sd || !bl || bl->type != BL_MOB)
 +		return false;
 +	mob_data *md = (TBL_MOB *)bl;
-+	if (md->state.steal_flag == UCHAR_MAX || (md->sc.opt1 && md->sc.opt1 != OPT1_BURNING))
++	if (md->sc.opt1 && md->sc.opt1 != OPT1_BURNING)   // carta pode sair de novo no mesmo monstro
 +		return false;
 +	status_data* md_status = status_get_status_data(*bl);
 +	if (md->master_id || status_has_mode(md_status, MD_STATUSIMMUNE) || util::vector_exists(status_get_race2(md), RC2_TREASURE) || map_getmapflag(bl->m, MF_NOMOBLOOT))
@@ -33,7 +33,6 @@ index 751ad6e..7f717cf 100755
 +	tmp_item.identify = 1;
 +	if (pc_additem(sd, &tmp_item, 1, LOG_TYPE_PICKDROP_PLAYER))
 +		return false; // sem espaco: segue o furto normal
-+	md->state.steal_flag = UCHAR_MAX;
 +	log_pick_mob(md, LOG_TYPE_STEAL, -1, &tmp_item);
 +	char message[CHAT_SIZE_MAX];
 +	safesnprintf(message, sizeof(message), "Voce furtou %s do %s!", item_db.find(card->nameid)->ename.c_str(), md->name);
