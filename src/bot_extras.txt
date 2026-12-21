@@ -35,7 +35,8 @@ OnTimer8000:
 		}
 	}
 	// "grupo": chama os outros bots pra party do dono (enquanto ele estiver online)
-	.@dpt = (.@da && isloggedin(.@da, .@dc)) ? getcharid(1, "Gamasteers") : 0;
+	.@dpt = 0;
+	if (.@da && isloggedin(.@da, .@dc)) .@dpt = getcharid(1, "Gamasteers");
 	if (.@dpt) $bots_pt_dono = .@dpt;
 	setarray .@nomes$[0], "Kael", "Tavi", "Lyra", "Selene", "Bruno";
 	for (.@i = 0; .@i < getarraysize(.@nomes$); .@i++) {
