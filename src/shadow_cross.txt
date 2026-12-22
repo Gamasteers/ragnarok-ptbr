@@ -70,7 +70,11 @@ ve_in,212,384,3	script	Verkhasel#shcross1	997,{
 		next;
 		mes "[Verkhasel]";
 		mes "Para enfrenta-la você precisa de ^0000FF5 Cristal de Escuridão^000000 e ^0000FF20 Pedaço de Escuridão^000000.";
-		mes "Cace-os, e depois me procure em ^0000FFve_fild05 (317, 235)^000000.";
+		mes "O Cristal de Escuridão cai dos ^0000FFEncarnação de Morroc^000000 na ^0000FFDimension Gorge^000000, a leste de Morroc.";
+		next;
+		mes "[Verkhasel]";
+		mes "O Pedaço de Escuridão cai de ^0000FFRata^000000, ^0000FFDuneyrr^000000 e ^0000FFPetal^000000.";
+		mes "Cace tudo e depois me procure em ^0000FFve_fild05 (317, 235)^000000.";
 		set SHCROSS_Q, 7;
 		close;
 	}
