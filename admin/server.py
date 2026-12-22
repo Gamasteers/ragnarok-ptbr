@@ -131,7 +131,8 @@ def write_ratios(lst):
 FLAGS = [
     ('falas',    'Falas e emotes aleatorios'),
     ('dificil',  'Fugir de mapa dificil (2 mortes em 30 min)'),
-    ('equip',    'Vestir o melhor equipamento sozinho'),
+    ('equip',    'Vestir e comprar o melhor equipamento nas lojas'),
+    ('bis',      'Cacar onde dropa o melhor equipamento da classe (BIS)'),
     ('cartas',   'Encaixar cartas baratas nos equipamentos'),
     ('leilao',   'Postar itens/cartas no Leiloeiro'),
     ('grupo',    'Grupos entre os bots (lider cria, outros seguem)'),

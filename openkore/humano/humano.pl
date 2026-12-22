@@ -179,6 +179,7 @@ sub init {
 # --- 6) mapa conforme o nivel
 sub mapForLevel {
 	return $easyMap if $easyUntil && $easyMap;
+	return $bisMap if $bisMap && flagOn('bis');
 	my $best;
 	for (split /\s*,\s*/, ($config{humano_maps} || '')) {
 		my ($lv, $map) = split /:/;
@@ -585,6 +586,8 @@ sub tick {
 	healTick($now);
 	leafTick($now) if flagOn('folhas');
 	gearTick($now) if flagOn('equip');
+	gearBuyTick($now) if flagOn('equip');
+	bisTick($now) if flagOn('bis');
 	cardTick($now) if flagOn('cartas');
 	mailTick($now);
 	giftTick($now);
@@ -857,6 +860,101 @@ sub gearTick {
 		$lastGear = $now + 5;
 		return;
 	}
+}
+
+
+# --- 5b) compra de equipamento nas lojas de NPC da cidade: o melhor que a classe/nivel veste e o zeny paga
+my (%preco, %lojaEq, $lastBuyGear, $buyGearId);
+sub loadBuyData {
+	return if %preco;
+	for my $pair (['humano_precos.txt', \%preco], ['humano_lojas.txt', \%lojaEq]) {
+		my $f = Settings::getControlFilename($pair->[0]) or next;
+		open my $fh, '<', $f or next;
+		while (<$fh>) { next if /^#/; chomp; my ($id, $v) = split /\t/, $_, 2; $pair->[1]{$id} = $v if $id && defined $v; }
+		close $fh;
+	}
+}
+sub gearBuyTick {
+	my ($now) = @_;
+	return if $config{smartLoot_owner};
+	return if $now - ($lastBuyGear // 0) < 90;
+	$lastBuyGear = $now;
+	return unless inTown() && !busy() && !$char->{dead} && $char->inventory && $char->inventory->isReady;
+	loadGear() unless %gear;
+	loadBuyData();
+	my $job = $jobName{$char->{jobID}} // return;
+	my $zeny = $char->{zeny} || 0;
+	my (undef, $towns) = nearShop();
+	my %town = map { $_ => 1 } split /,/, ($towns || '');
+	# o que ja foi comprado e ainda nao vestido: espera o gearTick
+	for my $it (@{ $char->inventory->getItems }) { return if !$it->{equipped} && $gear{$it->{nameID}} && $preco{$it->{nameID}} && canWear($it); }
+	my ($melhor, $ganho, $npc) = (0, 3);
+	for my $id (keys %preco) {
+		my $g = $gear{$id} or next;
+		next unless $g->[6]{$job} && ($char->{lv} || 1) >= $g->[5];
+		my @sl = @{ $g->[0] };
+		next if grep { $_ eq 'acc' || $_ eq 'robe' || $_ eq 'lowHead' || $_ eq 'midHead' } @sl;          # so arma, escudo, capacete, armadura, calcado
+		next if grep({ $_ eq 'leftHand' } @sl) && grep({ $_ eq 'rightHand' } @sl) && $g->[7] !~ /Bow|Staff/;
+		my $p = $preco{$id}; next unless $p > 0 && $p <= $zeny - 2500;                                  # sobra pra pocao
+		# vendido nesta cidade?
+		my $where; for my $w (split /;/, ($lojaEq{$id} || '')) { my ($m) = split / /, $w; if ($town{$m}) { $where = $w; last; } }
+		next unless $where;
+		my $cur = 0;
+		for my $k (@sl) {
+			my $e = $char->{equipment}{$k}; $cur += gearScore($e) if $e;
+		}
+		my $new = $g->[3] * 4 + $g->[4] * 2 + (($jobName{$char->{jobID}} // '') =~ /Mage|Wizard|Sage|Acolyte|Priest|Monk/ ? $g->[2] * 2 + $g->[1] * 0.3 : $g->[1] + $g->[2] * 0.2);
+		next unless $new - $cur > $ganho;
+		($melhor, $ganho, $npc) = ($id, $new - $cur, $where);
+	}
+	return unless $melhor;
+	my $nome = Misc::itemNameSimple($melhor);
+	message "[humano] Vou comprar equipamento: $nome ($preco{$melhor}z, ganho $ganho) em $npc\n";
+	$items_control{$melhor} = { keep => 1, storage => 0, sell => 0 };
+	$buyGearId = $melhor;
+	configModify('buyAuto_3', $nome, 1);
+	configModify('buyAuto_3_npc', $npc, 1);
+	configModify('buyAuto_3_minAmount', 0, 1);
+	configModify('buyAuto_3_maxAmount', 1, 1);
+	configModify('buyAuto_3_zeny', '> ' . ($preco{$melhor} + 500), 1);
+}
+
+
+# --- 5c) BIS: escolhe o mapa de caca onde dropa o melhor equipamento que a classe/nivel pode usar
+my ($bisMap, $bisId, $lastBis, %bisData) = ('', 0, 0);
+sub bisTick {
+	my ($now) = @_;
+	return if $config{smartLoot_owner} || $now - $lastBis < 600;
+	return unless $char && $char->{lv};
+	$lastBis = $now;
+	loadGear() unless %gear;
+	unless (%bisData) {
+		my $f = Settings::getControlFilename('humano_bis.txt');
+		if ($f && open my $fh, '<', $f) { while (<$fh>) { next if /^#/; chomp; my ($id, $r) = split /\t/, $_, 2; $bisData{$id} = $r if $r; } close $fh; }
+	}
+	my $job = $jobName{$char->{jobID}} // return;
+	my $mago = $job =~ /Mage|Wizard|Sage|Acolyte|Priest|Monk/ ? 1 : 0;
+	my ($best, $bv, $bm, $bn) = (0, 0, '', '');
+	for my $id (keys %bisData) {
+		my $g = $gear{$id} or next;
+		next unless $g->[6]{$job} && ($char->{lv} || 1) >= $g->[5];
+		my @sl = @{ $g->[0] };
+		next if grep({ $_ eq 'leftHand' } @sl) && grep({ $_ eq 'rightHand' } @sl) && $g->[7] !~ /Bow|Staff/;
+		my $cur = 0; for my $k (@sl) { my $e = $char->{equipment}{$k}; $cur += gearScore($e) if $e; }
+		my $new = $g->[3] * 4 + $g->[4] * 2 + ($mago ? $g->[2] * 2 + $g->[1] * 0.3 : $g->[1] + $g->[2] * 0.2);
+		my $gain = $new - $cur; next if $gain < 4;
+		for my $e (split /;/, $bisData{$id}) {
+			my ($rate, $mob, $mlv, $map, $cnt) = split / /, $e;
+			next if $mlv > $char->{lv} + 6 || $mlv < $char->{lv} - 28;
+			my $v = $gain * $rate * ($cnt > 150 ? 150 : $cnt);
+			($best, $bv, $bm, $bn) = ($id, $v, $map, "$mob/$mlv") if $v > $bv;
+		}
+	}
+	if ($best && $bm ne $bisMap) {
+		message "[humano] BIS: caçando item $best em $bm (monstro $bn)\n";
+	}
+	$bisMap = $best ? $bm : ''; $bisId = $best;
+	$items_control{$best} = { keep => 1, storage => 0, sell => 0 } if $best;
 }
 
 # --- 6) cartas: encaixa nos equipamentos as cartas mais baratas (as caras vao pro Leiloeiro)
