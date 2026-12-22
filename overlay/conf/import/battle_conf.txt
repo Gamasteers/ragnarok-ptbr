@@ -1,0 +1,3 @@
+// Gamasteers RO
+// monstros soltam zeny (alem do script zeny_extra)
+zeny_from_mobs: yes
