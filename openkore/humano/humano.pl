@@ -45,6 +45,7 @@ my $hooks = Plugins::addHooks(
 	['deal_you_added', sub { $dealGave = 1; }],
 	['rodex_mail_list', \&onMailList],
 	['packet_privMsg', \&onOwnerPM],
+	['rodex_unread_mail', sub { $mailGo = time; }],     # o servidor avisa o bot quando chega carta nova (ou ao logar com carta pendente)
 );
 sub unload { Plugins::delHooks($hooks); }
 
@@ -977,7 +978,7 @@ sub onOwnerPM {
 	$mailGo = time;
 	say_later(rnd(2, 5), "pm \"$a->{privMsgUser}\" ok, vou olhar o correio") if flagOn('feedback');
 }
-# correio: abre a cada ~40 min e quando o dono avisa por PM, pra pegar o que ele mandou
+# correio: abre quando chega carta nova (aviso automatico do servidor), a cada ~40 min e quando o dono avisa por PM
 sub mailTick {
 	my ($now) = @_;
 	return if $now < $mailNext && !$mailGo;
