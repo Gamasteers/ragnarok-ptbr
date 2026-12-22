@@ -168,7 +168,7 @@ sub setMode {
 	} elsif ($m eq 'hunt') {
 		configModify('follow', 0, 1); configModify('attackAuto', 2, 1); configModify('attackAuto_party', 1, 1);
 		configModify('lockMap', $config{smartLoot_huntMap} || '', 1); configModify('route_randomWalk', 1, 1);
-		configModify('teleportAuto_hp', 10, 1); configModify('teleportAuto_deadly', 1, 1);   # sozinha pode fugir
+		# nunca se teleporta (humano.pl noTpTick)
 		message "[smartloot] Dono offline ou fora da party: jogando sozinha (ate o nivel $config{smartLoot_ownerLevel})\n";
 	} else {
 		configModify('follow', 0, 1); configModify('attackAuto', 1, 1);
@@ -547,6 +547,7 @@ sub spTick {
 # com o dono: Fly Wing/Teleport so em ultimo caso (HP < 15% e sem nenhuma cura)
 sub sosTick {
 	my ($now) = @_;
+	return;   # sem teleporte: bots nunca fogem de Fly Wing, so andam e se curam
 	return unless $mode eq 'follow' && $char->{hp_max};
 	return if $now - $lastSos < 15;
 	return unless 100 * $char->{hp} / $char->{hp_max} < 15;

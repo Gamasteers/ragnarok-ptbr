@@ -565,9 +565,20 @@ sub leilaoTick {
 	Commands::run("talknpc $npc->[0] $npc->[1] c n");
 }
 
+# bots nunca se teleportam sozinhos (Fly Wing/skill): andam e se curam; padrao do OpenKore teleporta com HP<10%, dano alto ou erros
+my $noTpNext = 0;
+my @noTpKeys = qw(teleportAuto_hp teleportAuto_deadly teleportAuto_maxDmg teleportAuto_maxDmgInLock teleportAuto_totalDmg teleportAuto_minAggressives teleportAuto_minAggressivesInLock teleportAuto_search teleportAuto_idle teleportAuto_unstuck teleportAuto_atkMiss teleportAuto_atkCount teleportAuto_portal teleportAuto_sp teleportAuto_allPlayers teleportAuto_whenDanger_useSkill);
+sub noTpTick {
+	my ($now) = @_;
+	return if $now < $noTpNext;
+	$noTpNext = $now + 15;
+	for my $k (@noTpKeys) { configModify($k, 0, 1) if $config{$k}; }
+}
+
 sub tick {
 	return unless $config{humano} && $char && $field;
 	my $now = time;
+	noTpTick($now);
 	while (@queue && $queue[0][0] <= $now) {
 		my $q = shift @queue;
 		# cooldown: no maximo 1 fala a cada 3 min e 1 emote por minuto
