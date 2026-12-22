@@ -242,6 +242,7 @@ sub flyTick {
 
 # --- "vem" no chat (party, PM ou normal): ela larga o que esta fazendo e vai ate o dono
 my $lastCall = 0;
+my $sellNext = 0;    # proxima venda automatica na cidade (0 = agora)
 sub onChat {
 	my ($user, $msg, $pm) = @_;
 	my $name = $config{smartLoot_owner} or return;
@@ -286,8 +287,12 @@ sub onChat {
 		$resp->("dispensei, cada um volta pro seu canto");
 		return;
 	}
+	if ($msg =~ /^\s*(desenrola|organiza|arruma|limpa|vende)(\s+(a\s+)?(bolsa|itens|tudo))?\s*!*\s*$/i) {
+		$sellNext = 0; $resp->("ok, vou vender o que sobrou assim que der");
+		return;
+	}
 	if ($msg =~ /^\s*(comandos|ajuda)\s*\??\s*$/i) {
-		$resp->("vem, vem tp, chama todos, todos tp, dispensa, fica, tchau, buff, cura, sp, pot, folha, status");
+		$resp->("vem, vem tp, chama todos, todos tp, dispensa, fica, tchau, buff, cura, sp, pot, folha, status, desenrola");
 		return;
 	}
 	if ($msg =~ /^\s*(fica|espera|para)\s*!*\s*$/i) {
@@ -342,6 +347,20 @@ sub onChat {
 	Commands::run($pm ? "pm \"$name\" $reply" : "p $reply");
 }
 
+
+# vende o que sobrou na bolsa quando estiver na cidade (a cada 10 min, ou na hora com o comando "desenrola")
+sub sellTick {
+	my ($now) = @_;
+	return if $now < $sellNext || !$field || !$config{sellAuto};
+	my $m = $field->baseName;
+	return unless grep { $_ eq $m } split /\s*,\s*/, ($config{humano_town} || '');
+	return if AI::inQueue('attack', 'skill_use', 'items_take', 'take', 'sellAuto', 'buyAuto', 'storageAuto', 'deal', 'NPC');
+	$sellNext = $now + 600;
+	my $w = $char->{weight_max} ? 100 * $char->{weight} / $char->{weight_max} : 0;
+	return if $w < 15;
+	message "[smartloot] Na cidade com bolsa a $w%: vendendo o que sobrou\n";
+	Commands::run('autosell');
+}
 sub tick {
 	return unless $config{smartLoot} && $char && $char->inventory && $char->inventory->isReady;
 	return if $humano::classeOn;   # fazendo a quest de classe
@@ -352,6 +371,7 @@ sub tick {
 	travelTick($now);
 	spTick();
 	heavyTick();
+	sellTick($now);
 
 	# 1) equipar o que for melhor
 	if ($now - $lastEquip >= 5) {
