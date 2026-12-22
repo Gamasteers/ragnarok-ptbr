@@ -452,6 +452,8 @@ sub leaderWaitTick {
 
 # --- dono (Gamasteers) chamou o pessoal: com ele na minha party, sigo ele em vez do lider
 my ($ownerMode, $lastOwner, $ownerRw) = (0, 0, 0);
+my %ownerTp;   # teleportAuto_* guardados enquanto o dono esta na party (a Fly Wing levaria ele junto)
+my @ownerTpKeys = qw(teleportAuto_hp teleportAuto_deadly teleportAuto_maxDmg teleportAuto_maxDmgInLock teleportAuto_totalDmg teleportAuto_minAggressives teleportAuto_minAggressivesInLock teleportAuto_search teleportAuto_idle teleportAuto_unstuck teleportAuto_atkMiss teleportAuto_atkCount teleportAuto_portal route_teleport);
 sub ownerTick {
 	my ($now) = @_;
 	return if $config{smartLoot_owner} || !$config{humano_party} || $classeOn || $jobOn;
@@ -469,6 +471,8 @@ sub ownerTick {
 		configModify('followSitAuto', 1, 1);
 		configModify('attackAuto', 2, 1);
 		configModify('route_maxWarpFee', 10000, 1);
+		%ownerTp = map { $_ => ($config{$_} // 0) } @ownerTpKeys;
+		configModify($_, 0, 1) for @ownerTpKeys;   # com o dono: anda, nunca usa Fly Wing/Teleport
 		configModify('lockMap', '', 1);
 		configModify('route_randomWalk', 0, 1);
 		$lingerUntil = 0;
@@ -477,6 +481,7 @@ sub ownerTick {
 	} elsif (!$com && $ownerMode) {
 		$ownerMode = 0;
 		$followSet = 0; $lastParty = 0;             # volta pro grupo dos bots
+		configModify($_, $ownerTp{$_} // 0, 1) for @ownerTpKeys; %ownerTp = ();
 		if (($config{humano_leader} || '') eq $char->{name}) {
 			configModify('follow', 0, 1);
 			configModify('route_randomWalk', $ownerRw, 1);
