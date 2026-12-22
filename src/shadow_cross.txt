@@ -1,0 +1,240 @@
+//===== Quest da 4a classe: Shadow Cross =====================
+//= Guillotine Cross (base 200 / job 70) -> Shadow Cross, em Veins.
+//= Segue o guia do iRO Wiki (Shadow Cross Job Change Guide), sem instancia:
+//= a luta final acontece no proprio campo ve_fild05.
+//= Variavel de personagem: SHCROSS_Q (0 a 11), SHCROSS_T (hora da luta).
+//============================================================
+
+job3_guil01,74,92,3	script	Rumin#shcross	997,{
+	mes "[Rumin]";
+	if (Class == Job_Shadow_Cross) {
+		mes "Então você já trilhou o caminho da sombra.";
+		mes "Cuide bem dessa lâmina.";
+		close;
+	}
+	if (Class != Job_Guillotine_Cross && Class != Job_Guillotine_Cross_T) {
+		mes "Esta taverna só serve de abrigo para quem já é Guillotine Cross.";
+		mes "Volte quando tiver o ^0000FFnome^000000 e o ^0000FFpeso^000000 dessa guilda.";
+		close;
+	}
+	if (SHCROSS_Q >= 1) {
+		mes "Já te passei o recado.";
+		mes "Procure o ^0000FFVerkhasel^000000 na casa a leste de Veins, no ponto das 3 horas da cidade.";
+		close;
+	}
+	if (BaseLevel < 200 || JobLevel < 70) {
+		mes "Você tem a marca da guilda, mas ainda não a força.";
+		mes "Preciso de alguém com ^FF0000Base 200^000000 e ^FF0000Job 70^000000.";
+		close;
+	}
+	mes "Você chegou ao topo da guilda, Guillotine Cross.";
+	mes "Mas há algo que nem os nossos mestres explicam: a ^0000FFsombra^000000 que anda sobre Veins.";
+	next;
+	mes "[Rumin]";
+	mes "Saia da taverna e vá até a casa a leste, no ponto das 3 horas.";
+	mes "Fale com o ^0000FFVerkhasel^000000. Ele sabe mais do que diz.";
+	set SHCROSS_Q, 1;
+	close;
+}
+
+ve_in,212,384,3	script	Verkhasel#shcross1	997,{
+	mes "[Verkhasel]";
+	if (Class == Job_Shadow_Cross) {
+		mes "A sombra te reconheceu. Issó basta.";
+		close;
+	}
+	if (Class != Job_Guillotine_Cross && Class != Job_Guillotine_Cross_T) {
+		mes "Esta casa não é aberta a estranhos.";
+		close;
+	}
+	if (SHCROSS_Q < 1) {
+		mes "Quem te deixou entrar? Fale primeiro com a Rumin, na taverna.";
+		close;
+	}
+	if (SHCROSS_Q == 1) {
+		mes "A Rumin te mandou. Então sabe que algo anda errado.";
+		mes "Uma ^0000FFSombra Pálida^000000 aparece ao sul de Veins.";
+		next;
+		mes "[Verkhasel]";
+		mes "Vá até o campo ao sul da cidade, na ^0000FFve_fild07 (99, 141)^000000, e investigue.";
+		set SHCROSS_Q, 2;
+		close;
+	}
+	if (SHCROSS_Q >= 2 && SHCROSS_Q < 6) {
+		mes "Já te disse onde investigar.";
+		mes "Siga as pistas: Sombra Pálida, o Noah e o Tori.";
+		close;
+	}
+	if (SHCROSS_Q == 6) {
+		mes "Então o Tori também a viu... Issó confirma o que eu temia.";
+		next;
+		mes "[Verkhasel]";
+		mes "Para enfrenta-la você precisa de ^0000FF5 Cristal de Escuridão^000000 e ^0000FF20 Pedaço de Escuridão^000000.";
+		mes "Cace-os, e depois me procure em ^0000FFve_fild05 (317, 235)^000000.";
+		set SHCROSS_Q, 7;
+		close;
+	}
+	mes "Traga os itens e me encontre em ^0000FFve_fild05 (317, 235)^000000.";
+	close;
+}
+
+ve_fild07,99,141,3	script	Sombra Pálida#shcross	1_SHADOW_NPC,{
+	mes "[Sombra Pálida]";
+	if (Class != Job_Guillotine_Cross && Class != Job_Guillotine_Cross_T || SHCROSS_Q < 2) {
+		mes "...";
+		mes "Uma sombra sem forma. Ela não reage a você.";
+		close;
+	}
+	if (SHCROSS_Q == 2) {
+		mes "...";
+		mes "A sombra treme. De repente, um ^0000FFaldeão^000000 aparece ao seu lado, assustado.";
+		next;
+		mes "[Aldeão]";
+		mes "A-a sombra me seguiu desde a vila!";
+		mes "Procure o ^0000FFNoah^000000, em frente a Sala de Segurança de Veins. Ele viu a mesma coisa.";
+		set SHCROSS_Q, 3;
+		close;
+	}
+	if (SHCROSS_Q == 5) {
+		mes "...";
+		mes "A sombra se aproxima, quase reconhecendo você.";
+		mes "Ela parece conhecer o ^0000FFTori^000000.";
+		next;
+		mes "[Sombra Pálida]";
+		mes "Ela some entre as árvores. Volte ao ^0000FFVerkhasel^000000.";
+		set SHCROSS_Q, 6;
+		close;
+	}
+	mes "...";
+	mes "Nada mais acontece por aqui. Siga o recado do Verkhasel.";
+	close;
+}
+
+veins,87,158,5	script	Noah#shcross	946,{
+	mes "[Noah]";
+	if (Class != Job_Guillotine_Cross && Class != Job_Guillotine_Cross_T || SHCROSS_Q < 3) {
+		mes "Esta cidade anda estranha ultimamente.";
+		close;
+	}
+	if (SHCROSS_Q == 3) {
+		mes "Você viu a sombra também?";
+		mes "Ela só apareceu depois que o ^0000FFTori^000000 ficou doente.";
+		next;
+		mes "[Noah]";
+		mes "Ele mora aqui do lado. Entre na casa dele e converse.";
+		set SHCROSS_Q, 4;
+		close;
+	}
+	mes "Fale com o Tori. A casa dele fica logo aqui.";
+	close;
+}
+
+ve_in,77,293,5	script	Tori#shcross	941,{
+	mes "[Tori]";
+	if (Class != Job_Guillotine_Cross && Class != Job_Guillotine_Cross_T || SHCROSS_Q < 4) {
+		mes "Estou sem forças hoje...";
+		close;
+	}
+	if (SHCROSS_Q == 4) {
+		mes "A sombra não é minha inimiga. Ela é minha amiga, sempre foi.";
+		mes "Faz tempo que ela me acompanha, desde que eu era criança.";
+		next;
+		mes "[Tori]";
+		mes "Ela está perdida e com raiva. Vá falar com ela de novo.";
+		set SHCROSS_Q, 5;
+		close;
+	}
+	mes "Fale com a minha amiga, a sombra, no campo ao sul.";
+	close;
+}
+
+ve_fild05,317,235,3	script	Verkhasel#shcross2	997,{
+	mes "[Verkhasel]";
+	if (Class != Job_Guillotine_Cross && Class != Job_Guillotine_Cross_T || SHCROSS_Q < 7) {
+		mes "Isto aqui é uma operação da guilda. Saia.";
+		close;
+	}
+	if (SHCROSS_Q == 7) {
+		if (countitem(7799) < 5 || countitem(6089) < 20) {
+			mes "Ainda faltam itens.";
+			mes "Preciso de ^0000FF5 Cristal de Escuridão^000000 e ^0000FF20 Pedaço de Escuridão^000000.";
+			mes "Você tem " + countitem(7799) + " e " + countitem(6089) + ".";
+			close;
+		}
+		mes "Está tudo aqui. Vou usar para firmar a sombra no mundo dos vivos.";
+		next;
+		delitem 7799,5;
+		delitem 6089,20;
+		set SHCROSS_Q, 8;
+		mes "[Verkhasel]";
+		mes "Agora fale com a ^0000FFSombra^000000 aqui perto, mais à direita.";
+		close;
+	}
+	if (SHCROSS_Q == 10) {
+		mes "Você a derrotou. Ela não é mais uma ameaça.";
+		mes "Fale com a ^0000FFSombra^000000 mais uma vez.";
+		set SHCROSS_Q, 11;
+		close;
+	}
+	mes "Siga em frente, fale com a Sombra.";
+	close;
+}
+
+ve_fild05,322,235,3	script	Sombra#shcross	1_SHADOW_NPC,{
+	mes "[Sombra]";
+	if (Class != Job_Guillotine_Cross && Class != Job_Guillotine_Cross_T || SHCROSS_Q < 8) {
+		mes "...";
+		close;
+	}
+	if (SHCROSS_Q == 8) {
+		mes "Você veio. Eu esperava por você, Guillotine Cross.";
+		next;
+		mes "[Sombra]";
+		mes "Para ser meu herdeiro, você deve enfrentar o que eu não consegui conter.";
+		mes "Prepare-se.";
+		close2;
+		set SHCROSS_Q, 9;
+		set SHCROSS_T, gettimetick(2);
+		monster "ve_fild05",319,237,"Possuido",1302,1,strnpcinfo(0)+"::OnPossuidoMorto";
+		end;
+	}
+	if (SHCROSS_Q == 9) {
+		if (gettimetick(2) - SHCROSS_T < 180) {
+			mes "Derrote o ^FF0000Possuido^000000. Ele está por aqui.";
+			close;
+		}
+		mes "Parece que a luta não terminou. Vou invocar o Possuido de novo.";
+		close2;
+		set SHCROSS_T, gettimetick(2);
+		monster "ve_fild05",319,237,"Possuido",1302,1,strnpcinfo(0)+"::OnPossuidoMorto";
+		end;
+	}
+	if (SHCROSS_Q == 10) {
+		mes "Fale com o Verkhasel.";
+		close;
+	}
+	if (SHCROSS_Q == 11) {
+		if (!checkweight(490087,1)) {
+			mes "Você está carregando coisas demais. Libere peso e volte.";
+			close;
+		}
+		mes "Você provou ser digno da sombra.";
+		mes "Receba a ^0000FFcarga^000000 e o ^0000FFnome^000000: ^FF0000Shadow Cross^000000.";
+		next;
+		set SHCROSS_Q, 0;
+		set SHCROSS_T, 0;
+		getitem 490087,1;
+		jobchange Job_Shadow_Cross;
+		mes "[Sombra]";
+		mes "Siga em frente e não deixe a lâmina desafiar o dono.";
+		close;
+	}
+	mes "...";
+	close;
+OnPossuidoMorto:
+	if (SHCROSS_Q == 9) {
+		set SHCROSS_Q, 10;
+		dispbottom "O Possuido caiu. Fale com o Verkhasel.";
+	}
+	end;
+}
