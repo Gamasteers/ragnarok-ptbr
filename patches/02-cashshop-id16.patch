@@ -1,0 +1,28 @@
+diff --git a/src/map/packets_struct.hpp b/src/map/packets_struct.hpp
+--- a/src/map/packets_struct.hpp
++++ b/src/map/packets_struct.hpp
+@@ -3360,11 +3360,8 @@
+ 	uint32 price;
+ 	uint32 discountPrice;
+ 	uint8 itemType;
+-#if PACKETVER_MAIN_NUM >= 20181121 || PACKETVER_RE_NUM >= 20180704 || PACKETVER_ZERO_NUM >= 20181114
+-	uint32 itemId;
+-#else
++	// [ptbr] o cliente 2020-05-11 le o id da loja de cash com 2 bytes
+ 	uint16 itemId;
+-#endif
+ #ifdef ENABLE_OLD_CASHSHOP_PREVIEW_PATCH
+ 	uint16 viewSprite;
+ 	uint32 location;
+@@ -3384,11 +3381,7 @@
+ 
+ struct PACKET_CZ_PC_BUY_CASH_POINT_ITEM_sub {
+ 	uint16 amount;
+-#if PACKETVER_MAIN_NUM >= 20181121 || PACKETVER_RE_NUM >= 20180704 || PACKETVER_ZERO_NUM >= 20181114
+-	uint32 itemId;
+-#else
+ 	uint16 itemId;
+-#endif
+ } __attribute__((packed));
+ 
+ struct PACKET_CZ_PC_BUY_CASH_POINT_ITEM {
