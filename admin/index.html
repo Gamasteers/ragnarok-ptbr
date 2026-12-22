@@ -63,6 +63,7 @@
     <button data-t="drops">Drops</button>
     <button data-t="bots">Bots</button>
     <button data-t="cash">Cash</button>
+    <button data-t="cmds">Comandos</button>
     <button data-t="srv">Servidor</button>
   </nav>
   <div class="spacer"></div>
@@ -139,6 +140,57 @@
       <label class="f"><b>Quantidade</b><input type="number" id="cashAmt" value="1000" step="100"></label>
     </div>
     <div class="row"><button class="btn" id="cashGive">Dar cash</button><button class="btn sec" id="cashBal">Ver saldo</button><span class="hint" id="cashMsg"></span></div>
+  </div>
+</section>
+
+<section id="cmds">
+  <div class="card">
+    <h2>Comandos no jogo</h2>
+    <p class="sub">Digite no chat do jogo. Funcionam so com o personagem Gamasteers.</p>
+    <table>
+      <thead><tr><th>Comando</th><th>O que faz</th></tr></thead>
+      <tbody>
+        <tr><td><b>@grupo</b></td><td>Chama Kael, Tavi, Lyra, Selene e Bruno pra sua party. Eles vem andando ate voce (a Irene ja anda com voce).</td></tr>
+        <tr><td><b>@grupo vem</b></td><td>Igual ao @grupo.</td></tr>
+        <tr><td><b>@grupo tp</b></td><td>Chama todos e eles aparecem do seu lado, no mesmo instante.</td></tr>
+        <tr><td><b>@grupo solta</b></td><td>Dispensa os bots: saem da sua party e cada um volta pro seu grupo e mapa. (@grupo dispensa faz o mesmo.)</td></tr>
+        <tr><td><b>@grupo status</b></td><td>Mostra se os bots estao chamados ou dispensados.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Falando com a Irene</h2>
+    <p class="sub">Escreva no chat da party, no chat normal ou em sussurro (PM). So responde a voce. Ela aceita varias formas da mesma frase.</p>
+    <table>
+      <thead><tr><th>Diga</th><th>O que acontece</th></tr></thead>
+      <tbody>
+        <tr><td><b>vem</b> / cola / aqui / segue / bora</td><td>Ela larga o que esta fazendo e vai ate voce (mesmo mapa ou outro). Se estava dispensada, volta pra sua party.</td></tr>
+        <tr><td><b>vem tp</b> / tp / teleporta</td><td>Ela aparece do seu lado na hora.</td></tr>
+        <tr><td><b>chama todos</b> / galera / grupo</td><td>Chama os outros bots pra sua party (eles vem andando).</td></tr>
+        <tr><td><b>todos tp</b> / chama todos tp</td><td>Chama os outros bots e eles aparecem do seu lado.</td></tr>
+        <tr><td><b>dispensa</b> / dispensa todos</td><td>Dispensa os outros bots: cada um volta pro seu canto.</td></tr>
+        <tr><td><b>tchau</b> / xau / vaza / pode ir / vai upar</td><td>Dispensa so a Irene: ela vai jogar sozinha ate o seu nivel. Chame com "vem" quando quiser.</td></tr>
+        <tr><td><b>fica</b> / espera / para</td><td>Ela fica parada onde esta ate voce dizer "vem".</td></tr>
+        <tr><td><b>buff</b> / bufa / benca</td><td>Ela te da Blessing e Increase AGI (precisa estar a ate 9 casas).</td></tr>
+        <tr><td><b>cura</b> / heal / hp</td><td>Ela te cura (precisa estar a ate 9 casas).</td></tr>
+        <tr><td><b>sp</b></td><td>Responde a porcentagem de SP dela.</td></tr>
+        <tr><td><b>pot</b> / pocoes / folha</td><td>Responde quantas pocoes de cura e Folhas de Yggdrasil ela tem.</td></tr>
+        <tr><td><b>status</b></td><td>Responde nivel, HP, SP e o mapa onde ela esta.</td></tr>
+        <tr><td><b>comandos</b> / ajuda</td><td>Ela lista os comandos que entende.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Para todos os bots</h2>
+    <table>
+      <thead><tr><th>Diga (em sussurro)</th><th>O que acontece</th></tr></thead>
+      <tbody>
+        <tr><td>uma frase com <b>mail</b>, <b>correio</b>, <b>rodex</b>, <b>mandei</b>, <b>enviei</b>, <b>presente</b> ou <b>carta</b></td><td>O bot abre o correio na hora, pega o que voce mandou e responde por PM se o item serve, se vai usar ou vender.</td></tr>
+        <tr><td>trocar com o bot (janela de troca)</td><td>O bot aceita a troca so com voce (dealAuto). Itens que voce da ao bot, ele avisa por PM o que fez com cada um.</td></tr>
+        <tr><td>convite de party</td><td>Os bots aceitam a party automaticamente.</td></tr>
+      </tbody>
+    </table>
+    <p class="sub" style="margin-top:12px">Os bots tambem mandam PM pra voce: quando morrem, a cada 10 niveis e quando recebem 100 mil zeny ou mais. Com voce na party eles andam (nao usam Fly Wing nem Teleport) e so atacam MVP e mini-boss se o nivel for 10 acima do monstro.</p>
   </div>
 </section>
 
