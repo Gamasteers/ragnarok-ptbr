@@ -270,6 +270,11 @@ sub onChat {
 		$resp->("bora! voltando pra sua party, ja te acho");
 		return;
 	}
+	if ($msg =~ /^\s*(chama\s+)?(todos|a galera|o pessoal|os bots|grupo)\s+tp\s*!*\s*$/i) {
+		Commands::run('c @ireneparty todostp');
+		$resp->("teleportando a galera!");
+		return;
+	}
 	if ($msg =~ /^\s*(chama\s+(todos|a galera|o pessoal|os bots)|galera|todos|grupo)\s*!*\s*$/i) {
 		Commands::run('c @ireneparty todos');
 		$resp->("chamei a galera, eles vem andando!");
@@ -281,7 +286,7 @@ sub onChat {
 		return;
 	}
 	if ($msg =~ /^\s*(comandos|ajuda)\s*\??\s*$/i) {
-		$resp->("vem, vem tp, chama todos, dispensa, fica, tchau, buff, cura, sp, pot, folha, status");
+		$resp->("vem, vem tp, chama todos, todos tp, dispensa, fica, tchau, buff, cura, sp, pot, folha, status");
 		return;
 	}
 	if ($msg =~ /^\s*(fica|espera|para)\s*!*\s*$/i) {

@@ -57,20 +57,43 @@ OnTimer8000:
 	initnpctimer;
 	end;
 
-// o dono digita @grupo (chama os bots), @grupo solta (dispensa) ou @grupo status
+// o dono digita @grupo / @grupo vem (chama, eles vem andando), @grupo tp (aparecem do lado dele),
+// @grupo solta (dispensa) ou @grupo status
 OnGrupo:
 	if (strcharinfo(0) != "Gamasteers") end;
-	if (.@atcmd_parameters$[0] == "solta" || .@atcmd_parameters$[0] == "dispensa") {
+	.@p$ = .@atcmd_parameters$[0];
+	if (.@p$ == "solta" || .@p$ == "dispensa") {
 		$bots_dono = 0;
 		dispbottom "Bots dispensados: cada um volta pro seu grupo.";
-	} else if (.@atcmd_parameters$[0] == "status") {
+	} else if (.@p$ == "status") {
 		dispbottom "Bots " + ($bots_dono ? "chamados (entram na sua party)." : "dispensados.");
 	} else {
 		if (!getcharid(1)) { dispbottom "Crie uma party primeiro (ela ja deve estar com a Irene)."; end; }
 		$bots_dono = 1;
-		dispbottom "Chamando Kael, Tavi, Lyra, Selene e Bruno pra sua party. Eles vem andando.";
+		if (.@p$ == "tp") {
+			getmapxy(.@m$, .@x, .@y, BL_PC);
+			callsub L_TpBots, .@m$, .@x, .@y;
+			dispbottom "Bots teleportados pra onde voce esta.";
+		} else
+			dispbottom "Chamando Kael, Tavi, Lyra, Selene e Bruno. Eles vem andando ate voce (@grupo tp: aparecem do seu lado).";
 	}
 	end;
+
+// leva todos os bots online (menos a Irene se ela foi dispensada) pro mapa/posicao do dono
+L_TpBots:
+	.@m$ = getarg(0);
+	.@x = getarg(1);
+	.@y = getarg(2);
+	.@me = playerattached();
+	setarray .@bn$[0], "Kael", "Tavi", "Lyra", "Selene", "Bruno", "Irene";
+	for (.@i = 0; .@i < getarraysize(.@bn$); .@i++) {
+		if (.@bn$[.@i] == "Irene" && $irene_solta) continue;
+		query_sql "SELECT account_id, char_id FROM `char` WHERE name='" + .@bn$[.@i] + "'", .@ba, .@bc;
+		if (!.@ba || !isloggedin(.@ba, .@bc)) continue;
+		if (attachrid(.@ba)) { specialeffect2 EF_TELEPORTATION; warp .@m$, .@x, .@y; }
+	}
+	if (.@me) attachrid(.@me);
+	return;
 
 // a Irene avisa o servidor quando o dono manda "tchau" (solta) ou "vem" (volta)
 OnCmd:
@@ -79,6 +102,13 @@ OnCmd:
 	else if (.@atcmd_parameters$[0] == "volta") $irene_solta = 0;
 	else if (.@atcmd_parameters$[0] == "todos") $bots_dono = 1;       // dono pediu pelo sussurro
 	else if (.@atcmd_parameters$[0] == "dispensa") $bots_dono = 0;
+	else if (.@atcmd_parameters$[0] == "todostp") {                   // "chama todos tp" no sussurro
+		query_sql "SELECT account_id, char_id FROM `char` WHERE name='Gamasteers'", .@da, .@dc;
+		if (!.@da || !isloggedin(.@da, .@dc)) end;
+		$bots_dono = 1;
+		getmapxy(.@m$, .@x, .@y, BL_PC, "Gamasteers");
+		if (.@m$ != "") callsub L_TpBots, .@m$, .@x, .@y;
+	}
 	else if (.@atcmd_parameters$[0] == "tp") {   // dono mandou "vem tp": aparece do lado dele
 		query_sql "SELECT account_id, char_id FROM `char` WHERE name='Gamasteers'", .@da, .@dc;
 		if (!.@da || !isloggedin(.@da, .@dc)) end;
