@@ -1,0 +1,13 @@
+diff --git a/src/config/core.hpp b/src/config/core.hpp
+index ab75a99..7fbb89e 100644
+--- a/src/config/core.hpp
++++ b/src/config/core.hpp
+@@ -97,7 +97,7 @@
+ //#define DEPRECATED_COMPILER_SUPPORT
+ 
+ /// Uncomment for use with Nemo patch ExtendCashShopPreview
+-//#define ENABLE_CASHSHOP_PREVIEW_PATCH
++#define ENABLE_CASHSHOP_PREVIEW_PATCH
+ 
+ /// Uncomment for use with Nemo patch ExtendOldCashShopPreview
+ //#define ENABLE_OLD_CASHSHOP_PREVIEW_PATCH
