@@ -24,7 +24,8 @@ use Skill;
 
 Plugins::register('humano', 'comportamento mais humano', \&unload);
 # presentes do dono (troca/correio): estado
-my (@gathered, $dealGave, $giftWin, $giftFrom, $mailGo, $mailNext, $mailOwner, $mailAt) = ((), 0, 0, 0, 0, 0, 0, 0);
+my @gathered;
+my ($dealGave, $giftWin, $giftFrom, $mailGo, $mailNext, $mailOwner, $mailAt) = (0, 0, 0, 0, 0, 0, 0);
 my $hooks = Plugins::addHooks(
 	['start3', \&init],
 	['AI_pre', \&tick],
