@@ -62,3 +62,29 @@ Body:
         Price: 150
       - Item: C_Rose_Crispinette
         Price: 150
+      - Item: C_Archangel_Wing
+        Price: 350
+      - Item: C_Fallen_Angel_Wing
+        Price: 350
+      - Item: Brilliant_Golden_Wings
+        Price: 350
+      - Item: C_Kirin_Wing
+        Price: 300
+      - Item: C_Rudra_Wing
+        Price: 300
+      - Item: C_Wing_Of_Happiness
+        Price: 300
+      - Item: C_GreatDevilWing
+        Price: 300
+      - Item: C_Devil_Wing
+        Price: 250
+      - Item: C_Cupid_Wing_Pink
+        Price: 250
+      - Item: C_Wings_of_Uriel
+        Price: 300
+      - Item: C_SwordWing
+        Price: 250
+      - Item: C_Blue_Fairy_Wing
+        Price: 250
+      - Item: C_Wings_of_Michael
+        Price: 350
