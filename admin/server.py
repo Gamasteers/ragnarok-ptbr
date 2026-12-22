@@ -138,7 +138,7 @@ FLAGS = [
     ('dono',     'Seguir o dono quando ele chama (@grupo)'),
     ('revive',   'Suporte ressuscita quem morreu'),
     ('folhas',   'Suporte anda com Folhas de Yggdrasil'),
-    ('correio',  'Abrir o correio (pega o que voce mandar)'),
+    ('correio',  'Abrir o correio a cada ~40 min e quando voce avisa por PM'),
     ('feedback', 'Avisar por PM se o item que voce deu serve'),
 ]
 def cfg_path(): return os.path.join(CFG, 'bots.cfg')

@@ -44,7 +44,7 @@ my $hooks = Plugins::addHooks(
 	['cancelled_deal', sub { $dealGave = 0; }],
 	['deal_you_added', sub { $dealGave = 1; }],
 	['rodex_mail_list', \&onMailList],
-	['rodex_unread_mail', sub { $mailGo = time; }],
+	['packet_privMsg', \&onOwnerPM],
 );
 sub unload { Plugins::delHooks($hooks); }
 
@@ -967,12 +967,22 @@ sub giftTick {
 	}
 	message "[humano] Feedback de $n item(ns) enviado ao dono\n";
 }
-# correio: abre de tempos em tempos (e quando chega aviso de carta nova) pra pegar o que o dono mandou
+# o dono avisa por PM que mandou correio (mail, correio, mandei, enviei...): abre assim que puder
+sub onOwnerPM {
+	my (undef, $a) = @_;
+	return unless $config{humano} && defined $a->{privMsgUser} && defined $a->{privMsg};
+	return unless lc($a->{privMsgUser}) eq lc($config{humano_dono} || 'Gamasteers');
+	return unless $a->{privMsg} =~ /mail|correio|rodex|mandei|enviei|presente|carta/i;
+	return unless flagOn('correio');
+	$mailGo = time;
+	say_later(rnd(2, 5), "pm \"$a->{privMsgUser}\" ok, vou olhar o correio") if flagOn('feedback');
+}
+# correio: abre a cada ~40 min e quando o dono avisa por PM, pra pegar o que ele mandou
 sub mailTick {
 	my ($now) = @_;
 	return if $now < $mailNext && !$mailGo;
 	return if busy() || $char->{dead} || !flagOn('correio');
-	$mailNext = $now + rnd(150, 240); $mailGo = 0; $mailOwner = 0; $mailAt = $now;
+	$mailNext = $now + rnd(2200, 2800); $mailGo = 0; $mailOwner = 0; $mailAt = $now;
 	$giftFrom = $now + 4; $giftWin = $now + 16;
 	Commands::run('rodex open');
 	say_later(4, 'rodex getall');
