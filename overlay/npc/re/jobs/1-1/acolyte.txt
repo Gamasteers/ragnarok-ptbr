@@ -1,0 +1,333 @@
+//===== rAthena Script ======================================= 
+//= Renewal Acolyte Job Quest
+//===== By: ================================================== 
+//= Kisuka
+//===== Current Version: ===================================== 
+//= 1.2
+//===== Compatible With: ===================================== 
+//= rAthena Project
+//===== Description: ========================================= 
+//= Job Change to Acolyte Class
+//===== Additional Comments: ================================= 
+//= 1.0 First Version. [Kisuka]
+//= 1.1 Added back the npcs used for the priest quest.
+//= 1.2 Added support for Baby classes. [Euphy]
+//============================================================ 
+prt_church,184,41,4	script	Cleric#aco	60,{
+	if (Upper == 1) {
+		if (ADVJOB == Job_High_Priest || ADVJOB == Job_Champion) {
+			if (Class == Job_Novice_High) {
+				mes "[Padre Mareusis]";
+				mes "Ah, sinto que você passou por";
+				mes "uma experiência de vida passada. Você deve ter aprendido muitas coisas antes de entrar em Valhalla.";
+				next;
+				if (!callfunc("F_CanChangeJob")) {
+					mes "[Padre Mareusis]";
+					mes "Infelizmente, acho que você ainda não está pronto para ser um Noviço. Aprenda todas as Habilidades Básicas primeiro.";
+					next;
+					mes "[Padre Mareusis]";
+					mes "Enquanto isso,";
+					mes "vou esperar até que";
+					mes "você esteja pronto.";
+					mes "Que Deus esteja";
+					mes "com você.";
+					close;
+				}
+				mes "[Padre Mareusis]";
+				mes "Bem, eu lhe dou as boas-vindas";
+				mes "de volta de Valhalla e";
+				mes "desejo sorte na sua";
+				mes "nova jornada de vida.";
+				next;
+				skill "NV_TRICKDEAD",0,SKILL_PERM;
+				jobchange Job_Acolyte_High;
+				skill "AL_HOLYLIGHT",1,SKILL_PERM;
+				mes "[Padre Mareusis]";
+				mes "Agora, siga em frente e procure quem precisa da sua ajuda. Que Deus ilumine o seu caminho.";
+				close;
+			}else{
+				mes "[Padre Mareusis]";
+				mes "Agora, siga em frente e procure pessoas que precisam da sua ajuda. Que Deus ilumine o seu caminho.";
+				close;
+			}
+		}else{
+			mes "[Padre Mareusis]";
+			mes "Sinto que você passou por uma experiência de vida passada. Você deve ter aprendido muitas coisas antes de entrar em Valhalla.";
+			next;
+			mes "[Padre Mareusis]";
+			mes "Porém, percebo que você não foi feito para ser um Noviço. Lembre-se de quem você era na sua vida passada e encontre o seu caminho.";
+			close;
+		}
+	}
+	mes "[Padre Mareusis]";
+	mes "O que você procura?";
+	next;
+	switch(select("Mudar minha classe para Noviço.:Perguntar os requisitos para ser um Noviço.:Desistir.")) {
+	case 1:
+		mes "[Padre Mareusis]";
+		if(BaseJob != Job_Novice) {
+			if(BaseJob == Job_Acolyte)
+				mes "Você está se sentindo bem hoje? Pelas suas roupas, vejo que você já é um Noviço. Não está brincando comigo, está?";
+			else
+				mes "Sinto muito, mas parece que você já tem uma classe, não é mesmo?";
+			close;
+		}else{
+			mes "Você realmente deseja se tornar um servo de Deus?";
+			mes "Vamos ver se você está pronto ou não... Hmm...";
+			next;
+			if (!callfunc("F_CanChangeJob")) {
+				mes "[Padre Mareusis]";
+				mes "Oh?! Você ainda não concluiu a prática básica?! Ainda falta muito! Volte depois de aumentar o seu Nível de Classe!";
+				close;
+			}
+			mes "[Padre Mareusis]";
+			mes "Hmm... o seu Nível de Classe é suficiente...";
+			mes "Muito bem. Agora vou lhe dar a qualificação para se tornar um Noviço.";
+			next;
+			mes "[Padre Mareusis]";
+			mes "Lembre-se sempre de ser grato a Deus, que cuida de todos nós o tempo todo. No caos e nos momentos difíceis, enfrente as adversidades com fé inabalável.";
+			callfunc "Job_Change",Job_Acolyte;
+			getitem 1545,1;	// N_Mace
+			next;
+			mes "[Padre Mareusis]";
+			mes "Por fim, quero parabenizá-lo de coração por perseverar na sua provação de penitência.";
+			close;
+		}
+	case 2:
+		mes "[Padre Mareusis]";
+		mes "Você deseja se tornar um Noviço?";
+		mes "Então você deve cumprir os requisitos a seguir, pensando que são as práticas dadas por Deus.";
+		next;
+		mes "[Padre Mareusis]";
+		mes "Primeiro, você precisa alcançar pelo menos o Nível de Classe 9 de Aprendiz e aprender todas as Habilidades Básicas.";
+		mes "Isto é o mais básico a fazer, então encare como o seu caminho de treinamento.";
+		next;
+		mes "[Padre Mareusis]";
+		mes "Quando achar que cumpriu este requisito, volte a falar comigo. Então você terá uma classe sagrada para espalhar a vontade de Deus.";
+		close;
+	case 3:
+		close;
+	}
+}
+
+prt_fild03,365,255,2	script	Ascetic#aco	89,{
+	mes "[Padre Rubalkabara]";
+	if (BaseJob == Job_Novice) {
+		if (job_acolyte_q == 6) {
+			mes "Cuide-se. Eles já devem saber que você me encontrou quando chegar ao Santuário de Prontera.";
+			next;
+			mes "[Padre Rubalkabara]";
+			mes "Enviei um pombo-correio com uma mensagem. Espero que chegue lá em segurança...";
+			close;
+		}
+		if (job_acolyte_q != 0) {
+			if (job_acolyte_q == 2) {
+				mes "Oh...? Você deve ser quem aspira a se tornar um Noviço. Já recebi notícias do Santuário de que você poderia vir.";
+				next;
+				mes "[Padre Rubalkabara]";
+				mes "Então, o seu nome era " + strcharinfo(0) + ", certo? Excelente, obrigado por me visitar.";
+				next;
+				mes "[Padre Rubalkabara]";
+				mes "Imagino que o Frei Mareusis já lhe contou muito sobre os Noviços. Além disso, há muita gente prestativa no Santuário de Prontera.";
+				next;
+				mes "[Padre Rubalkabara]";
+				mes "Acho que não preciso mesmo lhe ensinar muito. Além disso, alguém da sua geração pode ter dificuldade em ouvir um velho como eu. Hahaha~";
+				next;
+				mes "[Padre Rubalkabara]";
+				mes "Mesmo assim, as lições podem vir de onde menos se espera. Deus adora ensinar os seus filhos de formas estranhas. Você vai ver.";
+				next;
+				mes "[Padre Rubalkabara]";
+				mes "Bem, vou enviar a mensagem avisando que você veio me visitar. Agora você pode voltar ao Santuário de Prontera.";
+				next;
+				mes "[Padre Rubalkabara]";
+				mes "Adeus.";
+				close2;
+				savepoint "prt_fild03",361,255,1,1;
+				set job_acolyte_q,6;
+				end;
+			}
+			else {
+				mes "Oh...";
+				mes "Você é um dos";
+				mes "candidatos a Noviço...?";
+				mes "Deixe-me ver...";
+				next;
+				mes "[Padre Rubalkabara]";
+				mes "O seu nome é " + strcharinfo(0) + "?";
+				mes "Acho que o seu nome";
+				mes "não está na minha lista. Hmmm...";
+				next;
+				mes "[Padre Rubalkabara]";
+				mes "Por que não volta ao Santuário de Prontera e confere de novo?";
+				close;
+			}
+		}
+		else {
+			mes "Hã? O que o traz aqui? Este é um lugar muito perigoso para um Aprendiz como você!";
+			close;
+		}
+	}
+	else if (BaseJob == Job_Acolyte) callfunc "F_FatherRub";
+	else {
+		if (BaseJob == Job_Priest) {
+			mes "Saudações.";
+			next;
+			mes "[Padre Rubalkabara]";
+			mes "Bem-vindo ao Fundo. Fique à vontade para sentar e contemplar a mensagem de Deus comigo. Este lugar é lindo, mesmo que o perigo acompanhe a sua serenidade...";
+			close;
+		}
+		else {
+			mes "Oh ho...";
+			mes "Você veio ao Fundo para treinar? Ou é apenas um Andarilho?";
+			next;
+			mes "[Padre Rubalkabara]";
+			mes "Seja quem for, cuide-se. Os monstros daqui são surpreendentemente fortes, ao contrário da aparência fofa.";
+			close;
+		}
+	}
+}
+
+moc_fild07,41,355,4	script	Ascetic#2aco	95,{
+	mes "[Madre Mathilda]";
+	if (BaseJob == Job_Novice) {
+		if (job_acolyte_q == 7) {
+			mes "Vou enviar um pombo-correio ao Santuário de Prontera. Quando você voltar, o Sacerdote de lá já deve ter recebido a minha mensagem.";
+			next;
+			mes "[Madre Mathilda]";
+			mes "Vou rezar a Deus, na esperança de que você se torne um Noviço em breve.";
+			close;
+		}
+		if (job_acolyte_q != 0) {
+			if (job_acolyte_q == 3) {
+				mes "Ah, você deve ser um dos candidatos a Noviço. Eu lhe dou as mais sinceras boas-vindas.";
+				next;
+				mes "[Madre Mathilda]";
+				mes "Qual é o seu nome? " + strcharinfo(0) + "? Vejamos... Ah, você está na minha lista.";
+				next;
+				mes "[Madre Mathilda]";
+				mes "Vou enviar uma mensagem ao Santuário confirmando que você " + strcharinfo(0) + " me visitou e concluiu a sua penitência.";
+				next;
+				mes "[Madre Mathilda]";
+				mes "Volte ao Santuário de Prontera e fale com o Sacerdote responsável.";
+				close2;
+				savepoint "moc_fild07",35,355,1,1;
+				set job_acolyte_q,7;
+				end;
+			}
+			else {
+				mes "Ah...!";
+				mes "Você deve ser um";
+				mes "dos candidatos a Noviço.";
+				mes "Eu lhe dou as mais sinceras boas-vindas.";
+				next;
+				mes "[Madre Mathilda]";
+				mes "Agora, qual é o seu nome?";
+				mes "" + strcharinfo(0) + "? Vejamos...";
+				next;
+				mes "[Madre Mathilda]";
+				mes "Hmm...";
+				mes "Parece que o seu nome";
+				mes "não está na minha lista...";
+				next;
+				mes "[Madre Mathilda]";
+				mes "Talvez você deva voltar ao Santuário de Prontera e conferir de novo o destino da sua provação de penitência.";
+				close;
+			}
+		}
+		else {
+			mes "...";
+			close;
+		}
+	}
+	else if (BaseJob == Job_Acolyte) callfunc "F_MotherMart";
+	else {
+		if (BaseJob == Job_Priest) {
+			mes "Olá~";
+			next;
+			mes "[Madre Mathilda]";
+			mes "Como vai a sua prática? Espero mesmo que esteja gostando de viver na graça de Deus.";
+			close;
+		}
+		else {
+			mes "Que Deus";
+			mes "esteja com você...";
+			close;
+		}
+	}
+}
+
+prt_fild00,208,218,6	script	Ascetic#3aco	98,{
+	mes "[Padre Yosuke]";
+	if (BaseJob == Job_Novice) {
+		if (job_acolyte_q == 8) {
+			mes "O quê?";
+			next;
+			mes "[Padre Yosuke]";
+			mes "Tem mais algum assunto comigo?! Não tem! Volte já para o Santuário!";
+			close;
+		}
+		if (job_acolyte_q != 0) {
+			if (job_acolyte_q == 4) {
+				mes "Ei.";
+				mes "Seja lá o que você for,";
+				mes "parece um";
+				mes "candidato a Noviço.";
+				mes "Certo?";
+				next;
+				mes "[Padre Yosuke]";
+				mes "Nada mal, nada mal. Você aguentou bem a provação de penitência.";
+				mes "Então, qual é o seu nome?";
+				next;
+				mes "[Padre Yosuke]";
+				mes "" + strcharinfo(0) + ", é?";
+				next;
+				mes "[Padre Yosuke]";
+				mes "Certo. Vou enviar uma mensagem ao Santuário dizendo que você, " + strcharinfo(0) + ", veio me visitar.";
+				next;
+				mes "[Padre Yosuke]";
+				mes "Agora volte ao Santuário e termine de se tornar um Noviço, garoto.";
+				close2;
+				savepoint "prt_fild00",206,230,1,1;
+				set job_acolyte_q,8;
+				end;
+			}
+			else {
+				mes "Ei.";
+				mes "Você parece um candidato a Noviço. Estou certo?";
+				next;
+				mes "[Padre Yosuke]";
+				mes "Nada mal, você chegou até aqui desde Prontera. Então, qual é o seu nome, garoto?";
+				next;
+				mes "[Padre Yosuke]";
+				mes "" + strcharinfo(0) + ", é? Por que o seu nome não está na minha lista?";
+				next;
+				mes "[Padre Yosuke]";
+				mes "Você provavelmente se enganou. Volte ao Santuário e confira com o Bispo.";
+				close;
+			}
+		}
+		else {
+			mes "Você...";
+			mes "Aprendiz.";
+			mes "Tem algo";
+			mes "que quer me dizer?";
+			close;
+		}
+	}
+	else if (BaseJob == Job_Acolyte) callfunc "F_FatherYos";
+	else {
+		if (BaseJob == Job_Priest) {
+			mes "Ei...";
+			next;
+			mes "[Padre Yosuke]";
+			mes "Se quiser, venha sentar aqui comigo e meditar sobre as grandes verdades. A majestade de Deus é realmente inspiradora...";
+			close;
+		}
+		else {
+			mes "Tem algo a dizer? Porque, infelizmente para você,";
+			mes "não tenho respostas.";
+			close;
+		}
+	}
+}
+

@@ -1,0 +1,126 @@
+//===== rAthena Script ======================================= 
+//= Renewal Swordman Job Quest
+//===== By: ================================================== 
+//= Kisuka
+//===== Current Version: ===================================== 
+//= 1.1
+//===== Compatible With: ===================================== 
+//= rAthena Project
+//===== Description: ========================================= 
+//= Job Change to Swordman Class
+//===== Additional Comments: ================================= 
+//= 1.0 First Version. [Kisuka]
+//= 1.1 Added support for Baby classes. [Euphy]
+//============================================================ 
+izlude_in,74,172,4	script	Swordman#swd	119,{
+	if (Upper == 1) {
+		if (Class == Job_Novice_High && (ADVJOB == Job_Lord_Knight || ADVJOB == Job_Paladin)) {
+			mes "[Espadachim]";
+			mes "Não...";
+			mes "Não pode ser...";
+			mes "Você renasceu, não foi?";
+			next;
+			mes "[Espadachim]";
+			mes "Vejo que está trilhando de novo o caminho do Espadachim! Depois que se acostuma a brandir uma espada, não tem mais volta!!";
+			next;
+			if (!callfunc("F_CanChangeJob")) {
+				mes "[Espadachim]";
+				mes "Hmm? Ah, primeiro você precisa dominar as Habilidades Básicas antes de estar pronto para virar Espadachim.";
+				next;
+				mes "[Espadachim]";
+				mes "Volte quando tiver terminado de aprender as Habilidades Básicas de Aprendiz.";
+				close;
+			}
+			mes "[Espadachim]";
+			mes "Excelente! Vou te promover a Espadachim agora mesmo!";
+			next;
+			skill "NV_TRICKDEAD",0,SKILL_PERM;
+			jobchange Job_Swordman_High;
+			skill "SM_MOVINGRECOVERY",1,SKILL_PERM;
+			skill "SM_FATALBLOW",1,SKILL_PERM;
+			skill "SM_AUTOBERSERK",1,SKILL_PERM;
+			mes "[Espadachim]";
+			mes "Hmm... Você parece um Espadachim bem experiente. Mesmo assim, tenho certeza de que precisa treinar para melhorar suas habilidades e ficar mais forte!";
+			close;
+		}else{
+			mes "[Espadachim]";
+			mes "Hm...?";
+			mes "Você é um guerreiro";
+			mes "renascido, não é?";
+			next;
+			mes "[Espadachim]";
+			mes "Hmmm...";
+			mes "Parece que ser";
+			mes "Espadachim não faz parte";
+			mes "do seu destino. Sinto muito,";
+			mes "mas parece que não há nada";
+			mes "que eu possa fazer por você.";
+			close;
+		}
+	}
+	mes "[Membro da Guilda dos Espadachins]";
+	mes "Esta é a Guilda dos Espadachins.";
+	mes "Por que você está aqui?";
+	next;
+	switch(select("Fale sobre ser Espadachim.:Quero ser Espadachim.:Nada.")) {
+	case 1:
+		mes "[Membro da Guilda dos Espadachins]";
+		mes "Então você quer saber mais sobre o poderoso Espadachim? Certo!";
+		next;
+		mes "[Membro da Guilda dos Espadachins]";
+		mes "A característica mais marcante do Espadachim é que ele mostra a sua verdadeira habilidade no combate corpo a corpo.";
+		mes "São três motivos!";
+		next;
+		mes "[Membro da Guilda dos Espadachins]";
+		mes "Primeiro, o Espadachim tem mais HP que outras classes.";
+		mes "Segundo, exceto Arcos e Cajados, o Espadachim pode usar todas as outras armas, então luta no seu melhor.";
+		mes "E terceiro, a maioria das habilidades do Espadachim dá ataques físicos poderosos.";
+		next;
+		mes "[Membro da Guilda dos Espadachins]";
+		mes "Embora eu tenha dado uma explicação simples, acredito que você entenda o significado central de ser um Espadachim.";
+		mes "Na minha opinião, Espadachim é a melhor classe de todas!";
+		close;
+	case 2:
+		mes "[Membro da Guilda dos Espadachins]";
+		if(BaseJob != Job_Novice) {
+			if(BaseJob == Job_Swordman) {
+				mes "Você já é um excelente Espadachim, não é?";
+				mes "Dedique-se a ser um grande Espadachim.";
+			}else{
+				mes "Você já tem uma das outras classes, não tem?";
+				mes "Você foi longe demais com essa piada.";
+			}
+			close;
+		}else{
+			if (!callfunc("F_CanChangeJob")) {
+				mes "Sinto informar, mas para ser Espadachim você precisa alcançar pelo menos o ^4A4AFFNível de Classe 10^000000";
+				mes "e o ^4A4AFFNível 9 de Habilidade Básica^000000.";
+				next;
+				mes "[Membro da Guilda dos Espadachins]";
+				mes "Quer ser Espadachim sem ter o requisito mínimo?";
+				mes "Acha que ser Espadachim é tão fácil assim?";
+				close;
+			}
+			mes "Hmm, tanto o seu Nível de Classe quanto o de Habilidade Básica estão certos.";
+			mes "Bom. Quer ser Espadachim agora mesmo?";
+			next;
+			if(select("Sim, quero.:Vou pensar de novo.") == 2) {
+				mes "[Membro da Guilda dos Espadachins]";
+				mes "Pois é. Escolher uma classe exige uma decisão prudente.";
+				mes "Mas sinto muito... que você pense de novo depois de superar todas as dificuldades....";
+				close;
+			}
+			mes "[Membro da Guilda dos Espadachins]";
+			mes "Parabéns! A partir de agora, você vai viver a vida de um Espadachim!";
+			mes "Vamos fazer isso agora mesmo!";
+			next;
+			mes "[Membro da Guilda dos Espadachins]";
+			mes "Parabéns de novo por ser um Espadachim, e espero que participe de muitas atividades pelo renascimento da nossa guilda.";
+			callfunc "Job_Change",Job_Swordman;
+			getitem 13415,1; // N_Falchion
+			close;
+		}
+	case 3:
+		close;
+	}
+}

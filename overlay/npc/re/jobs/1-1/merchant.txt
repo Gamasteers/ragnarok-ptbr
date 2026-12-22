@@ -1,0 +1,125 @@
+//===== rAthena Script ======================================= 
+//= Renewal Merchant Job Quest
+//===== By: ================================================== 
+//= Kisuka
+//===== Current Version: ===================================== 
+//= 1.1
+//===== Compatible With: ===================================== 
+//= rAthena Project
+//===== Description: ========================================= 
+//= Job Change to Merchant Class
+//===== Additional Comments: ================================= 
+//= 1.0 First Version. [Kisuka]
+//= 1.1 Added support for Baby classes. [Euphy]
+//============================================================ 
+alberta_in,53,43,6	script	Merchant#mer	86,{
+	if (Upper == 1) {
+		if (Class == Job_Novice_High && (ADVJOB == Job_Whitesmith || ADVJOB == Job_Creator)) {
+			mes "[Chefe Mahnsoo]";
+			mes "Há quanto tempo!";
+			mes "Ei, você não largou";
+			mes "o seu negócio, largou?";
+			mes "O que aconteceu?";
+			next;
+			mes "[Chefe Mahnsoo]";
+			mes "Opa...";
+			mes "Você realmente foi a Valhalla?! Uau, você chegou longe...";
+			next;
+			if (!callfunc("F_CanChangeJob")) {
+				mes "[Chefe Mahnsoo]";
+				mes "Hmmm...";
+				mes "Parece que você ainda não está pronto para ser um Mercador de novo. Termine de aprender as Habilidades Básicas de Aprendiz primeiro.";
+				next;
+				mes "[Chefe Mahnsoo]";
+				mes "Não se preocupe, sempre teremos uma vaga de Mercador para você. Volte quando estiver pronto, certo?";
+				close;
+			}
+			mes "[Chefe Mahnsoo]";
+			mes "Acho que é o destino nos encontrarmos assim mais uma vez. Certo. Vou transformá-lo em Mercador novamente!";
+			next;
+			skill "NV_TRICKDEAD",0,SKILL_PERM;
+			jobchange Job_Merchant_High;
+			skill "MC_CARTREVOLUTION",1,SKILL_PERM;
+			skill "MC_CHANGECART",1,SKILL_PERM;
+			skill "MC_LOUD",1,SKILL_PERM;
+			mes "[Chefe Mahnsoo]";
+			mes "Ah~ Que nostalgia. Como nos velhos tempos! Certo, dê o seu melhor!";
+			close;
+		}else{
+			mes "[Chefe Mahnsoo]";
+			mes "^333333*Suspiro*^000000";
+			mes "Estou tão entediado...";
+			mes "Quando terei notícias da minha querida Blossom?";
+			close;
+		}
+	}
+	mes "[Membro da Guilda Mahnsoo]";
+	mes "Ei, por que você está aqui?";
+	next;
+	switch(select("Quero ser mercador.:Quero saber mais sobre os mercadores.:Perguntar os requisitos para ser mercador.:Nada.")) {
+	case 1:
+		mes "[Membro da Guilda Mahnsoo]";
+		if(BaseJob != Job_Novice) {
+			if(BaseJob == Job_Merchant) {
+				mes ".....? Desculpe? O que você está dizendo?";
+				mes "Você já é um mercador. Nossa..";
+				mes "Hã?! ...Preciso rir agora?!";
+			}else{
+				mes "Ahh? Está tentando ficar com os dois lados?";
+				mes "Que tal se dedicar à sua classe original?";
+				next;
+				mes "[Membro da Guilda Mahnsoo]";
+				mes "Temos ética nos negócios, sabia?";
+			}
+			close;
+		}else{
+			mes "Quer ser mercador? Hmm...";
+			next;
+			if (!callfunc("F_CanChangeJob")) {
+				mes "[Membro da Guilda Mahnsoo]";
+				mes "Mas para ser mercador, o seu nível de Habilidade Básica precisa chegar ao Nível 9, ou você precisa gastar todos os seus pontos de habilidade.";
+				next;
+				mes "[Membro da Guilda Mahnsoo]";
+				mes "Não acha que precisamos aprender algumas habilidades básicas, mesmo lidando só com dinheiro?";
+				close;
+			}
+			mes "[Membro da Guilda Mahnsoo]";
+			mes "Bom, acho que você está totalmente pronto, já que o seu nível de Habilidade Básica foi cumprido.";
+			mes "Agora eu permito que você seja mercador.";
+			next;
+			mes "[Membro da Guilda Mahnsoo]";
+			mes "Parabéns por se tornar mercador!";
+			mes "Parabéns de novo por ser membro da guilda dos mercadores e um dos nossos colegas. Espero a sua participação ativa daqui para a frente!";
+			callfunc "Job_Change",Job_Merchant;
+			getitem 1381,1;	// N_Battle_Axe
+			next;
+			mes "[Membro da Guilda Mahnsoo]";
+			mes "Com certeza, precisamos de jovens apaixonados para alcançarmos o nosso grande objetivo de garantir 20% do volume de moeda mundial. Entendeu? Hein?";
+			mes "Bem, só estou dizendo... significa que, no fim, vamos ganhar muito dinheiro. Vocês sabem~";
+			close;
+		}
+	case 2:
+		mes "[Membro da Guilda Mahnsoo]";
+		mes "Mercador? Simplificando, quem vende mercadorias e ganha dinheiro é mercador.";
+		mes "Não é bom de briga e não tem habilidades especiais de ataque ou recuperação... mas o mercador pode comprar coisas baratas, revendê-las e ganhar dinheiro.";
+		next;
+		mes "[Membro da Guilda Mahnsoo]";
+		mes "Bem, o mercador tem uma habilidade suprema chamada Mammonite, que golpeia o inimigo com o seu dinheiro... Podemos equipar tudo, exceto Arcos, Cajados e Espadas de Duas Mãos. Mas sempre podemos comprar e vender esses itens.";
+		mes "Sim... nós, mercadores, sempre pensamos em dinheiro, entendeu?";
+		close;
+	case 3:
+		mes "[Membro da Guilda Mahnsoo]";
+		mes "Para se tornar mercador, embora o nosso trabalho seja só vender e receber dinheiro, você precisa alcançar pelo menos o nível 9 de Habilidade Básica.";
+		next;
+		mes "[Membro da Guilda Mahnsoo]";
+		mes "Bem, antes costumávamos cobrar uma taxa inicial. Não era difícil juntar esse dinheiro?";
+		mes "Havia gente demais que não conseguia juntar o dinheiro e vivia chorando.";
+		next;
+		mes "[Membro da Guilda Mahnsoo]";
+		mes "Então, recentemente, decidimos permitir que qualquer Aprendiz que queira ser mercador se torne um.";
+		mes "Porque estar vivo ou não depois depende da capacidade de cada um.";
+		close;
+	case 4:
+		close;
+	}
+}

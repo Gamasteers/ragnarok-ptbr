@@ -1,0 +1,129 @@
+//===== rAthena Script ======================================= 
+//= Renewal Archer Job Quest
+//===== By: ================================================== 
+//= Kisuka
+//===== Current Version: ===================================== 
+//= 1.1
+//===== Compatible With: ===================================== 
+//= rAthena Project
+//===== Description: ========================================= 
+//= Job Change to Archer Class
+//===== Additional Comments: ================================= 
+//= 1.0 First Version. [Kisuka]
+//= 1.1 Added support for Baby classes. [Euphy]
+//============================================================ 
+payon_in02,64,71,4	script	Archer Guildsman#archer	85,{
+	if (Upper == 1) {
+		if (Class == Job_Novice_High && (ADVJOB == Job_Sniper || ADVJOB == Job_Clown || ADVJOB == Job_Gypsy)) {
+			mes "[Membro da Guilda dos Arqueiros]";
+			mes "Ei, eu conheço você.";
+			mes "Você fez este teste";
+			mes "antes, não fez?";
+			next;
+			mes "[Membro da Guilda dos Arqueiros]";
+			mes "Ah, você deve ter ido";
+			mes "a Valhalla e renascido.";
+			mes "Uau, que impressionante!";
+			next;
+			if (!callfunc("F_CanChangeJob")) {
+				mes "[Membro da Guilda dos Arqueiros]";
+				mes "Hum...";
+				mes "É melhor aprender todas as Habilidades Básicas antes de se tornar um Arqueiro.";
+				next;
+				mes "[Membro da Guilda dos Arqueiros]";
+				mes "Certo, até mais.";
+				close;
+			}
+			mes "[Membro da Guilda dos Arqueiros]";
+			mes "Bem, então. Não preciso";
+			mes "dizer mais nada.";
+			mes "Sei que você será um grande Arqueiro...";
+			next;
+			skill "NV_TRICKDEAD",0,SKILL_PERM;
+			jobchange Job_Archer_high;
+			skill "AC_MAKINGARROW",1,SKILL_PERM;
+			skill "AC_CHARGEARROW",1,SKILL_PERM;
+			mes "[Membro da Guilda dos Arqueiros]";
+			mes "Apesar de não haver recompensa";
+			mes "especial desta vez, espero que entenda. Cuide-se.";
+			close;
+		}else{
+			mes "[Membro da Guilda dos Arqueiros]";
+			mes "Oh...?";
+			mes "Ei, o que";
+			mes "você está fazendo aqui...?";
+			next;
+			mes "[Membro da Guilda dos Arqueiros]";
+			mes "Percebo que você não nasceu para ser um Arqueiro. Parece que o seu destino é fazer";
+			mes "outra coisa...";
+			close;
+		}
+	}
+	mes "[Membro da Guilda dos Arqueiros]";
+	mes "Prazer em conhecê-lo. Como posso ajudar?";
+	next;
+	switch(select("Quero ser um Arqueiro.:Preciso saber os requisitos.:Nada, obrigado.")) {
+	case 1:
+		mes "[Membro da Guilda dos Arqueiros]";
+		if(BaseJob != Job_Novice) {
+			if(BaseJob == Job_Archer)
+				mes "Haha, você está brincando comigo...";
+			else {
+				mes "Sinto muito, mas só Aprendizes podem mudar de classe.";
+				mes "Você já tem uma classe decente, não é?";
+			}
+			close;
+		}else{
+			mes "Você é... "+strcharinfo(0)+", certo?";
+			next;
+			if (!callfunc("F_CanChangeJob")) {
+				mes "[Membro da Guilda dos Arqueiros]";
+				mes "Bem, você não tem o nível de habilidade necessário.";
+				mes "O seu Nível de Classe precisa ser de pelo menos ^4A4AFF10^000000 e o seu nível de Habilidade Básica deve chegar ao ^4A4AFFnível 9";
+				next;
+				mes "[Membro da Guilda dos Arqueiros]";
+				mes "Como um Arqueiro precisa de concentração extremamente alta, não aceitamos quem tem pouca paciência.";
+				close;
+			}
+			mes "[Membro da Guilda dos Arqueiros]";
+			mes "A sua Habilidade Básica já é suficiente..";
+			mes "....Hm~~ então você já está pronto para ser um Arqueiro. Vou dar o passo agora mesmo.";
+			next;
+			mes "[Membro da Guilda dos Arqueiros]";
+			mes "Parabéns! Agora você é um Arqueiro! Esperamos também que participe ativamente dos vários programas pelo renascimento da Guilda dos Arqueiros.";
+			mes "Ah, chegaram itens do Departamento de Produção. Tome, são todos seus!";
+			callfunc "Job_Change",Job_Archer;
+			getitem 1742,1;	// N_Composite_Bow
+			getitem 12004,1;	// Arrow_Container
+			getitem 12009,1;	// Silver_Arrow_Container
+			getitem 12008,1;	// Fire_Arrow_Container
+			next;
+			mes "[Membro da Guilda dos Arqueiros]";
+			mes "Com um arco e flechas, agora você se tornou um verdadeiro Arqueiro.";
+			mes "Se você abrir o porta-flechas, há flechas dentro dele e então você poderá equipá-las.";
+			mes "Bem, espero ouvir notícias melhores de você. É hora de dizer adeus.";
+			mes "Tchau.";
+			close;
+		}
+	case 2:
+		mes "[Membro da Guilda dos Arqueiros]";
+		mes "Um Arqueiro tem habilidades com arco e vários talentos.";
+		mes "A maior habilidade de um Arqueiro é atacar inimigos a longa distância.";
+		next;
+		mes "[Membro da Guilda dos Arqueiros]";
+		mes "Embora um Arqueiro tenha menos HP, ele pode atirar nos inimigos de longe,";
+		mes "então o Arqueiro fica mais seguro numa batalha de verdade.";
+		next;
+		mes "[Membro da Guilda dos Arqueiros]";
+		mes "Embora um Arqueiro em Ragnarok tenha menos HP, ele tem alta precisão e taxa de ataque, para matar monstros antes que cheguem perto dele.";
+		next;
+		mes "[Membro da Guilda dos Arqueiros]";
+		mes "^8C2121Um Arqueiro pode mudar de classe para Caçador.^000000";
+		mes "^8C2121Além de Caçador, se você for homem, pode mudar para Bardo, e se for mulher, para Dançarina.^000000";
+		close;
+	case 3:
+		mes "[Membro da Guilda dos Arqueiros]";
+		mes "Se tiver alguma dúvida, fique à vontade para vir me perguntar.";
+		close;
+	}
+}

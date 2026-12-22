@@ -1,0 +1,130 @@
+//===== rAthena Script ======================================= 
+//= Renewal Mage Job Quest
+//===== By: ================================================== 
+//= Kisuka
+//===== Current Version: ===================================== 
+//= 1.1
+//===== Compatible With: ===================================== 
+//= rAthena Project
+//===== Description: ========================================= 
+//= Job Change to Mage Class
+//===== Additional Comments: ================================= 
+//= 1.0 First Version. [Kisuka]
+//= 1.1 Added support for Baby classes. [Euphy]
+//============================================================ 
+geffen_in,164,124,4	script	Mage Guildsman#mage	123,{
+	if (Upper == 1) {
+		if (ADVJOB == Job_High_Wizard || ADVJOB == Job_Professor) {
+			if (Class == Job_Novice_High) {
+				mes "[Membro da Guilda dos Magos]";
+				mes "Nossa, quanto tempo! Mas você não tinha morrido?";
+				next;
+				mes "[Membro da Guilda dos Magos]";
+				mes "Ah, você deve ter renascido. Bem, que bom ter você de volta.";
+				next;
+				if (!callfunc("F_CanChangeJob")) {
+					mes "[Membro da Guilda dos Magos]";
+					mes "Desculpe, mas acho que você ainda não está pronto para aprender magia. Por que não termina de aprender as Habilidades Básicas primeiro?";
+					next;
+					mes "[Membro da Guilda dos Magos]";
+					mes "Sem pressa. Quanto mais aprender, mais pronto vai estar para aprender magia de novo.";
+					close;
+				}
+				mes "[Membro da Guilda dos Magos]";
+				mes "Bem, como você já passou no teste de Mago uma vez, não vou questionar sua qualificação. Quer ter suas habilidades mágicas de volta agora mesmo, né?";
+				next;
+				skill "NV_TRICKDEAD",0,SKILL_PERM;
+				jobchange Job_Mage_High;
+				skill "MG_ENERGYCOAT",1,SKILL_PERM;
+				mes "[Membro da Guilda dos Magos]";
+				mes "Nossa, por algum motivo você parece bem melhor que antes. Enfim, acredito que vai se sair ainda melhor como Mago.";
+				close;
+			}else{
+				mes "[Membro da Guilda dos Magos]";
+				mes "Posso ajudar em mais alguma coisa? Se não, por que não vai testar suas habilidades? O mundo está te esperando~!";
+				close;
+			}
+		}else{
+			mes "[Membro da Guilda dos Magos]";
+			mes "O quê, está interessado na guilda dos Magos? Eu não queria te dizer isso, mas você não pertence a este lugar.";
+			next;
+			mes "[Membro da Guilda dos Magos]";
+			mes "Não sei por que você continua parado na minha frente, mas dá para ver que você não nasceu para ser Mago.";
+			close;
+		}
+	}
+	mes "[Membro da Guilda dos Magos]";
+	if(BaseJob != Job_Novice) {
+		if(BaseJob == Job_Mage) {
+			mes "Ei, não percebeu? Você já é um Mago, bobo!";
+			mes "Um dia desses você vai perceber o poder que tem dentro de você quando conseguir criar Fogo com a mente!";
+		} else
+			mes "Ei~ Qual é. Pare de brincadeira. Você não pode ser Mago porque já tem outra Classe.";
+		close;
+	}else{
+		mes "Ei?";
+		next;
+		switch(select("Quero ser um Mago:Quais são os requisitos para ser um Mago?:Nada, obrigado.")) {
+		case 1:
+			mes "[Membro da Guilda dos Magos]";
+			mes "Quer ser um Mago? Hum...";
+			next;
+			mes "[Membro da Guilda dos Magos]";
+			if (Sex == SEX_MALE) {
+				mes "Ei, olha só você! Você é até fofinho~! Mas não faz o meu tipo...";
+			}else{
+				mes "Uuuh, que gata você~!";
+				mes "Eu gosto de garotas como você~";
+			}
+			mes "Certo, você disse que quer ser um Mago?";
+			next;
+			if(select("Quero ser um Mago.:Nada, obrigado.") == 2) {
+				mes "[Membro da Guilda dos Magos]";
+				mes "O quêêê~?! Logo depois de me dizer que quer virar Mago, você muda de ideia?! Seja um pouco mais decidido!";
+				close;
+			}
+			mes "[Membro da Guilda dos Magos]";
+			if (!callfunc("F_CanChangeJob")) {
+				mes "Ah, puxa, o seu nível de Habilidade Básica não é suficiente para ser um Mago.";
+				mes "Volte e suba o nível da sua Habilidade Básica.";
+				close;
+			}
+			mes "Certo.. assine o formulário de inscrição.... Uau~ que letra bonita! Ahh, certo. Já chega.";
+			mes "Você é... "+strcharinfo(0)+".";
+			next;
+			mes "[Membro da Guilda dos Magos]";
+			mes "Hmm, vejo que você se esforçou do seu jeito. Embora pareça um pouco desajeitado, acho que está bom!";
+			mes "Bom! Manter-se nos fundamentos é sempre o melhor! Vou transformá-lo agora mesmo.";
+			next;
+			mes "[Membro da Guilda dos Magos]";
+			mes "Hahh..! Agora você é um Mago, um dos nossos colegas!";
+			mes "Damos as boas-vindas à Guilda dos Magos, nosso novo amigo!";
+			next;
+			mes "[Membro da Guilda dos Magos]";
+			mes "'Bem-vindo à Guilda dos Magos~'";
+			mes "Parabéns por se tornar membro da Guilda dos Magos! Vá em frente!";
+			callfunc "Job_Change",Job_Mage;
+			getitem 1639,1;	// N_Rod
+			close;
+		case 2:
+			mes "[Membro da Guilda dos Magos]";
+			mes "Quer ser Mago, é?";
+			mes "Fico feliz em explicar os requisitos para uma garota bonita como você!";
+			next;
+			mes "[Membro da Guilda dos Magos]";
+			mes "Antes de tudo, você precisa alcançar o Nível de Classe 10 de Aprendiz e aprender todas as Habilidades Básicas.";
+			next;
+			mes "[Membro da Guilda dos Magos]";
+			mes "No passado, havia um complicado teste de fabricação de poções. Por causa dele, perdíamos candidatos aos poucos.";
+			mes "Então decidimos aceitar todos os candidatos que cumprem os requisitos básicos.";
+			next;
+			mes "[Membro da Guilda dos Magos]";
+			mes "Não hesite. Seja um mago!";
+			close;
+		case 3:
+			mes "[Membro da Guilda dos Magos]";
+			mes "Nada...?";
+			close;
+		}
+	}
+}
