@@ -138,6 +138,8 @@ FLAGS = [
     ('dono',     'Seguir o dono quando ele chama (@grupo)'),
     ('revive',   'Suporte ressuscita quem morreu'),
     ('folhas',   'Suporte anda com Folhas de Yggdrasil'),
+    ('correio',  'Abrir o correio (pega o que voce mandar)'),
+    ('feedback', 'Avisar por PM se o item que voce deu serve'),
 ]
 def cfg_path(): return os.path.join(CFG, 'bots.cfg')
 
@@ -178,6 +180,41 @@ class UnixConn(http.client.HTTPConnection):
 def docker(method, path):
     c = UnixConn(); c.request(method, path); r = c.getresponse(); body = r.read(); c.close()
     return r.status, body
+
+def docker_exec(container, cmd, env=None):
+    h = {'Content-Type': 'application/json'}
+    c = UnixConn(); c.request('POST', '/containers/%s/exec' % container, json.dumps({'AttachStdout': True, 'AttachStderr': True, 'Cmd': cmd, 'Env': env or []}), h)
+    r = c.getresponse(); j = json.loads(r.read()); c.close()
+    if 'Id' not in j: raise RuntimeError(str(j)[:200])
+    c = UnixConn(); c.request('POST', '/exec/%s/start' % j['Id'], json.dumps({'Detach': False, 'Tty': False}), h)
+    data = c.getresponse().read(); c.close()
+    out, i = b'', 0                                   # quadros do docker: 8 bytes de cabecalho + conteudo
+    while i + 8 <= len(data):
+        n = int.from_bytes(data[i + 4:i + 8], 'big'); out += data[i + 8:i + 8 + n]; i += 8 + n
+    return out.decode('utf-8', 'replace')
+
+def sql(query):
+    return docker_exec(os.environ.get('DB_CONTAINER', 'ragnarok-db'),
+        ['sh', '-c', 'mariadb -u ragnarok -p"$MARIADB_PASSWORD" ragnarok -N -B -e "$Q"'], ['Q=' + query])
+
+def valid_name(n):
+    n = str(n or '').strip()
+    if not re.match(r'^[A-Za-z0-9_\- ]{1,23}$', n): raise ValueError('nome de personagem invalido')
+    return n
+
+def cash_balance(name):
+    name = valid_name(name)
+    out = sql("SELECT (SELECT COUNT(*) FROM `char` WHERE name='%s'), IFNULL((SELECT value FROM acc_reg_num WHERE account_id=(SELECT account_id FROM `char` WHERE name='%s' LIMIT 1) AND `key`='#CASHPOINTS' AND `index`=0),0)" % (name, name)).strip().split()
+    if len(out) < 2 or out[0] == '0': raise ValueError('personagem nao encontrado')
+    return int(out[1])
+
+def cash_give(name, amount):
+    name = valid_name(name); amount = int(amount)
+    if not -1000000 <= amount <= 1000000 or amount == 0: raise ValueError('quantidade invalida')
+    cash_balance(name)
+    sql("CREATE TABLE IF NOT EXISTS ptbr_cash_queue (id INT AUTO_INCREMENT PRIMARY KEY, char_name VARCHAR(30) NOT NULL, amount INT NOT NULL, done TINYINT NOT NULL DEFAULT 0, created TIMESTAMP DEFAULT CURRENT_TIMESTAMP)")
+    sql("INSERT INTO ptbr_cash_queue (char_name, amount) VALUES ('%s', %d)" % (name, amount))
+    return True
 
 def containers():
     st, body = docker('GET', '/containers/json?all=1')
@@ -223,6 +260,7 @@ class H(BaseHTTPRequestHandler):
             elif u.path == '/api/search':
                 kind = 'mobs' if q.get('kind', [''])[0] == 'mob' else 'items'
                 self.send_json({'ready': DB['ready'], 'erro': DB['erro'], 'results': search(kind, q.get('q', [''])[0])})
+            elif u.path == '/api/cash': self.send_json({'balance': cash_balance(q.get('name', [''])[0])})
             elif u.path == '/api/flags': self.send_json(flags_view())
             elif u.path == '/api/status': self.send_json(status_view())
             else: self.send_json({'erro': 'nao encontrado'}, 404)
@@ -234,6 +272,7 @@ class H(BaseHTTPRequestHandler):
             if u.path == '/api/rates': self.send_json({'rates': write_rates(data)})
             elif u.path == '/api/ratios': self.send_json({'ratios': write_ratios(data.get('ratios', []))})
             elif u.path == '/api/flags': write_flags(data); self.send_json(flags_view())
+            elif u.path == '/api/cash': cash_give(data.get('name'), data.get('amount')); self.send_json({'ok': True})
             elif u.path == '/api/act': act(data.get('target'), data.get('action')); self.send_json({'ok': True})
             else: self.send_json({'erro': 'nao encontrado'}, 404)
         except Exception as e: self.send_json({'erro': str(e)}, 400)

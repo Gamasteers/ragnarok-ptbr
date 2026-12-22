@@ -1,0 +1,82 @@
+# Loja de cash (ragnarok-ptbr). Precos em pontos de cash (#CASHPOINTS); o GM da pontos com #cash ou pelo painel.
+Header:
+  Type: ITEM_CASH_DB
+  Version: 1
+
+Body:
+  - Tab: New
+    Items:
+      - Item: Battle_Manual
+        Price: 300
+      - Item: Bubble_Gum
+        Price: 300
+      - Item: Convex_Mirror
+        Price: 150
+  - Tab: Hot
+    Items:
+      - Item: Old_Blue_Box
+        Price: 200
+      - Item: Old_Card_Album
+        Price: 400
+      - Item: Token_Of_Siegfried
+        Price: 500
+      - Item: Gift_Box_1
+        Price: 150
+  - Tab: Consumables
+    Items:
+      - Item: Wing_Of_Fly
+        Price: 15
+      - Item: Wing_Of_Butterfly
+        Price: 30
+      - Item: Leaf_Of_Yggdrasil
+        Price: 80
+      - Item: Awakening_Potion
+        Price: 50
+      - Item: Berserk_Potion
+        Price: 60
+      - Item: Blue_Potion
+        Price: 40
+      - Item: White_Potion
+        Price: 30
+  - Tab: Other
+    Items:
+      - Item: Elunium
+        Price: 20
+      - Item: Oridecon
+        Price: 20
+      - Item: Enriched_Elunium
+        Price: 90
+      - Item: Enriched_Oridecon
+        Price: 90
+  - Tab: Permanent
+    Items:
+      - Item: C_Helmet_Of_Siegfried_J
+        Price: 300
+      - Item: C_Valkyrie_Circlet
+        Price: 250
+      - Item: C_Freyja_Crown_J
+        Price: 250
+      - Item: C_Gold_Ingot_Poring_J
+        Price: 200
+      - Item: C_Rebirth_Circlet
+        Price: 250
+      - Item: C_Kings_Crown_A
+        Price: 300
+      - Item: C_BLACKDEATHKING_GOLDEN
+        Price: 300
+      - Item: C_Imperial_Feather
+        Price: 200
+      - Item: C_Angel_Veil
+        Price: 200
+      - Item: C_Flutter_Butterfly
+        Price: 150
+      - Item: C_Anemos_Mask
+        Price: 200
+      - Item: C_Splash_Hat
+        Price: 150
+      - Item: C_Choco_Banana
+        Price: 150
+      - Item: C_P_blossom_Hairpin
+        Price: 150
+      - Item: C_Rose_Crispinette
+        Price: 150

@@ -23,6 +23,8 @@ use Settings;
 use Skill;
 
 Plugins::register('humano', 'comportamento mais humano', \&unload);
+# presentes do dono (troca/correio): estado
+my (@gathered, $dealGave, $giftWin, $giftFrom, $mailGo, $mailNext, $mailOwner, $mailAt) = ((), 0, 0, 0, 0, 0, 0, 0);
 my $hooks = Plugins::addHooks(
 	['start3', \&init],
 	['AI_pre', \&tick],
@@ -37,6 +39,12 @@ my $hooks = Plugins::addHooks(
 	['npc_talk', \&onNpcTalk],
 	['npc_talk_done', \&onNpcDone],
 	['packet_sysMsg', \&onClasseSys],
+	['item_gathered', \&onGathered],
+	['complete_deal', \&onDealComplete],
+	['cancelled_deal', sub { $dealGave = 0; }],
+	['deal_you_added', sub { $dealGave = 1; }],
+	['rodex_mail_list', \&onMailList],
+	['rodex_unread_mail', sub { $mailGo = time; }],
 );
 sub unload { Plugins::delHooks($hooks); }
 
@@ -531,14 +539,7 @@ sub leilaoTick {
 	return if busy() || !$field;
 	return if following() && ($config{smartLoot_owner} || !inTown());   # quem segue o lider vai quando o grupo passa na cidade
 	my $npc = $npcLeilao{$field->baseName} or return;
-	# correio: zeny de vendas, lances devolvidos, itens que voltaram
-	if ($now >= $nextMail) {
-		$nextMail = $now + rnd(600, 1200);
-		Commands::run('rodex open');
-		say_later(5, 'rodex getall');
-		say_later(45, 'rodex close');
-		return;
-	}
+	# (o correio agora e aberto pelo mailTick, em qualquer lugar)
 	return if $now < $nextLeilao && !inTown();           # na cidade: posta toda vez que passa
 	my @l = leilaoItems() or return;
 	my $pos = $char->position;
@@ -578,6 +579,8 @@ sub tick {
 	leafTick($now) if flagOn('folhas');
 	gearTick($now) if flagOn('equip');
 	cardTick($now) if flagOn('cartas');
+	mailTick($now);
+	giftTick($now);
 	dangerTick($now) if flagOn('dificil');
 	arrowTick($now);
 	emoteTick($now) if flagOn('falas');
@@ -890,6 +893,90 @@ sub cardTick {
 		Commands::run("card use $it->{binID}");
 		return;
 	}
+}
+
+
+# --- presentes do dono (troca ou correio): depois de receber, avisa por PM se o item serve
+sub onGathered { my (undef, $a) = @_; push @gathered, [time, $a->{item}, $a->{amount}]; shift @gathered while @gathered > 80; }
+sub onDealComplete {
+	my $gave = $dealGave; $dealGave = 0;
+	return if $gave || !$config{humano};                       # troca em que eu entreguei itens (Irene dando pro dono): nao e presente
+	$giftFrom = time - 8; $giftWin = time + 3;
+}
+sub onMailList {
+	my (undef, $a) = @_;
+	my $dono = lc($config{humano_dono} || 'Gamasteers');
+	$mailOwner = scalar grep { lc($_->{sender} // '') eq $dono } values %{ $a->{mails} || {} };
+}
+sub loadCardVals {
+	return if %cardVal;
+	my $f = Settings::getControlFilename('humano_cartas.txt');
+	if ($f && open my $fh, '<', $f) { while (<$fh>) { next if /^#/; my ($id, $v) = split; $cardVal{$id} = $v if $v; } close $fh; }
+	$cardVal{0} = 1;
+}
+sub giftVerdict {
+	my ($it) = @_;
+	my $id = $it->{nameID};
+	loadGear() unless %gear;
+	if ($gear{$id}) {                                              # equipamento
+		my $g = $gear{$id};
+		my $job = $jobName{$char->{jobID}} // '';
+		return "nao e da minha classe" unless $g->[6]{$job};
+		return "preciso do nivel $g->[5] (tenho $char->{lv})" if ($char->{lv} || 1) < $g->[5];
+		return "preciso identificar antes de usar" unless $it->{identified};
+		return "nao consigo usar" unless canWear($it);
+		my @keys = map { $_ eq 'acc' ? ('leftAccessory', 'rightAccessory') : $_ } @{ $g->[0] };
+		my ($cur, %vi) = (0);
+		if ($g->[0][0] eq 'acc') { my @sc = map { my $e = $char->{equipment}{$_}; $e ? gearScore($e) : 0 } @keys; $cur = $sc[0] < $sc[1] ? $sc[0] : $sc[1]; }
+		else { for my $k (@keys) { my $e = $char->{equipment}{$k} or next; next if $vi{$e->{ID}}++; $cur += gearScore($e); } }
+		my $new = gearScore($it);
+		return $cur ? ($new > $cur + 2 ? "melhor que o que eu uso, vou equipar" : "serve, mas o que eu uso ja e melhor") : "serve e meu slot esta vazio, vou equipar";
+	}
+	if ($id >= 4001 && $id < 4500) {                               # carta
+		loadCardVals();
+		my $v = $cardVal{$id} || 0;
+		return $config{smartLoot_owner} ? "carta, te devolvo se quiser" : ($v && $v <= 150000 ? "carta que cabe no meu equipamento, vou encaixar" : "carta valiosa, vou mandar pro Leiloeiro");
+	}
+	if ($healPts{$id}) {
+		my $min = ($char->{hp_max} || 0) * 0.05;
+		return $healPts{$id} >= $min ? "cura boa pro meu nivel, vou usar" : "cura fraca pro meu HP, vou vender";
+	}
+	if (($it->{type} // -1) == 10) {
+		return ($jobName{$char->{jobID}} // '') =~ /Archer|Hunter|Bard|Dancer|Ranger/ ? "flecha, eu uso" : "eu nao uso flecha";
+	}
+	return "bom item, vou pro Leiloeiro" if $leilao{$id};
+	return "nao tenho uso, vou vender pro NPC";
+}
+sub giftTick {
+	my ($now) = @_;
+	return unless $giftWin && $now >= $giftWin;
+	my $mail = $giftFrom && $mailAt && $mailAt >= $giftFrom - 1;     # a janela foi aberta pelo correio
+	$giftWin = 0;
+	return if $mail && !$mailOwner;                                    # correio sem carta do dono: so loot e devolucoes do leilao
+	return unless flagOn('feedback') && $char->inventory && $char->inventory->isReady;
+	my (%qty, @order);
+	for my $g (@gathered) { next if $g->[0] < $giftFrom; push @order, $g->[1] unless $qty{$g->[1]}; $qty{$g->[1]} += $g->[2]; }
+	@gathered = ();
+	return unless @order;
+	my $dono = $config{humano_dono} || 'Gamasteers';
+	my $n = 0;
+	for my $name (@order) {
+		my $it = $char->inventory->getByName($name) or next;
+		if (++$n > 5) { say_later(2 * $n, "pm \"$dono\" ... e mais " . (@order - 5) . " itens"); last; }
+		say_later(2 * $n, "pm \"$dono\" $name x$qty{$name}: " . giftVerdict($it));
+	}
+	message "[humano] Feedback de $n item(ns) enviado ao dono\n";
+}
+# correio: abre de tempos em tempos (e quando chega aviso de carta nova) pra pegar o que o dono mandou
+sub mailTick {
+	my ($now) = @_;
+	return if $now < $mailNext && !$mailGo;
+	return if busy() || $char->{dead} || !flagOn('correio');
+	$mailNext = $now + rnd(150, 240); $mailGo = 0; $mailOwner = 0; $mailAt = $now;
+	$giftFrom = $now + 4; $giftWin = $now + 16;
+	Commands::run('rodex open');
+	say_later(4, 'rodex getall');
+	say_later(18, 'rodex close');
 }
 
 # --- 4) mapa dificil: morreu 2 vezes em 30 min no mesmo mapa -> caca num mapa mais facil por 1 hora

@@ -9,11 +9,27 @@
 OnInit:
 	bindatcmd "ireneparty", strnpcinfo(3) + "::OnCmd", 0, 99;
 	bindatcmd "grupo", strnpcinfo(3) + "::OnGrupo", 0, 99;
+	query_sql "CREATE TABLE IF NOT EXISTS ptbr_cash_queue (id INT AUTO_INCREMENT PRIMARY KEY, char_name VARCHAR(30) NOT NULL, amount INT NOT NULL, done TINYINT NOT NULL DEFAULT 0, created TIMESTAMP DEFAULT CURRENT_TIMESTAMP)";
 	initnpctimer;
 	end;
 
 OnTimer8000:
 	freeloop(1);
+	// cash dado pelo painel (fila ptbr_cash_queue): online soma na hora, offline grava na conta
+	.@qn = query_sql("SELECT id, char_name, amount FROM ptbr_cash_queue WHERE done=0 ORDER BY id LIMIT 20", .@qid, .@qnm$, .@qam);
+	for (.@k = 0; .@k < .@qn; .@k++) {
+		query_sql "UPDATE ptbr_cash_queue SET done=1 WHERE id=" + .@qid[.@k];
+		query_sql "SELECT account_id, char_id FROM `char` WHERE name='" + escape_sql(.@qnm$[.@k]) + "'", .@ca, .@cc;
+		if (!.@ca) continue;
+		if (isloggedin(.@ca, .@cc)) {
+			if (attachrid(.@ca)) {
+				set #CASHPOINTS, #CASHPOINTS + .@qam[.@k];
+				dispbottom "Cash " + (.@qam[.@k] > 0 ? "recebido: +" : "removido: ") + .@qam[.@k] + " (saldo: " + #CASHPOINTS + ")";
+				detachrid;
+			}
+		} else
+			query_sql "INSERT INTO acc_reg_num (account_id, `key`, `index`, value) VALUES (" + .@ca + ", '#CASHPOINTS', 0, " + .@qam[.@k] + ") ON DUPLICATE KEY UPDATE value = value + " + .@qam[.@k];
+	}
 	query_sql "SELECT account_id, char_id FROM `char` WHERE name='Irene'", .@ia, .@ic;
 	query_sql "SELECT account_id, char_id FROM `char` WHERE name='Gamasteers'", .@da, .@dc;
 	query_sql "SELECT account_id, char_id FROM `char` WHERE name='Kael'", .@ka, .@kc;

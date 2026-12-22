@@ -59,6 +59,7 @@
     <button data-t="rates" class="on">Rates</button>
     <button data-t="drops">Drops</button>
     <button data-t="bots">Bots</button>
+    <button data-t="cash">Cash</button>
     <button data-t="srv">Servidor</button>
   </nav>
   <div class="spacer"></div>
@@ -106,6 +107,18 @@
     <p class="sub">"Geral" vale pra todos. Em cada bot, "geral" segue o geral; ligado/desligado vale so pra ele. Aplica em ate ~15 segundos, sem reiniciar.</p>
     <div style="overflow:auto"><table id="flagTbl"></table></div>
     <div class="row"><button class="btn" id="saveFlags">Salvar comportamentos</button><span class="hint" id="flagMsg"></span></div>
+  </div>
+</section>
+
+<section id="cash">
+  <div class="card">
+    <h2>Dar cash</h2>
+    <p class="sub">Pontos pra gastar na loja de cash do jogo. Cai na conta do personagem em ate ~10 segundos, online ou offline. Use numero negativo pra tirar.</p>
+    <div class="grid">
+      <label class="f"><b>Personagem</b><input type="text" id="cashName" value="Gamasteers"></label>
+      <label class="f"><b>Quantidade</b><input type="number" id="cashAmt" value="1000" step="100"></label>
+    </div>
+    <div class="row"><button class="btn" id="cashGive">Dar cash</button><button class="btn sec" id="cashBal">Ver saldo</button><span class="hint" id="cashMsg"></span></div>
   </div>
 </section>
 
@@ -236,6 +249,18 @@ $('#saveFlags').onclick = async () => {
   document.querySelectorAll('[data-g]').forEach(i => body.global[i.dataset.g] = i.checked ? 1 : 0);
   document.querySelectorAll('select[data-b]').forEach(s => { if (s.value !== '-1') (body.bot[s.dataset.b] ??= {})[s.dataset.k] = +s.value; });
   try { await api('/api/flags', body); toast('Comportamentos salvos (valem em ate ~15 s).'); } catch (e) { toast(e.message, true); }
+};
+
+// ---- cash
+$('#cashBal').onclick = async () => {
+  try { const j = await api('/api/cash?name=' + encodeURIComponent($('#cashName').value)); $('#cashMsg').textContent = 'Saldo: ' + j.balance.toLocaleString('pt-BR') + ' pontos'; }
+  catch (e) { toast(e.message, true); }
+};
+$('#cashGive').onclick = async () => {
+  const name = $('#cashName').value.trim(), amt = parseInt($('#cashAmt').value);
+  if (!amt) return toast('Informe a quantidade', true);
+  try { await api('/api/cash', { name, amount: amt }); toast((amt > 0 ? 'Dando ' : 'Tirando ') + Math.abs(amt) + ' cash de ' + name + '...'); $('#cashMsg').textContent = 'Enviado. Confira o saldo em alguns segundos.'; }
+  catch (e) { toast(e.message, true); }
 };
 
 // ---- acoes (reiniciar etc.)
