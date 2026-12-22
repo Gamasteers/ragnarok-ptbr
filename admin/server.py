@@ -263,6 +263,9 @@ class H(BaseHTTPRequestHandler):
                 self.send_json({'ready': DB['ready'], 'erro': DB['erro'], 'results': search(kind, q.get('q', [''])[0])})
             elif u.path == '/api/cash': self.send_json({'balance': cash_balance(q.get('name', [''])[0])})
             elif u.path == '/api/flags': self.send_json(flags_view())
+            elif u.path == '/api/char':
+                out = sql("SELECT name,class,base_level,job_level,str,agi,vit,`int`,dex,luk,status_point,skill_point FROM `char` ORDER BY name")
+                self.send_json({'rows': [l.split('\t') for l in out.strip().split('\n') if l]})
             elif u.path == '/api/equip':
                 out = sql("SELECT c.name,c.class,c.base_level,c.job_level,i.nameid,'',i.refine,i.equip,i.card0 FROM `char` c LEFT JOIN inventory i ON i.char_id=c.char_id AND i.equip>0 ORDER BY c.name,i.equip")
                 self.send_json({'rows': [l.split('\t') for l in out.strip().split('\n') if l]})
