@@ -50,33 +50,15 @@ Body:
         Price: 90
   - Tab: Permanent
     Items:
-      - Item: C_Helmet_Of_Siegfried_J
-        Price: 300
       - Item: C_Valkyrie_Circlet
         Price: 250
-      - Item: C_Freyja_Crown_J
-        Price: 250
-      - Item: C_Gold_Ingot_Poring_J
-        Price: 200
-      - Item: C_Rebirth_Circlet
-        Price: 250
-      - Item: C_Kings_Crown_A
-        Price: 300
-      - Item: C_BLACKDEATHKING_GOLDEN
-        Price: 300
       - Item: C_Imperial_Feather
         Price: 200
       - Item: C_Angel_Veil
         Price: 200
-      - Item: C_Flutter_Butterfly
-        Price: 150
       - Item: C_Anemos_Mask
         Price: 200
-      - Item: C_Splash_Hat
-        Price: 150
       - Item: C_Choco_Banana
-        Price: 150
-      - Item: C_P_blossom_Hairpin
         Price: 150
       - Item: C_Rose_Crispinette
         Price: 150
