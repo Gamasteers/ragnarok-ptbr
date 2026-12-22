@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 # Painel do servidor Ragnarok do Gabriel: rates, drops de itens, bots e reiniciar.
 # So biblioteca padrao. Fala com o Docker pelo socket e guarda tudo no volume /cfg.
@@ -269,6 +270,12 @@ class H(BaseHTTPRequestHandler):
             elif u.path == '/api/equip':
                 out = sql("SELECT c.name,c.class,c.base_level,c.job_level,i.nameid,'',i.refine,i.equip,i.card0 FROM `char` c LEFT JOIN inventory i ON i.char_id=c.char_id AND i.equip>0 ORDER BY c.name,i.equip")
                 self.send_json({'rows': [l.split('\t') for l in out.strip().split('\n') if l]})
+            elif u.path == '/api/vars':
+                n = q.get('name', [''])[0]; pre = q.get('prefix', [''])[0]
+                if not valid_name(n) or not re.fullmatch(r'[A-Za-z0-9_#]{1,30}', pre or 'x'): raise ValueError('param')
+                out = sql("SELECT `key`,`index`,value FROM char_reg_num WHERE char_id=(SELECT char_id FROM `char` WHERE name='%s') AND `key` LIKE '%s%%' ORDER BY `key`" % (n, pre))
+                q2 = sql("SELECT quest_id,state FROM quest WHERE char_id=(SELECT char_id FROM `char` WHERE name='%s') ORDER BY quest_id" % n)
+                self.send_json({'vars': [l.split('\t') for l in out.strip().split('\n') if l], 'quests': [l.split('\t') for l in q2.strip().split('\n') if l]})
             elif u.path == '/api/status': self.send_json(status_view())
             else: self.send_json({'erro': 'nao encontrado'}, 404)
         except Exception as e: self.send_json({'erro': str(e)}, 500)
