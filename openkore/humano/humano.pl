@@ -177,6 +177,7 @@ sub init {
 }
 
 # --- 6) mapa conforme o nivel
+my $bisMap = '';    # mapa de caca do BIS (bisTick)
 sub mapForLevel {
 	return $easyMap if $easyUntil && $easyMap;
 	return $bisMap if $bisMap && flagOn('bis');
@@ -921,7 +922,7 @@ sub gearBuyTick {
 
 
 # --- 5c) BIS: escolhe o mapa de caca onde dropa o melhor equipamento que a classe/nivel pode usar
-my ($bisMap, $bisId, $lastBis, %bisData) = ('', 0, 0);
+my ($bisId, $lastBis, %bisData) = (0, 0);
 sub bisTick {
 	my ($now) = @_;
 	return if $config{smartLoot_owner} || $now - $lastBis < 600;
