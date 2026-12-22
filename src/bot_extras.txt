@@ -80,12 +80,14 @@ OnGrupo:
 	.@p$ = .@atcmd_parameters$[0];
 	if (.@p$ == "solta" || .@p$ == "dispensa") {
 		$bots_dono = 0;
-		dispbottom "Bots dispensados: cada um volta pro seu grupo.";
+		$irene_solta = 1;   // a Irene tambem sai da party do dono
+		dispbottom "Bots dispensados (incluindo a Irene): cada um volta pro seu grupo.";
 	} else if (.@p$ == "status") {
 		dispbottom "Bots " + ($bots_dono ? "chamados (entram na sua party)." : "dispensados.");
 	} else {
 		if (!getcharid(1)) { dispbottom "Crie uma party primeiro (ela ja deve estar com a Irene)."; end; }
 		$bots_dono = 1;
+		$irene_solta = 0;
 		if (.@p$ == "tp") {
 			getmapxy(.@m$, .@x, .@y, BL_PC);
 			callsub L_TpBots, .@m$, .@x, .@y;
