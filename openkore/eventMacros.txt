@@ -1,0 +1,32 @@
+# eventMacros dos bots: avisos por PM para o Gamasteers (sem acento: o servidor e Western)
+
+# morreu (no maximo 1 aviso a cada 10 min por bot)
+automacro avisoMorte {
+    SimpleHookEvent self_died
+    timeout 600
+    call {
+        do pm Gamasteers Morri em $.map
+    }
+}
+
+# subiu de nivel: avisa a cada 10 niveis
+automacro avisoNivel {
+    SimpleHookEvent base_level_changed
+    call avisoNivelM
+}
+
+macro avisoNivelM {
+    $nv = $.SimpleHookEventLastLevel
+    $resto = &eval($nv % 10)
+    if ($resto != 0) stop
+    do pm Gamasteers Cheguei ao nivel $nv
+}
+
+# ganho grande de zeny (leilao, venda): avisa
+automacro avisoZeny {
+    ZenyChanged >= 100000
+    timeout 60
+    call {
+        do pm Gamasteers Recebi $.ZenyChangedLastChange zeny, agora tenho $.ZenyChangedLastZenyAfter
+    }
+}

@@ -1,0 +1,456 @@
+# mon_control dos bots (gerado de db/re/mob_db.yml)
+# Formato: nome<TAB>attack teleport search skillcancel lv joblv hp sp weight
+# MVP e mini-boss: so ataca sozinho se o bot tiver nivel base >= nivel do monstro + 10; se ele atacar, o bot revida.
+all	1	0	0	0
+# conjuradores: troca de alvo para interromper a magia
+Elder Willow	1	0	0	1
+
+Crystal	1	0	0	0	11
+Earth Crystal	1	0	0	0	11
+Fire Crystal	1	0	0	0	11
+Manhole	1	0	0	0	11
+Ragunta	1	0	0	0	11
+Rice Cake	1	0	0	0	11
+Water Crystal	1	0	0	0	11
+Wind Crystal	1	0	0	0	11
+Antonio	1	0	0	0	20
+Christmas Thief	1	0	0	0	20
+Dummy 10	1	0	0	0	20
+Inorganic Pumpkin	1	0	0	0	20
+Organic Pumpkin	1	0	0	0	20
+Gourd	1	0	0	0	22
+Ripe Watermelon	1	0	0	0	22
+Snake Lord's Minion	1	0	0	0	25
+Big Eggring	1	0	0	0	35
+Toad	1	0	0	0	37
+Bomb Poring	1	0	0	0	38
+Eclipse	1	0	0	0	41
+Huge Amering	1	0	0	0	45
+Hugh Goldling	1	0	0	0	45
+King Poring	1	0	0	0	45
+Gangster	1	0	0	0	50
+Mastering	1	0	0	0	52
+Dragon Fly	1	0	0	0	57
+Dummy 50	1	0	0	0	60
+Female Game Master	1	0	0	0	60
+Male Game Master	1	0	0	0	60
+Orc Hero	1	0	0	0	60
+Maya	1	0	0	0	65
+Orc Lord	1	0	0	0	65
+Hellion Revenant	1	0	0	0	69
+Eddga	1	0	0	0	75
+Golden Thief Bug	1	0	0	0	75
+Mutant Dragonoid	1	0	0	0	75
+Deviling	1	0	0	0	76
+Osiris	1	0	0	0	78
+Amon Ra	1	0	0	0	79
+Chimera	1	0	0	0	80
+Phreeoni	1	0	0	0	81
+Marozka's Guard	1	0	0	0	83
+Dracula	1	0	0	0	85
+Angeling	1	0	0	0	87
+Doppelganger	1	0	0	0	87
+Mistress	1	0	0	0	88
+Cat o' Nine Tails	1	0	0	0	89
+Moonlight Flower	1	0	0	0	89
+Garden Keeper	1	0	0	0	90
+Lady Tanee	1	0	0	0	90
+Baphomet	1	0	0	0	91
+Garden Watcher	1	0	0	0	91
+Maya Purple	1	0	0	0	91
+Woomawang	1	0	0	0	92
+Arc Angeling	1	0	0	0	94
+Kublin	1	0	0	0	95
+Pharaoh	1	0	0	0	95
+The Immortal Koshei	1	0	0	0	95
+Camp Guardian	1	0	0	0	96
+Enraged High Priest	1	0	0	0	97
+Monemus	1	0	0	0	98
+Thorn of Magic	1	0	0	0	99
+Thorn of Purification	1	0	0	0	99
+Thorn of Recovery	1	0	0	0	99
+Thorny Skeleton	1	0	0	0	99
+Dream Metal	1	0	0	0	100
+Emperium	1	0	0	0	100
+Enraged Luwmin	1	0	0	0	100
+Entweihen Crothen	1	0	0	0	100
+Ghostring	1	0	0	0	100
+Guardian Stone	1	0	0	0	100
+Kiehl	1	0	0	0	100
+Octopus	1	0	0	0	100
+Octopus Leg	1	0	0	0	100
+Piamette	1	0	0	0	100
+Drake	1	0	0	0	101
+Owl Duke	1	0	0	0	102
+Stormy Knight	1	0	0	0	102
+Boitata	1	0	0	0	103
+Vagabond Wolf	1	0	0	0	103
+Leak	1	0	0	0	104
+Lord of the Dead	1	0	0	0	104
+Deep Sea Crab	1	0	0	0	105
+Deep Sea Marse	1	0	0	0	105
+Deep Sea Vadon	1	0	0	0	105
+Giant Octopus	1	0	0	0	105
+Wild Rider	1	0	0	0	105
+Dark Illusion	1	0	0	0	106
+Dark Lord	1	0	0	0	106
+Gopinich	1	0	0	0	107
+White Lady	1	0	0	0	107
+Blue Flower	1	0	0	0	108
+Hatii	1	0	0	0	108
+Ktullanux	1	0	0	0	108
+Red Flower	1	0	0	0	108
+Unsealed Baphomet	1	0	0	0	108
+Wish Maiden	1	0	0	0	108
+Yellow Flower	1	0	0	0	108
+Aira	1	0	0	0	109
+Bring it on!	1	0	0	0	109
+Ezella	1	0	0	0	109
+Golden Savage	1	0	0	0	109
+King of the Alley	1	0	0	0	109
+Kuluna	1	0	0	0	109
+Lune	1	0	0	0	109
+Mallina	1	0	0	0	109
+Mastersmith Howard	1	0	0	0	109
+Morin	1	0	0	0	109
+Naght Sieger	1	0	0	0	109
+Nasarin	1	0	0	0	109
+Thanatos Phantom	1	0	0	0	109
+The Last One	1	0	0	0	109
+Coelacanth	1	0	0	0	110
+Deep Sea Cornutus	1	0	0	0	110
+Deep Sea Kukre	1	0	0	0	110
+Deep Sea Shellfish	1	0	0	0	110
+Dummy (Angel Race)	1	0	0	0	110
+Dummy (Brute Race)	1	0	0	0	110
+Dummy (Dark Lv1)	1	0	0	0	110
+Dummy (Dark)	1	0	0	0	110
+Dummy (Demon Race)	1	0	0	0	110
+Dummy (Doram Player)	1	0	0	0	110
+Dummy (Dragon Race)	1	0	0	0	110
+Dummy (Earth Lv1)	1	0	0	0	110
+Dummy (Earth)	1	0	0	0	110
+Dummy (Extra Large)	1	0	0	0	110
+Dummy (Fire Lv1)	1	0	0	0	110
+Dummy (Fire)	1	0	0	0	110
+Dummy (Fish Race)	1	0	0	0	110
+Dummy (Formless Race)	1	0	0	0	110
+Dummy (Ghost Lv1)	1	0	0	0	110
+Dummy (Ghost)	1	0	0	0	110
+Dummy (Holy Lv1)	1	0	0	0	110
+Dummy (Holy)	1	0	0	0	110
+Dummy (Human Player)	1	0	0	0	110
+Dummy (Human Race)	1	0	0	0	110
+Dummy (Insect Race)	1	0	0	0	110
+Dummy (Large)	1	0	0	0	110
+Dummy (Medium)	1	0	0	0	110
+Dummy (Neutral Lv1)	1	0	0	0	110
+Dummy (Neutral)	1	0	0	0	110
+Dummy (Plant Race)	1	0	0	0	110
+Dummy (Poison Lv1)	1	0	0	0	110
+Dummy (Poison)	1	0	0	0	110
+Dummy (Small)	1	0	0	0	110
+Dummy (Undead Lv1)	1	0	0	0	110
+Dummy (Undead Race)	1	0	0	0	110
+Dummy (Undead)	1	0	0	0	110
+Dummy (Water Lv1)	1	0	0	0	110
+Dummy (Water)	1	0	0	0	110
+Dummy (Wind Lv1)	1	0	0	0	110
+Dummy (Wind)	1	0	0	0	110
+Dummy 100	1	0	0	0	110
+Galion	1	0	0	0	110
+Gloomy Coelacanth	1	0	0	0	110
+Incantation Samurai	1	0	0	0	110
+Lich Lord	1	0	0	0	110
+RSX 0805	1	0	0	0	110
+RSX-0806	1	0	0	0	110
+Samurai Specter	1	0	0	0	110
+Shining Poring	1	0	0	0	110
+Training Dummy (Angel)	1	0	0	0	110
+Training Dummy (Brute)	1	0	0	0	110
+Training Dummy (Demon)	1	0	0	0	110
+Training Dummy (Dragon)	1	0	0	0	110
+Training Dummy (Fish)	1	0	0	0	110
+Training Dummy (Human)	1	0	0	0	110
+Training Dummy (Insect)	1	0	0	0	110
+Training Dummy (Large)	1	0	0	0	110
+Training Dummy (Medium)	1	0	0	0	110
+Training Dummy (Neutral)	1	0	0	0	110
+Training Dummy (Plant)	1	0	0	0	110
+Training Dummy (Small)	1	0	0	0	110
+Training Dummy (Undead)	1	0	0	0	110
+Weird Coelacanth	1	0	0	0	110
+Executioner	1	0	0	0	111
+Infinite Eddga	1	0	0	0	111
+Infinite Osiris	1	0	0	0	113
+Evil Snake Lord	1	0	0	0	115
+Gryphon	1	0	0	0	115
+Infinite Chimera	1	0	0	0	115
+Infinite Eclipse	1	0	0	0	115
+Infinite Phreeoni	1	0	0	0	115
+Infinite Toad	1	0	0	0	115
+Infinite Vagabond Wolf	1	0	0	0	115
+Infinite Orc Hero	1	0	0	0	117
+Infinite Tao Gunka	1	0	0	0	119
+Heart Hunter Ebel	1	0	0	0	120
+Tao Gunka	1	0	0	0	120
+Turtle General	1	0	0	0	120
+Venomous Chimera	1	0	0	0	120
+Sorrow Crob	1	0	0	0	121
+Atroce	1	0	0	0	123
+Ogretooth	1	0	0	0	124
+Bangungot	1	0	0	0	125
+Bijou	1	0	0	0	125
+Elena Bolkova	1	0	0	0	125
+Miguel	1	0	0	0	125
+Miguel G.	1	0	0	0	125
+King Dramoh	1	0	0	0	127
+Nidhoggur's Shadow	1	0	0	0	127
+Shade of Dragon	1	0	0	0	127
+Angry Moonlight Flower	1	0	0	0	128
+EL1-A17T	1	0	0	0	128
+Owl Baron	1	0	0	0	130
+Pet Child	1	0	0	0	130
+Baroness of Retribution	1	0	0	0	131
+Hydrolancer	1	0	0	0	131
+Lady Solace	1	0	0	0	133
+Solace	1	0	0	0	133
+Kraken	1	0	0	0	134
+Kraken Tentacle	1	0	0	0	134
+Kiel D-01	1	0	0	0	135
+Mistress of Shelter	1	0	0	0	135
+Tendrillion	1	0	0	0	136
+Dame of Sentinel	1	0	0	0	137
+Hell Fly	1	0	0	0	137
+Vesper	1	0	0	0	138
+Despero of Thanatos	1	0	0	0	139
+Dolor of Thanatos	1	0	0	0	139
+Maero of Thanatos	1	0	0	0	139
+Odium of Thanatos	1	0	0	0	139
+Captain Ferlock	1	0	0	0	140
+Gold One-Horn Scaraba	1	0	0	0	140
+Mysteltainn	1	0	0	0	140
+Nydhoggur Memory	1	0	0	0	140
+Skeggiold	1	0	0	0	141
+Bow Guardian	1	0	0	0	142
+Incarnation of Morocc	1	0	0	0	142
+Shadow of Morocc	1	0	0	0	142
+Necromancer	1	0	0	0	143
+Sword Guardian	1	0	0	0	143
+Gold Two-Horn Scaraba	1	0	0	0	144
+Awakened Ktullanux	1	0	0	0	145
+Byrogue	1	0	0	0	145
+Detardeurus	1	0	0	0	145
+Gemini-S58	1	0	0	0	145
+Jitterbug1	1	0	0	0	145
+Jitterbug2	1	0	0	0	145
+Kasa	1	0	0	0	145
+Lost Dragon	1	0	0	0	145
+Red Pepper	1	0	0	0	145
+Rudo	1	0	0	0	145
+Gold Antler Scaraba	1	0	0	0	146
+Warrior Laura	1	0	0	0	146
+Bomi	1	0	0	0	147
+Hardrock Mammoth	1	0	0	0	147
+Samurai Soheon	1	0	0	0	147
+Elvira	1	0	0	0	148
+Fallen Bishop Hibram	1	0	0	0	148
+Falling Bishop	1	0	0	0	148
+Pitaya Boss	1	0	0	0	148
+Salamander	1	0	0	0	148
+Weakpoint	1	0	0	0	148
+Dracula of Rage	1	0	0	0	149
+Gloom Under Night	1	0	0	0	149
+Gold Rake Scaraba	1	0	0	0	149
+Sweety	1	0	0	0	149
+Awakened Ferre	1	0	0	0	150
+Bakonawa's Treasure	1	0	0	0	150
+Gold Queen Scaraba	1	0	0	0	150
+Nightmare Chimera	1	0	0	0	150
+Scaraba Queen	1	0	0	0	150
+Venom Bug	1	0	0	0	150
+Zanzou	1	0	0	0	150
+2011 RWC Boss	1	0	0	0	151
+Angry Student Pyuriel	1	0	0	0	151
+Elder of Chung-Geum	1	0	0	0	151
+Valkyrie	1	0	0	0	151
+Valkyrie Randgris	1	0	0	0	151
+Vision of Ktullanux	1	0	0	0	151
+Corrupted Abysmal Knight	1	0	0	0	152
+General Daehyun	1	0	0	0	152
+Dark Guardian Kades	1	0	0	0	153
+Suffering Khalitzburg	1	0	0	0	153
+Dark Faceworm	1	0	0	0	154
+1st Commander of Destruc	1	0	0	0	155
+2nd Commander of Destruc	1	0	0	0	155
+Amon Ra (Nightmare)	1	0	0	0	155
+Charleston 3	1	0	0	0	155
+Deep Sea Marc	1	0	0	0	155
+Deep Sea Strouf	1	0	0	0	155
+Deep Sea Sword Fish	1	0	0	0	155
+Silva Papilia	1	0	0	0	155
+Gioia	1	0	0	0	156
+Ifrit	1	0	0	0	156
+Beelzebub	1	0	0	0	157
+Blazing Morocc Reincarna	1	0	0	0	159
+Demon God's Apostle Aha	1	0	0	0	159
+Demon God's Apostle Shn	1	0	0	0	159
+Distorted Morocc Reincar	1	0	0	0	159
+Freezing Morocc Reincarn	1	0	0	0	159
+Wicked Vice Plant Manage	1	0	0	0	159
+Amdarais	1	0	0	0	160
+Corrupted Soul	1	0	0	0	160
+Dummy 150	1	0	0	0	160
+Buwaya	1	0	0	0	161
+Deep Sea Anolian	1	0	0	0	161
+Deep Sea Kapha	1	0	0	0	161
+Deep Sea Obeaune	1	0	0	0	161
+Evil Fanatics	1	0	0	0	161
+Monster 3	1	0	0	0	161
+Monster 4	1	0	0	0	161
+Monster 5	1	0	0	0	161
+Monster 7	1	0	0	0	161
+Satan Morocc	1	0	0	0	161
+Wounded Morocc	1	0	0	0	161
+Nightmare Baphomet	1	0	0	0	164
+Blue Faceworm Queen	1	0	0	0	165
+Faceworm Queen	1	0	0	0	165
+Green Faceworm Queen	1	0	0	0	165
+Mutant Coelacanth	1	0	0	0	165
+Red Faceworm Queen	1	0	0	0	165
+Violent Coelacanth	1	0	0	0	165
+Yellow Faceworm Queen	1	0	0	0	165
+Bakonawa	1	0	0	0	166
+Death Soul	1	0	0	0	168
+Morocc Hidden	1	0	0	0	168
+Morocc Necromancer	1	0	0	0	168
+Morocc's Archer Skeleton	1	0	0	0	168
+Morocc's Ghoul	1	0	0	0	168
+Morocc's Lude	1	0	0	0	168
+Morocc's Osiris	1	0	0	0	168
+Morocc's Verit	1	0	0	0	168
+Morocc's Wraith	1	0	0	0	168
+Spider Chariot	1	0	0	0	168
+Weakened Morocc	1	0	0	0	168
+Reaper Yanku	1	0	0	0	169
+Ancient Gigantes	1	0	0	0	170
+Ancient Medium Gigantes	1	0	0	0	170
+Assassin Cross Eremes	1	0	0	0	170
+Celine Kimi	1	0	0	0	170
+Champion Chen	1	0	0	0	170
+Clown Alphoccio	1	0	0	0	170
+Creator Flamel	1	0	0	0	170
+Dwigh	1	0	0	0	170
+Fay Kanavian	1	0	0	0	170
+Fenrir	1	0	0	0	170
+Gigantes	1	0	0	0	170
+Gypsy Trentini	1	0	0	0	170
+High Priest Margaretha	1	0	0	0	170
+High Wizard Kathryne	1	0	0	0	170
+Immortal Cursed Knight	1	0	0	0	170
+Immortal Wind Ghost	1	0	0	0	170
+Kimi's Phantom	1	0	0	0	170
+Large Gigantes	1	0	0	0	170
+Lord Knight Seyren	1	0	0	0	170
+Morroc of the Genesis	1	0	0	0	170
+Morroc of the Sabbath	1	0	0	0	170
+Paladin Randel	1	0	0	0	170
+Professor Celia	1	0	0	0	170
+Sarah Irene	1	0	0	0	170
+Sky Fortress Key Keeper	1	0	0	0	170
+Sniper Cecil	1	0	0	0	170
+Stalker Gertie	1	0	0	0	170
+Stefan.J.E.Wolf	1	0	0	0	170
+Whitesmith Howard	1	0	0	0	170
+Brinaranea	1	0	0	0	175
+Muspellskoll	1	0	0	0	175
+Ominous Turtle General	1	0	0	0	175
+T_W_O	1	0	0	0	175
+Boss Meow	1	0	0	0	178
+Owl Viscount	1	0	0	0	178
+Ancient Tao Gunka	1	0	0	0	179
+Ancient Wootan Defender	1	0	0	0	179
+Owl Marquis	1	0	0	0	180
+Plague of Corruption	1	0	0	0	180
+Time Holder	1	0	0	0	180
+R48-85-Bestia	1	0	0	0	184
+Demigod	1	0	0	0	185
+Despair God Morroc	1	0	0	0	185
+Silent Maya	1	0	0	0	185
+Alphoccio Basil	1	0	0	0	186
+Flamel Emule	1	0	0	0	186
+Harword Alt-Eisen	1	0	0	0	187
+Kathryne Cheiron	1	0	0	0	187
+Celia Alde	1	0	0	0	188
+Chen Liu	1	0	0	0	188
+Gertie Wie	1	0	0	0	188
+Randel Lawrence	1	0	0	0	188
+Eremes Guille	1	0	0	0	189
+Shecil Damon	1	0	0	0	189
+Schulang	1	0	0	0	195
+Senior Red Pepper	1	0	0	0	195
+Genetic Flamel	1	0	0	0	196
+Minstrel Alphoccio	1	0	0	0	196
+Twisted God Freyja	1	0	0	0	196
+Wanderer Trentini	1	0	0	0	196
+Arch Bishop Margaretha	1	0	0	0	197
+Mechanic Howard	1	0	0	0	197
+Warlock Kathryne	1	0	0	0	197
+Rigid Muspellskoll	1	0	0	0	198
+Royal Guard Randel	1	0	0	0	198
+Shadow Chaser Gertie	1	0	0	0	198
+Sorcerer Celia	1	0	0	0	198
+Sura Chen	1	0	0	0	198
+Guillotine Cross Eremes	1	0	0	0	199
+Ranger Cecil	1	0	0	0	199
+Rune Knight Seyren	1	0	0	0	199
+Corrupted Dark Lord	1	0	0	0	204
+Corrupted Spider Queen	1	0	0	0	205
+Gran Papilia	1	0	0	0	205
+Jewel Ungoliant	1	0	0	0	207
+Deep Sea Kraken	1	0	0	0	214
+Deep Sea Witch	1	0	0	0	215
+Burning Fang	1	0	0	0	222
+R001-Bestia	1	0	0	0	225
+The One	1	0	0	0	255
+Death Witch	1	0	0	0	265
+Blue Earth Spirit	1	0	0	0	273
+Blue Flame Spirit	1	0	0	0	273
+Cold Water Spirit	1	0	0	0	273
+Dry Wind Spirit	1	0	0	0	273
+Hot Water Spirit	1	0	0	0	273
+L Polluted Earth Spirit	1	0	0	0	273
+L Polluted Water Spirit	1	0	0	0	273
+L Tainted Flame Spirit	1	0	0	0	273
+L Tainted Wind Spirit	1	0	0	0	273
+Red Flame Spirit	1	0	0	0	273
+Solid Earth Spirit	1	0	0	0	273
+Strong Wind Spirit	1	0	0	0	273
+Blue Flame Mutant Spirit	1	0	0	0	274
+G Blue Earth Spirit	1	0	0	0	274
+G Blue Flame Spirit	1	0	0	0	274
+G Cold Water Spirit	1	0	0	0	274
+G Dry Wind Spirit	1	0	0	0	274
+G Hot Water Spirit	1	0	0	0	274
+G Red Flame Spirit	1	0	0	0	274
+G Solid Earth Spirit	1	0	0	0	274
+G Strong Wind Spirit	1	0	0	0	274
+M Blue Earth Spirit	1	0	0	0	274
+M Cold Water Spirit	1	0	0	0	274
+M Dry Wind Spirit	1	0	0	0	274
+M Hot Water Spirit	1	0	0	0	274
+M Red Flame Spirit	1	0	0	0	274
+M Solid Earth Spirit	1	0	0	0	274
+M Strong Wind Spirit	1	0	0	0	274
+Polluted Earth Spirit	1	0	0	0	274
+Polluted Water Spirit	1	0	0	0	274
+Tainted Flame Spirit	1	0	0	0	274
+Tainted Wind Spirit	1	0	0	0	274
+G Polluted Earth Spirit	1	0	0	0	275
+G Polluted Water Spirit	1	0	0	0	275
+G Tainted Flame Spirit	1	0	0	0	275
+G Tainted Wind Spirit	1	0	0	0	275
+M Polluted Earth Spirit	1	0	0	0	275
+M Polluted Water Spirit	1	0	0	0	275
+M Tainted Flame Spirit	1	0	0	0	275
+M Tainted Wind Spirit	1	0	0	0	275
