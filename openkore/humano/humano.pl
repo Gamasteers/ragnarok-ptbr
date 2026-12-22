@@ -55,9 +55,25 @@ my %parties;              # grupo => [membros]
 my ($easyUntil, $easyMap) = (0, '');   # mapa mais facil depois de morrer muito
 my ($lastParty, $followSet) = (0, 0);
 
+# comportamentos ligados/desligados pelo painel (/cfg/bots.cfg: "chave=1" geral, "Nome.chave=0" so um bot)
+my (%flagTbl, $flagAt);
+sub flagOn {
+	my ($k) = @_;
+	if (!$flagAt || time - $flagAt > 15) {
+		$flagAt = time; %flagTbl = ();
+		if (open my $fh, '<', ($config{humano_cfg} || '/cfg/bots.cfg')) {
+			while (<$fh>) { if (/^(?:([A-Za-z]+)\.)?([a-z]+)=([01])\s*$/) { $flagTbl{(defined $1 ? $1 : '') . "|$2"} = $3; } }
+			close $fh;
+		}
+	}
+	my $me = $char ? ($char->{name} || '') : '';
+	return $flagTbl{"$me|$k"} if defined $flagTbl{"$me|$k"};
+	return defined $flagTbl{"|$k"} ? $flagTbl{"|$k"} : 1;
+}
+
 sub rnd { my ($a, $b) = @_; return $a + rand($b - $a); }
 sub pick { return $_[int rand @_]; }
-sub say_later { my ($delay, $cmd) = @_; push @queue, [time + $delay, $cmd]; }
+sub say_later { my ($delay, $cmd) = @_; return if $cmd =~ /^(p|c|e) / && !flagOn('falas'); push @queue, [time + $delay, $cmd]; }
 sub following {
 	return 1 if $config{follow};
 	# bot de suporte (smartloot): so age sozinho quando esta no modo caca (attackAuto 2)
@@ -434,7 +450,7 @@ sub ownerTick {
 	my $dono = $config{humano_dono} || 'Gamasteers';
 	my $com = 0;
 	$com = scalar grep { ($_->{name} || '') eq $dono } values %{ $char->{party}{users} || {} }
-		if $char->{party} && $char->{party}{joined};
+		if $char->{party} && $char->{party}{joined} && flagOn('dono');
 	if ($com && !$ownerMode) {
 		$ownerMode = 1;
 		$ownerRw = $config{route_randomWalk} || 0;
@@ -465,6 +481,10 @@ sub partyTick {
 	my ($now) = @_;
 	ownerTick($now);
 	return if $ownerMode;
+	if (!flagOn('grupo')) {                   # grupos dos bots desligados no painel: cada um joga solo
+		if ($followSet) { $followSet = 0; configModify('follow', 0, 1) unless $config{smartLoot_owner}; }
+		return;
+	}
 	my $party = $config{humano_party} or return;
 	my $leader = $config{humano_leader} or return;
 	return if $now - $lastParty < 45;
@@ -546,21 +566,21 @@ sub tick {
 		Commands::run($q->[1]);
 	}
 	@queue = sort { $a->[0] <=> $b->[0] } @queue;
-	reviveTick($now);
+	reviveTick($now) if flagOn('revive');
 	if (classeTick($now)) { healTick($now); return; }
 	if (jobTick($now)) { healTick($now); return; }   # fazendo a quest de classe: o resto espera
 	partyTick($now);
 	partyTravelTick($now);
 	leaderWaitTick($now);
 	mapTick($now);
-	leilaoTick($now);
+	leilaoTick($now) if flagOn('leilao');
 	healTick($now);
-	leafTick($now);
-	gearTick($now);
-	cardTick($now);
-	dangerTick($now);
+	leafTick($now) if flagOn('folhas');
+	gearTick($now) if flagOn('equip');
+	cardTick($now) if flagOn('cartas');
+	dangerTick($now) if flagOn('dificil');
 	arrowTick($now);
-	emoteTick($now) unless $breakUntil;
+	emoteTick($now) if flagOn('falas');
 }
 
 # volta pra cidade com Butterfly Wing (no maximo 1 vez a cada 2 min)

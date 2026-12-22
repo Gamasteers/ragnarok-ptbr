@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+# Painel do servidor Ragnarok do Gabriel: rates, drops de itens, bots e reiniciar.
+# So biblioteca padrao. Fala com o Docker pelo socket e guarda tudo no volume /cfg.
+import json, os, re, socket, http.client, threading, time, urllib.request, urllib.parse
+from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
+
+CFG = os.environ.get('CFG_DIR', '/cfg')
+GAME = os.environ.get('GAME_CONTAINER', 'ragnarok-server')
+BOT_PREFIX = os.environ.get('BOT_PREFIX', 'ragnarok-bot-')
+COMMIT = os.environ.get('RATHENA_COMMIT', '1c3305835acb7387463b9e1395c2b58082bc8a1b')
+PORT = int(os.environ.get('PORT', '8765'))
+HERE = os.path.dirname(os.path.abspath(__file__))
+BOTS = ['Lyra', 'Kael', 'Tavi', 'Selene', 'Irene', 'Bruno']
+
+# ---------- rates: /cfg/rates.env (lido pelo servidor do jogo ao iniciar) ----------
+RATE_DEFAULTS = {
+    'RATE_EXP': 1000, 'RATE_JOB': 1000, 'RATE_DROP': 1000, 'RATE_CARD': 2000,
+    'RATE_BOSS': 1000, 'RATE_BOSS_CARD': 1000, 'RATE_MVP': 1000, 'BOSS_DELAY': 25,
+}
+RATE_LIMITS = {k: (0, 100000) for k in RATE_DEFAULTS}
+RATE_LIMITS['BOSS_DELAY'] = (1, 1000)
+
+def rates_path(): return os.path.join(CFG, 'rates.env')
+
+def read_rates():
+    r = dict(RATE_DEFAULTS)
+    try:
+        for line in open(rates_path()):
+            m = re.match(r'^([A-Z_]+)=(\d+)\s*$', line)
+            if m and m.group(1) in r: r[m.group(1)] = int(m.group(2))
+    except FileNotFoundError:
+        pass
+    return r
+
+def write_rates(data):
+    r = read_rates()
+    for k, v in data.items():
+        if k not in RATE_DEFAULTS: continue
+        v = int(v); lo, hi = RATE_LIMITS[k]
+        if not lo <= v <= hi: raise ValueError('%s fora do limite (%d a %d)' % (k, lo, hi))
+        r[k] = v
+    tmp = rates_path() + '.tmp'
+    with open(tmp, 'w') as f:
+        for k in RATE_DEFAULTS: f.write('%s=%d\n' % (k, r[k]))
+    os.replace(tmp, rates_path())
+    return r
+
+# ---------- bancos de itens/monstros (do GitHub, em cache) ----------
+DB = {'items': [], 'mobs': [], 'ready': False, 'erro': ''}
+
+def fetch(path):
+    url = 'https://raw.githubusercontent.com/rathena/rathena/%s/%s' % (COMMIT, path)
+    return urllib.request.urlopen(url, timeout=60).read().decode('utf-8', 'replace')
+
+def parse_db(text):
+    out, cur = [], {}
+    for line in text.split('\n'):
+        m = re.match(r'^  - Id: (\d+)', line)
+        if m:
+            if cur.get('id') and cur.get('aegis'): out.append(cur)
+            cur = {'id': int(m.group(1))}; continue
+        m = re.match(r'^    AegisName: (\S+)', line)
+        if m and cur: cur['aegis'] = m.group(1).strip('"\''); continue
+        m = re.match(r'^    Name: (.+)$', line)
+        if m and cur: cur['name'] = m.group(1).strip().strip('"\'')
+    if cur.get('id') and cur.get('aegis'): out.append(cur)
+    for c in out: c.setdefault('name', c['aegis'])
+    return out
+
+def load_db():
+    cache = os.path.join(CFG, 'db_cache.json')
+    try:
+        d = json.load(open(cache))
+        DB['items'], DB['mobs'], DB['ready'] = d['items'], d['mobs'], True
+        return
+    except Exception:
+        pass
+    for tries in range(5):
+        try:
+            items = []
+            for f in ('item_db_equip', 'item_db_etc', 'item_db_usable'):
+                items += parse_db(fetch('db/re/%s.yml' % f))
+            mobs = parse_db(fetch('db/re/mob_db.yml'))
+            DB['items'], DB['mobs'], DB['ready'], DB['erro'] = items, mobs, True, ''
+            json.dump({'items': items, 'mobs': mobs}, open(cache, 'w'))
+            return
+        except Exception as e:
+            DB['erro'] = str(e)
+            time.sleep(10)
+
+def search(kind, q):
+    q = q.strip().lower()
+    if len(q) < 2: return []
+    res = []
+    for e in DB[kind]:
+        if q in e['name'].lower() or q in e['aegis'].lower() or q == str(e['id']):
+            res.append(e)
+            if len(res) >= 25: break
+    return res
+
+# ---------- drops: /cfg/mob_item_ratio.yml ----------
+def ratio_json(): return os.path.join(CFG, 'mob_item_ratio.json')
+def ratio_yml(): return os.path.join(CFG, 'mob_item_ratio.yml')
+
+def read_ratios():
+    try: return json.load(open(ratio_json()))
+    except Exception: return []
+
+def write_ratios(lst):
+    clean = []
+    for e in lst:
+        aegis = str(e.get('aegis', '')).strip()
+        if not re.match(r'^[A-Za-z0-9_]+$', aegis): raise ValueError('item invalido')
+        ratio = int(e.get('ratio'))
+        if not 0 <= ratio <= 1000000: raise ValueError('multiplicador fora do limite')
+        mobs = [m for m in e.get('mobs', []) if re.match(r'^[A-Za-z0-9_]+$', str(m.get('aegis', '')))]
+        clean.append({'aegis': aegis, 'name': str(e.get('name', aegis))[:60], 'ratio': ratio,
+                      'mobs': [{'aegis': m['aegis'], 'name': str(m.get('name', m['aegis']))[:60]} for m in mobs]})
+    out = ['Header:', '  Type: MOB_ITEM_RATIO_DB', '  Version: 1', '', 'Body:']
+    for e in clean:
+        out += ['  - Item: ' + e['aegis'], '    Ratio: %d' % e['ratio']]
+        if e['mobs']:
+            out.append('    List:')
+            out += ['      %s: true' % m['aegis'] for m in e['mobs']]
+    with open(ratio_yml() + '.tmp', 'w') as f: f.write('\n'.join(out) + '\n')
+    os.replace(ratio_yml() + '.tmp', ratio_yml())
+    json.dump(clean, open(ratio_json(), 'w'), ensure_ascii=False)
+    return clean
+
+# ---------- comportamentos dos bots: /cfg/bots.cfg ----------
+FLAGS = [
+    ('falas',    'Falas e emotes aleatorios'),
+    ('dificil',  'Fugir de mapa dificil (2 mortes em 30 min)'),
+    ('equip',    'Vestir o melhor equipamento sozinho'),
+    ('cartas',   'Encaixar cartas baratas nos equipamentos'),
+    ('leilao',   'Postar itens/cartas no Leiloeiro'),
+    ('grupo',    'Grupos entre os bots (lider cria, outros seguem)'),
+    ('dono',     'Seguir o dono quando ele chama (@grupo)'),
+    ('revive',   'Suporte ressuscita quem morreu'),
+    ('folhas',   'Suporte anda com Folhas de Yggdrasil'),
+]
+def cfg_path(): return os.path.join(CFG, 'bots.cfg')
+
+def read_flags():
+    f = {}
+    try:
+        for line in open(cfg_path()):
+            m = re.match(r'^([A-Za-z]+\.)?([a-z]+)=([01])\s*$', line)
+            if m: f[(m.group(1) or '').rstrip('.') + '|' + m.group(2)] = int(m.group(3))
+    except FileNotFoundError: pass
+    return f
+
+def flags_view():
+    f = read_flags()
+    keys = [k for k, _ in FLAGS]
+    return {'flags': [{'key': k, 'label': l} for k, l in FLAGS], 'bots': BOTS,
+            'global': {k: f.get('|' + k, 1) for k in keys},
+            'bot': {b: {k: f.get(b + '|' + k, -1) for k in keys} for b in BOTS}}   # -1 = segue o geral
+
+def write_flags(data):
+    keys = [k for k, _ in FLAGS]
+    lines = []
+    for k, v in (data.get('global') or {}).items():
+        if k in keys: lines.append('%s=%d' % (k, 1 if int(v) else 0))
+    for b, d in (data.get('bot') or {}).items():
+        if b not in BOTS: continue
+        for k, v in d.items():
+            if k in keys and int(v) in (0, 1): lines.append('%s.%s=%d' % (b, k, int(v)))
+    with open(cfg_path() + '.tmp', 'w') as fh: fh.write('\n'.join(lines) + '\n')
+    os.replace(cfg_path() + '.tmp', cfg_path())
+
+# ---------- docker ----------
+class UnixConn(http.client.HTTPConnection):
+    def __init__(self): super().__init__('localhost'); 
+    def connect(self):
+        self.sock = socket.socket(socket.AF_UNIX); self.sock.settimeout(120); self.sock.connect('/var/run/docker.sock')
+
+def docker(method, path):
+    c = UnixConn(); c.request(method, path); r = c.getresponse(); body = r.read(); c.close()
+    return r.status, body
+
+def containers():
+    st, body = docker('GET', '/containers/json?all=1')
+    out = {}
+    for c in json.loads(body):
+        for n in c['Names']:
+            out[n.lstrip('/')] = {'state': c['State'], 'status': c['Status'], 'image': c['Image']}
+    return out
+
+def status_view():
+    cs = containers()
+    g = cs.get(GAME, {})
+    return {'game': g, 'bots': {b: cs.get(BOT_PREFIX + b.lower(), {}) for b in BOTS}}
+
+def act(target, action):
+    if action not in ('restart', 'start', 'stop'): raise ValueError('acao invalida')
+    if target == 'game': names = [GAME]
+    elif target == 'bots': names = [BOT_PREFIX + b.lower() for b in BOTS]
+    elif target in BOTS: names = [BOT_PREFIX + target.lower()]
+    else: raise ValueError('alvo invalido')
+    if target == 'game' and action != 'restart': raise ValueError('so reiniciar')
+    for n in names:
+        st, body = docker('POST', '/containers/%s/%s?t=20' % (n, action))
+        if st not in (204, 304): raise RuntimeError('%s: %s' % (n, body.decode('utf-8', 'replace')[:200]))
+    return True
+
+# ---------- http ----------
+class H(BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def send_json(self, obj, code=200):
+        b = json.dumps(obj, ensure_ascii=False).encode()
+        self.send_response(code); self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
+    def do_GET(self):
+        u = urllib.parse.urlparse(self.path); q = urllib.parse.parse_qs(u.query)
+        try:
+            if u.path in ('/', '/index.html'):
+                b = open(os.path.join(HERE, 'index.html'), 'rb').read()
+                self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8')
+                self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
+            elif u.path == '/api/rates': self.send_json({'rates': read_rates(), 'defaults': RATE_DEFAULTS})
+            elif u.path == '/api/ratios': self.send_json({'ratios': read_ratios(), 'ready': DB['ready'], 'erro': DB['erro']})
+            elif u.path == '/api/search':
+                kind = 'mobs' if q.get('kind', [''])[0] == 'mob' else 'items'
+                self.send_json({'ready': DB['ready'], 'erro': DB['erro'], 'results': search(kind, q.get('q', [''])[0])})
+            elif u.path == '/api/flags': self.send_json(flags_view())
+            elif u.path == '/api/status': self.send_json(status_view())
+            else: self.send_json({'erro': 'nao encontrado'}, 404)
+        except Exception as e: self.send_json({'erro': str(e)}, 500)
+    def do_POST(self):
+        u = urllib.parse.urlparse(self.path)
+        try:
+            data = json.loads(self.rfile.read(int(self.headers.get('Content-Length', 0)) or 0) or b'{}')
+            if u.path == '/api/rates': self.send_json({'rates': write_rates(data)})
+            elif u.path == '/api/ratios': self.send_json({'ratios': write_ratios(data.get('ratios', []))})
+            elif u.path == '/api/flags': write_flags(data); self.send_json(flags_view())
+            elif u.path == '/api/act': act(data.get('target'), data.get('action')); self.send_json({'ok': True})
+            else: self.send_json({'erro': 'nao encontrado'}, 404)
+        except Exception as e: self.send_json({'erro': str(e)}, 400)
+
+if __name__ == '__main__':
+    os.makedirs(CFG, exist_ok=True)
+    threading.Thread(target=load_db, daemon=True).start()
+    print('Painel em http://0.0.0.0:%d' % PORT, flush=True)
+    ThreadingHTTPServer(('0.0.0.0', PORT), H).serve_forever()
