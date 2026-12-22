@@ -29,6 +29,40 @@ TXT={'weapon':'Arma','armor':'Armadura','head':'Chapeu','card':'Carta','ammo':'M
 
 SIMPLE={'bStr':'STR','bAgi':'AGI','bVit':'VIT','bInt':'INT','bDex':'DEX','bLuk':'LUK','bPow':'POW','bSta':'STA','bSpl':'SPL','bCon':'CON','bCrt':'CRT','bAllStats':'Todos os atributos','bMaxHP':'HP Max.','bMaxSP':'SP Max.','bMaxHPrate':'HP Max. %','bMaxSPrate':'SP Max. %','bBaseAtk':'ATQ','bAtk':'ATQ','bMatk':'MATQ','bAtkRate':'ATQ %','bMatkRate':'MATQ %','bDef':'DEF','bMdef':'MDEF','bHit':'Precisao','bFlee':'Esquiva','bFlee2':'Esquiva Perfeita','bCritical':'Critico','bCritAtkRate':'Dano Critico %','bAspd':'ASPD','bAspdRate':'ASPD %','bLongAtkRate':'Dano a distancia %','bShortAtkRate':'Dano corpo a corpo %','bSMatk':'SMATQ','bPAtk':'PATQ','bRes':'RES','bMRes':'MRES','bHealPower':'Poder de cura %','bVariableCastrate':'Tempo de conjuracao variavel %','bFixedCast':'Conjuracao fixa (s)','bDelayrate':'Atraso apos habilidade %','bUseSPrate':'Custo de SP %'}
 import re as _re
+
+RACE={'RC_Formless':'Amorfo','RC_Undead':'Morto-vivo','RC_Brute':'Bruto','RC_Plant':'Planta','RC_Insect':'Inseto','RC_Fish':'Peixe','RC_Demon':'Demonio','RC_DemiHuman':'Humanoide','RC_Angel':'Anjo','RC_Dragon':'Dragao','RC_Player_Human':'Jogadores Humanos','RC_Player_Doram':'Jogadores Doram','RC_All':'Todas as racas','RC_NonDemiHuman':'Nao-humanoides','RC_NonPlayer':'Monstros'}
+ELE={'Ele_Neutral':'Neutro','Ele_Water':'Agua','Ele_Earth':'Terra','Ele_Fire':'Fogo','Ele_Wind':'Vento','Ele_Poison':'Veneno','Ele_Holy':'Sagrado','Ele_Dark':'Sombrio','Ele_Ghost':'Fantasma','Ele_Undead':'Morto-vivo','Ele_All':'Todos os elementos'}
+SIZE={'Size_Small':'Pequeno','Size_Medium':'Medio','Size_Large':'Grande','Size_All':'Todos os tamanhos'}
+CLS={'Class_Normal':'monstros comuns','Class_Boss':'chefes','Class_Guardian':'guardioes','Class_All':'todos os monstros'}
+EFF={'Eff_Stun':'Atordoamento','Eff_Freeze':'Congelamento','Eff_Stone':'Petrificacao','Eff_Curse':'Maldicao','Eff_Silence':'Silencio','Eff_Blind':'Cegueira','Eff_Poison':'Veneno','Eff_Sleep':'Sono','Eff_Confusion':'Confusao','Eff_Bleeding':'Sangramento','Eff_Burning':'Queimadura','Eff_Freezing':'Gelo','Eff_Deepsleep':'Sono Profundo','Eff_Fear':'Medo','Eff_Crystalize':'Cristalizacao'}
+def _n(d,k): return d.get(k.strip(),k.strip().replace('RC_','').replace('Ele_','').replace('Size_','').replace('Class_',''))
+def _sg(v): v=int(v); return ('+' if v>=0 else '')+str(v)
+def _sk(a):
+    a=a.strip().strip('"\'')
+    a=_re.sub(r'^[A-Z]{2,3}_','',a)
+    return a.replace('_',' ').title()
+def bonus2(kind,a,b):
+    try:
+        if kind=='bAddRace': return 'Dano fisico contra %s %s%%'%(_n(RACE,a),_sg(b))
+        if kind=='bSubRace': return 'Dano recebido de %s %s%%'%(_n(RACE,a),_sg(-int(b)))
+        if kind=='bMagicAddRace': return 'Dano magico contra %s %s%%'%(_n(RACE,a),_sg(b))
+        if kind=='bAddEle': return 'Dano fisico contra elemento %s %s%%'%(_n(ELE,a),_sg(b))
+        if kind=='bSubEle': return 'Resistencia a elemento %s %s%%'%(_n(ELE,a),_sg(b))
+        if kind=='bMagicAddEle': return 'Dano magico de elemento %s %s%%'%(_n(ELE,a),_sg(b))
+        if kind=='bAddSize': return 'Dano fisico contra tamanho %s %s%%'%(_n(SIZE,a),_sg(b))
+        if kind=='bMagicAddSize': return 'Dano magico contra tamanho %s %s%%'%(_n(SIZE,a),_sg(b))
+        if kind=='bSubSize': return 'Dano recebido de tamanho %s %s%%'%(_n(SIZE,a),_sg(-int(b)))
+        if kind=='bAddClass': return 'Dano fisico contra %s %s%%'%(_n(CLS,a),_sg(b))
+        if kind=='bSubClass': return 'Dano recebido de %s %s%%'%(_n(CLS,a),_sg(-int(b)))
+        if kind=='bResEff': return 'Resistencia a %s %s%%'%(_n(EFF,a),_sg(int(b)/100))
+        if kind=='bIgnoreDefRaceRate': return 'Ignora %s%% da DEF de %s'%(b,_n(RACE,a))
+        if kind=='bIgnoreMdefRaceRate': return 'Ignora %s%% da MDEF de %s'%(b,_n(RACE,a))
+        if kind=='bExpAddRace': return 'EXP de %s %s%%'%(_n(RACE,a),_sg(b))
+        if kind=='bSkillAtk': return 'Dano de %s %s%%'%(_sk(a),_sg(b))
+        if kind=='bSkillCooldown': return 'Recarga de %s %sms'%(_sk(a),_sg(b))
+        if kind=='bSkillUseSP': return 'Custo de SP de %s %s'%(_sk(a),_sg(b))
+        if kind=='bVariableCastrate': return 'Conjuracao variavel de %s %s%%'%(_sk(a),_sg(b))
+    except Exception: pass
 def bonuses(m):
     out=[]
     sc=str(m.get('Script','') or '')
@@ -36,6 +70,10 @@ def bonuses(m):
         mm=_re.match(r'\s*bonus\s+(\w+)\s*,\s*(-?\d+)\s*$',l)
         if mm and mm.group(1) in SIMPLE:
             v=int(mm.group(2)); out.append('%s %s%d'%(SIMPLE[mm.group(1)],'+' if v>=0 else '',v))
+        mm=_re.match(r'\s*bonus2\s+(\w+)\s*,\s*([^,]+?)\s*,\s*(-?\d+)\s*$',l)
+        if mm:
+            r=bonus2(mm.group(1),mm.group(2),mm.group(3))
+            if r: out.append(r)
         mm=_re.match(r'\s*(?:itemheal|heal)\s+(-?\d+)\s*,\s*(-?\d+)',l)
         if mm: out.append('Recupera HP %s / SP %s'%(mm.group(1),mm.group(2)))
         mm=_re.match(r'\s*percentheal\s+(\d+)\s*,\s*(\d+)',l)
