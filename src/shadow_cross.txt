@@ -40,7 +40,7 @@ job3_guil01,74,92,3	script	Rumin#shcross	997,{
 ve_in,212,384,3	script	Verkhasel#shcross1	997,{
 	mes "[Verkhasel]";
 	if (Class == Job_Shadow_Cross) {
-		mes "A sombra te reconheceu. Issó basta.";
+		mes "A sombra te reconheceu. Isso basta.";
 		close;
 	}
 	if (Class != Job_Guillotine_Cross && Class != Job_Guillotine_Cross_T) {
@@ -66,10 +66,10 @@ ve_in,212,384,3	script	Verkhasel#shcross1	997,{
 		close;
 	}
 	if (SHCROSS_Q == 6) {
-		mes "Então o Tori também a viu... Issó confirma o que eu temia.";
+		mes "Então o Tori também a viu... Isso confirma o que eu temia.";
 		next;
 		mes "[Verkhasel]";
-		mes "Para enfrenta-la você precisa de ^0000FF5 Cristal de Escuridão^000000 e ^0000FF20 Pedaço de Escuridão^000000.";
+		mes "Para enfrentá-la você precisa de ^0000FF5 Cristal de Escuridão^000000 e ^0000FF20 Pedaço de Escuridão^000000.";
 		mes "O Cristal de Escuridão cai dos ^0000FFEncarnação de Morroc^000000 na ^0000FFDimension Gorge^000000, a leste de Morroc.";
 		next;
 		mes "[Verkhasel]";

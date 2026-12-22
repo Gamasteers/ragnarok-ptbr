@@ -1,0 +1,3778 @@
+//===== Quests de 4a classe (todas, menos Shadow Cross) ==========
+//= Gerado por tools/gen_quarta.py. Segue os guias do iRO Wiki, sem instancias:
+//= as lutas acontecem no proprio mapa, com monstros do servidor.
+//= Requisitos: Base 200, Job 60 (70 recomendado), 3a classe correspondente.
+//= Variaveis por quest: J4_XX (etapa), J4_XX_K (abates), J4_XX_B (chefe), J4_XX_T (hora).
+//============================================================
+
+-	script	QuartaClasseKill	-1,{
+OnInit:
+	end;
+
+OnNPCKillEvent:
+	.@map$ = strcharinfo(3);
+	if (J4_DK == 1 && (killedrid == 1714 || killedrid == 1717 || killedrid == 1758 || killedrid == 1760 || killedrid == 2832)) { if (J4_DK_K < 30) { J4_DK_K++; dispbottom "[Dragon Knight] Ferus: " + J4_DK_K + "/30"; } }
+	if (J4_DK == 2 && (killedrid == 1713 || killedrid == 1716 || killedrid == 1757 || killedrid == 1759 || killedrid == 3178 || killedrid == 3179)) { if (J4_DK_K < 10) { J4_DK_K++; dispbottom "[Dragon Knight] Acidus: " + J4_DK_K + "/10"; } }
+	if (J4_CD == 3 && (.@map$ == "gl_church")) { if (J4_CD_K < 30) { J4_CD_K++; dispbottom "[Cardinal] monstros: " + J4_CD_K + "/30"; } }
+	if (J4_EM == 1 && (killedrid == 20689 || killedrid == 20690) && (.@map$ == "ba_pw01")) { if (J4_EM_K < 20) { J4_EM_K++; dispbottom "[Elemental Master] Dolor/Spell: " + J4_EM_K + "/20"; } }
+	if (J4_EM == 2 && (killedrid == 20684) && (.@map$ == "ba_maison")) { if (J4_EM_K < 10) { J4_EM_K++; dispbottom "[Elemental Master] Roaming Spellbook: " + J4_EM_K + "/10"; } }
+	if (J4_TB == 2 && (killedrid == 1505 || killedrid == 1507 || killedrid == 1503)) { if (J4_TB_K < 20) { J4_TB_K++; dispbottom "[Troubadour] Loli Ruri/Murderer/Gibbet: " + J4_TB_K + "/20"; } }
+	if (J4_TB == 3 && (killedrid == 1831 || killedrid == 1833)) { if (J4_TB_K < 15) { J4_TB_K++; dispbottom "[Troubadour] Salamander/Kasa: " + J4_TB_K + "/15"; } }
+	if (J4_TB == 4 && (killedrid == 1713 || killedrid == 1716 || killedrid == 1757 || killedrid == 1759 || killedrid == 3178 || killedrid == 3179 || killedrid == 1714 || killedrid == 1717 || killedrid == 1758 || killedrid == 1760 || killedrid == 2832)) { if (J4_TB_K < 10) { J4_TB_K++; dispbottom "[Troubadour] Acidus/Ferus: " + J4_TB_K + "/10"; } }
+	if (J4_TV == 2 && (killedrid == 1505 || killedrid == 1507 || killedrid == 1503)) { if (J4_TV_K < 20) { J4_TV_K++; dispbottom "[Trouvere] Loli Ruri/Murderer/Gibbet: " + J4_TV_K + "/20"; } }
+	if (J4_TV == 3 && (killedrid == 1831 || killedrid == 1833)) { if (J4_TV_K < 15) { J4_TV_K++; dispbottom "[Trouvere] Salamander/Kasa: " + J4_TV_K + "/15"; } }
+	if (J4_TV == 4 && (killedrid == 1713 || killedrid == 1716 || killedrid == 1757 || killedrid == 1759 || killedrid == 3178 || killedrid == 3179 || killedrid == 1714 || killedrid == 1717 || killedrid == 1758 || killedrid == 1760 || killedrid == 2832)) { if (J4_TV_K < 10) { J4_TV_K++; dispbottom "[Trouvere] Acidus/Ferus: " + J4_TV_K + "/10"; } }
+	if (J4_SE == 3 && (killedrid == 20596)) { if (J4_SE_K < 10) { J4_SE_K++; dispbottom "[Sky Emperor] White Mineral: " + J4_SE_K + "/10"; } }
+	if (J4_SK == 1 && (.@map$ == "ama_dun01" || .@map$ == "ama_dun02" || .@map$ == "ama_dun03")) { if (J4_SK_K < 100) { J4_SK_K++; dispbottom "[Shinkiro] monstros: " + J4_SK_K + "/100"; } }
+	if (J4_SR == 1 && (.@map$ == "ama_dun01" || .@map$ == "ama_dun02" || .@map$ == "ama_dun03")) { if (J4_SR_K < 100) { J4_SR_K++; dispbottom "[Shiranui] monstros: " + J4_SR_K + "/100"; } }
+	end;
+}
+
+// ---------------- Dragon Knight ----------------
+gef_fild08,54,101,4	script	Oscar#j4_dk0	4_M_CHAOS,{
+	mes "[Oscar]";
+	if (Class == Job_Dragon_Knight) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Rune_Knight || Class == Job_Rune_Knight_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Dragon Knight." ;
+		close;
+	}
+	if (J4_DK == 0 && (BaseLevel < 200 || JobLevel < 60)) {
+		mes "Você ainda não está pronto.";
+		mes "Preciso de ^FF0000Base 200^000000 e ^FF0000Job 60^000000 (70 recomendado).";
+		close;
+	}
+	if (J4_DK == 0) {
+		mes "Você chegou até aqui, Rune Knight. Eu sou o Oscar e guardo as provas do dragão.";
+		mes "São três: a ^0000FFProva da Força Vital^000000, a ^0000FFProva de Protetor^000000 e a ^0000FFProva da Força^000000.";
+		mes "A última é contra a Letizia, aqui perto.";
+		J4_DK = 1;
+		next;
+		mes "[Oscar]";
+		mes "Próximo passo: ^0000FFCaçar 30 Ferus no Abyss Lake.^000000";
+		close;
+	}
+	if (J4_DK == 1) {
+		if (J4_DK_K == 0) {
+			mes "Primeira prova: mostre que aguenta o ritmo do abismo.";
+			mes "Cace ^FF000030 Ferus^000000 nas profundezas do Abyss Lake e volte aqui.";
+			next;
+			mes "[Oscar]";
+			mes "Objetivo: ^FF000030 Ferus^000000.";
+			close;
+		}
+		if (J4_DK_K < 30) {
+			mes "Progresso: " + J4_DK_K + "/30 (Ferus).";
+			close;
+		}
+		J4_DK_K = 0;
+		J4_DK = 2;
+		mes "Missão cumprida!";
+		mes "Próximo passo: ^0000FFCaçar 10 Acidus no Abyss Lake.^000000";
+		close;
+	}
+	if (J4_DK == 2) {
+		if (J4_DK_K == 0) {
+			mes "Eu vi o que você fez. Agora a prova de protetor: proteger o que é frágil.";
+			mes "Mate ^FF000010 Acidus^000000 que rondam as fontes de vida do abismo.";
+			next;
+			mes "[Oscar]";
+			mes "Objetivo: ^FF000010 Acidus^000000.";
+			close;
+		}
+		if (J4_DK_K < 10) {
+			mes "Progresso: " + J4_DK_K + "/10 (Acidus).";
+			close;
+		}
+		J4_DK_K = 0;
+		J4_DK = 3;
+		mes "Missão cumprida!";
+		mes "Próximo passo: ^0000FFDerrotar o Detardeurus (invocado pela Letizia).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Dk_Goal") + "^000000";
+	close;
+}
+
+gef_fild08,58,101,4	script	Letizia#j4_dk1	4_F_IU,{
+	mes "[Letizia]";
+	if (Class == Job_Dragon_Knight) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Rune_Knight || Class == Job_Rune_Knight_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Dragon Knight." ;
+		close;
+	}
+	if (J4_DK < 3) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Dk_Goal") + "^000000";
+		close;
+	}
+	if (J4_DK == 3) {
+		if (J4_DK_B == 2) {
+			J4_DK_B = 0;
+			J4_DK = 4;
+			mes "Muito bem! Você venceu.";
+			mes "Próximo passo: ^0000FFFalar com a Letizia para virar Dragon Knight.^000000";
+			close;
+		}
+		if (J4_DK_B == 1 && gettimetick(2) - J4_DK_T < 240) {
+			mes "Derrote ^FF0000Detardeurus^000000. Ele está por aqui.";
+			close;
+		}
+		mes "Eu sou a Letizia, e não vou conter minha forma.";
+		mes "Mostre que você merece a força do dragão. Derrote o ^FF0000Detardeurus^000000 que invoco.";
+		close2;
+		J4_DK_B = 1;
+		J4_DK_T = gettimetick(2);
+		J4_DK_C = 0;
+		areamonster "gef_fild08",52,95,64,107,"Detardeurus",1719,1,strnpcinfo(0)+"::OnBossJ4_DK";
+		end;
+	}
+	if (J4_DK == 4) {
+		mes "Você suportou a minha fúria. Está provado.";
+		mes "Tire a montaria antes de seguir, se estiver com uma. Receba o nome: ^FF0000Dragon Knight^000000.";
+		if (!checkweight(490087,1)) {
+			next;
+			mes "[Letizia]";
+			mes "Você está carregando coisas demais. Libere peso e volte.";
+			close;
+		}
+		next;
+		J4_DK = 0;
+		J4_DK_K = 0;
+		J4_DK_B = 0;
+		J4_DK_T = 0;
+		getitem 490087,1;
+		jobchange Job_Dragon_Knight;
+		mes "[Letizia]";
+		mes "Parabéns, ^FF0000Dragon Knight^000000!";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Dk_Goal") + "^000000";
+	close;
+OnBossJ4_DK:
+	if (J4_DK == 3 && J4_DK_B == 1) {
+		J4_DK_B = 2;
+		dispbottom "[Dragon Knight] Você venceu a luta. Volte a falar com o NPC.";
+		end;
+	}
+	end;
+}
+
+function	script	F_J4Dk_Goal	{
+	if (J4_DK == 0) return "Falar com o Oscar em gef_fild08 (54,101).";
+	if (J4_DK == 1) return "Caçar 30 Ferus no Abyss Lake.";
+	if (J4_DK == 2) return "Caçar 10 Acidus no Abyss Lake.";
+	if (J4_DK == 3) return "Derrotar o Detardeurus (invocado pela Letizia).";
+	if (J4_DK == 4) return "Falar com a Letizia para virar Dragon Knight.";
+	return "Fale com o primeiro NPC da quest.";
+}
+
+// ---------------- Arch Mage ----------------
+ba_maison,200,266,4	script	Fada Yoop#j4_am0	4_ENERGY_BLUE,{
+	mes "[Fada Yoop]";
+	if (Class == Job_Arch_Mage) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Warlock || Class == Job_Warlock_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Arch Mage." ;
+		close;
+	}
+	if (J4_AM == 0 && (BaseLevel < 200 || JobLevel < 60)) {
+		mes "Você ainda não está pronto.";
+		mes "Preciso de ^FF0000Base 200^000000 e ^FF0000Job 60^000000 (70 recomendado).";
+		close;
+	}
+	if (J4_AM == 0) {
+		mes "Psiu... você é um mago poderoso, não é? Eu sou o Yoop, a fada do jardim.";
+		mes "A Maggie, a fada-mestre, quer testar você. Ela fica aqui perto, em ^0000FFba_maison (205,262)^000000.";
+		J4_AM = 1;
+		next;
+		mes "[Fada Yoop]";
+		mes "Próximo passo: ^0000FFTrazer à Maggie: 1 Burning Heart, 1 Heart of Mermaid e 1 Seed of Yggdrasil.^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Am_Goal") + "^000000";
+	close;
+}
+
+ba_maison,205,262,4	script	Maggie#j4_am1	4_F_01,{
+	mes "[Maggie]";
+	if (Class == Job_Arch_Mage) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Warlock || Class == Job_Warlock_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Arch Mage." ;
+		close;
+	}
+	if (J4_AM < 1) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Am_Goal") + "^000000";
+		close;
+	}
+	if (J4_AM == 1) {
+		mes "Então você veio. A prova do Arch Mage é uma receita de três ingredientes:";
+		next;
+		mes "[Maggie]";
+		mes "1 ^0000FFBurning Heart^000000 (de monstros de fogo no Thor Volcano),";
+		mes "1 ^0000FFHeart of Mermaid^000000 (de monstros do ba_bath),";
+		mes "1 ^0000FFSeed of Yggdrasil^000000 (de um Shining Plant no Odin Temple).";
+		next;
+		mes "[Maggie]";
+		if (countitem(7097) < 1 || countitem(950) < 1 || countitem(608) < 1) {
+			mes "Ainda faltam itens. Preciso de: 1 x ^0000FFBurning Heart^000000, 1 x ^0000FFHeart Of Mermaid^000000, 1 x ^0000FFSeed Of Yggdrasil^000000.";
+			close;
+		}
+		delitem 7097,1;
+		delitem 950,1;
+		delitem 608,1;
+		J4_AM = 2;
+		mes "Tudo certo. Itens entregues.";
+		mes "Próximo passo: ^0000FFDerrotar o Stormy Knight em ba_maison.^000000";
+		close;
+	}
+	if (J4_AM == 2) {
+		if (J4_AM_B == 2) {
+			J4_AM_B = 0;
+			J4_AM = 3;
+			mes "Muito bem! Você venceu.";
+			mes "Próximo passo: ^0000FFFalar com a Maggie para virar Arch Mage.^000000";
+			close;
+		}
+		if (J4_AM_B == 1 && gettimetick(2) - J4_AM_T < 240) {
+			mes "Derrote ^FF0000Stormy Knight^000000. Ele está por aqui.";
+			close;
+		}
+		mes "Perfeito. Plante a semente, jogue os corações no caldeirão... e prepare-se.";
+		mes "Um monstro do jardim foi despertado pela mistura. Derrote o ^FF0000Stormy Knight^000000.";
+		close2;
+		J4_AM_B = 1;
+		J4_AM_T = gettimetick(2);
+		J4_AM_C = 0;
+		areamonster "ba_maison",199,256,211,268,"Stormy Knight",1251,1,strnpcinfo(0)+"::OnBossJ4_AM";
+		end;
+	}
+	if (J4_AM == 3) {
+		mes "O jardim voltou ao normal. Vá ao Mestre Egnoloria, no centro do tapete, e peça:";
+		mes "^0000FF'Quero ser um grande mago'^000000. Eu mesma o chamo.";
+		if (!checkweight(490087,1)) {
+			next;
+			mes "[Maggie]";
+			mes "Você está carregando coisas demais. Libere peso e volte.";
+			close;
+		}
+		next;
+		J4_AM = 0;
+		J4_AM_K = 0;
+		J4_AM_B = 0;
+		J4_AM_T = 0;
+		getitem 490087,1;
+		jobchange Job_Arch_Mage;
+		mes "[Maggie]";
+		mes "Parabéns, ^FF0000Arch Mage^000000!";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Am_Goal") + "^000000";
+	close;
+OnBossJ4_AM:
+	if (J4_AM == 2 && J4_AM_B == 1) {
+		J4_AM_B = 2;
+		dispbottom "[Arch Mage] Você venceu a luta. Volte a falar com o NPC.";
+		end;
+	}
+	end;
+}
+
+function	script	F_J4Am_Goal	{
+	if (J4_AM == 0) return "Falar com a fada Yoop em ba_maison (200,266).";
+	if (J4_AM == 1) return "Trazer à Maggie: 1 Burning Heart, 1 Heart of Mermaid e 1 Seed of Yggdrasil.";
+	if (J4_AM == 2) return "Derrotar o Stormy Knight em ba_maison.";
+	if (J4_AM == 3) return "Falar com a Maggie para virar Arch Mage.";
+	return "Fale com o primeiro NPC da quest.";
+}
+
+// ---------------- Windhawk ----------------
+payon,100,177,4	script	Velho Bêbado#j4_wh0	4_M_LAZY,{
+	mes "[Velho Bêbado]";
+	if (Class == Job_Windhawk) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Ranger || Class == Job_Ranger_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Windhawk." ;
+		close;
+	}
+	if (J4_WH == 0 && (BaseLevel < 200 || JobLevel < 60)) {
+		mes "Você ainda não está pronto.";
+		mes "Preciso de ^FF0000Base 200^000000 e ^FF0000Job 60^000000 (70 recomendado).";
+		close;
+	}
+	if (J4_WH == 0) {
+		mes "Hic... um Ranger de verdade! Meu amigo, há uma cabana na Floresta de Luluka, a oeste.";
+		mes "Quem passa dez dias lá sobrevive ao que o vento ensina. Fale com a ^0000FFEstátua do Sapo^000000 em ^0000FFum_fild01 (47,345)^000000.";
+		J4_WH = 1;
+		next;
+		mes "[Velho Bêbado]";
+		mes "Próximo passo: ^0000FFFalar com a Estátua do Sapo em um_fild01 (47,345).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Wh_Goal") + "^000000";
+	close;
+}
+
+um_fild01,47,345,4	script	Estátua do Sapo#j4_wh1	4_ENERGY_BLUE,{
+	mes "[Estátua do Sapo]";
+	if (Class == Job_Windhawk) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Ranger || Class == Job_Ranger_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Windhawk." ;
+		close;
+	}
+	if (J4_WH < 1) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Wh_Goal") + "^000000";
+		close;
+	}
+	if (J4_WH == 1) {
+		mes "A estátua brilha. Você vê uma cabana ao norte, uma horta, um balde e uma pilha de lenha.";
+		next;
+		mes "[Estátua do Sapo]";
+		mes "Para os dez dias de sobrevivência você precisará de provisões:";
+		mes "^0000FF20 Meat^000000 (comida), ^0000FF10 Empty Bottle^000000 (água) e ^0000FF30 Wooden Block^000000 (lenha).";
+		J4_WH = 2;
+		next;
+		mes "[Estátua do Sapo]";
+		mes "Próximo passo: ^0000FFLevar 20 Meat, 10 Empty Bottle e 30 Wooden Block à cabana em um_fild01 (49,345).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Wh_Goal") + "^000000";
+	close;
+}
+
+um_fild01,49,345,4	script	Cabana de Luluka#j4_wh2	4_ENERGY_BLUE,{
+	mes "[Cabana de Luluka]";
+	if (Class == Job_Windhawk) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Ranger || Class == Job_Ranger_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Windhawk." ;
+		close;
+	}
+	if (J4_WH < 2) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Wh_Goal") + "^000000";
+		close;
+	}
+	if (J4_WH == 2) {
+		mes "Você entra na cabana e organiza o estoque. Os dias passam um a um:";
+		mes "o fogo aceso, o balde cheio, a comida guardada.";
+		next;
+		mes "[Cabana de Luluka]";
+		if (countitem(517) < 20 || countitem(713) < 10 || countitem(1019) < 30) {
+			mes "Ainda faltam itens. Preciso de: 20 x ^0000FFMeat^000000, 10 x ^0000FFEmpty Bottle^000000, 30 x ^0000FFWooden Block^000000.";
+			close;
+		}
+		delitem 517,20;
+		delitem 713,10;
+		delitem 1019,30;
+		J4_WH = 3;
+		mes "Tudo certo. Itens entregues.";
+		mes "Próximo passo: ^0000FFFalar com o Dono da Tenda em um_fild01 (51,345).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Wh_Goal") + "^000000";
+	close;
+}
+
+um_fild01,51,345,4	script	Dono da Tenda#j4_wh3	4_M_RASWORD,{
+	mes "[Dono da Tenda]";
+	if (Class == Job_Windhawk) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Ranger || Class == Job_Ranger_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Windhawk." ;
+		close;
+	}
+	if (J4_WH < 3) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Wh_Goal") + "^000000";
+		close;
+	}
+	if (J4_WH == 3) {
+		mes "Dez dias. Você aguentou. Agora solte a corda, Ranger.";
+		mes "O vento reconhece você: ^FF0000Windhawk^000000.";
+		if (!checkweight(490087,1)) {
+			next;
+			mes "[Dono da Tenda]";
+			mes "Você está carregando coisas demais. Libere peso e volte.";
+			close;
+		}
+		next;
+		J4_WH = 0;
+		J4_WH_K = 0;
+		J4_WH_B = 0;
+		J4_WH_T = 0;
+		getitem 490087,1;
+		jobchange Job_Windhawk;
+		mes "[Dono da Tenda]";
+		mes "Parabéns, ^FF0000Windhawk^000000!";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Wh_Goal") + "^000000";
+	close;
+}
+
+function	script	F_J4Wh_Goal	{
+	if (J4_WH == 0) return "Falar com o Velho Bêbado em payon (100,177).";
+	if (J4_WH == 1) return "Falar com a Estátua do Sapo em um_fild01 (47,345).";
+	if (J4_WH == 2) return "Levar 20 Meat, 10 Empty Bottle e 30 Wooden Block à cabana em um_fild01 (49,345).";
+	if (J4_WH == 3) return "Falar com o Dono da Tenda em um_fild01 (51,345).";
+	return "Fale com o primeiro NPC da quest.";
+}
+
+// ---------------- Cardinal ----------------
+prt_church,114,122,4	script	Padre Jergus#j4_cd0	4_M_BELIEVER02,{
+	mes "[Padre Jergus]";
+	if (Class == Job_Cardinal) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Arch_Bishop || Class == Job_Arch_Bishop_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Cardinal." ;
+		close;
+	}
+	if (J4_CD == 0 && (BaseLevel < 200 || JobLevel < 60)) {
+		mes "Você ainda não está pronto.";
+		mes "Preciso de ^FF0000Base 200^000000 e ^FF0000Job 60^000000 (70 recomendado).";
+		close;
+	}
+	if (J4_CD == 0) {
+		mes "Arch Bishop, as Escrituras se espalharam. Leia os três ^0000FFLivros da Ilusão^000000.";
+		mes "O primeiro está em ^0000FFpay_dun00 (16,30)^000000, o segundo em ^0000FForcsdun01 (93,169)^000000 e o terceiro em ^0000FFgl_church (299,292)^000000.";
+		J4_CD = 1;
+		next;
+		mes "[Padre Jergus]";
+		mes "Próximo passo: ^0000FFLer o Livro da Ilusão Vol. 1 em pay_dun00 (16,30).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Cd_Goal") + "^000000";
+	close;
+}
+
+pay_dun00,16,30,4	script	Livro da Ilusão Vol. 1#j4_cd1	4_ENERGY_BLUE,{
+	mes "[Livro da Ilusão Vol. 1]";
+	if (Class == Job_Cardinal) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Arch_Bishop || Class == Job_Arch_Bishop_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Cardinal." ;
+		close;
+	}
+	if (J4_CD < 1) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Cd_Goal") + "^000000";
+		close;
+	}
+	if (J4_CD == 1) {
+		mes "As páginas se abrem e uma voz sussurra o primeiro capítulo da fé.";
+		J4_CD = 2;
+		next;
+		mes "[Livro da Ilusão Vol. 1]";
+		mes "Próximo passo: ^0000FFLer o Livro da Ilusão Vol. 2 em orcsdun01 (93,169).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Cd_Goal") + "^000000";
+	close;
+}
+
+orcsdun01,93,169,4	script	Livro da Ilusão Vol. 2#j4_cd2	4_ENERGY_BLUE,{
+	mes "[Livro da Ilusão Vol. 2]";
+	if (Class == Job_Cardinal) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Arch_Bishop || Class == Job_Arch_Bishop_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Cardinal." ;
+		close;
+	}
+	if (J4_CD < 2) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Cd_Goal") + "^000000";
+		close;
+	}
+	if (J4_CD == 2) {
+		mes "O segundo capítulo fala da paciência. A voz pede que você siga para o Monastério.";
+		J4_CD = 3;
+		next;
+		mes "[Livro da Ilusão Vol. 2]";
+		mes "Próximo passo: ^0000FFMatar 30 monstros em gl_church e voltar ao Livro Vol. 3.^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Cd_Goal") + "^000000";
+	close;
+}
+
+gl_church,299,292,4	script	Livro da Ilusão Vol. 3#j4_cd3	4_ENERGY_BLUE,{
+	mes "[Livro da Ilusão Vol. 3]";
+	if (Class == Job_Cardinal) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Arch_Bishop || Class == Job_Arch_Bishop_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Cardinal." ;
+		close;
+	}
+	if (J4_CD < 3) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Cd_Goal") + "^000000";
+		close;
+	}
+	if (J4_CD == 3) {
+		if (J4_CD_K == 0) {
+			mes "O terceiro livro pede uma purificação: ^FF000030 monstros^000000 deste mapa precisam cair.";
+			next;
+			mes "[Livro da Ilusão Vol. 3]";
+			mes "Objetivo: ^FF000030 monstros^000000.";
+			close;
+		}
+		if (J4_CD_K < 30) {
+			mes "Progresso: " + J4_CD_K + "/30 (monstros).";
+			close;
+		}
+		J4_CD_K = 0;
+		J4_CD = 4;
+		mes "Missão cumprida!";
+		mes "Próximo passo: ^0000FFDerrotar a Dark Illusion em gl_church.^000000";
+		close;
+	}
+	if (J4_CD == 4) {
+		if (J4_CD_B == 2) {
+			J4_CD_B = 0;
+			J4_CD = 5;
+			mes "Muito bem! Você venceu.";
+			mes "Próximo passo: ^0000FFFalar com o Livro Vol. 3 para virar Cardinal.^000000";
+			close;
+		}
+		if (J4_CD_B == 1 && gettimetick(2) - J4_CD_T < 240) {
+			mes "Derrote ^FF0000Dark Illusion^000000. Ele está por aqui.";
+			close;
+		}
+		mes "A última provação: a ^FF0000Dark Illusion^000000 surge das páginas.";
+		mes "Fique de pé e a derrote.";
+		close2;
+		J4_CD_B = 1;
+		J4_CD_T = gettimetick(2);
+		J4_CD_C = 0;
+		areamonster "gl_church",293,286,305,298,"Dark Illusion",1302,1,strnpcinfo(0)+"::OnBossJ4_CD";
+		end;
+	}
+	if (J4_CD == 5) {
+		mes "A ilusão se dissipou. A fé que resta em você é de aço.";
+		if (!checkweight(490087,1)) {
+			next;
+			mes "[Livro da Ilusão Vol. 3]";
+			mes "Você está carregando coisas demais. Libere peso e volte.";
+			close;
+		}
+		next;
+		J4_CD = 0;
+		J4_CD_K = 0;
+		J4_CD_B = 0;
+		J4_CD_T = 0;
+		getitem 490087,1;
+		jobchange Job_Cardinal;
+		mes "[Livro da Ilusão Vol. 3]";
+		mes "Parabéns, ^FF0000Cardinal^000000!";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Cd_Goal") + "^000000";
+	close;
+OnBossJ4_CD:
+	if (J4_CD == 4 && J4_CD_B == 1) {
+		J4_CD_B = 2;
+		dispbottom "[Cardinal] Você venceu a luta. Volte a falar com o NPC.";
+		end;
+	}
+	end;
+}
+
+function	script	F_J4Cd_Goal	{
+	if (J4_CD == 0) return "Falar com o Padre Jergus em prt_church (114,122).";
+	if (J4_CD == 1) return "Ler o Livro da Ilusão Vol. 1 em pay_dun00 (16,30).";
+	if (J4_CD == 2) return "Ler o Livro da Ilusão Vol. 2 em orcsdun01 (93,169).";
+	if (J4_CD == 3) return "Matar 30 monstros em gl_church e voltar ao Livro Vol. 3.";
+	if (J4_CD == 4) return "Derrotar a Dark Illusion em gl_church.";
+	if (J4_CD == 5) return "Falar com o Livro Vol. 3 para virar Cardinal.";
+	return "Fale com o primeiro NPC da quest.";
+}
+
+// ---------------- Meister ----------------
+yuno,112,208,4	script	Roday#j4_ms0	4_M_SAGE_A,{
+	mes "[Roday]";
+	if (Class == Job_Meister) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Mechanic || Class == Job_Mechanic_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Meister." ;
+		close;
+	}
+	if (J4_MS == 0 && (BaseLevel < 200 || JobLevel < 60)) {
+		mes "Você ainda não está pronto.";
+		mes "Preciso de ^FF0000Base 200^000000 e ^FF0000Job 60^000000 (70 recomendado).";
+		close;
+	}
+	if (J4_MS == 0) {
+		mes "Um Mechanic de verdade! Em Verus há uma pesquisadora, a Maura, que procura alguém como você.";
+		mes "Ela fica em ^0000FFverus04 (214,251)^000000.";
+		J4_MS = 1;
+		next;
+		mes "[Roday]";
+		mes "Próximo passo: ^0000FFFalar com a Maura em verus04 (214,251).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Ms_Goal") + "^000000";
+	close;
+}
+
+verus04,214,251,4	script	Maura#j4_ms1	4_F_01,{
+	mes "[Maura]";
+	if (Class == Job_Meister) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Mechanic || Class == Job_Mechanic_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Meister." ;
+		close;
+	}
+	if (J4_MS < 1) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Ms_Goal") + "^000000";
+		close;
+	}
+	if (J4_MS == 1) {
+		mes "Ah... finalmente. Eu pesquiso Juperos há anos.";
+		next;
+		mes "[Maura]";
+		mes "Preciso de ajuda para ver os rastros do fogo-fátuo.";
+		J4_MS = 2;
+		next;
+		mes "[Maura]";
+		mes "Próximo passo: ^0000FFFalar de novo com a Maura em verus04 (214,251).^000000";
+		close;
+	}
+	if (J4_MS == 2) {
+		mes "Os rastros estão por perto. Procure-os ao redor de mim, três deles.";
+		J4_MS = 3;
+		next;
+		mes "[Maura]";
+		mes "Próximo passo: ^0000FFInvestigar o Rastro A (verus04 217,251).^000000";
+		close;
+	}
+	if (J4_MS == 7) {
+		mes "Você abriu o portão! Desça da Madogear se estiver montado.";
+		mes "Receba: ^FF0000Meister^000000.";
+		if (!checkweight(490087,1)) {
+			next;
+			mes "[Maura]";
+			mes "Você está carregando coisas demais. Libere peso e volte.";
+			close;
+		}
+		next;
+		J4_MS = 0;
+		J4_MS_K = 0;
+		J4_MS_B = 0;
+		J4_MS_T = 0;
+		getitem 490087,1;
+		jobchange Job_Meister;
+		mes "[Maura]";
+		mes "Parabéns, ^FF0000Meister^000000!";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Ms_Goal") + "^000000";
+	close;
+}
+
+verus04,217,251,4	script	Rastro do Fogo-Fátuo A#j4_ms2	4_ENERGY_RED,{
+	mes "[Rastro do Fogo-Fátuo A]";
+	if (Class == Job_Meister) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Mechanic || Class == Job_Mechanic_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Meister." ;
+		close;
+	}
+	if (J4_MS < 3) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Ms_Goal") + "^000000";
+		close;
+	}
+	if (J4_MS == 3) {
+		mes "Você sente um calor residual. Um dos rastros.";
+		J4_MS = 4;
+		next;
+		mes "[Rastro do Fogo-Fátuo A]";
+		mes "Próximo passo: ^0000FFInvestigar o Rastro B (verus04 217,254).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Ms_Goal") + "^000000";
+	close;
+}
+
+verus04,217,254,4	script	Rastro do Fogo-Fátuo B#j4_ms3	4_ENERGY_RED,{
+	mes "[Rastro do Fogo-Fátuo B]";
+	if (Class == Job_Meister) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Mechanic || Class == Job_Mechanic_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Meister." ;
+		close;
+	}
+	if (J4_MS < 4) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Ms_Goal") + "^000000";
+		close;
+	}
+	if (J4_MS == 4) {
+		mes "Mais um rastro. A energia segue na mesma direção.";
+		J4_MS = 5;
+		next;
+		mes "[Rastro do Fogo-Fátuo B]";
+		mes "Próximo passo: ^0000FFInvestigar o Rastro C (verus04 211,254).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Ms_Goal") + "^000000";
+	close;
+}
+
+verus04,211,254,4	script	Rastro do Fogo-Fátuo C#j4_ms4	4_ENERGY_RED,{
+	mes "[Rastro do Fogo-Fátuo C]";
+	if (Class == Job_Meister) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Mechanic || Class == Job_Mechanic_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Meister." ;
+		close;
+	}
+	if (J4_MS < 5) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Ms_Goal") + "^000000";
+		close;
+	}
+	if (J4_MS == 5) {
+		mes "O último rastro apontando para o Portão da Verdade.";
+		J4_MS = 6;
+		next;
+		mes "[Rastro do Fogo-Fátuo C]";
+		mes "Próximo passo: ^0000FFDerrotar o guardião no Portão da Verdade (verus04 214,255).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Ms_Goal") + "^000000";
+	close;
+}
+
+verus04,214,255,4	script	Portão da Verdade#j4_ms5	4_ENERGY_BLUE,{
+	mes "[Portão da Verdade]";
+	if (Class == Job_Meister) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Mechanic || Class == Job_Mechanic_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Meister." ;
+		close;
+	}
+	if (J4_MS < 6) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Ms_Goal") + "^000000";
+		close;
+	}
+	if (J4_MS == 6) {
+		if (J4_MS_B == 2) {
+			J4_MS_B = 0;
+			J4_MS = 7;
+			mes "Muito bem! Você venceu.";
+			mes "Próximo passo: ^0000FFFalar com a Maura para virar Meister.^000000";
+			close;
+		}
+		if (J4_MS_B == 1 && gettimetick(2) - J4_MS_T < 240) {
+			mes "Derrote ^FF0000Stormy Knight^000000. Ele está por aqui.";
+			close;
+		}
+		mes "O portão se abre e um guardião de Juperos acorda: ^FF0000Stormy Knight^000000. Derrote-o.";
+		close2;
+		J4_MS_B = 1;
+		J4_MS_T = gettimetick(2);
+		J4_MS_C = 0;
+		areamonster "verus04",208,249,220,261,"Stormy Knight",1251,1,strnpcinfo(0)+"::OnBossJ4_MS";
+		end;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Ms_Goal") + "^000000";
+	close;
+OnBossJ4_MS:
+	if (J4_MS == 6 && J4_MS_B == 1) {
+		J4_MS_B = 2;
+		dispbottom "[Meister] Você venceu a luta. Volte a falar com o NPC.";
+		end;
+	}
+	end;
+}
+
+function	script	F_J4Ms_Goal	{
+	if (J4_MS == 0) return "Falar com o Roday em yuno (112,208).";
+	if (J4_MS == 1) return "Falar com a Maura em verus04 (214,251).";
+	if (J4_MS == 2) return "Falar de novo com a Maura em verus04 (214,251).";
+	if (J4_MS == 3) return "Investigar o Rastro A (verus04 217,251).";
+	if (J4_MS == 4) return "Investigar o Rastro B (verus04 217,254).";
+	if (J4_MS == 5) return "Investigar o Rastro C (verus04 211,254).";
+	if (J4_MS == 6) return "Derrotar o guardião no Portão da Verdade (verus04 214,255).";
+	if (J4_MS == 7) return "Falar com a Maura para virar Meister.";
+	return "Fale com o primeiro NPC da quest.";
+}
+
+// ---------------- Imperial Guard ----------------
+prt_castle,181,10,4	script	Cavaleiro do Rei#j4_ig0	4_M_RASWORD,{
+	mes "[Cavaleiro do Rei]";
+	if (Class == Job_Imperial_Guard) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Royal_Guard || Class == Job_Royal_Guard_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Imperial Guard." ;
+		close;
+	}
+	if (J4_IG == 0 && (BaseLevel < 200 || JobLevel < 60)) {
+		mes "Você ainda não está pronto.";
+		mes "Preciso de ^FF0000Base 200^000000 e ^FF0000Job 60^000000 (70 recomendado).";
+		close;
+	}
+	if (J4_IG == 0) {
+		mes "Royal Guard, o rei precisa de quem prove a lealdade. Quer aceitar o desafio?";
+		mes "Procure o ^0000FFCavaleiro da Devoção^000000 em ^0000FFprontera (58,364)^000000 e o ^0000FFCavaleiro do Armamento^000000 em ^0000FFprontera (277,354)^000000.";
+		J4_IG = 1;
+		next;
+		mes "[Cavaleiro do Rei]";
+		mes "Próximo passo: ^0000FFFalar com o Cavaleiro da Devoção em prontera (58,364).^000000";
+		close;
+	}
+	if (J4_IG == 3) {
+		if (J4_IG_B == 2) {
+			J4_IG_B = 0;
+			J4_IG = 4;
+			mes "Muito bem! Você venceu.";
+			mes "Próximo passo: ^0000FFDerrotar o segundo cavaleiro em prt_castle.^000000";
+			close;
+		}
+		if (J4_IG_B == 1 && gettimetick(2) - J4_IG_T < 240) {
+			mes "Derrote ^FF0000Cavaleiro da Devoção^000000. Ele está por aqui.";
+			close;
+		}
+		mes "Agora o torneio. Primeiro, o ^FF0000Cavaleiro da Devoção^000000 (Corrupted Abysmal Knight).";
+		close2;
+		J4_IG_B = 1;
+		J4_IG_T = gettimetick(2);
+		J4_IG_C = 0;
+		areamonster "prt_castle",175,4,187,16,"Cavaleiro da Devoção",2470,1,strnpcinfo(0)+"::OnBossJ4_IG";
+		end;
+	}
+	if (J4_IG == 4) {
+		if (J4_IG_B == 2) {
+			J4_IG_B = 0;
+			J4_IG = 5;
+			mes "Muito bem! Você venceu.";
+			mes "Próximo passo: ^0000FFFalar com o Cavaleiro do Rei para virar Imperial Guard.^000000";
+			close;
+		}
+		if (J4_IG_B == 1 && gettimetick(2) - J4_IG_T < 240) {
+			mes "Derrote ^FF0000Cavaleiro do Armamento^000000. Ele está por aqui.";
+			close;
+		}
+		mes "Bem. Agora o ^FF0000Cavaleiro do Armamento^000000 (Stormy Knight).";
+		close2;
+		J4_IG_B = 1;
+		J4_IG_T = gettimetick(2);
+		J4_IG_C = 0;
+		areamonster "prt_castle",175,4,187,16,"Cavaleiro do Armamento",1251,1,strnpcinfo(0)+"::OnBossJ4_IG";
+		end;
+	}
+	if (J4_IG == 5) {
+		mes "Dois cavaleiros derrotados. Você é um ^FF0000Imperial Guard^000000.";
+		if (!checkweight(490087,1)) {
+			next;
+			mes "[Cavaleiro do Rei]";
+			mes "Você está carregando coisas demais. Libere peso e volte.";
+			close;
+		}
+		next;
+		J4_IG = 0;
+		J4_IG_K = 0;
+		J4_IG_B = 0;
+		J4_IG_T = 0;
+		getitem 490087,1;
+		jobchange Job_Imperial_Guard;
+		mes "[Cavaleiro do Rei]";
+		mes "Parabéns, ^FF0000Imperial Guard^000000!";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Ig_Goal") + "^000000";
+	close;
+OnBossJ4_IG:
+	if (J4_IG == 3 && J4_IG_B == 1) {
+		J4_IG_B = 2;
+		dispbottom "[Imperial Guard] Você venceu a luta. Volte a falar com o NPC.";
+		end;
+	}
+	if (J4_IG == 4 && J4_IG_B == 1) {
+		J4_IG_B = 2;
+		dispbottom "[Imperial Guard] Você venceu a luta. Volte a falar com o NPC.";
+		end;
+	}
+	end;
+}
+
+prontera,58,364,4	script	Cavaleiro da Devoção#j4_ig1	4_M_RASWORD,{
+	mes "[Cavaleiro da Devoção]";
+	if (Class == Job_Imperial_Guard) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Royal_Guard || Class == Job_Royal_Guard_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Imperial Guard." ;
+		close;
+	}
+	if (J4_IG < 1) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Ig_Goal") + "^000000";
+		close;
+	}
+	if (J4_IG == 1) {
+		mes "Fé e lealdade. Vá e siga o seu caminho.";
+		J4_IG = 2;
+		next;
+		mes "[Cavaleiro da Devoção]";
+		mes "Próximo passo: ^0000FFFalar com o Cavaleiro do Armamento em prontera (277,354).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Ig_Goal") + "^000000";
+	close;
+}
+
+prontera,277,354,4	script	Cavaleiro do Armamento#j4_ig2	4_M_RASWORD,{
+	mes "[Cavaleiro do Armamento]";
+	if (Class == Job_Imperial_Guard) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Royal_Guard || Class == Job_Royal_Guard_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Imperial Guard." ;
+		close;
+	}
+	if (J4_IG < 2) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Ig_Goal") + "^000000";
+		close;
+	}
+	if (J4_IG == 2) {
+		mes "Fé e lealdade, nada mais. Volte ao palácio.";
+		J4_IG = 3;
+		next;
+		mes "[Cavaleiro do Armamento]";
+		mes "Próximo passo: ^0000FFDerrotar o primeiro cavaleiro em prt_castle.^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Ig_Goal") + "^000000";
+	close;
+}
+
+function	script	F_J4Ig_Goal	{
+	if (J4_IG == 0) return "Falar com o Cavaleiro do Rei em prt_castle (181,10).";
+	if (J4_IG == 1) return "Falar com o Cavaleiro da Devoção em prontera (58,364).";
+	if (J4_IG == 2) return "Falar com o Cavaleiro do Armamento em prontera (277,354).";
+	if (J4_IG == 3) return "Derrotar o primeiro cavaleiro em prt_castle.";
+	if (J4_IG == 4) return "Derrotar o segundo cavaleiro em prt_castle.";
+	if (J4_IG == 5) return "Falar com o Cavaleiro do Rei para virar Imperial Guard.";
+	return "Fale com o primeiro NPC da quest.";
+}
+
+// ---------------- Biolo ----------------
+verus04,157,165,4	script	Aldina#j4_bl0	4_F_01,{
+	mes "[Aldina]";
+	if (Class == Job_Biolo) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Genetic || Class == Job_Genetic_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Biolo." ;
+		close;
+	}
+	if (J4_BL == 0 && (BaseLevel < 200 || JobLevel < 60)) {
+		mes "Você ainda não está pronto.";
+		mes "Preciso de ^FF0000Base 200^000000 e ^FF0000Job 60^000000 (70 recomendado).";
+		close;
+	}
+	if (J4_BL == 0) {
+		mes "Um Genetic! Preciso de ajuda para um experimento. Primeiro, reúna material no lixão ao sul, em ^0000FFverus04 (28,115)^000000.";
+		J4_BL = 1;
+		next;
+		mes "[Aldina]";
+		mes "Próximo passo: ^0000FFRemexer o Lixo Empilhado em verus04 (28,115).^000000";
+		close;
+	}
+	if (J4_BL == 2) {
+		mes "Você achou o material. Agora vá ao Laboratório do Biólogo em ^0000FFverus04 (53,263)^000000. O Gregor está lá.";
+		J4_BL = 3;
+		next;
+		mes "[Aldina]";
+		mes "Próximo passo: ^0000FFLevar ao Gregor: 10 Tangled Chain, 10 Coral Reef, 1 Branch of Dead Tree e 10 Beautiful Flower.^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Bl_Goal") + "^000000";
+	close;
+}
+
+verus04,28,115,4	script	Lixo Empilhado#j4_bl1	4_SOIL,{
+	mes "[Lixo Empilhado]";
+	if (Class == Job_Biolo) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Genetic || Class == Job_Genetic_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Biolo." ;
+		close;
+	}
+	if (J4_BL < 1) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Bl_Goal") + "^000000";
+		close;
+	}
+	if (J4_BL == 1) {
+		mes "Você remexe no lixo e encontra pano preto, uma bolsa de agulhas e carvão.";
+		if (!checkweight(7205,1)) { next; mes "[Lixo Empilhado]"; mes "Você está carregando coisas demais."; close; }
+		getitem 7205,20;
+		getitem 7213,1;
+		getitem 6251,10;
+		J4_BL = 2;
+		next;
+		mes "[Lixo Empilhado]";
+		mes "Próximo passo: ^0000FFVoltar à Aldina em verus04 (157,165).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Bl_Goal") + "^000000";
+	close;
+}
+
+verus04,53,263,4	script	Gregor#j4_bl2	4_M_SAGE_A,{
+	mes "[Gregor]";
+	if (Class == Job_Biolo) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Genetic || Class == Job_Genetic_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Biolo." ;
+		close;
+	}
+	if (J4_BL < 3) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Bl_Goal") + "^000000";
+		close;
+	}
+	if (J4_BL == 3) {
+		mes "O Gregor pede: 10 Tangled Chain, 10 Coral Reef, 1 Branch of Dead Tree e 10 Beautiful Flower.";
+		next;
+		mes "[Gregor]";
+		if (countitem(7221) < 10 || countitem(7013) < 10 || countitem(604) < 1 || countitem(6511) < 10) {
+			mes "Ainda faltam itens. Preciso de: 10 x ^0000FFTangled Chain^000000, 10 x ^0000FFCoral Reef^000000, 1 x ^0000FFBranch Of Dead Tree^000000, 10 x ^0000FFBeautiful Flower^000000.";
+			close;
+		}
+		delitem 7221,10;
+		delitem 7013,10;
+		delitem 604,1;
+		delitem 6511,10;
+		J4_BL = 4;
+		mes "Tudo certo. Itens entregues.";
+		mes "Próximo passo: ^0000FFLer a Estante de Livros em verus04 (51,268).^000000";
+		close;
+	}
+	if (J4_BL == 5) {
+		mes "Você usou a mesa limpa e pegou a incubadora de mandrágora. Receba: ^FF0000Biolo^000000.";
+		if (!checkweight(490087,1)) {
+			next;
+			mes "[Gregor]";
+			mes "Você está carregando coisas demais. Libere peso e volte.";
+			close;
+		}
+		next;
+		J4_BL = 0;
+		J4_BL_K = 0;
+		J4_BL_B = 0;
+		J4_BL_T = 0;
+		getitem 490087,1;
+		jobchange Job_Biolo;
+		mes "[Gregor]";
+		mes "Parabéns, ^FF0000Biolo^000000!";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Bl_Goal") + "^000000";
+	close;
+}
+
+verus04,51,268,4	script	Estante de Livros#j4_bl3	4_SOIL,{
+	mes "[Estante de Livros]";
+	if (Class == Job_Biolo) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Genetic || Class == Job_Genetic_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Biolo." ;
+		close;
+	}
+	if (J4_BL < 4) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Bl_Goal") + "^000000";
+		close;
+	}
+	if (J4_BL == 4) {
+		mes "Você sacode a poeira e lê os livros. Gregor autoriza o uso da mesa.";
+		J4_BL = 5;
+		next;
+		mes "[Estante de Livros]";
+		mes "Próximo passo: ^0000FFFalar com o Gregor para virar Biolo.^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Bl_Goal") + "^000000";
+	close;
+}
+
+function	script	F_J4Bl_Goal	{
+	if (J4_BL == 0) return "Falar com a Aldina em verus04 (157,165).";
+	if (J4_BL == 1) return "Remexer o Lixo Empilhado em verus04 (28,115).";
+	if (J4_BL == 2) return "Voltar à Aldina em verus04 (157,165).";
+	if (J4_BL == 3) return "Levar ao Gregor: 10 Tangled Chain, 10 Coral Reef, 1 Branch of Dead Tree e 10 Beautiful Flower.";
+	if (J4_BL == 4) return "Ler a Estante de Livros em verus04 (51,268).";
+	if (J4_BL == 5) return "Falar com o Gregor para virar Biolo.";
+	return "Fale com o primeiro NPC da quest.";
+}
+
+// ---------------- Abyss Chaser ----------------
+rachel,123,59,4	script	Vicente#j4_ac0	4_M_CHAOS,{
+	mes "[Vicente]";
+	if (Class == Job_Abyss_Chaser) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Shadow_Chaser || Class == Job_Shadow_Chaser_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Abyss Chaser." ;
+		close;
+	}
+	if (J4_AC == 0 && (BaseLevel < 200 || JobLevel < 60)) {
+		mes "Você ainda não está pronto.";
+		mes "Preciso de ^FF0000Base 200^000000 e ^FF0000Job 60^000000 (70 recomendado).";
+		close;
+	}
+	if (J4_AC == 0) {
+		mes "O Ateliê das Sombras precisa de um Shadow Chaser. Procure a ^0000FFJulie^000000 no mercado a sudoeste de Rachel.";
+		J4_AC = 1;
+		next;
+		mes "[Vicente]";
+		mes "Próximo passo: ^0000FFFalar com a Julie em rachel (54,48).^000000";
+		close;
+	}
+	if (J4_AC == 4) {
+		mes "O Vicente precisa de 5 Dark Crystal e 20 Piece of Darkness para firmar a sombra.";
+		next;
+		mes "[Vicente]";
+		if (countitem(7799) < 5 || countitem(6089) < 20) {
+			mes "Ainda faltam itens. Preciso de: 5 x ^0000FFDark Crystal^000000, 20 x ^0000FFPiece Of Darkness^000000.";
+			close;
+		}
+		delitem 7799,5;
+		delitem 6089,20;
+		J4_AC = 5;
+		mes "Tudo certo. Itens entregues.";
+		mes "Próximo passo: ^0000FFFalar com o Doomk em ve_fild05 (313,110).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Ac_Goal") + "^000000";
+	close;
+}
+
+rachel,54,48,4	script	Julie#j4_ac1	4_F_IU,{
+	mes "[Julie]";
+	if (Class == Job_Abyss_Chaser) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Shadow_Chaser || Class == Job_Shadow_Chaser_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Abyss Chaser." ;
+		close;
+	}
+	if (J4_AC < 1) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Ac_Goal") + "^000000";
+		close;
+	}
+	if (J4_AC == 1) {
+		mes "As crianças sumiram. Procure a ^0000FFMulie^000000 em ^0000FFve_fild02 (53,189)^000000.";
+		J4_AC = 2;
+		next;
+		mes "[Julie]";
+		mes "Próximo passo: ^0000FFFalar com a Mulie em ve_fild02 (53,189).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Ac_Goal") + "^000000";
+	close;
+}
+
+ve_fild02,53,189,4	script	Mulie#j4_ac2	4_F_IU,{
+	mes "[Mulie]";
+	if (Class == Job_Abyss_Chaser) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Shadow_Chaser || Class == Job_Shadow_Chaser_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Abyss Chaser." ;
+		close;
+	}
+	if (J4_AC < 2) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Ac_Goal") + "^000000";
+		close;
+	}
+	if (J4_AC == 2) {
+		mes "Eu e o Peter vimos uma sombra. Corremos! Veja em ^0000FFve_fild01 (54,187)^000000.";
+		J4_AC = 3;
+		next;
+		mes "[Mulie]";
+		mes "Próximo passo: ^0000FFInvestigar a Sombra Pálida em ve_fild01 (54,187).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Ac_Goal") + "^000000";
+	close;
+}
+
+ve_fild01,54,187,4	script	Sombra Pálida#j4_ac3	1_SHADOW_NPC,{
+	mes "[Sombra Pálida]";
+	if (Class == Job_Abyss_Chaser) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Shadow_Chaser || Class == Job_Shadow_Chaser_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Abyss Chaser." ;
+		close;
+	}
+	if (J4_AC < 3) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Ac_Goal") + "^000000";
+		close;
+	}
+	if (J4_AC == 3) {
+		mes "Uma sombra quase transparente. Volte ao Vicente.";
+		J4_AC = 4;
+		next;
+		mes "[Sombra Pálida]";
+		mes "Próximo passo: ^0000FFLevar ao Vicente: 5 Dark Crystal (Crystal of Darkness) e 20 Piece of Darkness.^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Ac_Goal") + "^000000";
+	close;
+}
+
+ve_fild05,313,110,4	script	Doomk#j4_ac4	4_M_HUMAN_01,{
+	mes "[Doomk]";
+	if (Class == Job_Abyss_Chaser) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Shadow_Chaser || Class == Job_Shadow_Chaser_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Abyss Chaser." ;
+		close;
+	}
+	if (J4_AC < 5) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Ac_Goal") + "^000000";
+		close;
+	}
+	if (J4_AC == 5) {
+		mes "Eu sou o Doomk. A sombra está por perto. Vá até a árvore a oeste.";
+		J4_AC = 6;
+		next;
+		mes "[Doomk]";
+		mes "Próximo passo: ^0000FFDerrotar o possuído da sombra em ve_fild05.^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Ac_Goal") + "^000000";
+	close;
+}
+
+ve_fild05,310,108,4	script	Sombra#j4_ac5	1_SHADOW_NPC,{
+	mes "[Sombra]";
+	if (Class == Job_Abyss_Chaser) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Shadow_Chaser || Class == Job_Shadow_Chaser_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Abyss Chaser." ;
+		close;
+	}
+	if (J4_AC < 6) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Ac_Goal") + "^000000";
+		close;
+	}
+	if (J4_AC == 6) {
+		if (J4_AC_B == 2) {
+			J4_AC_B = 0;
+			J4_AC = 7;
+			mes "Muito bem! Você venceu.";
+			mes "Próximo passo: ^0000FFFalar com a Sombra para virar Abyss Chaser.^000000";
+			close;
+		}
+		if (J4_AC_B == 1 && gettimetick(2) - J4_AC_T < 240) {
+			mes "Derrote ^FF0000Possuído^000000. Ele está por aqui.";
+			close;
+		}
+		mes "A sombra manipula um possuído a atacar você. Derrote-o.";
+		close2;
+		J4_AC_B = 1;
+		J4_AC_T = gettimetick(2);
+		J4_AC_C = 0;
+		areamonster "ve_fild05",304,102,316,114,"Possuído",1302,1,strnpcinfo(0)+"::OnBossJ4_AC";
+		end;
+	}
+	if (J4_AC == 7) {
+		mes "A sombra reconhece você. Você é o ^FF0000Abyss Chaser^000000.";
+		if (!checkweight(490087,1)) {
+			next;
+			mes "[Sombra]";
+			mes "Você está carregando coisas demais. Libere peso e volte.";
+			close;
+		}
+		next;
+		J4_AC = 0;
+		J4_AC_K = 0;
+		J4_AC_B = 0;
+		J4_AC_T = 0;
+		getitem 490087,1;
+		jobchange Job_Abyss_Chaser;
+		mes "[Sombra]";
+		mes "Parabéns, ^FF0000Abyss Chaser^000000!";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Ac_Goal") + "^000000";
+	close;
+OnBossJ4_AC:
+	if (J4_AC == 6 && J4_AC_B == 1) {
+		J4_AC_B = 2;
+		dispbottom "[Abyss Chaser] Você venceu a luta. Volte a falar com o NPC.";
+		end;
+	}
+	end;
+}
+
+function	script	F_J4Ac_Goal	{
+	if (J4_AC == 0) return "Falar com o Vicente em rachel (123,59).";
+	if (J4_AC == 1) return "Falar com a Julie em rachel (54,48).";
+	if (J4_AC == 2) return "Falar com a Mulie em ve_fild02 (53,189).";
+	if (J4_AC == 3) return "Investigar a Sombra Pálida em ve_fild01 (54,187).";
+	if (J4_AC == 4) return "Levar ao Vicente: 5 Dark Crystal (Crystal of Darkness) e 20 Piece of Darkness.";
+	if (J4_AC == 5) return "Falar com o Doomk em ve_fild05 (313,110).";
+	if (J4_AC == 6) return "Derrotar o possuído da sombra em ve_fild05.";
+	if (J4_AC == 7) return "Falar com a Sombra para virar Abyss Chaser.";
+	return "Fale com o primeiro NPC da quest.";
+}
+
+// ---------------- Elemental Master ----------------
+gef_tower,52,177,4	script	Elma#j4_em0	4_F_01,{
+	mes "[Elma]";
+	if (Class == Job_Elemental_Master) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Sorcerer || Class == Job_Sorcerer_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Elemental Master." ;
+		close;
+	}
+	if (J4_EM == 0 && (BaseLevel < 200 || JobLevel < 60)) {
+		mes "Você ainda não está pronto.";
+		mes "Preciso de ^FF0000Base 200^000000 e ^FF0000Job 60^000000 (70 recomendado).";
+		close;
+	}
+	if (J4_EM == 0) {
+		mes "No topo da Torre de Geffen, a Elma observa os magos. Sorcerer, a prova é de domínio dos elementos.";
+		next;
+		mes "[Elma]";
+		mes "Vá a Varmundt (^0000FFba_pw01^000000) e toque na Pedra de Mana Potente.";
+		J4_EM = 1;
+		next;
+		mes "[Elma]";
+		mes "Próximo passo: ^0000FFMatar 10 Spell Addicted Dolor e 10 Released Spell em ba_pw01.^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Em_Goal") + "^000000";
+	close;
+}
+
+ba_pw01,140,140,4	script	Pedra de Mana Potente#j4_em1	4_ENERGY_BLUE,{
+	mes "[Pedra de Mana Potente]";
+	if (Class == Job_Elemental_Master) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Sorcerer || Class == Job_Sorcerer_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Elemental Master." ;
+		close;
+	}
+	if (J4_EM < 1) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Em_Goal") + "^000000";
+		close;
+	}
+	if (J4_EM == 1) {
+		if (J4_EM_K == 0) {
+			mes "A pedra pulsa. Mate ^FF000010 Spell Addicted Dolor^000000 e ^FF000010 Released Spell^000000 por perto.";
+			next;
+			mes "[Pedra de Mana Potente]";
+			mes "Objetivo: ^FF000020 Dolor/Spell^000000.";
+			close;
+		}
+		if (J4_EM_K < 20) {
+			mes "Progresso: " + J4_EM_K + "/20 (Dolor/Spell).";
+			close;
+		}
+		J4_EM_K = 0;
+		J4_EM = 2;
+		mes "Missão cumprida!";
+		mes "Próximo passo: ^0000FFMatar 10 Roaming Spellbook em ba_maison.^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Em_Goal") + "^000000";
+	close;
+}
+
+ba_maison,170,99,4	script	Estante de Mana Potente#j4_em2	4_SOIL,{
+	mes "[Estante de Mana Potente]";
+	if (Class == Job_Elemental_Master) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Sorcerer || Class == Job_Sorcerer_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Elemental Master." ;
+		close;
+	}
+	if (J4_EM < 2) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Em_Goal") + "^000000";
+		close;
+	}
+	if (J4_EM == 2) {
+		if (J4_EM_K == 0) {
+			mes "A estante vibra. Mate ^FF000010 Roaming Spellbook^000000.";
+			next;
+			mes "[Estante de Mana Potente]";
+			mes "Objetivo: ^FF000010 Roaming Spellbook^000000.";
+			close;
+		}
+		if (J4_EM_K < 10) {
+			mes "Progresso: " + J4_EM_K + "/10 (Roaming Spellbook).";
+			close;
+		}
+		J4_EM_K = 0;
+		J4_EM = 3;
+		mes "Missão cumprida!";
+		mes "Próximo passo: ^0000FFDerrotar o guardião dos elementos em ba_maison.^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Em_Goal") + "^000000";
+	close;
+}
+
+ba_maison,172,99,4	script	Guardião do Elemento#j4_em3	4_ENERGY_BLUE,{
+	mes "[Guardião do Elemento]";
+	if (Class == Job_Elemental_Master) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Sorcerer || Class == Job_Sorcerer_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Elemental Master." ;
+		close;
+	}
+	if (J4_EM < 3) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Em_Goal") + "^000000";
+		close;
+	}
+	if (J4_EM == 3) {
+		if (J4_EM_B == 2) {
+			J4_EM_B = 0;
+			J4_EM = 4;
+			mes "Muito bem! Você venceu.";
+			mes "Próximo passo: ^0000FFFalar com o Guardião do Elemento para virar Elemental Master.^000000";
+			close;
+		}
+		if (J4_EM_B == 1 && gettimetick(2) - J4_EM_T < 240) {
+			mes "Derrote ^FF0000Guardião^000000. Ele está por aqui.";
+			close;
+		}
+		mes "Os elementos tomam forma. Derrote o ^FF0000Abysmal Knight^000000 que os controla.";
+		close2;
+		J4_EM_B = 1;
+		J4_EM_T = gettimetick(2);
+		J4_EM_C = 0;
+		areamonster "ba_maison",166,93,178,105,"Guardião",1219,1,strnpcinfo(0)+"::OnBossJ4_EM";
+		end;
+	}
+	if (J4_EM == 4) {
+		mes "Os elementos aceitam você: ^FF0000Elemental Master^000000.";
+		if (!checkweight(490087,1)) {
+			next;
+			mes "[Guardião do Elemento]";
+			mes "Você está carregando coisas demais. Libere peso e volte.";
+			close;
+		}
+		next;
+		J4_EM = 0;
+		J4_EM_K = 0;
+		J4_EM_B = 0;
+		J4_EM_T = 0;
+		getitem 490087,1;
+		jobchange Job_Elemental_Master;
+		mes "[Guardião do Elemento]";
+		mes "Parabéns, ^FF0000Elemental Master^000000!";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Em_Goal") + "^000000";
+	close;
+OnBossJ4_EM:
+	if (J4_EM == 3 && J4_EM_B == 1) {
+		J4_EM_B = 2;
+		dispbottom "[Elemental Master] Você venceu a luta. Volte a falar com o NPC.";
+		end;
+	}
+	end;
+}
+
+function	script	F_J4Em_Goal	{
+	if (J4_EM == 0) return "Falar com a Elma no topo da Torre de Geffen (gef_tower).";
+	if (J4_EM == 1) return "Matar 10 Spell Addicted Dolor e 10 Released Spell em ba_pw01.";
+	if (J4_EM == 2) return "Matar 10 Roaming Spellbook em ba_maison.";
+	if (J4_EM == 3) return "Derrotar o guardião dos elementos em ba_maison.";
+	if (J4_EM == 4) return "Falar com o Guardião do Elemento para virar Elemental Master.";
+	return "Fale com o primeiro NPC da quest.";
+}
+
+// ---------------- Inquisitor ----------------
+prontera,107,218,4	script	Atendente da Hospedaria#j4_iq0	4_F_01,{
+	mes "[Atendente da Hospedaria]";
+	if (Class == Job_Inquisitor) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Sura || Class == Job_Sura_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Inquisitor." ;
+		close;
+	}
+	if (J4_IQ == 0 && (BaseLevel < 200 || JobLevel < 60)) {
+		mes "Você ainda não está pronto.";
+		mes "Preciso de ^FF0000Base 200^000000 e ^FF0000Job 60^000000 (70 recomendado).";
+		close;
+	}
+	if (J4_IQ == 0) {
+		mes "Um monge de verdade! A hóspede ^0000FFSeriang^000000 está no andar de cima.";
+		J4_IQ = 1;
+		next;
+		mes "[Atendente da Hospedaria]";
+		mes "Próximo passo: ^0000FFFalar com a Seriang em prontera (109,218).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Iq_Goal") + "^000000";
+	close;
+}
+
+prontera,109,218,4	script	Seriang#j4_iq1	4_F_IU,{
+	mes "[Seriang]";
+	if (Class == Job_Inquisitor) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Sura || Class == Job_Sura_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Inquisitor." ;
+		close;
+	}
+	if (J4_IQ < 1) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Iq_Goal") + "^000000";
+		close;
+	}
+	if (J4_IQ == 1) {
+		mes "O Einhar precisa de você. Ele está em ^0000FFprt_fild03 (360,272)^000000.";
+		J4_IQ = 2;
+		next;
+		mes "[Seriang]";
+		mes "Próximo passo: ^0000FFFalar com o Einhar em prt_fild03 (360,272).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Iq_Goal") + "^000000";
+	close;
+}
+
+prt_fild03,360,272,4	script	Einhar#j4_iq2	4_M_CHAOS,{
+	mes "[Einhar]";
+	if (Class == Job_Inquisitor) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Sura || Class == Job_Sura_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Inquisitor." ;
+		close;
+	}
+	if (J4_IQ < 2) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Iq_Goal") + "^000000";
+		close;
+	}
+	if (J4_IQ == 2) {
+		mes "Siga-me ao Monastério de Prontera, em ^0000FFprt_monk (97,214)^000000. Quatro selos precisam ser quebrados.";
+		J4_IQ = 3;
+		next;
+		mes "[Einhar]";
+		mes "Próximo passo: ^0000FFDerrotar o Baphomet (1 de 3) em prt_monk.^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Iq_Goal") + "^000000";
+	close;
+}
+
+prt_monk,97,214,4	script	Einhar#j4_iq3	4_M_CHAOS,{
+	mes "[Einhar]";
+	if (Class == Job_Inquisitor) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Sura || Class == Job_Sura_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Inquisitor." ;
+		close;
+	}
+	if (J4_IQ < 3) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Iq_Goal") + "^000000";
+		close;
+	}
+	if (J4_IQ == 3) {
+		if (J4_IQ_B == 2) {
+			J4_IQ_B = 0;
+			J4_IQ = 4;
+			mes "Muito bem! Você venceu.";
+			mes "Próximo passo: ^0000FFDerrotar o Baphomet (2 de 3) em prt_monk.^000000";
+			close;
+		}
+		if (J4_IQ_B == 1 && gettimetick(2) - J4_IQ_T < 240) {
+			mes "Derrote ^FF0000Baphomet^000000. Ele está por aqui.";
+			close;
+		}
+		mes "Os selos Nied, Is, Siegel e Wyn caem. O ^FF0000Baphomet^000000 desperta (1 de 3).";
+		close2;
+		J4_IQ_B = 1;
+		J4_IQ_T = gettimetick(2);
+		J4_IQ_C = 0;
+		areamonster "prt_monk",91,208,103,220,"Baphomet",1039,1,strnpcinfo(0)+"::OnBossJ4_IQ";
+		end;
+	}
+	if (J4_IQ == 4) {
+		if (J4_IQ_B == 2) {
+			J4_IQ_B = 0;
+			J4_IQ = 5;
+			mes "Muito bem! Você venceu.";
+			mes "Próximo passo: ^0000FFDerrotar o Baphomet (3 de 3) em prt_monk.^000000";
+			close;
+		}
+		if (J4_IQ_B == 1 && gettimetick(2) - J4_IQ_T < 240) {
+			mes "Derrote ^FF0000Baphomet^000000. Ele está por aqui.";
+			close;
+		}
+		mes "Mais uma vez. O ^FF0000Baphomet^000000 retorna (2 de 3).";
+		close2;
+		J4_IQ_B = 1;
+		J4_IQ_T = gettimetick(2);
+		J4_IQ_C = 0;
+		areamonster "prt_monk",91,208,103,220,"Baphomet",1039,1,strnpcinfo(0)+"::OnBossJ4_IQ";
+		end;
+	}
+	if (J4_IQ == 5) {
+		if (J4_IQ_B == 2) {
+			J4_IQ_B = 0;
+			J4_IQ = 6;
+			mes "Muito bem! Você venceu.";
+			mes "Próximo passo: ^0000FFFalar com o Einhar para virar Inquisitor.^000000";
+			close;
+		}
+		if (J4_IQ_B == 1 && gettimetick(2) - J4_IQ_T < 240) {
+			mes "Derrote ^FF0000Baphomet^000000. Ele está por aqui.";
+			close;
+		}
+		mes "A terceira e última vez. O ^FF0000Baphomet^000000 (3 de 3).";
+		close2;
+		J4_IQ_B = 1;
+		J4_IQ_T = gettimetick(2);
+		J4_IQ_C = 0;
+		areamonster "prt_monk",91,208,103,220,"Baphomet",1039,1,strnpcinfo(0)+"::OnBossJ4_IQ";
+		end;
+	}
+	if (J4_IQ == 6) {
+		mes "Três vezes, três provas. Receba: ^FF0000Inquisitor^000000.";
+		if (!checkweight(490087,1)) {
+			next;
+			mes "[Einhar]";
+			mes "Você está carregando coisas demais. Libere peso e volte.";
+			close;
+		}
+		next;
+		J4_IQ = 0;
+		J4_IQ_K = 0;
+		J4_IQ_B = 0;
+		J4_IQ_T = 0;
+		getitem 490087,1;
+		jobchange Job_Inquisitor;
+		mes "[Einhar]";
+		mes "Parabéns, ^FF0000Inquisitor^000000!";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Iq_Goal") + "^000000";
+	close;
+OnBossJ4_IQ:
+	if (J4_IQ == 3 && J4_IQ_B == 1) {
+		J4_IQ_B = 2;
+		dispbottom "[Inquisitor] Você venceu a luta. Volte a falar com o NPC.";
+		end;
+	}
+	if (J4_IQ == 4 && J4_IQ_B == 1) {
+		J4_IQ_B = 2;
+		dispbottom "[Inquisitor] Você venceu a luta. Volte a falar com o NPC.";
+		end;
+	}
+	if (J4_IQ == 5 && J4_IQ_B == 1) {
+		J4_IQ_B = 2;
+		dispbottom "[Inquisitor] Você venceu a luta. Volte a falar com o NPC.";
+		end;
+	}
+	end;
+}
+
+function	script	F_J4Iq_Goal	{
+	if (J4_IQ == 0) return "Falar com o Atendente em prontera (107,218).";
+	if (J4_IQ == 1) return "Falar com a Seriang em prontera (109,218).";
+	if (J4_IQ == 2) return "Falar com o Einhar em prt_fild03 (360,272).";
+	if (J4_IQ == 3) return "Derrotar o Baphomet (1 de 3) em prt_monk.";
+	if (J4_IQ == 4) return "Derrotar o Baphomet (2 de 3) em prt_monk.";
+	if (J4_IQ == 5) return "Derrotar o Baphomet (3 de 3) em prt_monk.";
+	if (J4_IQ == 6) return "Falar com o Einhar para virar Inquisitor.";
+	return "Fale com o primeiro NPC da quest.";
+}
+
+// ---------------- Troubadour ----------------
+lighthalzen,186,124,4	script	Entregador de Panfletos#j4_tb0	4_M_HUMAN_01,{
+	mes "[Entregador de Panfletos]";
+	if (Class == Job_Troubadour) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Minstrel || Class == Job_Minstrel_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Troubadour." ;
+		close;
+	}
+	if (J4_TB == 0 && (BaseLevel < 200 || JobLevel < 60)) {
+		mes "Você ainda não está pronto.";
+		mes "Preciso de ^FF0000Base 200^000000 e ^FF0000Job 60^000000 (70 recomendado).";
+		close;
+	}
+	if (J4_TB == 0) {
+		mes "Um Minstrel! Procure o Folclorista no Odin Temple F3, em ^0000FFodin_tem03 (193,301)^000000.";
+		J4_TB = 1;
+		next;
+		mes "[Entregador de Panfletos]";
+		mes "Próximo passo: ^0000FFFalar com o Folclorista em odin_tem03 (193,301).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Tb_Goal") + "^000000";
+	close;
+}
+
+odin_tem03,193,301,4	script	Folclorista#j4_tb1	4_M_SAGE_A,{
+	mes "[Folclorista]";
+	if (Class == Job_Troubadour) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Minstrel || Class == Job_Minstrel_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Troubadour." ;
+		close;
+	}
+	if (J4_TB < 1) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Tb_Goal") + "^000000";
+		close;
+	}
+	if (J4_TB == 1) {
+		mes "Eu sou o Folclorista. Preciso de três Peças de Inspiração e três Peças de Emoção para reunir a canção.";
+		J4_TB = 2;
+		next;
+		mes "[Folclorista]";
+		mes "Próximo passo: ^0000FFMatar 20 Loli Ruri / Bloody Murderer / Gibbet.^000000";
+		close;
+	}
+	if (J4_TB == 2) {
+		if (J4_TB_K == 0) {
+			mes "Primeiro, a Inspiração: cace ^FF000020 monstros^000000 de nível alto (Loli Ruri, Bloody Murderer, Gibbet).";
+			next;
+			mes "[Folclorista]";
+			mes "Objetivo: ^FF000020 Loli Ruri/Murderer/Gibbet^000000.";
+			close;
+		}
+		if (J4_TB_K < 20) {
+			mes "Progresso: " + J4_TB_K + "/20 (Loli Ruri/Murderer/Gibbet).";
+			close;
+		}
+		J4_TB_K = 0;
+		J4_TB = 3;
+		mes "Missão cumprida!";
+		mes "Próximo passo: ^0000FFMatar 15 Salamander / Kasa.^000000";
+		close;
+	}
+	if (J4_TB == 3) {
+		if (J4_TB_K == 0) {
+			mes "Segunda peça: ^FF000015 monstros de fogo^000000 do Thor Volcano (Salamander, Kasa).";
+			next;
+			mes "[Folclorista]";
+			mes "Objetivo: ^FF000015 Salamander/Kasa^000000.";
+			close;
+		}
+		if (J4_TB_K < 15) {
+			mes "Progresso: " + J4_TB_K + "/15 (Salamander/Kasa).";
+			close;
+		}
+		J4_TB_K = 0;
+		J4_TB = 4;
+		mes "Missão cumprida!";
+		mes "Próximo passo: ^0000FFMatar 10 Acidus / Ferus.^000000";
+		close;
+	}
+	if (J4_TB == 4) {
+		if (J4_TB_K == 0) {
+			mes "Terceira: ^FF000010 criaturas do abismo^000000 (Acidus, Ferus).";
+			next;
+			mes "[Folclorista]";
+			mes "Objetivo: ^FF000010 Acidus/Ferus^000000.";
+			close;
+		}
+		if (J4_TB_K < 10) {
+			mes "Progresso: " + J4_TB_K + "/10 (Acidus/Ferus).";
+			close;
+		}
+		J4_TB_K = 0;
+		J4_TB = 5;
+		mes "Missão cumprida!";
+		mes "Próximo passo: ^0000FFFalar com o Seguidor em prt_church (94,116).^000000";
+		close;
+	}
+	if (J4_TB == 8) {
+		if (J4_TB_B == 2) {
+			J4_TB_B = 0;
+			J4_TB = 9;
+			mes "Muito bem! Você venceu.";
+			mes "Próximo passo: ^0000FFFalar com a Primavera da Árvore Guardiã em odin_tem03 (195,301).^000000";
+			close;
+		}
+		if (J4_TB_B == 1 && gettimetick(2) - J4_TB_T < 240) {
+			mes "Derrote ^FF0000Guardian Stone^000000. Ele está por aqui.";
+			close;
+		}
+		mes "Com seis peças, o Guardião desperta. Derrote 3 ^FF0000Guardian Stone^000000 no templo.";
+		close2;
+		J4_TB_B = 1;
+		J4_TB_T = gettimetick(2);
+		J4_TB_C = 0;
+		areamonster "odin_tem03",187,295,199,307,"Guardian Stone",1907,3,strnpcinfo(0)+"::OnBossJ4_TB";
+		end;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Tb_Goal") + "^000000";
+	close;
+OnBossJ4_TB:
+	if (J4_TB == 8 && J4_TB_B == 1) {
+		J4_TB_C++;
+		if (J4_TB_C < 3) { dispbottom "Monstro destruído: " + J4_TB_C + "/3"; end; }
+		J4_TB_B = 2;
+		dispbottom "[Troubadour] Você venceu a luta. Volte a falar com o NPC.";
+		end;
+	}
+	end;
+}
+
+prt_church,94,116,4	script	Seguidor#j4_tb2	4_M_BELIEVER02,{
+	mes "[Seguidor]";
+	if (Class == Job_Troubadour) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Minstrel || Class == Job_Minstrel_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Troubadour." ;
+		close;
+	}
+	if (J4_TB < 5) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Tb_Goal") + "^000000";
+		close;
+	}
+	if (J4_TB == 5) {
+		mes "Cada voz guarda uma emoção. Escute a minha: alegria no coro.";
+		J4_TB = 6;
+		next;
+		mes "[Seguidor]";
+		mes "Próximo passo: ^0000FFFalar com a Estátua Que Aguarda em comodo (47,85).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Tb_Goal") + "^000000";
+	close;
+}
+
+comodo,47,85,4	script	Estátua Que Aguarda#j4_tb3	4_ENERGY_BLUE,{
+	mes "[Estátua Que Aguarda]";
+	if (Class == Job_Troubadour) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Minstrel || Class == Job_Minstrel_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Troubadour." ;
+		close;
+	}
+	if (J4_TB < 6) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Tb_Goal") + "^000000";
+		close;
+	}
+	if (J4_TB == 6) {
+		mes "A estátua guarda a emoção da espera.";
+		J4_TB = 7;
+		next;
+		mes "[Estátua Que Aguarda]";
+		mes "Próximo passo: ^0000FFFalar com o Contador de Histórias em payon (62,157).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Tb_Goal") + "^000000";
+	close;
+}
+
+payon,62,157,4	script	Contador de Histórias#j4_tb4	4_M_LAZY,{
+	mes "[Contador de Histórias]";
+	if (Class == Job_Troubadour) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Minstrel || Class == Job_Minstrel_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Troubadour." ;
+		close;
+	}
+	if (J4_TB < 7) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Tb_Goal") + "^000000";
+		close;
+	}
+	if (J4_TB == 7) {
+		mes "A terceira emoção: o fim de toda história é um recomeço.";
+		J4_TB = 8;
+		next;
+		mes "[Contador de Histórias]";
+		mes "Próximo passo: ^0000FFDestruir 3 Guardian Stone em odin_tem03.^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Tb_Goal") + "^000000";
+	close;
+}
+
+odin_tem03,195,301,4	script	Primavera da Árvore Guardiã#j4_tb5	4_ENERGY_BLUE,{
+	mes "[Primavera da Árvore Guardiã]";
+	if (Class == Job_Troubadour) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Minstrel || Class == Job_Minstrel_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Troubadour." ;
+		close;
+	}
+	if (J4_TB < 9) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Tb_Goal") + "^000000";
+		close;
+	}
+	if (J4_TB == 9) {
+		mes "A canção se completou. Receba: ^FF0000Troubadour^000000.";
+		if (!checkweight(490087,1)) {
+			next;
+			mes "[Primavera da Árvore Guardiã]";
+			mes "Você está carregando coisas demais. Libere peso e volte.";
+			close;
+		}
+		next;
+		J4_TB = 0;
+		J4_TB_K = 0;
+		J4_TB_B = 0;
+		J4_TB_T = 0;
+		getitem 490087,1;
+		jobchange Job_Troubadour;
+		mes "[Primavera da Árvore Guardiã]";
+		mes "Parabéns, ^FF0000Troubadour^000000!";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Tb_Goal") + "^000000";
+	close;
+}
+
+function	script	F_J4Tb_Goal	{
+	if (J4_TB == 0) return "Falar com o Entregador de Panfletos.";
+	if (J4_TB == 1) return "Falar com o Folclorista em odin_tem03 (193,301).";
+	if (J4_TB == 2) return "Matar 20 Loli Ruri / Bloody Murderer / Gibbet.";
+	if (J4_TB == 3) return "Matar 15 Salamander / Kasa.";
+	if (J4_TB == 4) return "Matar 10 Acidus / Ferus.";
+	if (J4_TB == 5) return "Falar com o Seguidor em prt_church (94,116).";
+	if (J4_TB == 6) return "Falar com a Estátua Que Aguarda em comodo (47,85).";
+	if (J4_TB == 7) return "Falar com o Contador de Histórias em payon (62,157).";
+	if (J4_TB == 8) return "Destruir 3 Guardian Stone em odin_tem03.";
+	if (J4_TB == 9) return "Falar com a Primavera da Árvore Guardiã em odin_tem03 (195,301).";
+	return "Fale com o primeiro NPC da quest.";
+}
+
+// ---------------- Trouvere ----------------
+comodo,142,165,4	script	Chefe da Maçã Dourada#j4_tv0	4_M_HUMAN_01,{
+	mes "[Chefe da Maçã Dourada]";
+	if (Class == Job_Trouvere) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Wanderer || Class == Job_Wanderer_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Trouvere." ;
+		close;
+	}
+	if (J4_TV == 0 && (BaseLevel < 200 || JobLevel < 60)) {
+		mes "Você ainda não está pronto.";
+		mes "Preciso de ^FF0000Base 200^000000 e ^FF0000Job 60^000000 (70 recomendado).";
+		close;
+	}
+	if (J4_TV == 0) {
+		mes "Uma Wanderer! Procure o Folclorista no Odin Temple F3, em ^0000FFodin_tem03 (193,301)^000000.";
+		J4_TV = 1;
+		next;
+		mes "[Chefe da Maçã Dourada]";
+		mes "Próximo passo: ^0000FFFalar com o Folclorista em odin_tem03 (193,301).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Tv_Goal") + "^000000";
+	close;
+}
+
+odin_tem03,193,301,4	script	Folclorista#j4_tv1	4_M_SAGE_A,{
+	mes "[Folclorista]";
+	if (Class == Job_Trouvere) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Wanderer || Class == Job_Wanderer_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Trouvere." ;
+		close;
+	}
+	if (J4_TV < 1) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Tv_Goal") + "^000000";
+		close;
+	}
+	if (J4_TV == 1) {
+		mes "Eu sou o Folclorista. Preciso de três Peças de Inspiração e três Peças de Emoção para reunir a canção.";
+		J4_TV = 2;
+		next;
+		mes "[Folclorista]";
+		mes "Próximo passo: ^0000FFMatar 20 Loli Ruri / Bloody Murderer / Gibbet.^000000";
+		close;
+	}
+	if (J4_TV == 2) {
+		if (J4_TV_K == 0) {
+			mes "Primeiro, a Inspiração: cace ^FF000020 monstros^000000 de nível alto (Loli Ruri, Bloody Murderer, Gibbet).";
+			next;
+			mes "[Folclorista]";
+			mes "Objetivo: ^FF000020 Loli Ruri/Murderer/Gibbet^000000.";
+			close;
+		}
+		if (J4_TV_K < 20) {
+			mes "Progresso: " + J4_TV_K + "/20 (Loli Ruri/Murderer/Gibbet).";
+			close;
+		}
+		J4_TV_K = 0;
+		J4_TV = 3;
+		mes "Missão cumprida!";
+		mes "Próximo passo: ^0000FFMatar 15 Salamander / Kasa.^000000";
+		close;
+	}
+	if (J4_TV == 3) {
+		if (J4_TV_K == 0) {
+			mes "Segunda peça: ^FF000015 monstros de fogo^000000 do Thor Volcano (Salamander, Kasa).";
+			next;
+			mes "[Folclorista]";
+			mes "Objetivo: ^FF000015 Salamander/Kasa^000000.";
+			close;
+		}
+		if (J4_TV_K < 15) {
+			mes "Progresso: " + J4_TV_K + "/15 (Salamander/Kasa).";
+			close;
+		}
+		J4_TV_K = 0;
+		J4_TV = 4;
+		mes "Missão cumprida!";
+		mes "Próximo passo: ^0000FFMatar 10 Acidus / Ferus.^000000";
+		close;
+	}
+	if (J4_TV == 4) {
+		if (J4_TV_K == 0) {
+			mes "Terceira: ^FF000010 criaturas do abismo^000000 (Acidus, Ferus).";
+			next;
+			mes "[Folclorista]";
+			mes "Objetivo: ^FF000010 Acidus/Ferus^000000.";
+			close;
+		}
+		if (J4_TV_K < 10) {
+			mes "Progresso: " + J4_TV_K + "/10 (Acidus/Ferus).";
+			close;
+		}
+		J4_TV_K = 0;
+		J4_TV = 5;
+		mes "Missão cumprida!";
+		mes "Próximo passo: ^0000FFFalar com o Seguidor em prt_church (94,116).^000000";
+		close;
+	}
+	if (J4_TV == 8) {
+		if (J4_TV_B == 2) {
+			J4_TV_B = 0;
+			J4_TV = 9;
+			mes "Muito bem! Você venceu.";
+			mes "Próximo passo: ^0000FFFalar com a Primavera da Árvore Guardiã em odin_tem03 (195,301).^000000";
+			close;
+		}
+		if (J4_TV_B == 1 && gettimetick(2) - J4_TV_T < 240) {
+			mes "Derrote ^FF0000Guardian Stone^000000. Ele está por aqui.";
+			close;
+		}
+		mes "Com seis peças, o Guardião desperta. Derrote 3 ^FF0000Guardian Stone^000000 no templo.";
+		close2;
+		J4_TV_B = 1;
+		J4_TV_T = gettimetick(2);
+		J4_TV_C = 0;
+		areamonster "odin_tem03",187,295,199,307,"Guardian Stone",1907,3,strnpcinfo(0)+"::OnBossJ4_TV";
+		end;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Tv_Goal") + "^000000";
+	close;
+OnBossJ4_TV:
+	if (J4_TV == 8 && J4_TV_B == 1) {
+		J4_TV_C++;
+		if (J4_TV_C < 3) { dispbottom "Monstro destruído: " + J4_TV_C + "/3"; end; }
+		J4_TV_B = 2;
+		dispbottom "[Trouvere] Você venceu a luta. Volte a falar com o NPC.";
+		end;
+	}
+	end;
+}
+
+prt_church,94,116,4	script	Seguidor#j4_tv2	4_M_BELIEVER02,{
+	mes "[Seguidor]";
+	if (Class == Job_Trouvere) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Wanderer || Class == Job_Wanderer_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Trouvere." ;
+		close;
+	}
+	if (J4_TV < 5) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Tv_Goal") + "^000000";
+		close;
+	}
+	if (J4_TV == 5) {
+		mes "Cada voz guarda uma emoção. Escute a minha: alegria no coro.";
+		J4_TV = 6;
+		next;
+		mes "[Seguidor]";
+		mes "Próximo passo: ^0000FFFalar com a Estátua Que Aguarda em comodo (47,85).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Tv_Goal") + "^000000";
+	close;
+}
+
+comodo,47,85,4	script	Estátua Que Aguarda#j4_tv3	4_ENERGY_BLUE,{
+	mes "[Estátua Que Aguarda]";
+	if (Class == Job_Trouvere) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Wanderer || Class == Job_Wanderer_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Trouvere." ;
+		close;
+	}
+	if (J4_TV < 6) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Tv_Goal") + "^000000";
+		close;
+	}
+	if (J4_TV == 6) {
+		mes "A estátua guarda a emoção da espera.";
+		J4_TV = 7;
+		next;
+		mes "[Estátua Que Aguarda]";
+		mes "Próximo passo: ^0000FFFalar com o Contador de Histórias em payon (62,157).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Tv_Goal") + "^000000";
+	close;
+}
+
+payon,62,157,4	script	Contador de Histórias#j4_tv4	4_M_LAZY,{
+	mes "[Contador de Histórias]";
+	if (Class == Job_Trouvere) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Wanderer || Class == Job_Wanderer_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Trouvere." ;
+		close;
+	}
+	if (J4_TV < 7) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Tv_Goal") + "^000000";
+		close;
+	}
+	if (J4_TV == 7) {
+		mes "A terceira emoção: o fim de toda história é um recomeço.";
+		J4_TV = 8;
+		next;
+		mes "[Contador de Histórias]";
+		mes "Próximo passo: ^0000FFDestruir 3 Guardian Stone em odin_tem03.^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Tv_Goal") + "^000000";
+	close;
+}
+
+odin_tem03,195,301,4	script	Primavera da Árvore Guardiã#j4_tv5	4_ENERGY_BLUE,{
+	mes "[Primavera da Árvore Guardiã]";
+	if (Class == Job_Trouvere) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Wanderer || Class == Job_Wanderer_T)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Trouvere." ;
+		close;
+	}
+	if (J4_TV < 9) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Tv_Goal") + "^000000";
+		close;
+	}
+	if (J4_TV == 9) {
+		mes "A canção se completou. Receba: ^FF0000Trouvere^000000.";
+		if (!checkweight(490087,1)) {
+			next;
+			mes "[Primavera da Árvore Guardiã]";
+			mes "Você está carregando coisas demais. Libere peso e volte.";
+			close;
+		}
+		next;
+		J4_TV = 0;
+		J4_TV_K = 0;
+		J4_TV_B = 0;
+		J4_TV_T = 0;
+		getitem 490087,1;
+		jobchange Job_Trouvere;
+		mes "[Primavera da Árvore Guardiã]";
+		mes "Parabéns, ^FF0000Trouvere^000000!";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Tv_Goal") + "^000000";
+	close;
+}
+
+function	script	F_J4Tv_Goal	{
+	if (J4_TV == 0) return "Falar com o Chefe da Maçã Dourada.";
+	if (J4_TV == 1) return "Falar com o Folclorista em odin_tem03 (193,301).";
+	if (J4_TV == 2) return "Matar 20 Loli Ruri / Bloody Murderer / Gibbet.";
+	if (J4_TV == 3) return "Matar 15 Salamander / Kasa.";
+	if (J4_TV == 4) return "Matar 10 Acidus / Ferus.";
+	if (J4_TV == 5) return "Falar com o Seguidor em prt_church (94,116).";
+	if (J4_TV == 6) return "Falar com a Estátua Que Aguarda em comodo (47,85).";
+	if (J4_TV == 7) return "Falar com o Contador de Histórias em payon (62,157).";
+	if (J4_TV == 8) return "Destruir 3 Guardian Stone em odin_tem03.";
+	if (J4_TV == 9) return "Falar com a Primavera da Árvore Guardiã em odin_tem03 (195,301).";
+	return "Fale com o primeiro NPC da quest.";
+}
+
+// ---------------- Sky Emperor ----------------
+payon,215,202,4	script	Placa#j4_se0	4_ENERGY_BLUE,{
+	mes "[Placa]";
+	if (Class == Job_Sky_Emperor) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Star_Emperor)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Sky Emperor." ;
+		close;
+	}
+	if (J4_SE == 0 && (BaseLevel < 200 || JobLevel < 60)) {
+		mes "Você ainda não está pronto.";
+		mes "Preciso de ^FF0000Base 200^000000 e ^FF0000Job 60^000000 (70 recomendado).";
+		close;
+	}
+	if (J4_SE == 0) {
+		mes "A placa indica: Eunha espera em ^0000FFmjolnir_03 (283,252)^000000.";
+		J4_SE = 1;
+		next;
+		mes "[Placa]";
+		mes "Próximo passo: ^0000FFFalar com o Eunha em mjolnir_03 (283,252).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Se_Goal") + "^000000";
+	close;
+}
+
+mjolnir_03,283,252,4	script	Eunha#j4_se1	4_M_CHAOS,{
+	mes "[Eunha]";
+	if (Class == Job_Sky_Emperor) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Star_Emperor)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Sky Emperor." ;
+		close;
+	}
+	if (J4_SE < 1) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Se_Goal") + "^000000";
+		close;
+	}
+	if (J4_SE == 1) {
+		mes "Estrela do Imperador, há pessoas aflitas em Veins. Vá até lá.";
+		J4_SE = 2;
+		next;
+		mes "[Eunha]";
+		mes "Próximo passo: ^0000FFLevar à Pessoa Aflita em veins (236,110): 3 Sticky Poison, 3 Root of Maneater, 20 Blossom of Maneater.^000000";
+		close;
+	}
+	if (J4_SE == 6) {
+		if (J4_SE_B == 2) {
+			J4_SE_B = 0;
+			J4_SE = 7;
+			mes "Muito bem! Você venceu.";
+			mes "Próximo passo: ^0000FFFalar com o Eunha para virar Sky Emperor.^000000";
+			close;
+		}
+		if (J4_SE_B == 1 && gettimetick(2) - J4_SE_T < 240) {
+			mes "Derrote ^FF0000Heeun^000000. Ele está por aqui.";
+			close;
+		}
+		mes "Heeun apareceu. Derrote-o: ^FF0000Abysmal Knight^000000.";
+		close2;
+		J4_SE_B = 1;
+		J4_SE_T = gettimetick(2);
+		J4_SE_C = 0;
+		areamonster "mjolnir_03",277,246,289,258,"Heeun",1219,1,strnpcinfo(0)+"::OnBossJ4_SE";
+		end;
+	}
+	if (J4_SE == 7) {
+		mes "Você venceu o Heeun. Receba: ^FF0000Sky Emperor^000000.";
+		if (!checkweight(490087,1)) {
+			next;
+			mes "[Eunha]";
+			mes "Você está carregando coisas demais. Libere peso e volte.";
+			close;
+		}
+		next;
+		J4_SE = 0;
+		J4_SE_K = 0;
+		J4_SE_B = 0;
+		J4_SE_T = 0;
+		getitem 490087,1;
+		jobchange Job_Sky_Emperor;
+		mes "[Eunha]";
+		mes "Parabéns, ^FF0000Sky Emperor^000000!";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Se_Goal") + "^000000";
+	close;
+OnBossJ4_SE:
+	if (J4_SE == 6 && J4_SE_B == 1) {
+		J4_SE_B = 2;
+		dispbottom "[Sky Emperor] Você venceu a luta. Volte a falar com o NPC.";
+		end;
+	}
+	end;
+}
+
+veins,236,110,4	script	Pessoa Aflita#j4_se2	4_M_HUMAN_01,{
+	mes "[Pessoa Aflita]";
+	if (Class == Job_Sky_Emperor) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Star_Emperor)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Sky Emperor." ;
+		close;
+	}
+	if (J4_SE < 2) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Se_Goal") + "^000000";
+		close;
+	}
+	if (J4_SE == 2) {
+		mes "Preciso de 3 Sticky Poison, 3 Root of Maneater e 20 Blossom of Maneater.";
+		next;
+		mes "[Pessoa Aflita]";
+		if (countitem(7565) < 3 || countitem(1033) < 3 || countitem(1032) < 20) {
+			mes "Ainda faltam itens. Preciso de: 3 x ^0000FFSticky Poison^000000, 3 x ^0000FFRoot Of Maneater^000000, 20 x ^0000FFBlossom Of Maneater^000000.";
+			close;
+		}
+		delitem 7565,3;
+		delitem 1033,3;
+		delitem 1032,20;
+		J4_SE = 3;
+		mes "Tudo certo. Itens entregues.";
+		mes "Próximo passo: ^0000FFMatar 10 White Mineral em ein_dun02.^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Se_Goal") + "^000000";
+	close;
+}
+
+einbech,155,243,4	script	Pessoa Aflita#j4_se3	4_M_HUMAN_01,{
+	mes "[Pessoa Aflita]";
+	if (Class == Job_Sky_Emperor) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Star_Emperor)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Sky Emperor." ;
+		close;
+	}
+	if (J4_SE < 3) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Se_Goal") + "^000000";
+		close;
+	}
+	if (J4_SE == 3) {
+		if (J4_SE_K == 0) {
+			mes "Preciso que você mate ^FF000010 White Mineral^000000 na mina de Einbech.";
+			next;
+			mes "[Pessoa Aflita]";
+			mes "Objetivo: ^FF000010 White Mineral^000000.";
+			close;
+		}
+		if (J4_SE_K < 10) {
+			mes "Progresso: " + J4_SE_K + "/10 (White Mineral).";
+			close;
+		}
+		J4_SE_K = 0;
+		J4_SE = 4;
+		mes "Missão cumprida!";
+		mes "Próximo passo: ^0000FFFalar de novo com a Pessoa Aflita em einbech (155,243).^000000";
+		close;
+	}
+	if (J4_SE == 4) {
+		mes "Obrigado! Vá a Morroc falar com o Homem Aflito em ^0000FFmorocc (235,73)^000000.";
+		J4_SE = 5;
+		next;
+		mes "[Pessoa Aflita]";
+		mes "Próximo passo: ^0000FFAchar a agulha em um dos cinco pontos do deserto de Morroc e devolver ao Homem Aflito.^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Se_Goal") + "^000000";
+	close;
+}
+
+morocc,235,73,4	script	Homem Aflito#j4_se4	4_M_HUMAN_01,{
+	mes "[Homem Aflito]";
+	if (Class == Job_Sky_Emperor) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Star_Emperor)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Sky Emperor." ;
+		close;
+	}
+	if (J4_SE < 5) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Se_Goal") + "^000000";
+		close;
+	}
+	if (J4_SE == 5) {
+		if (J4_SE_B == 2) {
+			J4_SE_B = 0;
+			J4_SE = 6;
+			mes "Minha agulha! Obrigado, eu te sigo.";
+			mes "Próximo passo: ^0000FFDerrotar o Heeun (Abysmal Knight) em mjolnir_03.^000000";
+			close;
+		}
+		mes "Perdi uma agulha no deserto. Procure nos cinco pontos marcados: ^0000FFmoc_fild12 (230,227)^000000, ^0000FFmoc_fild12 (233,61)^000000, ^0000FFmoc_fild18 (127,222)^000000, ^0000FFmoc_fild18 (312,191)^000000 e ^0000FFmoc_fild17 (218,258)^000000.";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Se_Goal") + "^000000";
+	close;
+}
+
+moc_fild12,230,227,0	script	Ponto Marcado#j4_se0	4_SOIL,{
+	if (J4_SE != 5) { mes "[Ponto Marcado]"; mes "Nada aqui."; close; }
+	if (getcharid(0) % 5 != 0) { mes "[Ponto Marcado]"; mes "Você revira a areia, mas não há agulha aqui."; close; }
+	if (J4_SE_B == 2) { mes "[Ponto Marcado]"; mes "Você já achou a agulha. Leve-a ao Homem Aflito."; close; }
+	J4_SE_B = 2;
+	mes "[Ponto Marcado]";
+	mes "Você achou a agulha! Volte ao Homem Aflito em morocc (235,73).";
+	close;
+}
+
+moc_fild12,233,61,0	script	Ponto Marcado#j4_se1	4_SOIL,{
+	if (J4_SE != 5) { mes "[Ponto Marcado]"; mes "Nada aqui."; close; }
+	if (getcharid(0) % 5 != 1) { mes "[Ponto Marcado]"; mes "Você revira a areia, mas não há agulha aqui."; close; }
+	if (J4_SE_B == 2) { mes "[Ponto Marcado]"; mes "Você já achou a agulha. Leve-a ao Homem Aflito."; close; }
+	J4_SE_B = 2;
+	mes "[Ponto Marcado]";
+	mes "Você achou a agulha! Volte ao Homem Aflito em morocc (235,73).";
+	close;
+}
+
+moc_fild18,127,222,0	script	Ponto Marcado#j4_se2	4_SOIL,{
+	if (J4_SE != 5) { mes "[Ponto Marcado]"; mes "Nada aqui."; close; }
+	if (getcharid(0) % 5 != 2) { mes "[Ponto Marcado]"; mes "Você revira a areia, mas não há agulha aqui."; close; }
+	if (J4_SE_B == 2) { mes "[Ponto Marcado]"; mes "Você já achou a agulha. Leve-a ao Homem Aflito."; close; }
+	J4_SE_B = 2;
+	mes "[Ponto Marcado]";
+	mes "Você achou a agulha! Volte ao Homem Aflito em morocc (235,73).";
+	close;
+}
+
+moc_fild18,312,191,0	script	Ponto Marcado#j4_se3	4_SOIL,{
+	if (J4_SE != 5) { mes "[Ponto Marcado]"; mes "Nada aqui."; close; }
+	if (getcharid(0) % 5 != 3) { mes "[Ponto Marcado]"; mes "Você revira a areia, mas não há agulha aqui."; close; }
+	if (J4_SE_B == 2) { mes "[Ponto Marcado]"; mes "Você já achou a agulha. Leve-a ao Homem Aflito."; close; }
+	J4_SE_B = 2;
+	mes "[Ponto Marcado]";
+	mes "Você achou a agulha! Volte ao Homem Aflito em morocc (235,73).";
+	close;
+}
+
+moc_fild17,218,258,0	script	Ponto Marcado#j4_se4	4_SOIL,{
+	if (J4_SE != 5) { mes "[Ponto Marcado]"; mes "Nada aqui."; close; }
+	if (getcharid(0) % 5 != 4) { mes "[Ponto Marcado]"; mes "Você revira a areia, mas não há agulha aqui."; close; }
+	if (J4_SE_B == 2) { mes "[Ponto Marcado]"; mes "Você já achou a agulha. Leve-a ao Homem Aflito."; close; }
+	J4_SE_B = 2;
+	mes "[Ponto Marcado]";
+	mes "Você achou a agulha! Volte ao Homem Aflito em morocc (235,73).";
+	close;
+}
+
+function	script	F_J4Se_Goal	{
+	if (J4_SE == 0) return "Ler a Placa em payon (215,202).";
+	if (J4_SE == 1) return "Falar com o Eunha em mjolnir_03 (283,252).";
+	if (J4_SE == 2) return "Levar à Pessoa Aflita em veins (236,110): 3 Sticky Poison, 3 Root of Maneater, 20 Blossom of Maneater.";
+	if (J4_SE == 3) return "Matar 10 White Mineral em ein_dun02.";
+	if (J4_SE == 4) return "Falar de novo com a Pessoa Aflita em einbech (155,243).";
+	if (J4_SE == 5) return "Achar a agulha em um dos cinco pontos do deserto de Morroc e devolver ao Homem Aflito.";
+	if (J4_SE == 6) return "Derrotar o Heeun (Abysmal Knight) em mjolnir_03.";
+	if (J4_SE == 7) return "Falar com o Eunha para virar Sky Emperor.";
+	return "Fale com o primeiro NPC da quest.";
+}
+
+// ---------------- Soul Ascetic ----------------
+payon,195,119,4	script	Atendente#j4_sa0	4_M_HUMAN_01,{
+	mes "[Atendente]";
+	if (Class == Job_Soul_Ascetic) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Soul_Reaper)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Soul Ascetic." ;
+		close;
+	}
+	if (J4_SA == 0 && (BaseLevel < 200 || JobLevel < 60)) {
+		mes "Você ainda não está pronto.";
+		mes "Preciso de ^FF0000Base 200^000000 e ^FF0000Job 60^000000 (70 recomendado).";
+		close;
+	}
+	if (J4_SA == 0) {
+		mes "Um Soul Reaper! O mestre Banyak está logo ao lado.";
+		J4_SA = 1;
+		next;
+		mes "[Atendente]";
+		mes "Próximo passo: ^0000FFFalar com o Banyak em payon (197,119).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Sa_Goal") + "^000000";
+	close;
+}
+
+payon,197,119,4	script	Banyak#j4_sa1	4_M_SAGE_A,{
+	mes "[Banyak]";
+	if (Class == Job_Soul_Ascetic) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Soul_Reaper)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Soul Ascetic." ;
+		close;
+	}
+	if (J4_SA < 1) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Sa_Goal") + "^000000";
+		close;
+	}
+	if (J4_SA == 1) {
+		mes "Siga a trilha ao leste: a cabana, o portal, o quadro da paisagem. O Jonchosa espera em ^0000FFpay_fild05^000000.";
+		J4_SA = 2;
+		next;
+		mes "[Banyak]";
+		mes "Próximo passo: ^0000FFFalar com o Jonchosa em pay_fild05.^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Sa_Goal") + "^000000";
+	close;
+}
+
+pay_fild05,127,375,4	script	Jonchosa#j4_sa2	4_M_CHAOS,{
+	mes "[Jonchosa]";
+	if (Class == Job_Soul_Ascetic) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Soul_Reaper)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Soul Ascetic." ;
+		close;
+	}
+	if (J4_SA < 2) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Sa_Goal") + "^000000";
+		close;
+	}
+	if (J4_SA == 2) {
+		mes "Eu sou o Jonchosa. Primeiro, o filhote de lobo.";
+		J4_SA = 3;
+		next;
+		mes "[Jonchosa]";
+		mes "Próximo passo: ^0000FFDerrotar o Baby Desert Wolf em pay_fild05.^000000";
+		close;
+	}
+	if (J4_SA == 3) {
+		if (J4_SA_B == 2) {
+			J4_SA_B = 0;
+			J4_SA = 4;
+			mes "Muito bem! Você venceu.";
+			mes "Próximo passo: ^0000FFDerrotar o Eddga em pay_fild05.^000000";
+			close;
+		}
+		if (J4_SA_B == 1 && gettimetick(2) - J4_SA_T < 240) {
+			mes "Derrote ^FF0000Filhote de Lobo^000000. Ele está por aqui.";
+			close;
+		}
+		mes "Um filhote surge. Não o ataque de frente... mas aqui, só há luta.";
+		close2;
+		J4_SA_B = 1;
+		J4_SA_T = gettimetick(2);
+		J4_SA_C = 0;
+		areamonster "pay_fild05",121,369,133,381,"Filhote de Lobo",1107,1,strnpcinfo(0)+"::OnBossJ4_SA";
+		end;
+	}
+	if (J4_SA == 4) {
+		if (J4_SA_B == 2) {
+			J4_SA_B = 0;
+			J4_SA = 5;
+			mes "Muito bem! Você venceu.";
+			mes "Próximo passo: ^0000FFDerrotar o Seo (Phantom Wolf) em pay_fild05.^000000";
+			close;
+		}
+		if (J4_SA_B == 1 && gettimetick(2) - J4_SA_T < 240) {
+			mes "Derrote ^FF0000Eddga^000000. Ele está por aqui.";
+			close;
+		}
+		mes "Agora o ^FF0000Eddga^000000.";
+		close2;
+		J4_SA_B = 1;
+		J4_SA_T = gettimetick(2);
+		J4_SA_C = 0;
+		areamonster "pay_fild05",121,369,133,381,"Eddga",1115,1,strnpcinfo(0)+"::OnBossJ4_SA";
+		end;
+	}
+	if (J4_SA == 5) {
+		if (J4_SA_B == 2) {
+			J4_SA_B = 0;
+			J4_SA = 6;
+			mes "Muito bem! Você venceu.";
+			mes "Próximo passo: ^0000FFFalar com o Jonchosa para virar Soul Ascetic.^000000";
+			close;
+		}
+		if (J4_SA_B == 1 && gettimetick(2) - J4_SA_T < 240) {
+			mes "Derrote ^FF0000Seo^000000. Ele está por aqui.";
+			close;
+		}
+		mes "Por fim, ^FF0000Seo^000000 (Phantom Wolf).";
+		close2;
+		J4_SA_B = 1;
+		J4_SA_T = gettimetick(2);
+		J4_SA_C = 0;
+		areamonster "pay_fild05",121,369,133,381,"Seo",21307,1,strnpcinfo(0)+"::OnBossJ4_SA";
+		end;
+	}
+	if (J4_SA == 6) {
+		mes "Você enfrentou os três. Receba: ^FF0000Soul Ascetic^000000.";
+		if (!checkweight(490087,1)) {
+			next;
+			mes "[Jonchosa]";
+			mes "Você está carregando coisas demais. Libere peso e volte.";
+			close;
+		}
+		next;
+		J4_SA = 0;
+		J4_SA_K = 0;
+		J4_SA_B = 0;
+		J4_SA_T = 0;
+		getitem 490087,1;
+		jobchange Job_Soul_Ascetic;
+		mes "[Jonchosa]";
+		mes "Parabéns, ^FF0000Soul Ascetic^000000!";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Sa_Goal") + "^000000";
+	close;
+OnBossJ4_SA:
+	if (J4_SA == 3 && J4_SA_B == 1) {
+		J4_SA_B = 2;
+		dispbottom "[Soul Ascetic] Você venceu a luta. Volte a falar com o NPC.";
+		end;
+	}
+	if (J4_SA == 4 && J4_SA_B == 1) {
+		J4_SA_B = 2;
+		dispbottom "[Soul Ascetic] Você venceu a luta. Volte a falar com o NPC.";
+		end;
+	}
+	if (J4_SA == 5 && J4_SA_B == 1) {
+		J4_SA_B = 2;
+		dispbottom "[Soul Ascetic] Você venceu a luta. Volte a falar com o NPC.";
+		end;
+	}
+	end;
+}
+
+function	script	F_J4Sa_Goal	{
+	if (J4_SA == 0) return "Falar com o Atendente em payon (195,119).";
+	if (J4_SA == 1) return "Falar com o Banyak em payon (197,119).";
+	if (J4_SA == 2) return "Falar com o Jonchosa em pay_fild05.";
+	if (J4_SA == 3) return "Derrotar o Baby Desert Wolf em pay_fild05.";
+	if (J4_SA == 4) return "Derrotar o Eddga em pay_fild05.";
+	if (J4_SA == 5) return "Derrotar o Seo (Phantom Wolf) em pay_fild05.";
+	if (J4_SA == 6) return "Falar com o Jonchosa para virar Soul Ascetic.";
+	return "Fale com o primeiro NPC da quest.";
+}
+
+// ---------------- Night Watch ----------------
+einbech,177,133,4	script	Capitão da Vigília#j4_nw0	4_M_EIN_SOLDIER,{
+	mes "[Capitão da Vigília]";
+	if (Class == Job_Night_Watch) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Rebellion)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Night Watch." ;
+		close;
+	}
+	if (J4_NW == 0 && (BaseLevel < 200 || JobLevel < 60)) {
+		mes "Você ainda não está pronto.";
+		mes "Preciso de ^FF0000Base 200^000000 e ^FF0000Job 60^000000 (70 recomendado).";
+		close;
+	}
+	if (J4_NW == 0) {
+		mes "Rebelde, a vigília noturna de Einbech precisa de gente de confiança.";
+		mes "O guia oficial dessa quest não tem os passos publicados, então esta é uma versão do servidor.";
+		J4_NW = 1;
+		next;
+		mes "[Capitão da Vigília]";
+		mes "Próximo passo: ^0000FFLevar ao Capitão: 10 Tangled Chain e 10 Coral Reef.^000000";
+		close;
+	}
+	if (J4_NW == 1) {
+		mes "Traga as peças para a vigília: 10 Tangled Chain e 10 Coral Reef.";
+		next;
+		mes "[Capitão da Vigília]";
+		if (countitem(7221) < 10 || countitem(7013) < 10) {
+			mes "Ainda faltam itens. Preciso de: 10 x ^0000FFTangled Chain^000000, 10 x ^0000FFCoral Reef^000000.";
+			close;
+		}
+		delitem 7221,10;
+		delitem 7013,10;
+		J4_NW = 2;
+		mes "Tudo certo. Itens entregues.";
+		mes "Próximo passo: ^0000FFDerrotar o Stormy Knight em einbech.^000000";
+		close;
+	}
+	if (J4_NW == 2) {
+		if (J4_NW_B == 2) {
+			J4_NW_B = 0;
+			J4_NW = 3;
+			mes "Muito bem! Você venceu.";
+			mes "Próximo passo: ^0000FFFalar com o Capitão da Vigília para virar Night Watch.^000000";
+			close;
+		}
+		if (J4_NW_B == 1 && gettimetick(2) - J4_NW_T < 240) {
+			mes "Derrote ^FF0000Stormy Knight^000000. Ele está por aqui.";
+			close;
+		}
+		mes "Um intruso invadiu a mina. Derrote o ^FF0000Stormy Knight^000000.";
+		close2;
+		J4_NW_B = 1;
+		J4_NW_T = gettimetick(2);
+		J4_NW_C = 0;
+		areamonster "einbech",171,127,183,139,"Stormy Knight",1251,1,strnpcinfo(0)+"::OnBossJ4_NW";
+		end;
+	}
+	if (J4_NW == 3) {
+		mes "A vigília aceita você: ^FF0000Night Watch^000000.";
+		if (!checkweight(490087,1)) {
+			next;
+			mes "[Capitão da Vigília]";
+			mes "Você está carregando coisas demais. Libere peso e volte.";
+			close;
+		}
+		next;
+		J4_NW = 0;
+		J4_NW_K = 0;
+		J4_NW_B = 0;
+		J4_NW_T = 0;
+		getitem 490087,1;
+		jobchange Job_Night_Watch;
+		mes "[Capitão da Vigília]";
+		mes "Parabéns, ^FF0000Night Watch^000000!";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Nw_Goal") + "^000000";
+	close;
+OnBossJ4_NW:
+	if (J4_NW == 2 && J4_NW_B == 1) {
+		J4_NW_B = 2;
+		dispbottom "[Night Watch] Você venceu a luta. Volte a falar com o NPC.";
+		end;
+	}
+	end;
+}
+
+function	script	F_J4Nw_Goal	{
+	if (J4_NW == 0) return "Falar com o Capitão da Vigília em einbech.";
+	if (J4_NW == 1) return "Levar ao Capitão: 10 Tangled Chain e 10 Coral Reef.";
+	if (J4_NW == 2) return "Derrotar o Stormy Knight em einbech.";
+	if (J4_NW == 3) return "Falar com o Capitão da Vigília para virar Night Watch.";
+	return "Fale com o primeiro NPC da quest.";
+}
+
+// ---------------- Shinkiro ----------------
+amatsu,82,118,4	script	Seoyeon#j4_sk0	4_F_IU,{
+	mes "[Seoyeon]";
+	if (Class == Job_Shinkiro) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Kagerou)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Shinkiro." ;
+		close;
+	}
+	if (J4_SK == 0 && (BaseLevel < 200 || JobLevel < 60)) {
+		mes "Você ainda não está pronto.";
+		mes "Preciso de ^FF0000Base 200^000000 e ^FF0000Job 60^000000 (70 recomendado).";
+		close;
+	}
+	if (J4_SK == 0) {
+		mes "Eu sou a Seoyeon. Preciso que você limpe as masmorras de Amatsu: o Labirinto de Tatame, a Floresta Subterrânea e o Santuário Subterrâneo.";
+		J4_SK = 1;
+		next;
+		mes "[Seoyeon]";
+		mes "Próximo passo: ^0000FFMatar 100 monstros em ama_dun01, ama_dun02 e ama_dun03.^000000";
+		close;
+	}
+	if (J4_SK == 1) {
+		if (J4_SK_K == 0) {
+			mes "Mate ^FF0000100 monstros^000000 nas três masmorras de Amatsu.";
+			next;
+			mes "[Seoyeon]";
+			mes "Objetivo: ^FF0000100 monstros^000000.";
+			close;
+		}
+		if (J4_SK_K < 100) {
+			mes "Progresso: " + J4_SK_K + "/100 (monstros).";
+			close;
+		}
+		J4_SK_K = 0;
+		J4_SK = 2;
+		mes "Missão cumprida!";
+		mes "Próximo passo: ^0000FFVoltar à Seoyeon em amatsu (82,118).^000000";
+		close;
+	}
+	if (J4_SK == 2) {
+		mes "Agora procure os Rastros de Yeongwi na Floresta Subterrânea (^0000FFama_dun02^000000).";
+		J4_SK = 3;
+		next;
+		mes "[Seoyeon]";
+		mes "Próximo passo: ^0000FFFalar com o Rastro de Yeongwi em ama_dun02.^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Sk_Goal") + "^000000";
+	close;
+}
+
+ama_dun02,33,40,4	script	Rastro de Yeongwi#j4_sk1	4_ENERGY_BLUE,{
+	mes "[Rastro de Yeongwi]";
+	if (Class == Job_Shinkiro) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Kagerou)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Shinkiro." ;
+		close;
+	}
+	if (J4_SK < 3) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Sk_Goal") + "^000000";
+		close;
+	}
+	if (J4_SK == 3) {
+		mes "Os rastros se agitam. Yeongwi aparece e aceita o seu desafio.";
+		J4_SK = 4;
+		next;
+		mes "[Rastro de Yeongwi]";
+		mes "Próximo passo: ^0000FFDerrotar o Yeongwi (Phantom Wolf) em ama_dun02.^000000";
+		close;
+	}
+	if (J4_SK == 4) {
+		if (J4_SK_B == 2) {
+			J4_SK_B = 0;
+			J4_SK = 5;
+			mes "Muito bem! Você venceu.";
+			mes "Próximo passo: ^0000FFFalar com o Rastro de Yeongwi para virar Shinkiro.^000000";
+			close;
+		}
+		if (J4_SK_B == 1 && gettimetick(2) - J4_SK_T < 240) {
+			mes "Derrote ^FF0000Yeongwi^000000. Ele está por aqui.";
+			close;
+		}
+		mes "Derrote o ^FF0000Phantom Wolf^000000 (Yeongwi).";
+		close2;
+		J4_SK_B = 1;
+		J4_SK_T = gettimetick(2);
+		J4_SK_C = 0;
+		areamonster "ama_dun02",27,34,39,46,"Yeongwi",21307,1,strnpcinfo(0)+"::OnBossJ4_SK";
+		end;
+	}
+	if (J4_SK == 5) {
+		mes "O rastro se acalma. Receba: ^FF0000Shinkiro^000000.";
+		if (!checkweight(490087,1)) {
+			next;
+			mes "[Rastro de Yeongwi]";
+			mes "Você está carregando coisas demais. Libere peso e volte.";
+			close;
+		}
+		next;
+		J4_SK = 0;
+		J4_SK_K = 0;
+		J4_SK_B = 0;
+		J4_SK_T = 0;
+		getitem 490087,1;
+		jobchange Job_Shinkiro;
+		mes "[Rastro de Yeongwi]";
+		mes "Parabéns, ^FF0000Shinkiro^000000!";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Sk_Goal") + "^000000";
+	close;
+OnBossJ4_SK:
+	if (J4_SK == 4 && J4_SK_B == 1) {
+		J4_SK_B = 2;
+		dispbottom "[Shinkiro] Você venceu a luta. Volte a falar com o NPC.";
+		end;
+	}
+	end;
+}
+
+function	script	F_J4Sk_Goal	{
+	if (J4_SK == 0) return "Falar com a Seoyeon em amatsu (82,118).";
+	if (J4_SK == 1) return "Matar 100 monstros em ama_dun01, ama_dun02 e ama_dun03.";
+	if (J4_SK == 2) return "Voltar à Seoyeon em amatsu (82,118).";
+	if (J4_SK == 3) return "Falar com o Rastro de Yeongwi em ama_dun02.";
+	if (J4_SK == 4) return "Derrotar o Yeongwi (Phantom Wolf) em ama_dun02.";
+	if (J4_SK == 5) return "Falar com o Rastro de Yeongwi para virar Shinkiro.";
+	return "Fale com o primeiro NPC da quest.";
+}
+
+// ---------------- Shiranui ----------------
+amatsu,82,118,4	script	Seoyeon#j4_sr0	4_F_IU,{
+	mes "[Seoyeon]";
+	if (Class == Job_Shiranui) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Oboro)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Shiranui." ;
+		close;
+	}
+	if (J4_SR == 0 && (BaseLevel < 200 || JobLevel < 60)) {
+		mes "Você ainda não está pronto.";
+		mes "Preciso de ^FF0000Base 200^000000 e ^FF0000Job 60^000000 (70 recomendado).";
+		close;
+	}
+	if (J4_SR == 0) {
+		mes "Eu sou a Seoyeon. Preciso que você limpe as masmorras de Amatsu: o Labirinto de Tatame, a Floresta Subterrânea e o Santuário Subterrâneo.";
+		J4_SR = 1;
+		next;
+		mes "[Seoyeon]";
+		mes "Próximo passo: ^0000FFMatar 100 monstros em ama_dun01, ama_dun02 e ama_dun03.^000000";
+		close;
+	}
+	if (J4_SR == 1) {
+		if (J4_SR_K == 0) {
+			mes "Mate ^FF0000100 monstros^000000 nas três masmorras de Amatsu.";
+			next;
+			mes "[Seoyeon]";
+			mes "Objetivo: ^FF0000100 monstros^000000.";
+			close;
+		}
+		if (J4_SR_K < 100) {
+			mes "Progresso: " + J4_SR_K + "/100 (monstros).";
+			close;
+		}
+		J4_SR_K = 0;
+		J4_SR = 2;
+		mes "Missão cumprida!";
+		mes "Próximo passo: ^0000FFVoltar à Seoyeon em amatsu (82,118).^000000";
+		close;
+	}
+	if (J4_SR == 2) {
+		mes "Agora procure os Rastros de Yeongwi na Floresta Subterrânea (^0000FFama_dun02^000000).";
+		J4_SR = 3;
+		next;
+		mes "[Seoyeon]";
+		mes "Próximo passo: ^0000FFFalar com o Rastro de Yeongwi em ama_dun02.^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Sr_Goal") + "^000000";
+	close;
+}
+
+ama_dun02,33,40,4	script	Rastro de Yeongwi#j4_sr1	4_ENERGY_BLUE,{
+	mes "[Rastro de Yeongwi]";
+	if (Class == Job_Shiranui) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Oboro)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Shiranui." ;
+		close;
+	}
+	if (J4_SR < 3) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Sr_Goal") + "^000000";
+		close;
+	}
+	if (J4_SR == 3) {
+		mes "Os rastros se agitam. Yeongwi aparece e aceita o seu desafio.";
+		J4_SR = 4;
+		next;
+		mes "[Rastro de Yeongwi]";
+		mes "Próximo passo: ^0000FFDerrotar o Yeongwi (Phantom Wolf) em ama_dun02.^000000";
+		close;
+	}
+	if (J4_SR == 4) {
+		if (J4_SR_B == 2) {
+			J4_SR_B = 0;
+			J4_SR = 5;
+			mes "Muito bem! Você venceu.";
+			mes "Próximo passo: ^0000FFFalar com o Rastro de Yeongwi para virar Shiranui.^000000";
+			close;
+		}
+		if (J4_SR_B == 1 && gettimetick(2) - J4_SR_T < 240) {
+			mes "Derrote ^FF0000Yeongwi^000000. Ele está por aqui.";
+			close;
+		}
+		mes "Derrote o ^FF0000Phantom Wolf^000000 (Yeongwi).";
+		close2;
+		J4_SR_B = 1;
+		J4_SR_T = gettimetick(2);
+		J4_SR_C = 0;
+		areamonster "ama_dun02",27,34,39,46,"Yeongwi",21307,1,strnpcinfo(0)+"::OnBossJ4_SR";
+		end;
+	}
+	if (J4_SR == 5) {
+		mes "O rastro se acalma. Receba: ^FF0000Shiranui^000000.";
+		if (!checkweight(490087,1)) {
+			next;
+			mes "[Rastro de Yeongwi]";
+			mes "Você está carregando coisas demais. Libere peso e volte.";
+			close;
+		}
+		next;
+		J4_SR = 0;
+		J4_SR_K = 0;
+		J4_SR_B = 0;
+		J4_SR_T = 0;
+		getitem 490087,1;
+		jobchange Job_Shiranui;
+		mes "[Rastro de Yeongwi]";
+		mes "Parabéns, ^FF0000Shiranui^000000!";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Sr_Goal") + "^000000";
+	close;
+OnBossJ4_SR:
+	if (J4_SR == 4 && J4_SR_B == 1) {
+		J4_SR_B = 2;
+		dispbottom "[Shiranui] Você venceu a luta. Volte a falar com o NPC.";
+		end;
+	}
+	end;
+}
+
+function	script	F_J4Sr_Goal	{
+	if (J4_SR == 0) return "Falar com a Seoyeon em amatsu (82,118).";
+	if (J4_SR == 1) return "Matar 100 monstros em ama_dun01, ama_dun02 e ama_dun03.";
+	if (J4_SR == 2) return "Voltar à Seoyeon em amatsu (82,118).";
+	if (J4_SR == 3) return "Falar com o Rastro de Yeongwi em ama_dun02.";
+	if (J4_SR == 4) return "Derrotar o Yeongwi (Phantom Wolf) em ama_dun02.";
+	if (J4_SR == 5) return "Falar com o Rastro de Yeongwi para virar Shiranui.";
+	return "Fale com o primeiro NPC da quest.";
+}
+
+// ---------------- Spirit Handler ----------------
+payon,165,116,4	script	Quadro de Pedidos#j4_sh0	4_ENERGY_BLUE,{
+	mes "[Quadro de Pedidos]";
+	if (Class == Job_Spirit_Handler) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Summoner)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Spirit Handler." ;
+		close;
+	}
+	if (J4_SH == 0 && (BaseLevel < 200 || JobLevel < 60)) {
+		mes "Você ainda não está pronto.";
+		mes "Preciso de ^FF0000Base 200^000000 e ^FF0000Job 60^000000 (70 recomendado).";
+		close;
+	}
+	if (J4_SH == 0) {
+		mes "Um pedido: o carpinteiro Firewood perdeu uma ferramenta. Fale com ele em ^0000pay_fild08 (157,129)^000000.";
+		J4_SH = 1;
+		next;
+		mes "[Quadro de Pedidos]";
+		mes "Próximo passo: ^0000FFFalar com o Atendente da Loja em payon (252,297).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Sh_Goal") + "^000000";
+	close;
+}
+
+payon,252,297,4	script	Atendente da Loja#j4_sh1	4_M_HUMAN_01,{
+	mes "[Atendente da Loja]";
+	if (Class == Job_Spirit_Handler) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Summoner)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Spirit Handler." ;
+		close;
+	}
+	if (J4_SH < 1) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Sh_Goal") + "^000000";
+		close;
+	}
+	if (J4_SH == 1) {
+		mes "O Firewood está atrás de ajuda. Ele está na floresta ao norte.";
+		J4_SH = 2;
+		next;
+		mes "[Atendente da Loja]";
+		mes "Próximo passo: ^0000FFFalar com o Carpinteiro Firewood em pay_fild08 (157,129).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Sh_Goal") + "^000000";
+	close;
+}
+
+pay_fild08,157,129,4	script	Carpinteiro Firewood#j4_sh2	4_M_HUMAN_01,{
+	mes "[Carpinteiro Firewood]";
+	if (Class == Job_Spirit_Handler) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Summoner)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Spirit Handler." ;
+		close;
+	}
+	if (J4_SH < 2) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Sh_Goal") + "^000000";
+		close;
+	}
+	if (J4_SH == 2) {
+		mes "Minha ferramenta quebrou. Procure rastros bagunçados pela floresta: pay_fild08 e pay_fild09.";
+		J4_SH = 3;
+		next;
+		mes "[Carpinteiro Firewood]";
+		mes "Próximo passo: ^0000FFInvestigar o Rastro 1 (pay_fild08 153,116).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Sh_Goal") + "^000000";
+	close;
+}
+
+pay_fild08,153,116,4	script	Rastro Bagunçado 1#j4_sh3	4_SOIL,{
+	mes "[Rastro Bagunçado 1]";
+	if (Class == Job_Spirit_Handler) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Summoner)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Spirit Handler." ;
+		close;
+	}
+	if (J4_SH < 3) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Sh_Goal") + "^000000";
+		close;
+	}
+	if (J4_SH == 3) {
+		mes "Pegadas de algo pequeno.";
+		J4_SH = 4;
+		next;
+		mes "[Rastro Bagunçado 1]";
+		mes "Próximo passo: ^0000FFInvestigar o Rastro 2 (pay_fild08 137,88).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Sh_Goal") + "^000000";
+	close;
+}
+
+pay_fild08,137,88,4	script	Rastro Bagunçado 2#j4_sh4	4_SOIL,{
+	mes "[Rastro Bagunçado 2]";
+	if (Class == Job_Spirit_Handler) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Summoner)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Spirit Handler." ;
+		close;
+	}
+	if (J4_SH < 4) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Sh_Goal") + "^000000";
+		close;
+	}
+	if (J4_SH == 4) {
+		mes "Mais pegadas, rumo ao leste.";
+		J4_SH = 5;
+		next;
+		mes "[Rastro Bagunçado 2]";
+		mes "Próximo passo: ^0000FFInvestigar o Rastro 3 (pay_fild08 165,68).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Sh_Goal") + "^000000";
+	close;
+}
+
+pay_fild08,165,68,4	script	Rastro Bagunçado 3#j4_sh5	4_SOIL,{
+	mes "[Rastro Bagunçado 3]";
+	if (Class == Job_Spirit_Handler) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Summoner)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Spirit Handler." ;
+		close;
+	}
+	if (J4_SH < 5) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Sh_Goal") + "^000000";
+		close;
+	}
+	if (J4_SH == 5) {
+		mes "As pegadas somem na grama.";
+		J4_SH = 6;
+		next;
+		mes "[Rastro Bagunçado 3]";
+		mes "Próximo passo: ^0000FFInvestigar o Rastro 4 (pay_fild08 214,89).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Sh_Goal") + "^000000";
+	close;
+}
+
+pay_fild08,214,89,4	script	Rastro Bagunçado 4#j4_sh6	4_SOIL,{
+	mes "[Rastro Bagunçado 4]";
+	if (Class == Job_Spirit_Handler) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Summoner)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Spirit Handler." ;
+		close;
+	}
+	if (J4_SH < 6) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Sh_Goal") + "^000000";
+		close;
+	}
+	if (J4_SH == 6) {
+		mes "Uma pista: migalhas de comida.";
+		J4_SH = 7;
+		next;
+		mes "[Rastro Bagunçado 4]";
+		mes "Próximo passo: ^0000FFInvestigar o Rastro 5 (pay_fild09 31,87).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Sh_Goal") + "^000000";
+	close;
+}
+
+pay_fild09,31,87,4	script	Rastro Bagunçado 5#j4_sh7	4_SOIL,{
+	mes "[Rastro Bagunçado 5]";
+	if (Class == Job_Spirit_Handler) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Summoner)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Spirit Handler." ;
+		close;
+	}
+	if (J4_SH < 7) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Sh_Goal") + "^000000";
+		close;
+	}
+	if (J4_SH == 7) {
+		mes "O último rastro leva a um som estranho a leste.";
+		J4_SH = 8;
+		next;
+		mes "[Rastro Bagunçado 5]";
+		mes "Próximo passo: ^0000FFEntregar 1 Strawberry na Ferramenta Quebrada em pay_fild08 (155,128).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Sh_Goal") + "^000000";
+	close;
+}
+
+pay_fild08,155,128,4	script	Ferramenta Quebrada#j4_sh8	4_SOIL,{
+	mes "[Ferramenta Quebrada]";
+	if (Class == Job_Spirit_Handler) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Summoner)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Spirit Handler." ;
+		close;
+	}
+	if (J4_SH < 8) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Sh_Goal") + "^000000";
+		close;
+	}
+	if (J4_SH == 8) {
+		mes "O Firewood pede um morango como oferenda à criatura.";
+		next;
+		mes "[Ferramenta Quebrada]";
+		if (countitem(578) < 1) {
+			mes "Ainda faltam itens. Preciso de: 1 x ^0000FFStrawberry^000000.";
+			close;
+		}
+		delitem 578,1;
+		J4_SH = 9;
+		mes "Tudo certo. Itens entregues.";
+		mes "Próximo passo: ^0000FFVisitar a Pilha de Comida em payon (232,158).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Sh_Goal") + "^000000";
+	close;
+}
+
+payon,232,158,4	script	Pilha de Comida#j4_sh9	4_SOIL,{
+	mes "[Pilha de Comida]";
+	if (Class == Job_Spirit_Handler) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Summoner)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Spirit Handler." ;
+		close;
+	}
+	if (J4_SH < 9) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Sh_Goal") + "^000000";
+		close;
+	}
+	if (J4_SH == 9) {
+		mes "A comida desapareceu. O culpado está a leste.";
+		J4_SH = 10;
+		next;
+		mes "[Pilha de Comida]";
+		mes "Próximo passo: ^0000FFFalar com o Barulho Suspeito em pay_fild09 (108,346).^000000";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Sh_Goal") + "^000000";
+	close;
+}
+
+pay_fild09,108,346,4	script	Barulho Suspeito#j4_sh10	4_ENERGY_BLUE,{
+	mes "[Barulho Suspeito]";
+	if (Class == Job_Spirit_Handler) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Summoner)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Spirit Handler." ;
+		close;
+	}
+	if (J4_SH < 10) {
+		mes "Você ainda não chegou até mim.";
+		mes "Próximo passo: ^0000FF" + callfunc("F_J4Sh_Goal") + "^000000";
+		close;
+	}
+	if (J4_SH == 10) {
+		mes "Você abre a porta e entra. Chulho espera lá dentro.";
+		J4_SH = 11;
+		next;
+		mes "[Barulho Suspeito]";
+		mes "Próximo passo: ^0000FFDerrotar o monstro do Chulho em pay_fild09.^000000";
+		close;
+	}
+	if (J4_SH == 11) {
+		if (J4_SH_B == 2) {
+			J4_SH_B = 0;
+			J4_SH = 12;
+			mes "Muito bem! Você venceu.";
+			mes "Próximo passo: ^0000FFDerrotar o monstro do Hyeonrok em pay_fild09.^000000";
+			close;
+		}
+		if (J4_SH_B == 1 && gettimetick(2) - J4_SH_T < 240) {
+			mes "Derrote ^FF0000Monstro de Chulho^000000. Ele está por aqui.";
+			close;
+		}
+		mes "Chulho invoca um monstro. Derrote-o.";
+		close2;
+		J4_SH_B = 1;
+		J4_SH_T = gettimetick(2);
+		J4_SH_C = 0;
+		areamonster "pay_fild09",102,340,114,352,"Monstro de Chulho",1013,1,strnpcinfo(0)+"::OnBossJ4_SH";
+		end;
+	}
+	if (J4_SH == 12) {
+		if (J4_SH_B == 2) {
+			J4_SH_B = 0;
+			J4_SH = 13;
+			mes "Muito bem! Você venceu.";
+			mes "Próximo passo: ^0000FFFalar com o Barulho Suspeito para virar Spirit Handler.^000000";
+			close;
+		}
+		if (J4_SH_B == 1 && gettimetick(2) - J4_SH_T < 240) {
+			mes "Derrote ^FF0000Monstro de Hyeonrok^000000. Ele está por aqui.";
+			close;
+		}
+		mes "Agora o guarda e o Hyeonrok. Derrote-o.";
+		close2;
+		J4_SH_B = 1;
+		J4_SH_T = gettimetick(2);
+		J4_SH_C = 0;
+		areamonster "pay_fild09",102,340,114,352,"Monstro de Hyeonrok",1013,1,strnpcinfo(0)+"::OnBossJ4_SH";
+		end;
+	}
+	if (J4_SH == 13) {
+		mes "Você lê a carta. Receba: ^FF0000Spirit Handler^000000.";
+		if (!checkweight(490087,1)) {
+			next;
+			mes "[Barulho Suspeito]";
+			mes "Você está carregando coisas demais. Libere peso e volte.";
+			close;
+		}
+		next;
+		J4_SH = 0;
+		J4_SH_K = 0;
+		J4_SH_B = 0;
+		J4_SH_T = 0;
+		getitem 490087,1;
+		jobchange Job_Spirit_Handler;
+		mes "[Barulho Suspeito]";
+		mes "Parabéns, ^FF0000Spirit Handler^000000!";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Sh_Goal") + "^000000";
+	close;
+OnBossJ4_SH:
+	if (J4_SH == 11 && J4_SH_B == 1) {
+		J4_SH_B = 2;
+		dispbottom "[Spirit Handler] Você venceu a luta. Volte a falar com o NPC.";
+		end;
+	}
+	if (J4_SH == 12 && J4_SH_B == 1) {
+		J4_SH_B = 2;
+		dispbottom "[Spirit Handler] Você venceu a luta. Volte a falar com o NPC.";
+		end;
+	}
+	end;
+}
+
+function	script	F_J4Sh_Goal	{
+	if (J4_SH == 0) return "Ler o Quadro de Pedidos em payon (165,116).";
+	if (J4_SH == 1) return "Falar com o Atendente da Loja em payon (252,297).";
+	if (J4_SH == 2) return "Falar com o Carpinteiro Firewood em pay_fild08 (157,129).";
+	if (J4_SH == 3) return "Investigar o Rastro 1 (pay_fild08 153,116).";
+	if (J4_SH == 4) return "Investigar o Rastro 2 (pay_fild08 137,88).";
+	if (J4_SH == 5) return "Investigar o Rastro 3 (pay_fild08 165,68).";
+	if (J4_SH == 6) return "Investigar o Rastro 4 (pay_fild08 214,89).";
+	if (J4_SH == 7) return "Investigar o Rastro 5 (pay_fild09 31,87).";
+	if (J4_SH == 8) return "Entregar 1 Strawberry na Ferramenta Quebrada em pay_fild08 (155,128).";
+	if (J4_SH == 9) return "Visitar a Pilha de Comida em payon (232,158).";
+	if (J4_SH == 10) return "Falar com o Barulho Suspeito em pay_fild09 (108,346).";
+	if (J4_SH == 11) return "Derrotar o monstro do Chulho em pay_fild09.";
+	if (J4_SH == 12) return "Derrotar o monstro do Hyeonrok em pay_fild09.";
+	if (J4_SH == 13) return "Falar com o Barulho Suspeito para virar Spirit Handler.";
+	return "Fale com o primeiro NPC da quest.";
+}
+
+// ---------------- Hyper Novice ----------------
+aldebaran,110,69,4	script	Grape#j4_hn0	4_F_IU,{
+	mes "[Grape]";
+	if (Class == Job_Hyper_Novice) {
+		mes "Você já completou esta jornada.";
+		close;
+	}
+	if (!(Class == Job_Super_Novice || Class == Job_Super_Novice_E)) {
+		mes "...";
+		mes "Esta questão é só para quem trilhou o caminho do Hyper Novice." ;
+		close;
+	}
+	if (J4_HN == 0 && (BaseLevel < 200 || JobLevel < 60)) {
+		mes "Você ainda não está pronto.";
+		mes "Preciso de ^FF0000Base 200^000000 e ^FF0000Job 60^000000 (70 recomendado).";
+		close;
+	}
+	if (J4_HN == 0) {
+		mes "Eu sou a Grape. Aceita o desafio do Hyper Novice? Há oito memórias e um quiz no fim.";
+		J4_HN = 1;
+		next;
+		mes "[Grape]";
+		mes "Próximo passo: ^0000FFResponder ao quiz da Grape em aldebaran (110,69).^000000";
+		close;
+	}
+	if (J4_HN == 1) {
+		mes "Responda ao quiz da Grape:";
+		next;
+		mes "[Grape]";
+		mes "Qual afirmação é verdadeira?";
+		if (select("Todos eles começam como Novice:Todos nascem com 99 de Base:Super Novice não existe") != 1) { mes "Não é essa. Tente de novo."; close; }
+		next;
+		mes "[Grape]";
+		mes "De quem é esta memória?";
+		if (select("Windsor:Nodor:Kachua") != 2) { mes "Não é essa. Tente de novo."; close; }
+		next;
+		mes "[Grape]";
+		mes "Quem é o Sly (o astuto)?";
+		if (select("Deforte:Jade:Kachua") != 3) { mes "Não é essa. Tente de novo."; close; }
+		J4_HN = 2;
+		next;
+		mes "[Grape]";
+		mes "Acertou! Próximo passo: ^0000FFFalar com a Grape para virar Hyper Novice.^000000";
+		close;
+	}
+	if (J4_HN == 2) {
+		mes "Você viu tudo. Receba: ^FF0000Hyper Novice^000000.";
+		if (!checkweight(490087,1)) {
+			next;
+			mes "[Grape]";
+			mes "Você está carregando coisas demais. Libere peso e volte.";
+			close;
+		}
+		next;
+		J4_HN = 0;
+		J4_HN_K = 0;
+		J4_HN_B = 0;
+		J4_HN_T = 0;
+		getitem 490087,1;
+		jobchange Job_Hyper_Novice;
+		mes "[Grape]";
+		mes "Parabéns, ^FF0000Hyper Novice^000000!";
+		close;
+	}
+	mes "Já cumpri a minha parte.";
+	mes "Próximo passo: ^0000FF" + callfunc("F_J4Hn_Goal") + "^000000";
+	close;
+}
+
+function	script	F_J4Hn_Goal	{
+	if (J4_HN == 0) return "Falar com a Grape em aldebaran (110,69).";
+	if (J4_HN == 1) return "Responder ao quiz da Grape em aldebaran (110,69).";
+	if (J4_HN == 2) return "Falar com a Grape para virar Hyper Novice.";
+	return "Fale com o primeiro NPC da quest.";
+}
+
