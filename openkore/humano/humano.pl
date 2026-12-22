@@ -960,7 +960,7 @@ sub giftTick {
 	my $mail = $giftFrom && $mailAt && $mailAt >= $giftFrom - 1;     # a janela foi aberta pelo correio
 	$giftWin = 0;
 	return if $mail && !$mailOwner;                                    # correio sem carta do dono: so loot e devolucoes do leilao
-	return unless flagOn('feedback') && $char->inventory && $char->inventory->isReady;
+	return unless flagOn('feedback') && $config{humano_chatty} && $char->inventory && $char->inventory->isReady;
 	my (%qty, @order);
 	for my $g (@gathered) { next if $g->[0] < $giftFrom; push @order, $g->[1] unless $qty{$g->[1]}; $qty{$g->[1]} += $g->[2]; }
 	@gathered = ();
@@ -982,7 +982,7 @@ sub onOwnerPM {
 	return unless $a->{privMsg} =~ /mail|correio|rodex|mandei|enviei|presente|carta/i;
 	return unless flagOn('correio');
 	$mailGo = time;
-	say_later(rnd(2, 5), "pm \"$a->{privMsgUser}\" ok, vou olhar o correio") if flagOn('feedback');
+	say_later(rnd(2, 5), "pm \"$a->{privMsgUser}\" ok, vou olhar o correio") if flagOn('feedback') && $config{humano_chatty};
 }
 # correio: abre quando chega carta nova (aviso automatico do servidor), a cada ~40 min e quando o dono avisa por PM
 sub mailTick {
