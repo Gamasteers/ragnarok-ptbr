@@ -519,7 +519,7 @@ sub leilaoTick {
 		say_later(45, 'rodex close');
 		return;
 	}
-	return if $now < $nextLeilao;
+	return if $now < $nextLeilao && !inTown();           # na cidade: posta toda vez que passa
 	my @l = leilaoItems() or return;
 	my $pos = $char->position;
 	my $d = abs($pos->{x} - $npc->[0]) + abs($pos->{y} - $npc->[1]);
@@ -530,7 +530,7 @@ sub leilaoTick {
 		return;
 	}
 	$talkAt = 0;
-	$nextLeilao = $now + rnd(1200, 2400);   # no maximo ~1 visita a cada 20-40 min
+	$nextLeilao = $now + (inTown() ? rnd(240, 420) : rnd(1200, 2400));   # na cidade: de novo so depois de ~5 min
 	message "[humano] Levando " . scalar(@l) . " item(ns) ao Leiloeiro\n";
 	Commands::run("talknpc $npc->[0] $npc->[1] c n");
 }
@@ -554,8 +554,6 @@ sub tick {
 	leaderWaitTick($now);
 	mapTick($now);
 	leilaoTick($now);
-	townTick($now);
-	breakTick($now);
 	healTick($now);
 	leafTick($now);
 	gearTick($now);
@@ -682,8 +680,10 @@ sub healTick {
 	setIf('buyAuto_0_maxAmount', $max);
 	setIf('buyAuto_0_zeny', "> " . $preco{$id} * 2);
 	# compra quando a cura na bolsa cai abaixo de 30% do estoque alvo
-	my $low = $pts < 0.3 * $max * $healPts{$id};
 	my ($shopNpc, $towns) = nearShop();
+	my %inTown0 = map { $_ => 1 } split /,/, $towns;
+	# longe da cidade so volta com menos de 30%; ja na cidade da loja, repoe tudo ate 80%
+	my $low = $pts < ($inTown0{$field->baseName} ? 0.8 : 0.3) * $max * $healPts{$id};
 	unless (AI::inQueue('buyAuto', 'sellAuto')) {        # nao troca de loja no meio do caminho
 		setIf('sellAuto_npc', $shopNpc);
 		setIf('buyAuto_0_npc', $shopNpc);
