@@ -26,6 +26,7 @@ sub wsp {
 	my ($t, $urgente) = @_;
 	my $name = $config{smartLoot_owner} or return;
 	return unless ownerOnline();
+	return if !$urgente && !$config{smartLoot_chatty};   # avisos de rotina (nivel, equipou, compra/venda, status) so com smartLoot_chatty 1
 	my $now = time;
 	return if !$urgente && $now - $lastWsp < 60;
 	$lastWsp = $now;
