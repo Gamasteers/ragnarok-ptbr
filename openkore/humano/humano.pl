@@ -386,6 +386,7 @@ sub onJobMenu {
 
 # --- party junta: membro longe do lider vai direto (sem lutar/sentar); lider espera quem ficou em outro mapa
 my ($ptTravel, $lastPt, $waitSave) = (0, 0, undef);
+my ($ptFarSince, $ptTpLast) = (0, 0);
 my %ptSave;
 sub partyMember {
 	my ($name) = @_;
@@ -414,6 +415,16 @@ sub partyTravelTick {
 			$want = $d > 14 ? 1 : ($d <= 8 ? 0 : $ptTravel);
 		}
 	}
+	# longe do lider ha mais de 20 s: teleporta ate ele (como a Irene faz com o dono)
+	if ($want && $ptTravel) {
+		$ptFarSince ||= $now;
+		if ($now - $ptFarSince >= 20 && $now - $ptTpLast >= 60) {
+			$ptTpLast = $now;
+			AI::clear('route', 'mapRoute', 'move');
+			Commands::run("c \@ireneparty lider $leader");
+			message "[humano] Longe do lider: teleportando ate $leader\n";
+		}
+	} else { $ptFarSince = 0; }
 	return if $want == $ptTravel;
 	$ptTravel = $want;
 	my @k = qw(attackAuto sitAuto_hp_lower sitAuto_sp_lower);

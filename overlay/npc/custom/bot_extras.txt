@@ -115,6 +115,18 @@ L_TpBots:
 
 // a Irene avisa o servidor quando o dono manda "tchau" (solta) ou "vem" (volta)
 OnCmd:
+	// bot longe do lider da party: "@ireneparty lider <nome>" leva ele pro lado do lider
+	if (.@atcmd_parameters$[0] == "lider") {
+		.@me$ = strcharinfo(0);
+		if (.@me$ != "Kael" && .@me$ != "Tavi" && .@me$ != "Lyra" && .@me$ != "Selene" && .@me$ != "Bruno" && .@me$ != "Irene") end;
+		.@ld$ = .@atcmd_parameters$[1];
+		if (.@ld$ == "" || .@ld$ == .@me$) end;
+		query_sql "SELECT account_id, char_id FROM `char` WHERE name='" + escape_sql(.@ld$) + "'", .@la, .@lc;
+		if (!.@la || !isloggedin(.@la, .@lc)) end;
+		getmapxy(.@m$, .@x, .@y, BL_PC, .@ld$);
+		if (.@m$ != "") { specialeffect2 EF_TELEPORTATION; warp .@m$, .@x, .@y; }
+		end;
+	}
 	if (strcharinfo(0) != "Irene") end;
 	if (.@atcmd_parameters$[0] == "solta") $irene_solta = 1;
 	else if (.@atcmd_parameters$[0] == "volta") $irene_solta = 0;
