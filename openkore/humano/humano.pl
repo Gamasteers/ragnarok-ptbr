@@ -957,7 +957,7 @@ sub bisTick {
 		my $gain = $new - $cur; next if $gain < 4;
 		for my $e (split /;/, $bisData{$id}) {
 			my ($rate, $mob, $mlv, $map, $cnt) = split / /, $e;
-			next if $mlv > $char->{lv} + 6 || $mlv < $char->{lv} - 28;
+			next if $mlv > $char->{lv} + 6 || $mlv < $char->{lv} - 10;
 			my $v = $gain * $rate * ($cnt > 150 ? 150 : $cnt);
 			($best, $bv, $bm, $bn) = ($id, $v, $map, "$mob/$mlv") if $v > $bv;
 		}
