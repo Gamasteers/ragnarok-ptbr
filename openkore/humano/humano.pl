@@ -977,6 +977,7 @@ sub gearTick {
 			for my $k (@keys) { my $e = $char->{equipment}{$k} or next; next if $vi{$e->{ID}}++; $cur += gearScore($e); }
 		}
 		my $new = gearScore($it);
+		$new = $cur + 100 if $g->[7] =~ /Bow/ && !twoHander();   # arqueiro sem arco: arco sempre ganha do escudo
 		next unless $new > $cur + 2;
 		message "[humano] Equipamento melhor: $it->{name} ($new > $cur)\n";
 		$it->equip;
@@ -1012,7 +1013,12 @@ sub gearBuyTick {
 	# o que ja foi comprado e ainda nao vestido: espera o gearTick
 	for my $it (@{ $char->inventory->getItems }) { return if !$it->{equipped} && $gear{$it->{nameID}} && $preco{$it->{nameID}} && canWear($it); }
 	my ($melhor, $ganho, $npc) = (0, 3);
+	if ($job =~ /Archer|Hunter|Ranger/ && !twoHander() && $zeny >= 1500) {      # sem arco nao ha como atacar: compra o Bow [3]
+		my $tem = 0; for my $it (@{ $char->inventory->getItems }) { $tem = 1 if $gear{$it->{nameID}} && $gear{$it->{nameID}}[7] =~ /Bow/; }
+		if (!$tem) { for my $w (split /;/, ($lojaEq{1701} || '')) { my ($m) = split / /, $w; if ($town{$m}) { ($melhor, $ganho, $npc) = (1701, 100, $w); last; } } }
+	}
 	for my $id (keys %preco) {
+		last if $melhor == 1701;
 		my $g = $gear{$id} or next;
 		next unless $g->[6]{$job} && ($char->{lv} || 1) >= $g->[5];
 		my @sl = @{ $g->[0] };
