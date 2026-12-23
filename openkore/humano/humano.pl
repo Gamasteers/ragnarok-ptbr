@@ -14,7 +14,7 @@ my ($shopTrip, $shopCool) = (0, 0);
 our $classeOn = 0;   # fazendo a quest de 2a classe   # posicoes vindas do servidor (#pos)
 use strict;
 use Plugins;
-use Globals qw($char %config $field $accountID %items_control %pickupitems $playersList $messageSender %talk %mon_control %items_lut $questList $itemsList);
+use Globals qw($char %config $field $accountID %items_control %pickupitems $playersList $messageSender %talk %mon_control %items_lut $questList $itemsList $storeList);
 use Utils qw(distance);
 use Log qw(message);
 use Time::HiRes qw(time);
@@ -1690,6 +1690,7 @@ sub cruStep {
 # --- Holy Water: a Irene (quem tem Aqua Benedicta) faz nas ruinas de Morroc e entrega pro Kael quando ele pede
 my ($holyAsk, $holyTrip, $holyAct, $holyCool, $holyStart) = (0, 0, 0, 0, 0);
 my %holyOld;
+my $holyShop = 0;
 sub onHolyAsk {
 	my (undef, $a) = @_;
 	$holyAsk = time if ($a->{Msg} // '') =~ /preciso de 1 Holy Water/ && ($a->{MsgUser} // '') ne ($char->{name} // '');
@@ -1758,9 +1759,20 @@ sub holyTick {
 	configModify('follow', 0, 1) if $config{follow};
 	configModify('attackAuto', 1, 1) if ($config{attackAuto} || 0) > 1;
 	if (!cHave(713)) {
-		setIf('buyAuto_6', 'Empty Bottle'); setIf('buyAuto_6_npc', 'moc_ruins 91 128');
-		setIf('buyAuto_6_minAmount', 0); setIf('buyAuto_6_maxAmount', 2);
-		return 0;                              # o buyAuto do OpenKore faz a viagem e a compra
+		# o buyAuto do OpenKore abre esta loja e nao envia a compra: faz na mao (abre, espera, compra)
+		setIf('buyAuto_6', '');
+		return 0 if AI::inQueue('route', 'mapRoute', 'move', 'sellAuto', 'buyAuto');
+		if ($holyShop) {
+			return 0 if $now - $holyShop < 3;
+			my $item = $storeList->getByName('Empty Bottle');
+			if ($item) { Commands::run("buy $item->{binID} 2"); message "[holy] Comprando 2 Empty Bottle\n"; }
+			$holyShop = 0; $holyAct = $now + 5;
+		} elsif ($now - $holyAct > 15) {
+			$holyAct = $now;
+			if ($field->baseName eq 'moc_ruins' && cNear(91, 128, 4)) { Commands::run('talknpc 91 128 b'); $holyShop = $now; }
+			else { Commands::run('move moc_ruins 93 128'); }
+		}
+		return 0;
 	}
 	setIf('buyAuto_6', '');
 	return 0 if AI::inQueue('route', 'mapRoute', 'move', 'sellAuto', 'buyAuto', 'skill_use', 'NPC');
