@@ -1725,7 +1725,7 @@ sub shopTripTick {
 }
 sub holyTick {
 	my ($now) = @_;
-	return 0 unless $char && $field && $char->{skills}{AL_HOLYWATER} && $char->inventory && $char->inventory->isReady;
+	return 0 unless $char && $field && $char->inventory && $char->inventory->isReady && $char->getSkillLevel(Skill->new(handle => 'AL_HOLYWATER'));
 	my ($water) = grep { $_->{nameID} == 523 } @{ $char->inventory->getItems };
 	if ($water && $holyAsk && $now - $holyAsk < 600) {      # entrega: vai ate o lider e larga no chao
 		my $leader = $config{humano_leader} || $config{smartLoot_leader} || 'Kael';
