@@ -708,6 +708,7 @@ sub pesoTick {
 }
 
 # teto de asas (15 de cada) e gemas conforme a classe (so pega enquanto estiver abaixo do teto)
+my %jobName;
 my $capNext = 0;
 sub capTick {
 	my ($now) = @_;
@@ -966,7 +967,7 @@ sub reviveTick {
 }
 
 # --- 5) equipamento: veste o que for melhor (tabela do item_db, por classe e nivel)
-my %jobName = (0 => 'Novice', 1 => 'Swordman', 2 => 'Mage', 3 => 'Archer', 4 => 'Acolyte', 5 => 'Merchant', 6 => 'Thief',
+%jobName = (0 => 'Novice', 1 => 'Swordman', 2 => 'Mage', 3 => 'Archer', 4 => 'Acolyte', 5 => 'Merchant', 6 => 'Thief',
 	7 => 'Knight', 8 => 'Priest', 9 => 'Wizard', 10 => 'Blacksmith', 11 => 'Hunter', 12 => 'Assassin', 14 => 'Crusader',
 	15 => 'Monk', 16 => 'Sage', 17 => 'Rogue', 18 => 'Alchemist', 19 => 'BardDancer', 20 => 'BardDancer', 23 => 'SuperNovice',
 	4046 => 'Taekwon', 4047 => 'StarGladiator', 4049 => 'SoulLinker', 24 => 'Gunslinger', 25 => 'Ninja');
