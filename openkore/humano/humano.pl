@@ -948,11 +948,18 @@ sub gearScore {
 	$sc += $mago ? $g->[2] * 2 + $g->[1] * 0.3 : $g->[1] + $g->[2] * 0.2;
 	return $sc;
 }
+# arqueiro nunca troca o arco por arma corpo a corpo (ficaria sem ataque a distancia)
+sub archerNoMelee {
+	my ($g, $job) = @_;
+	return 0 unless ($job // '') =~ /Archer|Hunter|Ranger/;
+	return (grep({ $_ eq 'rightHand' } @{ $g->[0] }) && $g->[7] !~ /Bow/) ? 1 : 0;
+}
 sub canWear {
 	my ($it) = @_;
 	my $g = $gear{$it->{nameID}} or return 0;
 	my $job = $jobName{$char->{jobID}} // return 0;
 	return 0 unless $it->{identified} && $g->[6]{$job} && ($char->{lv} || 1) >= $g->[5];
+	return 0 if archerNoMelee($g, $job);
 	# duas maos: so arco (arqueiro) e cajado (mago); o resto prefere escudo
 	return 0 if grep({ $_ eq 'leftHand' } @{ $g->[0] }) && grep({ $_ eq 'rightHand' } @{ $g->[0] }) && $g->[7] !~ /Bow|Staff/;
 	return 1;
@@ -1032,6 +1039,7 @@ sub gearBuyTick {
 		last if $melhor == 1701;
 		my $g = $gear{$id} or next;
 		next unless $g->[6]{$job} && ($char->{lv} || 1) >= $g->[5];
+		next if archerNoMelee($g, $job);
 		my @sl = @{ $g->[0] };
 		next if grep { $_ eq 'acc' || $_ eq 'robe' || $_ eq 'lowHead' || $_ eq 'midHead' } @sl;          # so arma, escudo, capacete, armadura, calcado
 		next if grep({ $_ eq 'leftHand' } @sl) && grep({ $_ eq 'rightHand' } @sl) && $g->[7] !~ /Bow|Staff/;
