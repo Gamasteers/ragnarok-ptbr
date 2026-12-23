@@ -1022,7 +1022,7 @@ sub gearBuyTick {
 	return unless $melhor;
 	my $nome = Misc::itemNameSimple($melhor);
 	message "[humano] Vou comprar equipamento: $nome ($preco{$melhor}z, ganho $ganho) em $npc\n";
-	$items_control{$melhor} = { keep => 1, storage => 0, sell => 0 };
+	$items_control{lc $nome} = { keep => 1, storage => 0, sell => 0 };   # a chave do OpenKore e o nome em minusculo, nao o id
 	$buyGearId = $melhor;
 	configModify('buyAuto_4', $nome, 1);
 	configModify('buyAuto_4_npc', $npc, 1);
