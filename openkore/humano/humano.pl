@@ -1689,12 +1689,13 @@ sub shopTripTick {
 		return 0 if $now < $shopCool || $holyTrip || partyMember('Gamasteers') && partyMember('Gamasteers')->{online};
 		return 0 if ($char->{equipment}{leftHand} && $char->{equipment}{shoes}) || ($char->{zeny} || 0) < 5000;
 		$shopTrip = $now; $::holyTrip = 1;
-		%holyOld = map { $_ => $config{$_} } qw(follow lockMap attackAuto route_randomWalk);
+		%holyOld = map { $_ => $config{$_} } qw(follow lockMap attackAuto route_randomWalk humano_town);
+		configModify('humano_town', 'prontera,prt_in', 1);      # senao o codigo de compra nao reconhece a cidade
 		configModify('follow', 0, 1); configModify('lockMap', 'prontera', 1); configModify('route_randomWalk', 1, 1);
 		AI::clear('follow', 'route', 'mapRoute', 'move');
 		message "[compras] Indo a Prontera comprar equipamento\n";
 	}
-	if ($now - $shopTrip > 600) {
+	if ($now - $shopTrip > 600 || $char->{equipment}{leftHand} && $char->{equipment}{shoes} && !AI::inQueue('buyAuto')) {
 		$shopTrip = 0; $shopCool = $now + 3600;
 		holyEnd();
 		return 0;
