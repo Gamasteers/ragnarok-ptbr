@@ -250,7 +250,7 @@ sub onMap { $lingerDone = 0; }
 
 sub townTick {
 	my ($now) = @_;
-	return if following();
+	return if following() || $noArrow;
 	if ($lingerUntil) {
 		if ($now >= $lingerUntil || !inTown()) {
 			$lingerUntil = 0;
@@ -793,7 +793,7 @@ sub flyHome {
 }
 
 # --- arqueiro: equipa flecha, compra quando acaba e nao fica atirando sem flecha
-my $lastArrow = 0;
+my ($lastArrow, $followOff) = (0, 0);
 my $inTownNow = sub { my (undef, $t) = nearShop(); my %c = map { $_ => 1 } split /,/, $t; return $c{$field->baseName}; };
 sub arrowTick {
 	my ($now) = @_;
@@ -818,12 +818,15 @@ sub arrowTick {
 	setIf('buyAuto_1_maxAmount', 1500);
 	setIf('buyAuto_1_zeny', '> 500');
 	# sem flecha: NPC-teleporte ate Prontera (como um Kafra) se o mapa atual nao tem loja que venda flecha
-	if (!$n && !following() && $now - $arrowTp >= 60 && $field->baseName !~ /^(prontera|prt_in|geffen|geffen_in|izlude|izlude_in|payon|payon_in01|alberta|alberta_in)$/) {
+	if (!$n && !$config{smartLoot_owner} && $now - $arrowTp >= 60 && $field->baseName !~ /^(prontera|prt_in|geffen|geffen_in|izlude|izlude_in|payon|payon_in01|alberta|alberta_in)$/) {
 		$arrowTp = $now;
 		AI::clear('route', 'mapRoute', 'move', 'attack', 'skill_use');
 		message "[humano] Sem flecha: indo de NPC-teleporte pra Prontera\n";
 		Commands::run("c \@ireneparty mapa prontera");
 	}
+	# quem segue o lider para de seguir enquanto compra flecha
+	if (!$n && !$config{smartLoot_owner} && $config{follow}) { $followOff = 1; configModify('follow', 0, 1); AI::clear('follow'); }
+	elsif ($n && $followOff) { $followOff = 0; configModify('follow', 1, 1); }
 	if (!$n && !$noArrow) { $noArrow = 1; configModify('attackAuto', 0, 1); AI::clear('attack', 'skill_use'); message "[humano] Sem flecha: indo comprar\n"; }
 	elsif (!$n) { setIf('attackAuto', 0); }
 	elsif ($n && $noArrow) { $noArrow = 0; configModify('attackAuto', following() ? 2 : 2, 1); message "[humano] Flechas compradas\n"; }
