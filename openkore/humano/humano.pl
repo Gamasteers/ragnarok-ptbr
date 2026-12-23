@@ -699,12 +699,12 @@ sub identTick {
 		$lupa = $it if $it->{nameID} == 611;
 		$sem++ if !$it->{identified} && !$it->{equipped} && ($it->{type} == 4 || $it->{type} == 5);
 	}
-	my $want = ($sem && inTown() && (!$lupa || $lupa->{amount} < ($sem > 5 ? 5 : $sem))) ? 'Magnifier' : '';
+	my $want = ($sem && $field->baseName =~ /^(prontera|prt_in)$/ && (!$lupa || $lupa->{amount} < ($sem > 5 ? 5 : $sem))) ? 'Magnifier' : '';
 	setIf('buyAuto_5', $want);
-	setIf('buyAuto_5_npc', $config{buyAuto_0_npc} // '') if $want;
+	setIf('buyAuto_5_npc', 'prontera 146 104') if $want;
 	setIf('buyAuto_5_minAmount', 1);
 	setIf('buyAuto_5_maxAmount', 5);
-	setIf('buyAuto_5_zeny', '> 1500');
+	setIf('buyAuto_5_zeny', '> 100');
 	return if busy();
 	Commands::run('is ' . $lupa->{binID}) if $lupa && $sem;
 }
@@ -801,7 +801,7 @@ sub tick {
 	}
 	@queue = sort { $a->[0] <=> $b->[0] } @queue;
 	reviveTick($now) if flagOn('revive');
-	if (classeTick($now)) { healTick($now); return; }
+	if (classeTick($now)) { healTick($now); if (flagOn('equip')) { gearTick($now); gearBuyTick($now); } return; }
 	if (jobTick($now)) { healTick($now); return; }   # fazendo a quest de classe: o resto espera
 	partyTick($now);
 	farTick($now);
@@ -927,6 +927,9 @@ sub potTier {
 	# nunca compra cura fraca demais pro HP (menos de 5% do HP maximo): o proprio bot a vende de volta e fica em loop
 	my $min = ($char->{hp_max} || 0) * 0.05;
 	$i++ while $i < 3 && ($healPts{ $t[$i][3] } // 0) < $min;
+	# sem zeny pra pelo menos 10 da pocao do nivel: desce pra mais barata (pocao fraca e melhor que nenhuma)
+	my %custo = (501 => 50, 502 => 200, 503 => 550, 504 => 1200);
+	$i-- while $i > 0 && ($char->{zeny} || 0) * 0.6 < 10 * $custo{ $t[$i][3] };
 	return $t[$i];
 }
 # estoque alvo: ate 125 pocoes, usando no maximo 25% da carga (margem grande como a do dono)
@@ -946,6 +949,8 @@ sub healTick {
 	my $wPct = $char->{weight_max} ? 100 * $char->{weight} / $char->{weight_max} : 0;
 	# cura que vale a pena pro nivel: pelo menos 5% do HP maximo (maca de 18 HP nao serve pra quem tem 2000)
 	my $min = ($char->{hp_max} || 0) * 0.05;
+	my $barata = $healPts{ potTier()->[3] };      # sem zeny, a pocao comprada tem que contar como cura
+	$min = $barata if $barata < $min;
 	my @bons = sort { $healPts{$a} <=> $healPts{$b} } grep { $healPts{$_} >= $min } keys %healPts;
 	setIf('useSelf_item_0', join(',', map { $healName{$_} } @bons) || 'Red Potion');            # 30-60%: mais fraca primeiro
 	setIf('useSelf_item_1', join(',', map { $healName{$_} } reverse @bons) || 'Red Potion');    # <30%: mais forte primeiro
@@ -1574,6 +1579,7 @@ sub classeTick {
 my @cruSet = ([957, 959, 1099, 901], [932, 1043, 1098, 1094], [958, 930, 1041, 1062]);
 my %cruMapa = (957 => 'pay_dun00', 959 => 'beach_dun3', 1099 => 'cmd_fild03', 901 => 'pay_dun02', 932 => 'pay_dun01', 1043 => 'orcsdun01', 1098 => 'xmas_dun02', 1094 => 'pay_dun02', 958 => 'ayo_dun01', 930 => 'moc_pryd03', 1041 => 'mjo_dun03', 1062 => 'gef_dun01');
 my ($cruWarp, $cruLog, $cruLast) = (0, 0, '');
+my ($cruLoja, $cruLojaCool) = (0, 0);
 sub cTem { my ($id) = @_; return $questList && $questList->{$id}; }
 sub cWarp {
 	my ($now, $map) = @_;
@@ -1606,9 +1612,19 @@ sub cruStep {
 	my ($now) = @_;
 	my $m = $field->baseName;
 	my $et = cTem(3015) ? 'final' : cTem(3013) || cTem(3014) ? 'purif' : cTem(3011) || cTem(3012) ? 'quiz' : cTem(3010) ? 'resist' : cTem(3009) ? 'anguish' : cTem(3006) ? 'itens0' : cTem(3007) ? 'itens1' : cTem(3008) ? 'itens2' : 'aceitar';
-	if ($et ne $cruLast || $now - $cruLog > 300) { $cruLog = $now; $cruLast = $et; message "[classe] Templario: $et (nv $char->{lv}, mapa $m)\n"; }
+	if ($et ne $cruLast || $now - $cruLog > 300) { $cruLog = $now; $cruLast = $et; my $tem = $et =~ /^itens(\d)/ ? join(', ', map { "$_=" . cHave($_) } @{ $cruSet[$1] }) : ''; message "[classe] Templario: $et (nv $char->{lv}, mapa $m) $tem\n"; }
 	delete $mon_control{all};
 	if ($et =~ /^itens(\d)/) {
+		my $arma = $char->{equipment}{rightHand};
+		if ($arma && $arma->{nameID} == 1107 && ($char->{zeny} || 0) >= 55000 && $now > $cruLojaCool) {
+			$cruLoja ||= $now;
+			if ($now - $cruLoja > 300) { $cruLoja = 0; $cruLojaCool = $now + 3600; }
+			else {
+				cFightMode(1); $cFight = -1;
+				cWarp($now, 'prontera') if $m !~ /^(prontera|prt_in)$/;
+				return 0;
+			}
+		}
 		my @falta = grep { cHave($_) < 10 } @{ $cruSet[$1] };
 		return cFightMode(1) || cTalkAt($now, 'prt_cas', 251, 75) unless @falta;
 		my ($id) = @falta; my $mp = $cruMapa{$id};
