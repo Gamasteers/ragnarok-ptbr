@@ -579,6 +579,21 @@ sub leilaoTick {
 # bots nunca se teleportam sozinhos (Fly Wing/skill): andam e se curam; padrao do OpenKore teleporta com HP<10%, dano alto ou erros
 my $noTpNext = 0;
 my @noTpKeys = qw(teleportAuto_hp teleportAuto_deadly teleportAuto_maxDmg teleportAuto_maxDmgInLock teleportAuto_totalDmg teleportAuto_minAggressives teleportAuto_minAggressivesInLock teleportAuto_search teleportAuto_idle teleportAuto_unstuck teleportAuto_atkMiss teleportAuto_atkCount teleportAuto_portal teleportAuto_sp teleportAuto_allPlayers teleportAuto_whenDanger_useSkill);
+# preso na rota (mesma celula 45 s com rota ativa): sai com Fly Wing; sem item, vai ate o lider via NPC
+my ($stuckPos, $stuckSince, $stuckTp) = ('', 0, 0);
+sub stuckTick {
+	my ($now) = @_;
+	return unless $char && $char->{pos_to} && $field && !$config{smartLoot_owner};
+	my $p = $field->baseName . ':' . $char->{pos_to}{x} . ',' . $char->{pos_to}{y};
+	if ($p ne $stuckPos || !AI::inQueue('route', 'mapRoute')) { $stuckPos = $p; $stuckSince = $now; return; }
+	return if $now - $stuckSince < 45 || $now - $stuckTp < 90;
+	$stuckTp = $now;
+	message "[humano] Preso em $p ha 45 s: saindo\n";
+	AI::clear('route', 'mapRoute', 'move');
+	my $leader = $config{humano_leader};
+	if ($leader && $leader ne $char->{name}) { Commands::run("c \@ireneparty lider $leader"); }
+	else { $char->useTeleport(1); }
+}
 sub noTpTick {
 	my ($now) = @_;
 	return if $now < $noTpNext;
@@ -590,6 +605,7 @@ sub tick {
 	return unless $config{humano} && $char && $field;
 	my $now = time;
 	noTpTick($now);
+	stuckTick($now);
 	while (@queue && $queue[0][0] <= $now) {
 		my $q = shift @queue;
 		# cooldown: no maximo 1 fala a cada 3 min e 1 emote por minuto
