@@ -1569,7 +1569,7 @@ sub classeMenu {
 	my @r = @$r;
 	my $ctx = substr($talk{msg} // '', -700);
 	(my $flat = $ctx) =~ s/\^[0-9a-fA-F]{6}//g;
-	my $opts = join(':', @r);
+	my $opts = join(':', grep { !/^Cancel Chat$/i } @r);   # o OpenKore acrescenta 'Cancel Chat' na lista
 	for my $z (@quiz) {                                         # quiz oficial
 		next unless $z->[1] eq $opts && index($flat, substr($z->[0], 0, 40)) >= 0;
 		return pickResp($z->[2] - 1, $r[$z->[2] - 1]);
