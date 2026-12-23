@@ -1701,6 +1701,8 @@ sub shopTripTick {
 	}
 	configModify('follow', 0, 1) if $config{follow};
 	configModify('lockMap', 'prontera', 1) if ($config{lockMap} || '') ne 'prontera';
+	configModify('attackAuto', 1, 1) if ($config{attackAuto} || 0) > 1;      # nao para pra cacar no caminho
+	if ($field->baseName !~ /^(prontera|prt_in)$/ && !AI::inQueue('route', 'mapRoute', 'move', 'attack', 'skill_use', 'sellAuto', 'buyAuto')) { Commands::run('move prontera 146 89'); }
 	return 0;
 }
 sub holyTick {
@@ -1737,6 +1739,7 @@ sub holyTick {
 		return 0;
 	}
 	configModify('follow', 0, 1) if $config{follow};
+	configModify('attackAuto', 1, 1) if ($config{attackAuto} || 0) > 1;
 	if (!cHave(713)) {
 		setIf('buyAuto_6', 'Empty Bottle'); setIf('buyAuto_6_npc', 'moc_ruins 91 128');
 		setIf('buyAuto_6_minAmount', 0); setIf('buyAuto_6_maxAmount', 2);
