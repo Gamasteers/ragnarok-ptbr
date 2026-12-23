@@ -124,6 +124,7 @@ sub loadBotTable {
 	configModify('humano_bots', join(',', @names), 1) if @names;
 }
 
+my %questIds;      # materiais de quest de classe: so sao pegos durante a quest
 sub init {
 	loadBotTable();
 	return unless $config{humano};
@@ -181,11 +182,11 @@ sub init {
 		for my $f ('humano_pegar.txt', 'humano_quest.txt') {
 			my $fn = Settings::getControlFilename($f);
 			next unless $fn && open my $lx, '<', $fn;
-			while (<$lx>) { next if /^\s*#/; my ($id) = split; next unless $id; $pickupitems{$id} = 1; $n++; }
+			while (<$lx>) { next if /^\s*#/; my ($id) = split; next unless $id; if ($f eq 'humano_quest.txt') { $questIds{$id} = 1; } else { $pickupitems{$id} = 1; $n++; } }
 			close $lx;
 		}
 		$pickupitems{$_} = 1 for (505, 510, 514, 526, 533);
-		message "[humano] loot: $n ids liberados (equip/cartas/quest); resto ignorado\n";
+		message "[humano] loot: $n ids liberados (equip/cartas); quest so na quest de classe\n";
 	}
 	message "[humano] ligado\n";
 }
@@ -721,6 +722,7 @@ sub capTick {
 	my %cap = (601 => 15, 602 => 15);
 	if ($job =~ /Acolyte|Priest|Bishop/) { $cap{717} = 30; $cap{523} = 10; }       # Blue Gemstone: Sanctuary/Magnus/Resurrection; Holy Water: Aspersio
 	elsif ($job =~ /Mage|Wizard|Warlock|Sage/) { $cap{717} = 15; }                 # Blue Gemstone: Fire Pillar/Safety Wall
+	$pickupitems{$_} = (($classeOn || $jobOn) ? 1 : 0) for keys %questIds;
 	for my $id (601, 602, 715, 716, 717, 523) { $pickupitems{$id} = (($n{$id} || 0) < ($cap{$id} || 0)) ? 1 : 0; }
 }
 
