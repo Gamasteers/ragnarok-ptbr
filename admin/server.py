@@ -270,6 +270,9 @@ class H(BaseHTTPRequestHandler):
             elif u.path == '/api/equip':
                 out = sql("SELECT c.name,c.class,c.base_level,c.job_level,i.nameid,'',i.refine,i.equip,i.card0 FROM `char` c LEFT JOIN inventory i ON i.char_id=c.char_id AND i.equip>0 ORDER BY c.name,i.equip")
                 self.send_json({'rows': [l.split('\t') for l in out.strip().split('\n') if l]})
+            elif u.path == '/api/zeny':
+                out = sql("SELECT name,zeny FROM `char` ORDER BY name")
+                self.send_json({'rows': [l.split('\t') for l in out.strip().split('\n') if l]})
             elif u.path == '/api/vars':
                 n = q.get('name', [''])[0]; pre = q.get('prefix', [''])[0]
                 if not valid_name(n) or not re.fullmatch(r'[A-Za-z0-9_#]{1,30}', pre or 'x'): raise ValueError('param')
