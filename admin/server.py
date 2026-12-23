@@ -218,6 +218,15 @@ def cash_give(name, amount):
     sql("INSERT INTO ptbr_cash_queue (char_name, amount) VALUES ('%s', %d)" % (name, amount))
     return True
 
+def zeny_bots(amount):
+    amount = int(amount)
+    if not 1 <= amount <= 10000000: raise ValueError('quantidade invalida')
+    nomes = ','.join("'%s'" % valid_name(b) for b in BOTS)
+    if sql("SELECT COUNT(*) FROM `char` WHERE online=1 AND name IN (%s)" % nomes).strip() != '0':
+        raise ValueError('pare os bots antes: personagem online sobrescreve o zeny')
+    sql("UPDATE `char` SET zeny = zeny + %d WHERE name IN (%s)" % (amount, nomes))
+    return True
+
 def containers():
     st, body = docker('GET', '/containers/json?all=1')
     out = {}
@@ -290,6 +299,7 @@ class H(BaseHTTPRequestHandler):
             elif u.path == '/api/ratios': self.send_json({'ratios': write_ratios(data.get('ratios', []))})
             elif u.path == '/api/flags': write_flags(data); self.send_json(flags_view())
             elif u.path == '/api/cash': cash_give(data.get('name'), data.get('amount')); self.send_json({'ok': True})
+            elif u.path == '/api/zeny': zeny_bots(data.get('amount')); self.send_json({'ok': True})
             elif u.path == '/api/act': act(data.get('target'), data.get('action')); self.send_json({'ok': True})
             else: self.send_json({'erro': 'nao encontrado'}, 404)
         except Exception as e: self.send_json({'erro': str(e)}, 400)
