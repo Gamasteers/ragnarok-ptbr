@@ -597,6 +597,37 @@ sub stuckTick {
 	if ($leader && $leader ne $char->{name}) { Commands::run("c \@ireneparty lider $leader"); }
 	else { $char->useTeleport(1); }
 }
+
+# --- identificar equipamento: compra Magnifier (consumivel) na cidade e usa em tudo que estiver sem identificar
+my $lastIdent = 0;
+my $buyGearId;
+sub gearPending {
+	return 0 unless $buyGearId && $char && $char->inventory && $char->inventory->isReady;
+	return (grep { $_->{nameID} == $buyGearId } @{ $char->inventory->getItems }) ? 0 : 1;
+}
+sub identTick {
+	my ($now) = @_;
+	return if $now - $lastIdent < 6;
+	$lastIdent = $now;
+	return unless $char && $char->inventory && $char->inventory->isReady && !$char->{dead};
+	if (@::identifyID) {                                   # lista aberta: identifica o proximo
+		Commands::run('identify 0');
+		return;
+	}
+	my ($lupa, $sem) = (undef, 0);
+	for my $it (@{ $char->inventory->getItems }) {
+		$lupa = $it if $it->{nameID} == 611;
+		$sem++ if !$it->{identified} && !$it->{equipped} && ($it->{type} == 4 || $it->{type} == 5);
+	}
+	my $want = ($sem && inTown() && (!$lupa || $lupa->{amount} < ($sem > 5 ? 5 : $sem))) ? 'Magnifier' : '';
+	setIf('buyAuto_5', $want);
+	setIf('buyAuto_5_npc', $config{buyAuto_0_npc} // '') if $want;
+	setIf('buyAuto_5_minAmount', 1);
+	setIf('buyAuto_5_maxAmount', 5);
+	setIf('buyAuto_5_zeny', '> 1500');
+	return if busy();
+	Commands::run('is ' . $lupa->{binID}) if $lupa && $sem;
+}
 sub noTpTick {
 	my ($now) = @_;
 	return if $now < $noTpNext;
@@ -609,6 +640,7 @@ sub tick {
 	my $now = time;
 	noTpTick($now);
 	stuckTick($now);
+	identTick($now) unless $config{smartLoot_owner};
 	while (@queue && $queue[0][0] <= $now) {
 		my $q = shift @queue;
 		# cooldown: no maximo 1 fala a cada 3 min e 1 emote por minuto
@@ -777,7 +809,7 @@ sub healTick {
 	setIf('buyAuto_2_npc', $shopNpc) unless AI::inQueue('buyAuto');
 	setIf('buyAuto_2_minAmount', 3); setIf('buyAuto_2_maxAmount', 15);
 	flyHome($now) if $low && $pts == 0 && !following() && !$shopMap;
-	AI::clear('buyAuto') if !$low && AI::inQueue('buyAuto') && following();
+	AI::clear('buyAuto') if !$low && AI::inQueue('buyAuto') && following() && !gearPending() && !$config{buyAuto_5};
 	# vender: seguindo o dono, so quando estiver na cidade da loja (nunca larga ele no mapa)
 	my $canSell = !(following() && $field->baseName ne $shopMap);
 	setIf('sellAuto', $canSell ? 1 : 0);
@@ -906,7 +938,7 @@ sub gearTick {
 
 
 # --- 5b) compra de equipamento nas lojas de NPC da cidade: o melhor que a classe/nivel veste e o zeny paga
-my (%preco, %lojaEq, $lastBuyGear, $buyGearId);
+my (%preco, %lojaEq, $lastBuyGear);
 sub loadBuyData {
 	return if %preco;
 	for my $pair (['humano_precos.txt', \%preco], ['humano_lojas.txt', \%lojaEq]) {
