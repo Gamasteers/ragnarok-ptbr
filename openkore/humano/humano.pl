@@ -810,19 +810,19 @@ sub arrowTick {
 	}
 	Commands::run("eq $best->{binID}") if $best && !$eq;
 	my ($shopNpc) = nearShop();
-	# as lojas comuns deste servidor nao vendem mais flecha (nem Prontera); a de Izlude ainda vende
-	$shopNpc = 'izlude_in 57 110';
+	# as lojas comuns deste servidor nao vendem flecha: compra no NPC Consumiveis da praca de Prontera
+	$shopNpc = 'prontera 146 104';
 	setIf('buyAuto_1', 'Arrow');
 	setIf('buyAuto_1_npc', $shopNpc) unless AI::inQueue('buyAuto');
 	setIf('buyAuto_1_minAmount', 0);
 	setIf('buyAuto_1_maxAmount', 1500);
 	setIf('buyAuto_1_zeny', '> 500');
 	# sem flecha: NPC-teleporte ate Prontera (como um Kafra) se o mapa atual nao tem loja que venda flecha
-	if (!$n && !$config{smartLoot_owner} && $now - $arrowTp >= 60 && $field->baseName !~ /^(izlude|izlude_in)$/) {
+	if (!$n && !$config{smartLoot_owner} && $now - $arrowTp >= 60 && $field->baseName !~ /^(prontera|prt_in)$/) {
 		$arrowTp = $now;
 		AI::clear('route', 'mapRoute', 'move', 'attack', 'skill_use');
-		message "[humano] Sem flecha: indo de NPC-teleporte pra Izlude\n";
-		Commands::run("c \@ireneparty mapa izlude");
+		message "[humano] Sem flecha: indo de NPC-teleporte pra Prontera\n";
+		Commands::run("c \@ireneparty mapa prontera");
 	}
 	# quem segue o lider para de seguir enquanto compra flecha
 	if (!$n && !$config{smartLoot_owner} && $config{follow}) { $followOff = 1; configModify('follow', 0, 1); AI::clear('follow'); }
