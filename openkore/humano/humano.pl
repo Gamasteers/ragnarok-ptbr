@@ -10,6 +10,7 @@
 #         humano_bots  Lyra,Kael,...                     (outros bots: nao cumprimenta)
 package humano;
 our %radar;
+my ($shopTrip, $shopCool) = (0, 0);
 our $classeOn = 0;   # fazendo a quest de 2a classe   # posicoes vindas do servidor (#pos)
 use strict;
 use Plugins;
@@ -1681,7 +1682,6 @@ sub holyEnd {
 	configModify($_, $holyOld{$_}, 1) for keys %holyOld;
 	setIf('buyAuto_6', ''); $holyTrip = 0; $::holyTrip = 0;
 }
-my ($shopTrip, $shopCool) = (0, 0);
 sub shopTripTick {
 	my ($now) = @_;
 	return 0 unless $config{smartLoot_owner} && $char && $field && $char->inventory && $char->inventory->isReady;
