@@ -51132,540 +51132,540 @@ tbl_extra = {
 		costume = false
 	},
 	[25670] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Defense)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Defense)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25671] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Magic Defense)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Magic Defense)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25672] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Vit)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Vit)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25673] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Luk)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Luk)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25674] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Str)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Str)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25675] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Agi)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Agi)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25676] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Int)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Int)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25677] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Dex)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Dex)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25678] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (HP recovery)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (HP recovery)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25679] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (SP recovery)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (SP recovery)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25680] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Spell)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Spell)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25681] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Attack Speed)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Attack Speed)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25682] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Fatal)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Fatal)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25683] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Expert Archer)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Expert Archer)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25684] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Vital)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Vital)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25685] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Mental)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Mental)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25686] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Heal)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Heal)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25687] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Power)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Power)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25688] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Magic)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Magic)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25689] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Shooter)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Shooter)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25690] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Fast)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Fast)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25691] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Caster)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Caster)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25692] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Critical)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Critical)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25693] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Delay after skill)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Delay after skill)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25694] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Fixed Casting)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Fixed Casting)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25695] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Above All)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Above All)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25696] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Drain Life)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Drain Life)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25697] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Drain Soul)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Drain Soul)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25698] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Magic Healing)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Magic Healing)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25699] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Magic Soul)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Magic Soul)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25700] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Unlimited Vital)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Unlimited Vital)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25701] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Spell Buster)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Spell Buster)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25702] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Firing Shot)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Firing Shot)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25703] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Overpower)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Overpower)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25704] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Fatal Flash)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Fatal Flash)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[25705] = {
-		unidentifiedDisplayName = "?",
+		unidentifiedDisplayName = "Modification Module (Lucky Strike)",
 		unidentifiedResourceName = "젤로피",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
+		identifiedDisplayName = "Modification Module (Lucky Strike)",
 		identifiedResourceName = "젤로피",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
@@ -54982,735 +54982,882 @@ tbl_extra = {
 		costume = false
 	},
 	[27291] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Ancient Tri Joint Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Ancient Tri Joint Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"ATQ +30",
+			"HP Max. % -1",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27292] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Ancient Stalactic Golem Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Ancient Stalactic Golem Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27293] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Ancient Megalith Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Ancient Megalith Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"MATQ +30",
+			"SP Max. % -1",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27294] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Ancient Tao Gunka Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Ancient Tao Gunka Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Low, Head Mid, Head Top^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27295] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Ancient Stone Shooter Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Ancient Stone Shooter Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27296] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Ancient Wootan Shooter Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Ancient Wootan Shooter Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27297] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Ancient Wootan Fighter Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Ancient Wootan Fighter Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Critico +5",
+			"Dano Critico % +10",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27298] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Ancient Wootan Defender Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Ancient Wootan Defender Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27301] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Labyrinth Doppelganger Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Labyrinth Doppelganger Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +10",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27304] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "E EA2S Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "E EA2S Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27305] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "EL A17T Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "EL A17T Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27306] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Bellare Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Bellare Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Precisao +20",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27307] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Greater Bellare Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Greater Bellare Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Precisao +20",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27308] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Sanare Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Sanare Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27309] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Greater Sanare Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Greater Sanare Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Low, Head Mid, Head Top^000000",
+			"^FFFFFF_^000000",
+			"MATQ +10",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27310] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Plaga Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Plaga Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Low, Head Mid, Head Top^000000",
+			"^FFFFFF_^000000",
+			"MATQ +10",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27311] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Mutant Plaga Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Mutant Plaga Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Precisao +20",
+			"ATQ +15",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27312] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Dolor Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Dolor Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Demonio +5%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27313] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Mutant Dolor Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Mutant Dolor Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Critico +7",
+			"ATQ +15",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27314] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Venenum Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Venenum Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Bruto +15%",
+			"Dano fisico contra Jogadores Doram +15%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27315] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Mutant Venenum Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Mutant Venenum Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"^FFFFFF_^000000",
+			"Dano magico contra Bruto +15%",
+			"Dano magico contra Jogadores Doram +15%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27316] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Twin Caput Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Twin Caput Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Armor^000000",
+			"^FFFFFF_^000000",
+			"DEF +50",
+			"Resistencia a elemento Veneno +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27317] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Mutant Twin Caput Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Mutant Twin Caput Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Amorfo +5%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27318] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Miguel Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Miguel Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +20",
+			"Dano recebido de Todas as racas +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27319] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "R48-85-BESTIA Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "R48-85-BESTIA Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Armor^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra elemento Veneno +40%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27320] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "E-EA1L Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "E-EA1L Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27321] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Despair God Morocc Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Despair God Morocc Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +10",
+			"HP Max. % -50",
+			"Dano fisico contra Humanoide +30%",
+			"Dano fisico contra Jogadores Humanos +30%",
+			"Dano fisico contra Anjo +30%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27322] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Demon God's Apostle Ahat Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Demon God's Apostle Ahat Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"SP Max. % +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27323] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Demon God's Apostle Shnaim Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Demon God's Apostle Shnaim Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27324] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Brinaranea Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Brinaranea Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27325] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Muspellskoll Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Muspellskoll Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Hand^000000",
+			"^FFFFFF_^000000",
+			"Resistencia a elemento Fogo +30%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27326] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Morocc's Minion Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Morocc's Minion Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Armor^000000",
+			"^FFFFFF_^000000",
+			"ATQ +100",
+			"ASPD % +25",
+			"HP Max. % -20",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27327] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Grim Reaper Ankou Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Grim Reaper Ankou Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Low, Head Mid, Head Top^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +25",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27328] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Corrupt Life Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Corrupt Life Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Low, Head Mid, Head Top^000000",
+			"^FFFFFF_^000000",
+			"HP Max. +500",
+			"SP Max. +50",
+			"Dano recebido de Anjo +50%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27329] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Curse Eater King Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Curse Eater King Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Armor^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra elemento Fogo +40%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27330] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Kronecker Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Kronecker Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Accessory^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27331] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Kronecker G. Heine Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Kronecker G. Heine Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Accessory^000000",
+			"^FFFFFF_^000000",
+			"Tempo de conjuracao variavel % -5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27332] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Skia Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Skia Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Accessory^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27333] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Skia Nerius Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Skia Nerius Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Accessory^000000",
+			"^FFFFFF_^000000",
+			"ASPD % +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27334] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Chaotic Baphomet Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Chaotic Baphomet Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Armor^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +25",
+			"Dano recebido de Demonio +5%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27335] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Chaotic Baphomet Junior Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Chaotic Baphomet Junior Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27336] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Chaotic Sidewinder Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Chaotic Sidewinder Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Hand^000000",
+			"^FFFFFF_^000000",
+			"Resistencia a elemento Veneno +15%",
+			"Dano recebido de Bruto -15%",
+			"Dano recebido de Jogadores Doram -15%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27337] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Chaotic Hunter Fly Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Chaotic Hunter Fly Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Hand^000000",
+			"^FFFFFF_^000000",
+			"Resistencia a elemento Vento +15%",
+			"Dano recebido de Inseto -15%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27338] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Chaotic Mantis Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Chaotic Mantis Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"STR +3",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27339] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Chaotic Ghostring Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Chaotic Ghostring Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"ATQ +20",
+			"Dano fisico contra tamanho Pequeno +25%",
+			"Dano fisico contra tamanho Grande +25%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27340] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Chaotic Killer Mantis Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Chaotic Killer Mantis Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +3",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27341] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Chaotic Poporing Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Chaotic Poporing Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Hand^000000",
+			"^FFFFFF_^000000",
+			"Resistencia a elemento Agua +15%",
+			"Dano recebido de Peixe -15%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27342] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Chaotic Stem Worm Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Chaotic Stem Worm Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"^FFFFFF_^000000",
+			"Precisao +10",
+			"Resistencia a elemento Terra +20%",
+			"Resistencia a elemento Neutro +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27343] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Chaotic Acolyte Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Chaotic Acolyte Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Accessory^000000",
+			"^FFFFFF_^000000",
+			"Atraso apos habilidade % -4",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
@@ -55755,270 +55902,334 @@ tbl_extra = {
 		costume = false
 	},
 	[27346] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Rigid Muspellskoll Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Rigid Muspellskoll Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano recebido de Dragao -30%",
+			"Dano recebido de Demonio -30%",
+			"Dano recebido de Bruto -30%",
+			"Dano recebido de Jogadores Doram -30%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27347] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Rigid Kaho Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Rigid Kaho Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano magico de elemento Terra +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27348] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Rigid Lava Golem Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Rigid Lava Golem Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27349] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Rigid Explosion Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Rigid Explosion Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano recebido de Dragao -15%",
+			"Resistencia a elemento Fogo +15%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27350] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Rigid Earth Deleter Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Rigid Earth Deleter Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Low, Head Mid, Head Top^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27351] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Rigid Sky Deleter Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Rigid Sky Deleter Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Low, Head Mid, Head Top^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27352] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Rigid Nightmare Terror Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Rigid Nightmare Terror Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"SP Max. % +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27353] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Rigid Blazer Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Rigid Blazer Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano recebido de Demonio -15%",
+			"Resistencia a elemento Neutro +15%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27354] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Polluted Raydric Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Polluted Raydric Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Armor^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27355] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Polluted Raydric Archer Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Polluted Raydric Archer Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +10",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27356] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Frozen Gargoyle Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Frozen Gargoyle Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano recebido de tamanho Medio -25%",
+			"Dano recebido de tamanho Grande -25%",
+			"Dano recebido de tamanho Pequeno +5%",
+			"DEF +20",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27357] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Polluted Sting Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Polluted Sting Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Armor^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27358] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Prison Breaker Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Prison Breaker Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"^FFFFFF_^000000",
+			"Resistencia a elemento Vento +30%",
+			"Resistencia a elemento Veneno +30%",
+			"Resistencia a elemento Sombrio +30%",
+			"Resistencia a elemento Terra +30%",
+			"Resistencia a elemento Morto-vivo +30%",
+			"Resistencia a elemento Sagrado -100%",
+			"Resistencia a elemento Fantasma -100%",
+			"Resistencia a elemento Fogo -100%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27359] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Ice Ghost Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Ice Ghost Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano magico de elemento Agua +15%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27360] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Flame Ghost Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Flame Ghost Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano magico de elemento Fogo +15%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27361] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Polluted Wanderer Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Polluted Wanderer Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra tamanho Grande +30%",
+			"Dano fisico contra tamanho Medio +30%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27362] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Polluted Queen Spider Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Polluted Queen Spider Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"^FFFFFF_^000000",
+			"Resistencia a elemento Todos os elementos -30%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27363] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Polluted Dark Lord Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Polluted Dark Lord Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Accessory^000000",
+			"^FFFFFF_^000000",
+			"ASPD +1",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
@@ -56335,120 +56546,148 @@ tbl_extra = {
 		costume = false
 	},
 	[27381] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Himmelmez's Phantom Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Himmelmez's Phantom Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"^FFFFFF_^000000",
+			"Resistencia a elemento Todos os elementos -30%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27382] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Prime Corruption Root Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Prime Corruption Root Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"^FFFFFF_^000000",
+			"MATQ +30",
+			"ATQ +30",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27383] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Amdarais's Phantom Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Amdarais's Phantom Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +10",
+			"SP Max. % +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27384] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Mutated White Knight Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Mutated White Knight Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"MATQ +15",
+			"Dano magico contra tamanho Medio +20%",
+			"Dano magico contra tamanho Grande +20%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27385] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Mutated Khalitzburg Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Mutated Khalitzburg Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Hand^000000",
+			"^FFFFFF_^000000",
+			"MDEF +10",
+			"Dano recebido de tamanho Medio -25%",
+			"Dano recebido de tamanho Grande -25%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27386] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Cursed Raydric Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Cursed Raydric Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Accessory^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Morto-vivo +5%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27387] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Cursed Raydric Archer Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Cursed Raydric Archer Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Accessory^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Demonio +5%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27388] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Cursed Servant Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Cursed Servant Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
@@ -56527,60 +56766,68 @@ tbl_extra = {
 		costume = false
 	},
 	[27393] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Kathryn Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Kathryn Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Top, Head Mid, Head Low^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27394] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Kathryn Wigner Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Kathryn Wigner Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Top, Head Mid, Head Low^000000",
+			"^FFFFFF_^000000",
+			"Tempo de conjuracao variavel % -5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27395] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Isaac Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Isaac Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Top, Head Mid, Head Low^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[27396] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Isaac Wigner Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Isaac Wigner Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Top, Head Mid, Head Low^000000",
+			"^FFFFFF_^000000",
+			"Atraso apos habilidade % -5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
@@ -61376,14 +61623,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29427] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Sura Stone II (Garment)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Sura Stone II (Garment)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Knucklearrow +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61539,14 +61788,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29513] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "High Priest Stone (Upper)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "High Priest Stone (Upper)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61554,14 +61803,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29514] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "High Priest Stone (Middle)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "High Priest Stone (Middle)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61569,14 +61818,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29515] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "High Priest Stone (Bottom)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "High Priest Stone (Bottom)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Magnus +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61584,14 +61835,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29516] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Archbishop Stone (Garment)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Archbishop Stone (Garment)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Adoramus +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61599,14 +61852,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29517] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Paladin Stone (Upper)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Paladin Stone (Upper)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61614,14 +61867,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29518] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Paladin Stone (Middle)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Paladin Stone (Middle)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61629,14 +61882,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29519] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Paladin Stone (Bottom)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Paladin Stone (Bottom)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Holycross +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61644,14 +61899,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29520] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Royal Guard Stone (Garment)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Royal Guard Stone (Garment)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Banishingpoint +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61659,14 +61916,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29521] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Assassin Cross Stone (Upper)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Assassin Cross Stone (Upper)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61674,14 +61931,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29522] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Assassin Cross Stone (Middle)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Assassin Cross Stone (Middle)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61689,14 +61946,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29523] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Assassin Cross Stone (Bottom)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Assassin Cross Stone (Bottom)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Sonicblow +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61704,14 +61963,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29524] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Assassin Cross Stone (Garment)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Assassin Cross Stone (Garment)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Rollingcutter +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61756,14 +62017,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29527] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (DEF)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (DEF)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"DEF +25",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61771,14 +62034,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29528] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (MDEF)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (MDEF)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MDEF +2",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61786,14 +62051,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29529] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (HP Recovery)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (HP Recovery)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61801,14 +62066,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29530] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (Spirit)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (Spirit)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"SP Max. % +5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61816,14 +62083,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29531] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (Health)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (Health)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61831,14 +62100,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29532] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (SP Recovery)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (SP Recovery)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61846,14 +62115,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29533] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (Heal)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (Heal)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Poder de cura % +5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61861,14 +62132,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29534] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (ATK)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (ATK)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61876,14 +62149,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29535] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (MATK)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (MATK)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61891,14 +62166,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29536] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (Sharpshooter)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (Sharpshooter)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61906,14 +62183,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29537] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (Speed)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (Speed)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ASPD +1",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61921,14 +62200,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29538] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (Caster)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (Caster)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Tempo de conjuracao variavel % -5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61936,14 +62217,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29539] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (Critical)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (Critical)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Critico +10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61951,14 +62234,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29540] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (Global Delay)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (Global Delay)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Atraso apos habilidade % -5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61966,14 +62251,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29541] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (Fixed Casting)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (Fixed Casting)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Conjuracao fixa (s) -300",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61981,14 +62268,18 @@ tbl_extra = {
 		costume = false
 	},
 	[29542] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (Above All)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (Above All)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Resistencia a elemento Todos os elementos +5%",
+			"Dano recebido de Jogadores Humanos +5%",
+			"Dano recebido de Jogadores Doram +5%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -61996,14 +62287,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29543] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (Drain Life)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (Drain Life)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62011,14 +62302,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29544] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (Drain Soul)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (Drain Soul)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62026,14 +62317,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29545] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (Magic Healing)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (Magic Healing)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62041,14 +62332,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29546] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (Magic Soul)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (Magic Soul)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62056,14 +62347,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29547] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (Unlimited Vitality)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (Unlimited Vitality)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62071,14 +62362,17 @@ tbl_extra = {
 		costume = false
 	},
 	[29548] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (Spell Buster)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (Spell Buster)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +15",
+			"ATQ % -15",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62086,14 +62380,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29549] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (Fierce Shooter)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (Fierce Shooter)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62101,14 +62397,17 @@ tbl_extra = {
 		costume = false
 	},
 	[29550] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (Overpower)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (Overpower)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +15",
+			"MATQ % -15",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62116,14 +62415,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29551] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (Fatal Flash)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (Fatal Flash)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62131,14 +62432,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29552] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Modification Orb (Lucky Strike)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Modification Orb (Lucky Strike)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62146,14 +62447,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29579] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Racing (Star Gladiator) 1Lv",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Racing (Star Gladiator) 1Lv",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62161,14 +62462,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29580] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Racing (Star Gladiator) 2Lv",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Racing (Star Gladiator) 2Lv",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62176,14 +62477,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29581] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Racing (Star Gladiator) 3Lv",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Racing (Star Gladiator) 3Lv",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62191,14 +62492,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29582] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Racing (Soul Linker) 1Lv",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Racing (Soul Linker) 1Lv",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62206,14 +62507,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29583] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Racing (Soul Linker) 2Lv",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Racing (Soul Linker) 2Lv",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62221,14 +62522,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29584] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Racing (Soul Linker) 3Lv",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Racing (Soul Linker) 3Lv",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62269,14 +62570,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29587] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Flash",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Flash",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62284,14 +62585,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29588] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Power",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Power",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62299,14 +62600,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29589] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Celestial",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Celestial",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62314,14 +62615,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29590] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Divine Power",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Divine Power",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62329,14 +62630,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29591] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Rigid Body",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Rigid Body",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62344,14 +62645,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29592] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Hundred Lucks",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Hundred Lucks",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62376,14 +62677,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29594] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Seyren's Memory",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Seyren's Memory",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62391,14 +62692,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29595] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Howard's Memory",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Howard's Memory",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62406,14 +62707,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29596] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Eremes's Memory",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Eremes's Memory",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62421,14 +62722,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29598] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Catherine's Memory",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Catherine's Memory",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62436,14 +62737,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29599] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Margaretha's Memory",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Margaretha's Memory",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62451,14 +62752,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29600] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Cecil's Memory",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Cecil's Memory",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62466,14 +62767,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29601] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Randel's Memory",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Randel's Memory",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62481,14 +62782,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29602] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Flamel's Memory",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Flamel's Memory",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62496,14 +62797,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29603] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Gertie's Memory",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Gertie's Memory",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62511,14 +62812,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29604] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Celia's Memory",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Celia's Memory",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62526,14 +62827,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29605] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Chen's Memory",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Chen's Memory",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62541,14 +62842,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29606] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Trentini's Memory",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Trentini's Memory",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62556,14 +62857,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29607] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Alphoccio's Memory",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Alphoccio's Memory",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62571,14 +62872,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29611] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Sura Stone II (Bottom)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Sura Stone II (Bottom)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62586,14 +62887,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29612] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Sura Stone II (Middle)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Sura Stone II (Middle)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Combofinish +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62601,14 +62904,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29613] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Sura Stone II (Upper)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Sura Stone II (Upper)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Chaincrush +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62616,14 +62921,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29614] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Sorcerer Stone II (Garment)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Sorcerer Stone II (Garment)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Diamonddust +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62631,14 +62938,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29615] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Sorcerer Stone II (Bottom)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Sorcerer Stone II (Bottom)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62646,14 +62953,18 @@ tbl_extra = {
 		costume = false
 	},
 	[29616] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Sorcerer Stone II (Middle)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Sorcerer Stone II (Middle)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Firebolt +20%",
+			"Dano de Coldbolt +20%",
+			"Dano de Lightningbolt +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62661,14 +62972,17 @@ tbl_extra = {
 		costume = false
 	},
 	[29617] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Sorcerer Stone II (Upper)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Sorcerer Stone II (Upper)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Earthspike +20%",
+			"Dano de Heavendrive +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62676,14 +62990,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29618] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Shadow Chaser Stone II (Garment)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Shadow Chaser Stone II (Garment)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Fatalmenace +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62691,14 +63007,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29619] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Stalker Stone II (Lower)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Stalker Stone II (Lower)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62706,14 +63022,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29620] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Stalker Stone II (Middle)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Stalker Stone II (Middle)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Backstap +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62721,14 +63039,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29621] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Stalker Stone II (Upper)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Stalker Stone II (Upper)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62820,14 +63138,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29651] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Soul Linker Stone (Upper)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Soul Linker Stone (Upper)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62835,14 +63153,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29652] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Soul Linker Stone (Middle)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Soul Linker Stone (Middle)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Sma +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62850,14 +63170,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29653] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Soul Linker Stone (Bottom)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Soul Linker Stone (Bottom)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62865,14 +63185,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29654] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Soul Reaper Stone (Garment)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Soul Reaper Stone (Garment)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Swhoo +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62880,14 +63202,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29655] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Star Gladiator Stone (Upper)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Star Gladiator Stone (Upper)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62895,14 +63217,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29656] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Star Gladiator Stone (Middle)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Star Gladiator Stone (Middle)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62910,14 +63232,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29657] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Star Gladiator Stone (Bottom)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Star Gladiator Stone (Bottom)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62925,14 +63247,19 @@ tbl_extra = {
 		costume = false
 	},
 	[29658] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Star Emperor Stone (Garment)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Star Emperor Stone (Garment)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Fallingstar Atk +20%",
+			"Dano de Fallingstar Atk2 +20%",
+			"Dano de Solarburst +20%",
+			"Dano de Fullmoonkick +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62940,14 +63267,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29659] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Ninja Stone (Upper)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Ninja Stone (Upper)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62955,14 +63282,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29660] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Ninja Stone (Middle)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Ninja Stone (Middle)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Huuma +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62970,14 +63299,18 @@ tbl_extra = {
 		costume = false
 	},
 	[29661] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Ninja Stone (Bottom)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Ninja Stone (Bottom)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Bakuenryu +20%",
+			"Dano de Hyousyouraku +20%",
+			"Dano de Kamaitachi +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -62985,14 +63318,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29662] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Kagerou Stone (Garment)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Kagerou Stone (Garment)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Huumaranka +25%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63000,14 +63335,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29663] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Oboro Stone (Garment)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Oboro Stone (Garment)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Kouenka +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63015,14 +63352,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29664] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Gunslinger Stone (Upper)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Gunslinger Stone (Upper)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63030,14 +63367,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29665] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Gunslinger Stone (Middle)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Gunslinger Stone (Middle)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Desperado +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63045,14 +63384,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29666] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Gunslinger Stone (Bottom)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Gunslinger Stone (Bottom)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63060,14 +63399,17 @@ tbl_extra = {
 		costume = false
 	},
 	[29667] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Rebellion Stone (Garment)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Rebellion Stone (Garment)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Hammer Of God +20%",
+			"Dano de R Trip +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63075,14 +63417,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29668] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Doram Stone (Upper)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Doram Stone (Upper)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63090,14 +63432,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29669] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Doram Stone (Middle)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Doram Stone (Middle)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Lunaticcarrotbeat +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63105,14 +63449,16 @@ tbl_extra = {
 		costume = false
 	},
 	[29670] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Doram Stone (Bottom)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Doram Stone (Bottom)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Sv Stemspear +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63120,14 +63466,17 @@ tbl_extra = {
 		costume = false
 	},
 	[29671] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Doram Stone (Garment)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Doram Stone (Garment)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Pickypeck +20%",
+			"Dano de Cn Meteor +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63135,14 +63484,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29672] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Temporal Jewel (STR) Lv 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Temporal Jewel (STR) Lv 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63150,14 +63499,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29673] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Temporal Jewel (STR) Lv 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Temporal Jewel (STR) Lv 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63165,14 +63514,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29674] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Temporal Jewel (STR) Lv 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Temporal Jewel (STR) Lv 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63180,14 +63529,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29675] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Temporal Jewel (AGI) Lv 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Temporal Jewel (AGI) Lv 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63195,14 +63544,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29676] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Temporal Jewel (AGI) Lv 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Temporal Jewel (AGI) Lv 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63210,14 +63559,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29677] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Temporal Jewel (AGI) Lv 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Temporal Jewel (AGI) Lv 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63225,14 +63574,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29678] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Temporal Jewel (VIT) Lv 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Temporal Jewel (VIT) Lv 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63240,14 +63589,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29679] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Temporal Jewel (VIT) Lv 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Temporal Jewel (VIT) Lv 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63255,14 +63604,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29680] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Temporal Jewel (VIT) Lv 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Temporal Jewel (VIT) Lv 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63270,14 +63619,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29681] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Temporal Jewel (INT) Lv 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Temporal Jewel (INT) Lv 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63285,14 +63634,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29682] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Temporal Jewel (INT) Lv 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Temporal Jewel (INT) Lv 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63300,14 +63649,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29683] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Temporal Jewel (INT) Lv 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Temporal Jewel (INT) Lv 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63315,14 +63664,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29684] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Temporal Jewel (DEX) Lv 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Temporal Jewel (DEX) Lv 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63330,14 +63679,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29685] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Temporal Jewel (DEX) Lv 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Temporal Jewel (DEX) Lv 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63345,14 +63694,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29686] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Temporal Jewel (DEX) Lv 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Temporal Jewel (DEX) Lv 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63360,14 +63709,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29687] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Temporal Jewel (LUK) Lv 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Temporal Jewel (LUK) Lv 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63375,14 +63724,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29688] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Temporal Jewel (LUK) Lv 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Temporal Jewel (LUK) Lv 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -63390,14 +63739,14 @@ tbl_extra = {
 		costume = false
 	},
 	[29689] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Temporal Jewel (LUK) Lv 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Temporal Jewel (LUK) Lv 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -100114,1140 +100463,1470 @@ tbl_extra = {
 		costume = false
 	},
 	[300000] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "IDTest Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "IDTest Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"AGI +1",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300001] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Poisonous Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Poisonous Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra elemento Veneno +25%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300002] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Toxious Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Toxious Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Armor^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +10",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300003] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "White Porcellio Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "White Porcellio Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"ATQ +20",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300004] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Neo Mineral Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Neo Mineral Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"^FFFFFF_^000000",
+			"DEF +30",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300005] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Abyssman Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Abyssman Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +10",
+			"Dano de Earthgrave +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300006] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Jewelry Ant Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Jewelry Ant Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Accessory^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300007] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Jeweled Ungoliant Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Jeweled Ungoliant Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Armor^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra elemento Fogo +40%",
+			"Dano fisico contra elemento Agua +40%",
+			"Dano fisico contra Amorfo +40%",
+			"Dano fisico contra Planta +40%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300008] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Angelgolt Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Angelgolt Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano magico contra Demonio +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300009] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Spectrum Plasma Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Spectrum Plasma Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300010] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Arch Plasma Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Arch Plasma Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300011] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Holy Frus Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Holy Frus Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300012] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Holy Skogul Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Holy Skogul Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"Poder de cura % +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300013] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Reginleif Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Reginleif Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Armor^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +30",
+			"HP Max. % -15",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300014] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Ingrid Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Ingrid Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Armor^000000",
+			"^FFFFFF_^000000",
+			"ATQ % -15",
+			"HP Max. % +40",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300015] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Purple Ferus Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Purple Ferus Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Top, Head Mid, Head Low^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +3",
+			"HP Max. % -5",
+			"SP Max. % -5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300016] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Treasure Mimic Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Treasure Mimic Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"^FFFFFF_^000000",
+			"Critico +5",
+			"Esquiva +30",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300017] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Black Acidus Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Black Acidus Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra elemento Sombrio +25%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300018] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Silver Acidus Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Silver Acidus Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra elemento Sagrado +25%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300019] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Bone Ferus Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Bone Ferus Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Accessory^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Dragao +5%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300020] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Bone Acidus Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Bone Acidus Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Accessory^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Bruto +5%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300021] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Bone Detardeurus Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Bone Detardeurus Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Armor^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Morto-vivo +40%",
+			"Dano fisico contra Dragao +40%",
+			"Dano fisico contra elemento Fantasma +40%",
+			"Dano fisico contra elemento Morto-vivo +40%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300076] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Broken Beta Guards Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Broken Beta Guards Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"VIT +3",
+			"HP Max. % +10",
+			"Dano de Banishingpoint +10%",
+			"Dano de Cannonspear +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300077] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Broken Omega Cleaner Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Broken Omega Cleaner Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"VIT +1",
+			"DEX +2",
+			"HP Max. % +10",
+			"Dano de Axeboomerang +10%",
+			"Dano de Vulcanarm +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300078] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Sweety Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Sweety Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano de Firedance +60%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300079] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Red Pepper Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Red Pepper Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Armor^000000",
+			"^FFFFFF_^000000",
+			"Dano magico contra Peixe +30%",
+			"Dano magico contra Amorfo +30%",
+			"Dano magico de elemento Sagrado +30%",
+			"Dano magico de elemento Agua +30%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300080] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Senior Red Pepper Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Senior Red Pepper Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Armor^000000",
+			"^FFFFFF_^000000",
+			"Dano magico contra Peixe +50%",
+			"Dano magico contra Amorfo +50%",
+			"Dano magico de elemento Sagrado +50%",
+			"Dano magico de elemento Agua +50%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300081] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Research Assistant Bot Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Research Assistant Bot Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"INT +2",
+			"HP Max. % +10",
+			"SP Max. % +10",
+			"Dano de Fireball +25%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300082] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Senior Assistant Bot Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Senior Assistant Bot Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300083] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Dry Rafflesia Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Dry Rafflesia Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"AGI +2",
+			"HP Max. % +10",
+			"SP Max. % +10",
+			"Dano de Kunai +15%",
+			"Dano de Hyousensou +15%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300084] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Senior Dry Rafflesia Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Senior Dry Rafflesia Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"^FFFFFF_^000000",
+			"Resistencia a elemento Sagrado +30%",
+			"Esquiva +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300085] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Special Alnoldi Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Special Alnoldi Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"STR +2",
+			"HP Max. % +10",
+			"SP Max. % +10",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300086] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Senior Special Alnoldi Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Senior Special Alnoldi Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300087] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Broken Gardener Beta Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Broken Gardener Beta Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"LUK +2",
+			"HP Max. % +10",
+			"SP Max. % +10",
+			"Dano de Sv Stemspear +10%",
+			"Dano de Scaroftarou +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300088] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Senior Broken Gardener Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Senior Broken Gardener Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Precisao +20",
+			"Dano de Fallingstar Atk2 +15%",
+			"Dano de Fullmoonkick +15%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300089] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Verporta Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Verporta Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"STR +2",
+			"HP Max. % +10",
+			"SP Max. % +10",
+			"Dano de Magnum +25%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300090] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Verporte Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Verporte Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"Custo de SP % +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300091] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Papila Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Papila Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"DEX +2",
+			"HP Max. % +10",
+			"SP Max. % +10",
+			"Dano de Spreadattack +10%",
+			"Dano de Desperado +10%",
+			"Dano de Fullbuster +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300092] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Senior Papila Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Senior Papila Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"LUK +2",
+			"HP Max. % +10",
+			"SP Max. % +10",
+			"Dano de Cartrevolution +50%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300093] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Papila Ruba Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Papila Ruba Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"INT +2",
+			"HP Max. % +10",
+			"SP Max. % +10",
+			"Dano de Holylight +50%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300094] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Senior Papila Ruba Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Senior Papila Ruba Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300095] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Papila Cae Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Papila Cae Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"DEX +2",
+			"HP Max. % +10",
+			"SP Max. % +10",
+			"Dano de Shower +25%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300096] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Senior Papila Cae Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Senior Papila Cae Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"MATQ +20",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300097] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Aries Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Aries Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"AGI +2",
+			"HP Max. % +10",
+			"SP Max. % +10",
+			"Dano de Poison +25%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300098] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Senior Aries Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Senior Aries Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"^FFFFFF_^000000",
+			"MATQ +5",
+			"Dano de Kouenka +10%",
+			"Dano de Hyousensou +10%",
+			"Dano de Huujin +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300099] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Silva Papilia Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Silva Papilia Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano recebido de monstros comuns -20%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300100] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Gran Papilia Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Gran Papilia Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano recebido de chefes -25%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300101] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Broken Cleaner Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Broken Cleaner Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"STR +3",
+			"HP Max. % +10",
+			"Dano de Dragonbreath Water +10%",
+			"Dano de Dragonbreath +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300102] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Bath Administrator Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Bath Administrator Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"INT +3",
+			"HP Max. % +10",
+			"Dano de Spore Explosion +10%",
+			"Dano de Cartcannon +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300103] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Elder of Chung-Geum Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Elder of Chung-Geum Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"MATQ +15",
+			"Dano magico contra Humanoide +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300104] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Bookworm Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Bookworm Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"VIT +1",
+			"INT +2",
+			"HP Max. % +10",
+			"Dano de Diamonddust +10%",
+			"Dano de Psychic Wave +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300105] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Roaming Spellbook Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Roaming Spellbook Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"INT +3",
+			"HP Max. % +5",
+			"SP Max. % +5",
+			"Dano de Crimsonrock +10%",
+			"Dano de Comet +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300106] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Red Pitaya Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Red Pitaya Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300107] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Boss Pitaya Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Boss Pitaya Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300108] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Sewage Venenum Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Sewage Venenum Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"AGI +2",
+			"DEX +1",
+			"HP Max. % +10",
+			"Dano de Fatalmenace +10%",
+			"Dano de Triangleshot +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300109] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Sewage Cramp Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Sewage Cramp Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"STR +1",
+			"DEX +2",
+			"HP Max. % +10",
+			"Dano de Counterslash +10%",
+			"Dano de Rollingcutter +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300110] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Sewage Waterfall Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Sewage Waterfall Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"AGI +2",
+			"INT +1",
+			"HP Max. % +10",
+			"Dano de Bakuretsu +10%",
+			"Dano de Jyumonjikiri +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300111] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Elite Bellare Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Elite Bellare Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"AGI +2",
+			"INT +1",
+			"HP Max. % +10",
+			"Dano de Kouenka +10%",
+			"Dano de Hyousensou +10%",
+			"Dano de Huujin +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300112] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Spell Addicted Dolor Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Spell Addicted Dolor Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"VIT +1",
+			"INT +2",
+			"HP Max. % +10",
+			"Dano de Curseexplosion +10%",
+			"Dano de Swhoo +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300113] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Released Spell Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Released Spell Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"VIT +1",
+			"INT +2",
+			"HP Max. % +10",
+			"Dano de Severe Rainstorm Melee +10%",
+			"Dano de Reverberation +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300114] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Spell Addicted Plaga Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Spell Addicted Plaga Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300115] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Spell Addicted Sanare Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Spell Addicted Sanare Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"INT +2",
+			"DEX +1",
+			"HP Max. % +10",
+			"Dano de Adoramus +10%",
+			"Dano de Judex +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300116] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Powerful Spell Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Powerful Spell Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"STR +2",
+			"INT +1",
+			"HP Max. % +10",
+			"Dano de Rampageblaster +10%",
+			"Dano de Tigercannon +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300117] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Sharp Spell Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Sharp Spell Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"AGI +1",
+			"DEX +2",
+			"HP Max. % +10",
+			"Dano de Arrowstorm +10%",
+			"Dano de Clusterbomb +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300118] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Boiling Phen Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Boiling Phen Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"STR +2",
+			"VIT +1",
+			"HP Max. % +10",
+			"Dano de Fallingstar Atk +10%",
+			"Dano de Fallingstar Atk2 +10%",
+			"Dano de Fullmoonkick +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300119] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Boiling Swordfish Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Boiling Swordfish Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"AGI +1",
+			"DEX +2",
+			"HP Max. % +10",
+			"Dano de Hammer Of God +10%",
+			"Dano de R Trip +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300120] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Boiling Piranha Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Boiling Piranha Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +2",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300121] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Boiling Marc Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Boiling Marc Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300122] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Yellow Pitaya Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Yellow Pitaya Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"^FFFFFF_^000000",
+			"Resistencia a elemento Neutro +15%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300123] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Purple Pitaya Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Purple Pitaya Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"^FFFFFF_^000000",
+			"Resistencia a elemento Neutro +15%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300124] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Blue Pitaya Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Blue Pitaya Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300125] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Green Pitaya Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Green Pitaya Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"INT +1",
+			"LUK +2",
+			"HP Max. % +10",
+			"Dano de Cn Meteor +10%",
+			"Dano de Pickypeck +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300127] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300128] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Lugenburg Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Lugenburg Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Inseto +15%",
+			"Dano magico contra Inseto +15%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300129] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Poe Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Poe Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300130] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Poe Richard Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Poe Richard Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Planta +15%",
+			"Dano magico contra Planta +15%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
@@ -101404,180 +102083,214 @@ tbl_extra = {
 		costume = false
 	},
 	[300140] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Abysmal Sropho Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Abysmal Sropho Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300141] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Abysmal Obeaune Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Abysmal Obeaune Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"MATQ +30",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300142] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Abysmal Deviace Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Abysmal Deviace Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Peixe +5%",
+			"Dano fisico contra elemento Agua +5%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300143] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Abysmal Marse Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Abysmal Marse Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Hand^000000",
+			"^FFFFFF_^000000",
+			"Resistencia a elemento Terra +15%",
+			"Dano recebido de Inseto -15%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300144] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Abysmal Merman Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Abysmal Merman Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300145] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Abysmal Witch Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Abysmal Witch Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"^FFFFFF_^000000",
+			"Resistencia a elemento Todos os elementos -30%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300146] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Abysmal Sedora Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Abysmal Sedora Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300147] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Abysmal Swordfish Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Abysmal Swordfish Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Top, Head Mid, Head Low^000000",
+			"^FFFFFF_^000000",
+			"Resistencia a elemento Agua +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300148] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Abysmal Strouf Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Abysmal Strouf Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Armor^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +10",
+			"SP Max. % +5",
+			"Dano fisico contra elemento Agua +5%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300149] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Abysmal Phen Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Abysmal Phen Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"^FFFFFF_^000000",
+			"Resistencia a elemento Neutro +15%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300150] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Abysmal King Dramoh Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Abysmal King Dramoh Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Top, Head Mid, Head Low^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % -5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300151] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Abysmal Kraken Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Abysmal Kraken Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +25",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
@@ -101731,330 +102444,398 @@ tbl_extra = {
 		costume = false
 	},
 	[300170] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Rotten Tree Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Rotten Tree Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Armor^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Inseto +10%",
+			"Dano magico contra Inseto +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300171] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Grave Worm Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Grave Worm Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300172] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Brain Sucker Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Brain Sucker Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % -15",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300173] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Mosquilo Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Mosquilo Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"Tempo de conjuracao variavel % -7",
+			"ASPD % -3",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300174] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Melted Poring Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Melted Poring Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Top, Head Mid, Head Low^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +10",
+			"Resistencia a elemento Terra +1%",
+			"Resistencia a elemento Terra +3%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300175] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Unknown Creature Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Unknown Creature Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Accessory^000000",
+			"^FFFFFF_^000000",
+			"Resistencia a elemento Sagrado -10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300176] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Unidentified Creature card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Unidentified Creature card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"ASPD +1",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300177] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Arena Arhi Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Arena Arhi Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra tamanho Todos os tamanhos +5%",
+			"Dano magico contra tamanho Todos os tamanhos +5%",
+			"HP Max. +1000",
+			"Esquiva +35",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300178] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Arena Dio Anemos Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Arena Dio Anemos Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300179] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Arena Shoplifter Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Arena Shoplifter Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300180] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Arena Gangster Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Arena Gangster Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"ASPD % +10",
+			"Dano Critico % +7",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300181] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Arena Bully Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Arena Bully Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"ASPD % +7",
+			"Dano Critico % +10",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300182] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Arena Faymont Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Arena Faymont Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"SP Max. % +20",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300183] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Arena Ordre Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Arena Ordre Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300184] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Arena Blut Hase Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Arena Blut Hase Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +5",
+			"Dano a distancia % +7",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300185] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Arena Kuro Akuma Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Arena Kuro Akuma Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"Tempo de conjuracao variavel % -10",
+			"Dano de Kouenka +15%",
+			"Dano de Hyousensou +15%",
+			"Dano de Huujin +15%",
+			"Dano a distancia % +8",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300186] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Arena Ifodes Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Arena Ifodes Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"ASPD % +7",
+			"Dano corpo a corpo % +7",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300187] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Arena Odoric Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Arena Odoric Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"ASPD % +7",
+			"Dano a distancia % +7",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300188] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Arena Licheniyes Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Arena Licheniyes Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"Poder de cura % +20",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300189] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Arena Ju Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Arena Ju Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300190] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Arena Fay Kanavian Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Arena Fay Kanavian Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300191] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Arena Dwigh Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Arena Dwigh Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
@@ -102321,195 +103102,229 @@ tbl_extra = {
 		costume = false
 	},
 	[300211] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Ash Toad Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Ash Toad Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Accessory^000000",
+			"^FFFFFF_^000000",
+			"Custo de SP % +10",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300212] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Rakehand Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Rakehand Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Armor^000000",
+			"^FFFFFF_^000000",
+			"Resistencia a elemento Sombrio +10%",
+			"DEF +50",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300213] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Spark Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Spark Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"^FFFFFF_^000000",
+			"ATQ +5",
+			"Dano fisico contra elemento Fogo +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300214] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Hot Molar Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Hot Molar Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300215] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Volcaring Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Volcaring Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300216] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Lava Toad Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Lava Toad Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Accessory^000000",
+			"^FFFFFF_^000000",
+			"Custo de SP % +10",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300217] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Burning Fang Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Burning Fang Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"Resistencia a elemento Todos os elementos -15%",
+			"Dano corpo a corpo % +20",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300218] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Ashhopper Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Ashhopper Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Accessory^000000",
+			"^FFFFFF_^000000",
+			"Custo de SP % +10",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300219] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Ashring Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Ashring Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300220] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Grey Wolf Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Grey Wolf Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Accessory^000000",
+			"^FFFFFF_^000000",
+			"Dano corpo a corpo % +6",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300221] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Tumblering Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Tumblering Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300222] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Firewind Kite Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Firewind Kite Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Accessory^000000",
+			"^FFFFFF_^000000",
+			"Custo de SP % +10",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300223] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Phantom Wolf Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Phantom Wolf Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Accessory^000000",
+			"^FFFFFF_^000000",
+			"Dano corpo a corpo % +6",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
@@ -102572,30 +103387,38 @@ tbl_extra = {
 		costume = false
 	},
 	[300227] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Schulang Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Schulang Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Armor^000000",
+			"^FFFFFF_^000000",
+			"Dano magico contra Anjo +75%",
+			"Dano recebido de Anjo +25%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300228] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Twisted God Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Twisted God Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Armor^000000",
+			"^FFFFFF_^000000",
+			"Dano magico contra Demonio +75%",
+			"Dano recebido de Demonio +25%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
@@ -102617,780 +103440,948 @@ tbl_extra = {
 		costume = false
 	},
 	[300230] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Diligent Andre Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Diligent Andre Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano recebido de Inseto -20%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300231] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Diligent Soldier Andre Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Diligent Soldier Andre Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra tamanho Pequeno +20%",
+			"Dano fisico contra tamanho Medio +20%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300232] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Diligent Andre Larva Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Diligent Andre Larva Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Inseto +20%",
+			"Dano magico contra Inseto +20%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300233] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Diligent Deniro Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Diligent Deniro Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano recebido de Inseto -20%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300234] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Diligent Piere Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Diligent Piere Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Hand^000000",
+			"^FFFFFF_^000000",
+			"Ignora 15% da DEF de Planta",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300235] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Mushy Ant Egg Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Mushy Ant Egg Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Hand^000000",
+			"^FFFFFF_^000000",
+			"SP Max. % +10",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300236] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Intrepid Giearth Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Intrepid Giearth Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Top, Head Mid, Head Low^000000",
+			"^FFFFFF_^000000",
+			"Resistencia a Confusao +100%",
+			"Resistencia a Cegueira +100%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300237] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Intrepid Familiar Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Intrepid Familiar Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Ignora 15% da MDEF de Bruto",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300238] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Diligent Vitata Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Diligent Vitata Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Low, Head Mid, Head Top^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300239] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Silent Maya Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Silent Maya Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano magico contra Bruto +50%",
+			"Dano magico contra Jogadores Doram +50%",
+			"Dano magico contra Planta +50%",
+			"Custo de SP % +50",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300240] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Gan Ceann Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Gan Ceann Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"ATQ +15",
+			"Dano fisico contra tamanho Grande +15%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300241] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Brutal Murderer Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Brutal Murderer Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"ATQ +15",
+			"Dano fisico contra tamanho Medio +15%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300242] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Ghost Cube Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Ghost Cube Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"HP Max. +1500",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300243] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Lude Gal Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Lude Gal Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"SP Max. +500",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300244] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Disguiser Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Disguiser Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Top, Head Mid, Head Low^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300245] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Blue Moon Loli Ruri Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Blue Moon Loli Ruri Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Top, Head Mid, Head Low^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300246] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Grote Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Grote Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Top, Head Mid, Head Low^000000",
+			"^FFFFFF_^000000",
+			"MDEF +8",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300247] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Pierrotzoist Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Pierrotzoist Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Top, Head Mid, Head Low^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300248] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Death Witch Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Death Witch Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"Custo de SP % +50",
+			"MATQ % +10",
+			"Dano magico contra Demonio +50%",
+			"Dano magico contra Amorfo +50%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300249] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Giant Caput Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Giant Caput Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Amorfo +5%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300250] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Dolorian Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Dolorian Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Demonio +5%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300251] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Plagarion Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Plagarion Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Top, Head Mid, Head Low^000000",
+			"^FFFFFF_^000000",
+			"MATQ +15",
+			"Custo de SP % +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300252] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Deadre Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Deadre Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Top, Head Mid, Head Low^000000",
+			"^FFFFFF_^000000",
+			"MATQ +15",
+			"Custo de SP % +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300253] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Venedi Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Venedi Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Top, Head Mid, Head Low^000000",
+			"^FFFFFF_^000000",
+			"MATQ +15",
+			"Custo de SP % +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300254] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Amitera Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Amitera Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Armor^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +10",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300255] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Litus Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Litus Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Top, Head Mid, Head Low^000000",
+			"^FFFFFF_^000000",
+			"MATQ +15",
+			"Custo de SP % +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300256] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Fillia Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Fillia Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Top, Head Mid, Head Low^000000",
+			"^FFFFFF_^000000",
+			"MATQ +15",
+			"Custo de SP % +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300257] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Vanilaqus Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Vanilaqus Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Top, Head Mid, Head Low^000000",
+			"^FFFFFF_^000000",
+			"MATQ +15",
+			"Custo de SP % +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300258] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Lavaeter Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Lavaeter Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Top, Head Mid, Head Low^000000",
+			"^FFFFFF_^000000",
+			"MATQ +15",
+			"Custo de SP % +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300259] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Fulgor Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Fulgor Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Head Top, Head Mid, Head Low^000000",
+			"^FFFFFF_^000000",
+			"MATQ +15",
+			"Custo de SP % +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300260] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Napeo Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Napeo Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300261] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Galensis Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Galensis Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300262] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "The One Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "The One Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"Custo de SP % +50",
+			"MATQ % +10",
+			"Dano magico contra Morto-vivo +50%",
+			"Dano magico contra Dragao +50%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300263] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Rekenber Guard Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Rekenber Guard Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300264] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Rekenber Senior Guard Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Rekenber Senior Guard Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300265] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Regenschirm Scientist Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Regenschirm Scientist Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300266] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Unknown Swordsman Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Unknown Swordsman Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Armor^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +15",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300267] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Crow Baron Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Crow Baron Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Accessory^000000",
+			"^FFFFFF_^000000",
+			"ASPD % +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300268] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Crow Duke Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Crow Duke Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Accessory^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +5",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300269] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Eldest Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Eldest Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"^FFFFFF_^000000",
+			"SP Max. % -25",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300270] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Empathizer Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Empathizer Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +10",
+			"SP Max. % -25",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300271] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Happiness Giver Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Happiness Giver Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"^FFFFFF_^000000",
+			"Dano corpo a corpo % +10",
+			"SP Max. % -25",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300272] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Pray Giver Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Pray Giver Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"^FFFFFF_^000000",
+			"SP Max. % -25",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300273] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Smile Giver Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Smile Giver Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Garment^000000",
+			"^FFFFFF_^000000",
+			"SP Max. % -25",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300274] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Anger of Thanatos Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Anger of Thanatos Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300275] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Horror of Thanatos Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Horror of Thanatos Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300276] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Regret of Thanatos Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Regret of Thanatos Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano magico contra Anjo +10%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300277] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Resentment of Thanatos Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Resentment of Thanatos Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Left Hand^000000",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300278] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Void Mimic Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Void Mimic Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Both Accessory^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +15",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300279] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Book of Death Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Book of Death Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Right Hand^000000",
+			"^FFFFFF_^000000",
+			"Dano de Soulexpansion +30%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300280] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Broken Memory of Thanatos Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Broken Memory of Thanatos Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Demonio +40%",
+			"Dano fisico contra Humanoide +40%",
+			"Dano recebido de Humanoide +30%",
+			"Dano recebido de Demonio +30%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
 		costume = false
 	},
 	[300281] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "R001-Bestia Card",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "R001-Bestia Card",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
-			"Peso:^009900 0^000000"
+			"Tipo:^0000FF Carta^000000",
+			"Local:^777777 Shoes^000000",
+			"^FFFFFF_^000000",
+			"Custo de SP % +50",
+			"MATQ % +10",
+			"Dano magico contra Peixe +50%",
+			"Dano magico contra Inseto +50%",
+			"Peso:^009900 1^000000"
 		},
 		slotCount = 0,
 		ClassNum = 0,
@@ -109445,14 +110436,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310000] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Sniper Stone II (Top)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Sniper Stone II (Top)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109460,14 +110451,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310001] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Sniper Stone II (Middle)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Sniper Stone II (Middle)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109475,14 +110466,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310002] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Sniper Stone II (Bottom)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Sniper Stone II (Bottom)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109490,14 +110481,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310003] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Ranger Stone II (Garment)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Ranger Stone II (Garment)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Aimedbolt +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109505,14 +110498,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310004] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Whitesmith Stone II (Top)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Whitesmith Stone II (Top)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109520,14 +110513,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310005] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Whitesmith Stone II (Middle)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Whitesmith Stone II (Middle)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Carttermination +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109535,14 +110530,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310006] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Whitesmith Stone II (Bottom)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Whitesmith Stone II (Bottom)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109550,14 +110545,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310007] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Mechanic Stone II (Garment)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Mechanic Stone II (Garment)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Armscannon +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109565,14 +110562,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310008] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "High Priest Stone II (Top)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "High Priest Stone II (Top)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Magnus +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109580,14 +110579,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310009] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "High Priest Stone II (Middle)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "High Priest Stone II (Middle)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109595,14 +110594,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310010] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "High Priest Stone II (Bottom)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "High Priest Stone II (Bottom)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109610,14 +110609,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310011] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Archbishop Stone II (Garment)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Archbishop Stone II (Garment)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Judex +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109642,14 +110643,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310076] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "STR Blessing",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "STR Blessing",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"STR +10",
+			"MDEF +3",
+			"DEF +25",
+			"ATQ % +10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109657,14 +110663,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310077] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "AGI Blessing",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "AGI Blessing",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"AGI +10",
+			"MDEF +3",
+			"DEF +25",
+			"Dano a distancia % +10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109672,14 +110683,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310078] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "VIT Blessing",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "VIT Blessing",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"VIT +10",
+			"MDEF +3",
+			"DEF +25",
+			"HP Max. % +10",
+			"SP Max. % +10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109687,14 +110704,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310079] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "DEX Blessing",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "DEX Blessing",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"DEX +10",
+			"MDEF +3",
+			"DEF +25",
+			"ASPD % +10",
+			"Tempo de conjuracao variavel % -10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109702,14 +110725,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310080] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "INT Blessing",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "INT Blessing",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"INT +10",
+			"MDEF +3",
+			"DEF +25",
+			"MATQ % +10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109717,14 +110745,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310081] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "LUK Blessing",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "LUK Blessing",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"LUK +10",
+			"MDEF +3",
+			"DEF +25",
+			"Dano Critico % +15",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109732,14 +110765,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310082] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Defense)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Defense)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"DEF +150",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109747,14 +110782,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310083] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Magic Defense)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Magic Defense)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MDEF +15",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109762,14 +110799,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310084] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(VIT)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(VIT)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +1",
+			"VIT +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109777,14 +110817,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310085] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(LUK)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(LUK)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +1",
+			"LUK +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109792,14 +110835,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310086] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(STR)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(STR)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +2",
+			"STR +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109807,14 +110853,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310087] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(AGI)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(AGI)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ASPD % +2",
+			"AGI +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109822,14 +110871,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310088] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(INT)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(INT)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +2",
+			"INT +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109837,14 +110889,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310089] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(DEX)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(DEX)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +2",
+			"DEX +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109852,14 +110907,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310090] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(HP Recovery)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(HP Recovery)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109867,14 +110922,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310091] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(SP Recovery)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(SP Recovery)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109882,14 +110937,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310092] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Spell)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Spell)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Tempo de conjuracao variavel % -10",
+			"MATQ +20",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109897,14 +110955,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310093] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Attack Speed)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Attack Speed)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ASPD % +10",
+			"ATQ +20",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109912,14 +110973,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310094] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Fatal)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Fatal)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +10",
+			"Critico +10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109927,14 +110991,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310095] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Expert Archer)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Expert Archer)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +10",
+			"Precisao +10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109942,14 +111009,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310096] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Vital)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Vital)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +5",
+			"HP Max. +1500",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109957,14 +111027,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310097] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Mental)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Mental)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"SP Max. % +5",
+			"SP Max. +300",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109972,14 +111045,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310098] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Heal)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Heal)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Poder de cura % +5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -109987,14 +111062,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310099] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Attack Power)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Attack Power)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +5",
+			"ATQ +75",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110002,14 +111080,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310100] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Magic Power)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Magic Power)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +5",
+			"MATQ +75",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110017,14 +111098,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310101] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Shooter)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Shooter)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110032,14 +111115,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310102] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Fast)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Fast)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ASPD +1",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110047,14 +111132,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310103] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Caster)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Caster)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Tempo de conjuracao variavel % -5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110062,14 +111149,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310104] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Critical)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Critical)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Critico +10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110077,14 +111166,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310105] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Magical Force)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Magical Force)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Tempo de conjuracao variavel % -10",
+			"MATQ +20",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110092,14 +111184,18 @@ tbl_extra = {
 		costume = false
 	},
 	[310106] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Attacker Force)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Attacker Force)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra tamanho Todos os tamanhos +3%",
+			"Dano corpo a corpo % +10",
+			"ATQ +20",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110107,14 +111203,18 @@ tbl_extra = {
 		costume = false
 	},
 	[310107] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Range Force)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Range Force)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra tamanho Todos os tamanhos +3%",
+			"Dano a distancia % +10",
+			"ATQ +20",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110122,14 +111222,18 @@ tbl_extra = {
 		costume = false
 	},
 	[310108] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Critical Force)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Critical Force)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra tamanho Todos os tamanhos +3%",
+			"Dano Critico % +10",
+			"Critico +5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110137,14 +111241,18 @@ tbl_extra = {
 		costume = false
 	},
 	[310109] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Recovery Force)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Recovery Force)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Poder de cura % +5",
+			"Tempo de conjuracao variavel % -10",
+			"MATQ +20",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110152,14 +111260,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310110] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(After Skill Delay)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(After Skill Delay)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Atraso apos habilidade % -4",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110167,14 +111277,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310111] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Fixed Casting)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Fixed Casting)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Conjuracao fixa (s) -100",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110182,14 +111294,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310112] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Above All)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Above All)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano recebido de monstros comuns -7%",
+			"Dano recebido de chefes -7%",
+			"Dano recebido de Jogadores Humanos +7%",
+			"Dano recebido de Jogadores Doram +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110197,14 +111314,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310113] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Drain Life)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Drain Life)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110212,14 +111329,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310114] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Drain Soul)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Drain Soul)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110227,14 +111344,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310115] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Magic Healing)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Magic Healing)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110242,14 +111359,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310116] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Magic Soul)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Magic Soul)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110257,14 +111374,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310117] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Power Force)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Power Force)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +3",
+			"ATQ % +3",
+			"ATQ % +3",
+			"ATQ % +4",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110272,14 +111394,21 @@ tbl_extra = {
 		costume = false
 	},
 	[310118] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Robust)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Robust)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +5",
+			"SP Max. % +5",
+			"HP Max. +2000",
+			"SP Max. +300",
+			"SP Max. % +2",
+			"SP Max. % +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110287,14 +111416,21 @@ tbl_extra = {
 		costume = false
 	},
 	[310119] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Powerful)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Powerful)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +5",
+			"Dano corpo a corpo % +5",
+			"Dano a distancia % +2",
+			"Dano corpo a corpo % +2",
+			"Dano a distancia % +3",
+			"Dano corpo a corpo % +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110302,14 +111438,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310120] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(All Force)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(All Force)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +5",
+			"Dano corpo a corpo % +5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110317,14 +111456,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310121] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Unlimited Vital)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Unlimited Vital)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110332,14 +111471,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310122] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Spell Buster)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Spell Buster)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"INT +50",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110347,14 +111488,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310123] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Firing Shot)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Firing Shot)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"DEX +50",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110362,14 +111505,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310124] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Over Power)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Over Power)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +15",
+			"STR +50",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110377,14 +111523,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310125] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Fatal Flash)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Fatal Flash)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"AGI +50",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110392,14 +111540,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310126] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Lucky Strike)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Lucky Strike)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"LUK +50",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110407,14 +111557,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310127] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Dragonic Breath)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Dragonic Breath)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Dragonbreath +15%",
+			"Dano de Dragonbreath Water +15%",
+			"Dano de Dragonbreath Water +3%",
+			"Dano de Dragonbreath Water +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110422,14 +111577,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310128] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Wave Break)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Wave Break)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Ignitionbreak +15%",
+			"Dano de Sonicwave +15%",
+			"Dano de Sonicwave +3%",
+			"Recarga de Ignitionbreak -250ms",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110437,14 +111597,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310129] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Hundred Spiral)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Hundred Spiral)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Spiralpierce +15%",
+			"Dano de Hundredspear +15%",
+			"Dano de Hundredspear +3%",
+			"Dano de Spiralpierce +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110452,14 +111617,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310130] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Drive Press)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Drive Press)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Earthdrive +15%",
+			"Dano de Shieldpress +15%",
+			"Dano de Shieldpress +3%",
+			"Dano de Shieldpress +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110467,14 +111637,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310131] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Banishing Cannon)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Banishing Cannon)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Banishingpoint +15%",
+			"Dano de Cannonspear +15%",
+			"Dano de Cannonspear +3%",
+			"Dano de Cannonspear +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110482,14 +111657,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310132] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Genesis Pressure)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Genesis Pressure)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Rayofgenesis +15%",
+			"Dano de Pressure +15%",
+			"Dano de Pressure +3%",
+			"Dano de Pressure +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110497,14 +111677,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310133] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Boost Cannon)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Boost Cannon)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Boostknuckle +15%",
+			"Dano de Armscannon +15%",
+			"Dano de Armscannon +3%",
+			"Dano de Armscannon +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110512,14 +111697,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310134] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Cold Flare)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Cold Flare)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Flamelauncher +15%",
+			"Dano de Coldslower +15%",
+			"Dano de Coldslower +3%",
+			"Dano de Coldslower +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110527,14 +111717,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310135] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Tornado Swing)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Tornado Swing)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Axetornado +15%",
+			"Dano de Powerswing +15%",
+			"Dano de Powerswing +3%",
+			"Dano de Powerswing +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110542,14 +111737,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310136] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Cannon Tornado)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Cannon Tornado)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Cart Tornado +15%",
+			"Dano de Cartcannon +15%",
+			"Dano de Cartcannon +3%",
+			"Dano de Cartcannon +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110557,14 +111757,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310137] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Crazy Mandragora)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Crazy Mandragora)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Recarga de Mandragora -300ms",
+			"Dano de Crazyweed Atk +15%",
+			"Dano de Crazyweed Atk +3%",
+			"Dano de Crazyweed Atk +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110572,14 +111777,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310138] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Acid Explosion)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Acid Explosion)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Aciddemonstration +15%",
+			"Dano de Spore Explosion +15%",
+			"Dano de Spore Explosion +3%",
+			"Dano de Spore Explosion +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110587,14 +111797,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310139] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Sonic Impact)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Sonic Impact)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Crossimpact +15%",
+			"Dano de Sonicblow +15%",
+			"Dano de Sonicblow +3%",
+			"Dano de Sonicblow +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110602,14 +111817,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310140] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Cutter Slasher)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Cutter Slasher)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Crossripperslasher +15%",
+			"Dano de Rollingcutter +15%",
+			"Dano de Rollingcutter +3%",
+			"Dano de Rollingcutter +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110617,14 +111837,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310141] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Berserk Slash)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Berserk Slash)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Counterslash +15%",
+			"Dano de Breaker +15%",
+			"Dano de Breaker +3%",
+			"Dano de Breaker +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110632,14 +111857,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310142] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Fatal Raid)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Fatal Raid)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Fatalmenace +15%",
+			"Dano de Raid +15%",
+			"Dano de Raid +3%",
+			"Dano de Raid +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110647,14 +111877,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310143] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Shadow Spell)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Shadow Spell)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110662,14 +111892,18 @@ tbl_extra = {
 		costume = false
 	},
 	[310144] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Angle Shot)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Angle Shot)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +10",
+			"Dano de Triangleshot +15%",
+			"Dano de Triangleshot +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110677,14 +111911,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310145] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Crimson Strain)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Crimson Strain)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Earthstrain +15%",
+			"Dano de Crimsonrock +15%",
+			"Dano de Crimsonrock +3%",
+			"Dano de Crimsonrock +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110692,14 +111931,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310146] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Jack Lightning)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Jack Lightning)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Chainlightning Atk +15%",
+			"Dano de Jackfrost +15%",
+			"Dano de Jackfrost +3%",
+			"Dano de Jackfrost +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110707,14 +111951,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310147] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Comet Vortex)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Comet Vortex)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Tetravortex +15%",
+			"Dano de Comet +15%",
+			"Dano de Comet +3%",
+			"Dano de Comet +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110722,14 +111971,22 @@ tbl_extra = {
 		costume = false
 	},
 	[310148] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Double Bolt)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Double Bolt)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Lightningbolt +15%",
+			"Dano de Firebolt +15%",
+			"Dano de Coldbolt +15%",
+			"Dano de Firebolt +3%",
+			"Dano de Coldbolt +3%",
+			"Dano de Firebolt +7%",
+			"Dano de Coldbolt +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110737,14 +111994,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310149] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Warm Wave)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Warm Wave)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Recarga de Warmer -1000ms",
+			"Dano de Psychic Wave +15%",
+			"Dano de Psychic Wave +3%",
+			"Dano de Psychic Wave +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110752,14 +112014,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310150] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Diamond Grave)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Diamond Grave)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Diamonddust +15%",
+			"Dano de Earthgrave +15%",
+			"Dano de Earthgrave +3%",
+			"Dano de Earthgrave +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110767,14 +112034,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310151] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Magnusmus)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Magnusmus)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Magnus +15%",
+			"Dano de Adoramus +15%",
+			"Dano de Adoramus +3%",
+			"Dano de Adoramus +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110782,14 +112054,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310152] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Holy Judex)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Holy Judex)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Holylight +15%",
+			"Dano de Judex +15%",
+			"Dano de Judex +3%",
+			"Dano de Judex +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110797,14 +112074,22 @@ tbl_extra = {
 		costume = false
 	},
 	[310153] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Duple Lica)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Duple Lica)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Recarga de Basilica -2000ms",
+			"Dano de Duplelight Melee +15%",
+			"Dano de Duplelight Magic +15%",
+			"Dano de Duplelight Melee +3%",
+			"Dano de Duplelight Magic +3%",
+			"Dano de Duplelight Melee +7%",
+			"Dano de Duplelight Magic +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110812,14 +112097,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310154] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Tiger Empire)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Tiger Empire)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Fallenempire +15%",
+			"Dano de Tigercannon +15%",
+			"Dano de Tigercannon +3%",
+			"Dano de Tigercannon +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110827,14 +112117,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310155] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Rampage Arrow)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Rampage Arrow)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Knucklearrow +15%",
+			"Dano de Rampageblaster +15%",
+			"Dano de Rampageblaster +3%",
+			"Dano de Rampageblaster +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110842,14 +112137,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310156] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Raging Combo)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Raging Combo)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Combofinish +15%",
+			"Dano de Chaincrush +15%",
+			"Dano de Chaincrush +3%",
+			"Dano de Chaincrush +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110857,14 +112157,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310157] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Cluster)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Cluster)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Clusterbomb +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110872,14 +112174,18 @@ tbl_extra = {
 		costume = false
 	},
 	[310158] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Breeze Shooting)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Breeze Shooting)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +10",
+			"Dano de Sharpshooting +15%",
+			"Dano de Sharpshooting +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110887,14 +112193,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310159] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Aimed Storm)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Aimed Storm)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Arrowstorm +15%",
+			"Dano de Aimedbolt +15%",
+			"Dano de Aimedbolt +3%",
+			"Dano de Aimedbolt +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110902,14 +112213,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310160] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Metal Echo)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Metal Echo)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Great Echo +15%",
+			"Dano de Metalicsound +15%",
+			"Dano de Metalicsound +3%",
+			"Dano de Metalicsound +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110917,14 +112233,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310161] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Reverberation)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Reverberation)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Reverberation +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110932,14 +112250,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310162] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Vulcan Severe)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Vulcan Severe)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Severe Rainstorm Melee +15%",
+			"Dano de Arrowvulcan +15%",
+			"Dano de Arrowvulcan +3%",
+			"Dano de Arrowvulcan +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110947,14 +112270,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310163] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Prominence Burst)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Prominence Burst)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Solarburst +15%",
+			"Dano de Prominencekick +15%",
+			"Dano de Prominencekick +3%",
+			"Dano de Prominencekick +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110962,14 +112290,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310164] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Moon Kick)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Moon Kick)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Fullmoonkick +15%",
+			"Dano de Newmoonkick +15%",
+			"Dano de Newmoonkick +3%",
+			"Dano de Fullmoonkick +7%",
+			"Dano de Newmoonkick +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110977,14 +112311,22 @@ tbl_extra = {
 		costume = false
 	},
 	[310165] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Flash Falling)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Flash Falling)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Fallingstar Atk +15%",
+			"Dano de Fallingstar Atk2 +15%",
+			"Dano de Flashkick +15%",
+			"Dano de Fallingstar Atk2 +3%",
+			"Dano de Flashkick +3%",
+			"Dano de Fallingstar Atk2 +7%",
+			"Dano de Flashkick +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -110992,14 +112334,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310166] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Eswhoo)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Eswhoo)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Sma +15%",
+			"Dano de Swhoo +15%",
+			"Dano de Swhoo +3%",
+			"Dano de Swhoo +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111007,14 +112354,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310167] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Espa)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Espa)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Spa +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111022,14 +112371,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310168] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Curse Explosion)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Curse Explosion)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Curseexplosion +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111037,14 +112388,22 @@ tbl_extra = {
 		costume = false
 	},
 	[310169] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Des Hammer Dance)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Des Hammer Dance)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Desperado +15%",
+			"Dano de Firedance +15%",
+			"Dano de Hammer Of God +15%",
+			"Dano de Firedance +3%",
+			"Dano de Hammer Of God +3%",
+			"Dano de Firedance +7%",
+			"Dano de Hammer Of God +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111052,14 +112411,22 @@ tbl_extra = {
 		costume = false
 	},
 	[310170] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Fire Howling Tail)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Fire Howling Tail)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Fire Rain +15%",
+			"Dano de D Tail +15%",
+			"Dano de H Mine +15%",
+			"Dano de D Tail +3%",
+			"Dano de H Mine +3%",
+			"Dano de D Tail +7%",
+			"Dano de H Mine +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111067,14 +112434,22 @@ tbl_extra = {
 		costume = false
 	},
 	[310171] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Storm Buster Trip)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Storm Buster Trip)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Banishing Buster +15%",
+			"Dano de R Trip +15%",
+			"Dano de S Storm +15%",
+			"Dano de R Trip +3%",
+			"Dano de S Storm +3%",
+			"Dano de R Trip +7%",
+			"Dano de S Storm +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111082,14 +112457,22 @@ tbl_extra = {
 		costume = false
 	},
 	[310172] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Flame Ice Wind)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Flame Ice Wind)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Kouenka +15%",
+			"Dano de Hyousensou +15%",
+			"Dano de Huujin +15%",
+			"Dano de Hyousensou +3%",
+			"Dano de Huujin +3%",
+			"Dano de Hyousensou +7%",
+			"Dano de Huujin +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111097,14 +112480,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310173] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Cross Slash)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Cross Slash)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Jyumonjikiri +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111112,14 +112497,22 @@ tbl_extra = {
 		costume = false
 	},
 	[310174] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Exploding Flake Wind)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Exploding Flake Wind)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Bakuenryu +15%",
+			"Dano de Hyousyouraku +15%",
+			"Dano de Kamaitachi +15%",
+			"Dano de Hyousyouraku +3%",
+			"Dano de Kamaitachi +3%",
+			"Dano de Hyousyouraku +7%",
+			"Dano de Kamaitachi +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111127,14 +112520,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310175] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Power of Sea)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Power of Sea)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Recarga de Shrimparty -500ms",
+			"Recarga de Tunaparty -500ms",
+			"Recarga de Tunaparty -1000ms",
+			"Recarga de Tunaparty -1500ms",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111142,14 +112540,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310176] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Power of Land)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Power of Land)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Sv Stemspear +15%",
+			"Dano de Cn Meteor +15%",
+			"Dano de Cn Meteor +3%",
+			"Dano de Cn Meteor +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111157,14 +112560,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310177] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Orb(Power of Life)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Orb(Power of Life)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Lunaticcarrotbeat +15%",
+			"Dano de Pickypeck +15%",
+			"Dano de Pickypeck +3%",
+			"Dano de Pickypeck +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111172,14 +112580,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310178] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Mirror Counter)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Mirror Counter)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111187,14 +112595,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310179] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Automatic Modification Orb(Reflection Reject)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Automatic Modification Orb(Reflection Reject)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111202,14 +112610,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310180] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Warlock Stone II (Garment)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Warlock Stone II (Garment)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Comet +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111217,14 +112627,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310181] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "High Wizard Stone II (Upper)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "High Wizard Stone II (Upper)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Meteor +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111232,14 +112644,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310182] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "High Wizard Stone II (Middle)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "High Wizard Stone II (Middle)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111247,14 +112659,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310183] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "High Wizard Stone II (Lower)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "High Wizard Stone II (Lower)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111262,14 +112674,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310184] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Royal Guard Stone II (Garment)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Royal Guard Stone II (Garment)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Rayofgenesis +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111277,14 +112691,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310185] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Paladin Stone II (Lower)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Paladin Stone II (Lower)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111292,14 +112706,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310186] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Paladin Stone II (Middle)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Paladin Stone II (Middle)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Pressure +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111307,14 +112723,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310187] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Paladin Stone II (Upper)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Paladin Stone II (Upper)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111322,14 +112738,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310188] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Guillotine Cross Stone II (Garment)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Guillotine Cross Stone II (Garment)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +15",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111337,14 +112755,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310189] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Assassin Cross Stone II (Lower)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Assassin Cross Stone II (Lower)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111352,14 +112770,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310190] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Assassin Cross Stone II (Middle)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Assassin Cross Stone II (Middle)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Sonicblow +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111367,14 +112787,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310191] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Assassin Cross Stone II (Upper)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Assassin Cross Stone II (Upper)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111414,14 +112834,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310197] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Anger Lv1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Anger Lv1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +1",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111429,14 +112851,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310198] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Anger Lv2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Anger Lv2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111444,14 +112868,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310199] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Anger Lv3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Anger Lv3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111459,14 +112885,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310200] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Anger Lv4",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Anger Lv4",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +7",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111474,14 +112902,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310201] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Anger Lv5",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Anger Lv5",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111489,14 +112919,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310202] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Horror Lv1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Horror Lv1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +1",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111504,14 +112936,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310203] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Horror Lv2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Horror Lv2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111519,14 +112953,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310204] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Horror Lv3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Horror Lv3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111534,14 +112970,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310205] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Horror Lv4",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Horror Lv4",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +7",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111549,14 +112987,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310206] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Horror Lv5",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Horror Lv5",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111564,14 +113004,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310207] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Resentment Lv1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Resentment Lv1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +1",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111579,14 +113021,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310208] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Resentment Lv2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Resentment Lv2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111594,14 +113038,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310209] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Resentment Lv3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Resentment Lv3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111609,14 +113055,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310210] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Resentment Lv4",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Resentment Lv4",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +7",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111624,14 +113072,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310211] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Resentment Lv5",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Resentment Lv5",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111639,14 +113089,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310212] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Regret Lv1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Regret Lv1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +1",
+			"SP Max. % +1",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111654,14 +113107,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310213] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Regret Lv2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Regret Lv2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +3",
+			"SP Max. % +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111669,14 +113125,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310214] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Regret Lv3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Regret Lv3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +5",
+			"SP Max. % +5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111684,14 +113143,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310215] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Regret Lv4",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Regret Lv4",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +7",
+			"SP Max. % +7",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111699,14 +113161,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310216] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Regret Lv5",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Regret Lv5",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +10",
+			"SP Max. % +10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111714,14 +113179,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310217] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Empathy Lv1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Empathy Lv1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +1",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111729,14 +113196,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310218] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Empathy Lv2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Empathy Lv2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111744,14 +113213,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310219] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Empathy Lv3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Empathy Lv3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111759,14 +113230,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310220] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Empathy Lv4",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Empathy Lv4",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +7",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111774,14 +113247,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310221] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Empathy Lv5",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Empathy Lv5",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111789,14 +113264,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310222] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Happiness Lv1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Happiness Lv1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +1",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111804,14 +113281,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310223] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Happiness Lv2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Happiness Lv2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111819,14 +113298,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310224] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Happiness Lv3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Happiness Lv3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111834,14 +113315,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310225] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Happiness Lv4",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Happiness Lv4",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +7",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111849,14 +113332,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310226] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Happiness Lv5",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Happiness Lv5",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111864,14 +113349,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310227] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Shelter Lv1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Shelter Lv1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +1",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111879,14 +113366,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310228] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Shelter Lv2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Shelter Lv2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111894,14 +113383,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310229] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Shelter Lv3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Shelter Lv3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111909,14 +113400,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310230] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Shelter Lv4",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Shelter Lv4",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +7",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111924,14 +113417,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310231] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Shelter Lv5",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Shelter Lv5",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111939,14 +113434,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310232] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Solace Lv1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Solace Lv1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +1",
+			"SP Max. % +1",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111954,14 +113452,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310233] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Solace Lv2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Solace Lv2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +3",
+			"SP Max. % +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111969,14 +113470,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310234] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Solace Lv3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Solace Lv3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +5",
+			"SP Max. % +5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111984,14 +113488,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310235] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Solace Lv4",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Solace Lv4",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +7",
+			"SP Max. % +7",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -111999,14 +113506,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310236] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Solace Lv5",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Solace Lv5",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +10",
+			"SP Max. % +10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112014,14 +113524,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310237] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Inverse Scale Lv1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Inverse Scale Lv1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Anjo +10%",
+			"Dano fisico contra Dragao +10%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112029,14 +113542,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310238] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Inverse Scale Lv2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Inverse Scale Lv2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Anjo +15%",
+			"Dano fisico contra Dragao +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112044,14 +113560,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310239] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Inverse Scale Lv3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Inverse Scale Lv3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Anjo +20%",
+			"Dano fisico contra Dragao +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112059,14 +113578,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310240] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Inverse Scale Lv4",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Inverse Scale Lv4",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Anjo +25%",
+			"Dano fisico contra Dragao +25%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112074,14 +113596,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310241] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Inverse Scale Lv5",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Inverse Scale Lv5",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Anjo +35%",
+			"Dano fisico contra Dragao +35%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112089,14 +113614,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310242] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Dragon Scale Lv1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Dragon Scale Lv1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano magico contra Anjo +10%",
+			"Dano magico contra Dragao +10%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112104,14 +113632,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310243] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Dragon Scale Lv2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Dragon Scale Lv2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano magico contra Anjo +15%",
+			"Dano magico contra Dragao +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112119,14 +113650,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310244] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Dragon Scale Lv3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Dragon Scale Lv3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano magico contra Anjo +20%",
+			"Dano magico contra Dragao +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112134,14 +113668,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310245] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Dragon Scale Lv4",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Dragon Scale Lv4",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano magico contra Anjo +25%",
+			"Dano magico contra Dragao +25%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112149,14 +113686,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310246] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Dragon Scale Lv5",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Dragon Scale Lv5",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano magico contra Anjo +35%",
+			"Dano magico contra Dragao +35%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112164,14 +113704,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310247] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Divine Evil Lv1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Divine Evil Lv1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Anjo +10%",
+			"Dano fisico contra Demonio +10%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112179,14 +113722,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310248] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Divine Evil Lv2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Divine Evil Lv2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Anjo +15%",
+			"Dano fisico contra Demonio +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112194,14 +113740,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310249] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Divine Evil Lv3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Divine Evil Lv3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Anjo +20%",
+			"Dano fisico contra Demonio +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112209,14 +113758,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310250] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Divine Evil Lv4",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Divine Evil Lv4",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Anjo +25%",
+			"Dano fisico contra Demonio +25%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112224,14 +113776,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310251] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Divine Evil Lv5",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Divine Evil Lv5",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra Anjo +35%",
+			"Dano fisico contra Demonio +35%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112239,14 +113794,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310252] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Destructive Evil Lv1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Destructive Evil Lv1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano magico contra Anjo +10%",
+			"Dano magico contra Demonio +10%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112254,14 +113812,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310253] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Destructive Evil Lv2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Destructive Evil Lv2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano magico contra Anjo +15%",
+			"Dano magico contra Demonio +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112269,14 +113830,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310254] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Destructive Evil Lv3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Destructive Evil Lv3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano magico contra Anjo +20%",
+			"Dano magico contra Demonio +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112284,14 +113848,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310255] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Destructive Evil Lv4",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Destructive Evil Lv4",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano magico contra Anjo +25%",
+			"Dano magico contra Demonio +25%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112299,14 +113866,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310256] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Destructive Evil Lv5",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Destructive Evil Lv5",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano magico contra Anjo +35%",
+			"Dano magico contra Demonio +35%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112314,14 +113884,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310257] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Rune Knight Stone II (Garment)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Rune Knight Stone II (Garment)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Ignitionbreak +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112329,14 +113901,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310258] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Lord Knight Stone II (Top)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Lord Knight Stone II (Top)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112344,14 +113916,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310259] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Lord Knight Stone II (Middle)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Lord Knight Stone II (Middle)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Bowlingbash +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112359,14 +113933,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310260] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Lord Knight Stone II (Bottom)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Lord Knight Stone II (Bottom)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Spiralpierce +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112374,14 +113950,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310261] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Creator Stone II (Garment)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Creator Stone II (Garment)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Crazyweed Atk +20%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112389,14 +113967,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310262] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Creator Stone II (Top)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Creator Stone II (Top)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112404,14 +113982,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310263] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Creator Stone II (Middle)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Creator Stone II (Middle)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Aciddemonstration +25%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112419,14 +113999,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310264] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Creator Stone II (Bottom)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Creator Stone II (Bottom)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112434,14 +114014,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310265] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wanderer's Stone II (Garment)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wanderer's Stone II (Garment)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Reverberation +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112449,14 +114031,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310266] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Trentini Gypsy Stone II (Top)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Trentini Gypsy Stone II (Top)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Arrowvulcan +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112464,14 +114048,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310267] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Trentini Gypsy Stone II (Middle)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Trentini Gypsy Stone II (Middle)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -112479,14 +114063,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310268] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Trentini Gypsy Stone II (Bottom)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Trentini Gypsy Stone II (Bottom)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Musicalstrike +15%",
+			"Dano de Throwarrow +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -113485,14 +115072,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310325] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Range Stone (Top)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Range Stone (Top)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -113500,14 +115089,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310326] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Range Stone (Bottom)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Range Stone (Bottom)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -113515,14 +115106,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310327] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Melee Stone (Top)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Melee Stone (Top)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano corpo a corpo % +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -113530,14 +115123,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310328] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Melee Stone (Middle)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Melee Stone (Middle)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano corpo a corpo % +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -113545,14 +115140,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310329] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Melee Stone (Bottom)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Melee Stone (Bottom)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano corpo a corpo % +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -113560,14 +115157,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310330] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Range Stone (Middle)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Range Stone (Middle)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -115796,14 +117395,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310478] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Str) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Str) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"STR +1",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -115811,14 +117412,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310479] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Dex) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Dex) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"DEX +1",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -115826,14 +117429,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310480] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Agi) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Agi) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"AGI +1",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -115841,14 +117446,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310481] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Int) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Int) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"INT +1",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -115856,14 +117463,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310482] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Vit) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Vit) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"VIT +1",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -115871,14 +117480,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310483] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Luk) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Luk) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"LUK +1",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -115886,14 +117497,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310484] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Str) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Str) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"STR +2",
+			"STR +2",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -115901,14 +117515,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310485] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Dex) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Dex) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"DEX +2",
+			"DEX +2",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -115916,14 +117533,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310486] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Agi) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Agi) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"AGI +2",
+			"AGI +2",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -115931,14 +117551,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310487] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Int) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Int) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"INT +2",
+			"INT +2",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -115946,14 +117569,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310488] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Vit) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Vit) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"VIT +2",
+			"VIT +2",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -115961,14 +117587,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310489] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Luk) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Luk) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"LUK +2",
+			"LUK +2",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -115976,14 +117605,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310490] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Str) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Str) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"STR +3",
+			"STR +2",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -115991,14 +117623,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310491] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Dex) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Dex) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"DEX +3",
+			"DEX +2",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116006,14 +117641,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310492] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Agi) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Agi) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"AGI +3",
+			"AGI +2",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116021,14 +117659,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310493] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Int) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Int) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"INT +3",
+			"INT +2",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116036,14 +117677,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310494] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Vit) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Vit) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"VIT +3",
+			"VIT +2",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116051,14 +117695,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310495] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Luk) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Luk) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"LUK +3",
+			"LUK +2",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116066,14 +117713,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310496] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Physical Defense) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Physical Defense) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"DEF +150",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116081,14 +117730,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310497] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Magical Defense) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Magical Defense) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MDEF +15",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116096,14 +117747,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310498] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Physical Defense) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Physical Defense) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"DEF +200",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116111,14 +117764,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310499] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Magical Defense) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Magical Defense) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MDEF +20",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116126,14 +117781,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310500] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Physical Defense) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Physical Defense) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"DEF +250",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116141,14 +117798,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310501] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Magical Defense) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Magical Defense) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MDEF +25",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116156,14 +117815,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310502] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Shooter) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Shooter) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116171,14 +117832,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310503] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Warrior) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Warrior) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +2",
+			"ATQ +25",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116186,14 +117850,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310504] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Mage) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Mage) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +2",
+			"MATQ +25",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116201,14 +117868,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310505] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Shooter) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Shooter) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116216,14 +117885,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310506] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Warrior) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Warrior) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +4",
+			"ATQ +50",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116231,14 +117903,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310507] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Mage) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Mage) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +4",
+			"MATQ +50",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116246,14 +117921,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310508] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Shooter) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Shooter) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116261,14 +117938,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310509] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Warrior) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Warrior) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ATQ % +6",
+			"ATQ +100",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116276,14 +117956,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310510] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Mage) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Mage) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +6",
+			"MATQ +100",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116291,14 +117974,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310511] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Reflection Reject) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Reflection Reject) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116306,14 +117989,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310512] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Reflection Reject) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Reflection Reject) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116321,14 +118004,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310513] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Reflection Reject) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Reflection Reject) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116336,14 +118019,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310514] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Power Force)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Power Force)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"MATQ % +2",
+			"ATQ % +2",
+			"ATQ % +2",
+			"ATQ % +2",
+			"ATQ % +4",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116351,14 +118040,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310515] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Delay After Skill)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Delay After Skill)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Atraso apos habilidade % -4",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116366,14 +118057,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310516] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Dragonic Breath)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Dragonic Breath)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Dragonbreath Water +15%",
+			"Dano de Dragonbreath +15%",
+			"Dano de Dragonbreath +15%",
+			"Dano de Dragonbreath +15%",
+			"Dano de Dragonbreath +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116381,14 +118078,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310517] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Cutter Break)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Cutter Break)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Ignitionbreak +15%",
+			"Dano de Windcutter +15%",
+			"Dano de Windcutter +15%",
+			"Dano de Windcutter +15%",
+			"Dano de Windcutter +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116396,14 +118099,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310518] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Hundred Wave)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Hundred Wave)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Hundredspear +15%",
+			"Dano de Sonicwave +15%",
+			"Dano de Sonicwave +15%",
+			"Dano de Sonicwave +15%",
+			"Dano de Sonicwave +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116411,14 +118120,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310519] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Brand Drive)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Brand Drive)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Earthdrive +15%",
+			"Dano de Overbrand +15%",
+			"Dano de Overbrand +15%",
+			"Dano de Overbrand +15%",
+			"Dano de Overbrand +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116426,14 +118141,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310520] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Vanishing Cannon)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Vanishing Cannon)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Banishingpoint +15%",
+			"Dano de Cannonspear +15%",
+			"Dano de Cannonspear +15%",
+			"Dano de Cannonspear +15%",
+			"Dano de Cannonspear +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116441,14 +118162,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310521] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Genesis Pressure)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Genesis Pressure)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Rayofgenesis +15%",
+			"Dano de Pressure +15%",
+			"Dano de Pressure +15%",
+			"Dano de Pressure +15%",
+			"Dano de Pressure +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116456,14 +118183,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310522] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Boost Cannon)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Boost Cannon)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Boostknuckle +15%",
+			"Dano de Armscannon +15%",
+			"Dano de Armscannon +15%",
+			"Dano de Armscannon +15%",
+			"Dano de Armscannon +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116471,14 +118204,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310523] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Vulcan Boomerang)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Vulcan Boomerang)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Axeboomerang +15%",
+			"Dano de Vulcanarm +15%",
+			"Dano de Vulcanarm +15%",
+			"Dano de Vulcanarm +15%",
+			"Dano de Vulcanarm +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116486,14 +118225,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310524] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Tornado Swing)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Tornado Swing)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Axetornado +15%",
+			"Dano de Powerswing +15%",
+			"Dano de Powerswing +15%",
+			"Dano de Powerswing +15%",
+			"Dano de Powerswing +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116501,14 +118246,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310525] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Hell Tornado)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Hell Tornado)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Cart Tornado +15%",
+			"Dano de Hells Plant +15%",
+			"Dano de Hells Plant +15%",
+			"Dano de Hells Plant +15%",
+			"Dano de Hells Plant +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116516,14 +118267,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310526] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Crazy Cannon)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Crazy Cannon)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Crazyweed Atk +15%",
+			"Dano de Cartcannon +15%",
+			"Dano de Cartcannon +15%",
+			"Dano de Cartcannon +15%",
+			"Dano de Cartcannon +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116531,14 +118288,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310527] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Acid Explosion)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Acid Explosion)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Aciddemonstration +15%",
+			"Dano de Spore Explosion +15%",
+			"Dano de Spore Explosion +15%",
+			"Dano de Spore Explosion +15%",
+			"Dano de Spore Explosion +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116546,14 +118309,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310528] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Sonic Impact)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Sonic Impact)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Crossimpact +15%",
+			"Dano de Sonicblow +15%",
+			"Dano de Sonicblow +15%",
+			"Dano de Sonicblow +15%",
+			"Dano de Sonicblow +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116561,14 +118330,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310529] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Cutter Slasher)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Cutter Slasher)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Crossripperslasher +15%",
+			"Dano de Rollingcutter +15%",
+			"Dano de Rollingcutter +15%",
+			"Dano de Rollingcutter +15%",
+			"Dano de Rollingcutter +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116576,14 +118351,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310530] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Berserk Slash)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Berserk Slash)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Counterslash +15%",
+			"Dano de Breaker +15%",
+			"Dano de Breaker +15%",
+			"Dano de Breaker +15%",
+			"Dano de Breaker +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116591,14 +118372,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310531] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Fatal Attack)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Fatal Attack)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Fatalmenace +15%",
+			"Dano de Raid +15%",
+			"Dano de Raid +15%",
+			"Dano de Raid +15%",
+			"Dano de Raid +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116606,14 +118393,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310532] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Shadow Spell)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Shadow Spell)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116621,14 +118408,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310533] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Angle Shot)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Angle Shot)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +5",
+			"Dano de Triangleshot +15%",
+			"Dano de Triangleshot +15%",
+			"Dano de Triangleshot +15%",
+			"Dano de Triangleshot +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116636,14 +118429,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310534] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Crimson Strain)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Crimson Strain)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Earthstrain +15%",
+			"Dano de Crimsonrock +15%",
+			"Dano de Crimsonrock +15%",
+			"Dano de Crimsonrock +15%",
+			"Dano de Crimsonrock +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116651,14 +118450,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310535] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Jack Lightning)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Jack Lightning)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Chainlightning Atk +15%",
+			"Dano de Jackfrost +15%",
+			"Dano de Jackfrost +15%",
+			"Dano de Jackfrost +15%",
+			"Dano de Jackfrost +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116666,14 +118471,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310536] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Comet Vortex)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Comet Vortex)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Tetravortex +15%",
+			"Dano de Comet +15%",
+			"Dano de Comet +15%",
+			"Dano de Comet +15%",
+			"Dano de Comet +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116681,14 +118492,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310537] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Cloud Buster)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Cloud Buster)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Poison Buster +15%",
+			"Dano de Cloud Kill +15%",
+			"Dano de Cloud Kill +15%",
+			"Dano de Cloud Kill +15%",
+			"Dano de Cloud Kill +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116696,14 +118513,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310538] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Varetyr Wave)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Varetyr Wave)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Varetyr Spear +15%",
+			"Dano de Psychic Wave +15%",
+			"Dano de Psychic Wave +15%",
+			"Dano de Psychic Wave +15%",
+			"Dano de Psychic Wave +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116711,14 +118534,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310539] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Diamond Grave)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Diamond Grave)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Diamonddust +15%",
+			"Dano de Earthgrave +15%",
+			"Dano de Earthgrave +15%",
+			"Dano de Earthgrave +15%",
+			"Dano de Earthgrave +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116726,14 +118555,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310540] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Magnusmus)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Magnusmus)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Magnus +15%",
+			"Dano de Adoramus +15%",
+			"Dano de Adoramus +15%",
+			"Dano de Adoramus +15%",
+			"Dano de Adoramus +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116741,14 +118576,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310541] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Holy Judex)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Holy Judex)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Judex +15%",
+			"Dano de Judex +15%",
+			"Dano de Judex +15%",
+			"Dano de Judex +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116756,14 +118596,24 @@ tbl_extra = {
 		costume = false
 	},
 	[310542] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Melee Duple)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Melee Duple)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano corpo a corpo % +5",
+			"Dano de Duplelight Melee +15%",
+			"Dano de Duplelight Magic +15%",
+			"Dano de Duplelight Melee +15%",
+			"Dano de Duplelight Magic +15%",
+			"Dano de Duplelight Melee +15%",
+			"Dano de Duplelight Magic +15%",
+			"Dano de Duplelight Melee +15%",
+			"Dano de Duplelight Magic +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116771,14 +118621,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310543] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Tiger Empire)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Tiger Empire)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Fallenempire +15%",
+			"Dano de Tigercannon +15%",
+			"Dano de Tigercannon +15%",
+			"Dano de Tigercannon +15%",
+			"Dano de Tigercannon +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116786,14 +118642,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310544] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Rampage Lightning)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Rampage Lightning)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Rampageblaster +15%",
+			"Dano de Rideinlightning +15%",
+			"Dano de Rideinlightning +15%",
+			"Dano de Rideinlightning +15%",
+			"Dano de Rideinlightning +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116801,14 +118663,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310545] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Hell Arrow)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Hell Arrow)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Gateofhell +15%",
+			"Dano de Knucklearrow +15%",
+			"Dano de Knucklearrow +15%",
+			"Dano de Knucklearrow +15%",
+			"Dano de Knucklearrow +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116816,14 +118684,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310546] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Cluster)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Cluster)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Clusterbomb +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116831,14 +118701,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310547] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Breeze Shooting)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Breeze Shooting)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +10",
+			"Dano de Sharpshooting +15%",
+			"Dano de Sharpshooting +15%",
+			"Dano de Sharpshooting +15%",
+			"Dano de Sharpshooting +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116846,14 +118722,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310548] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Aimed Storm)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Aimed Storm)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Arrowstorm +15%",
+			"Dano de Aimedbolt +15%",
+			"Dano de Aimedbolt +15%",
+			"Dano de Aimedbolt +15%",
+			"Dano de Aimedbolt +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116861,14 +118743,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310549] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Sound Metal)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Sound Metal)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Metalicsound +5%",
+			"Dano de Metalicsound +10%",
+			"Dano de Metalicsound +10%",
+			"Dano de Metalicsound +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116876,14 +118763,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310550] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Reverb)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Reverb)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Reverberation +15%",
+			"Dano de Reverberation +15%",
+			"Dano de Reverberation +15%",
+			"Dano de Reverberation +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116891,14 +118783,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310551] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Vulcan Severe)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Vulcan Severe)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Severe Rainstorm Melee +15%",
+			"Dano de Arrowvulcan +15%",
+			"Dano de Arrowvulcan +15%",
+			"Dano de Arrowvulcan +15%",
+			"Dano de Arrowvulcan +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116906,14 +118804,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310552] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Prominence Burst)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Prominence Burst)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Solarburst +15%",
+			"Dano de Prominencekick +15%",
+			"Dano de Prominencekick +15%",
+			"Dano de Prominencekick +15%",
+			"Dano de Prominencekick +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116921,14 +118825,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310553] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Moon Kick)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Moon Kick)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Fullmoonkick +15%",
+			"Dano de Newmoonkick +15%",
+			"Dano de Newmoonkick +15%",
+			"Dano de Newmoonkick +15%",
+			"Dano de Newmoonkick +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116936,14 +118846,24 @@ tbl_extra = {
 		costume = false
 	},
 	[310554] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Flash Falling)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Flash Falling)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Fallingstar Atk +15%",
+			"Dano de Fallingstar Atk2 +15%",
+			"Dano de Flashkick +15%",
+			"Dano de Fallingstar Atk2 +15%",
+			"Dano de Flashkick +15%",
+			"Dano de Fallingstar Atk2 +15%",
+			"Dano de Flashkick +15%",
+			"Dano de Fallingstar Atk2 +15%",
+			"Dano de Flashkick +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116951,14 +118871,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310555] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Eswhoo)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Eswhoo)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Sma +15%",
+			"Dano de Swhoo +15%",
+			"Dano de Swhoo +15%",
+			"Dano de Swhoo +15%",
+			"Dano de Swhoo +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116966,14 +118892,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310556] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Espa)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Espa)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Spa +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116981,14 +118909,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310557] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Curse Explosion)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Curse Explosion)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Curseexplosion +15%",
+			"Dano de Curseexplosion +15%",
+			"Dano de Curseexplosion +15%",
+			"Dano de Curseexplosion +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -116996,14 +118929,24 @@ tbl_extra = {
 		costume = false
 	},
 	[310558] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Des Hammer Dance)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Des Hammer Dance)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Desperado +15%",
+			"Dano de Firedance +15%",
+			"Dano de Hammer Of God +15%",
+			"Dano de Firedance +15%",
+			"Dano de Hammer Of God +15%",
+			"Dano de Firedance +15%",
+			"Dano de Hammer Of God +15%",
+			"Dano de Firedance +15%",
+			"Dano de Hammer Of God +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117011,14 +118954,24 @@ tbl_extra = {
 		costume = false
 	},
 	[310559] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Fire Howling Tail)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Fire Howling Tail)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Fire Rain +15%",
+			"Dano de D Tail +15%",
+			"Dano de H Mine +15%",
+			"Dano de D Tail +15%",
+			"Dano de H Mine +15%",
+			"Dano de D Tail +15%",
+			"Dano de H Mine +15%",
+			"Dano de D Tail +15%",
+			"Dano de H Mine +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117026,14 +118979,24 @@ tbl_extra = {
 		costume = false
 	},
 	[310560] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Storm Buster Trip)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Storm Buster Trip)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Banishing Buster +15%",
+			"Dano de R Trip +15%",
+			"Dano de S Storm +15%",
+			"Dano de R Trip +15%",
+			"Dano de S Storm +15%",
+			"Dano de R Trip +15%",
+			"Dano de S Storm +15%",
+			"Dano de R Trip +15%",
+			"Dano de S Storm +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117041,14 +119004,24 @@ tbl_extra = {
 		costume = false
 	},
 	[310561] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Flame Ice Wind)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Flame Ice Wind)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Kouenka +15%",
+			"Dano de Hyousensou +15%",
+			"Dano de Huujin +15%",
+			"Dano de Hyousensou +15%",
+			"Dano de Huujin +15%",
+			"Dano de Hyousensou +15%",
+			"Dano de Huujin +15%",
+			"Dano de Hyousensou +15%",
+			"Dano de Huujin +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117056,14 +119029,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310562] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Cross Petal)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Cross Petal)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Huumaranka +15%",
+			"Dano de Jyumonjikiri +15%",
+			"Dano de Jyumonjikiri +15%",
+			"Dano de Jyumonjikiri +15%",
+			"Dano de Jyumonjikiri +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117071,14 +119050,24 @@ tbl_extra = {
 		costume = false
 	},
 	[310563] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Exploding Flake Wind)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Exploding Flake Wind)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Bakuenryu +15%",
+			"Dano de Hyousyouraku +15%",
+			"Dano de Kamaitachi +15%",
+			"Dano de Hyousyouraku +15%",
+			"Dano de Kamaitachi +15%",
+			"Dano de Hyousyouraku +15%",
+			"Dano de Kamaitachi +15%",
+			"Dano de Hyousyouraku +15%",
+			"Dano de Kamaitachi +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117086,14 +119075,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310564] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Power of Sea)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Power of Sea)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Recarga de Shrimparty -1000ms",
+			"Recarga de Tunaparty -1000ms",
+			"Recarga de Tunaparty -1000ms",
+			"Recarga de Tunaparty -2000ms",
+			"Recarga de Tunaparty -2000ms",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117101,14 +119096,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310565] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Power of Land)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Power of Land)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Sv Stemspear +15%",
+			"Dano de Cn Meteor +15%",
+			"Dano de Cn Meteor +15%",
+			"Dano de Cn Meteor +15%",
+			"Dano de Cn Meteor +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117116,14 +119117,20 @@ tbl_extra = {
 		costume = false
 	},
 	[310566] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Power of Life)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Power of Life)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano de Lunaticcarrotbeat +15%",
+			"Dano de Pickypeck +15%",
+			"Dano de Pickypeck +15%",
+			"Dano de Pickypeck +15%",
+			"Dano de Pickypeck +15%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117131,14 +119138,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310567] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Speed) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Speed) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Esquiva +10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117146,14 +119155,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310568] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Caster) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Caster) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Tempo de conjuracao variavel % -6",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117161,14 +119172,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310569] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Critical) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Critical) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Critico +10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117176,14 +119189,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310570] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Guide Attack) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Guide Attack) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Precisao +20",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117191,14 +119206,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310571] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Speed) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Speed) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Esquiva +20",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117206,14 +119223,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310572] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Caster) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Caster) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Tempo de conjuracao variavel % -8",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117221,14 +119240,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310573] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Critical) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Critical) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Critico +10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117236,14 +119257,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310574] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Guide Attack) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Guide Attack) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Precisao +20",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117251,14 +119274,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310575] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Speed) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Speed) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Esquiva +30",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117266,14 +119291,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310576] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Caster) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Caster) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Tempo de conjuracao variavel % -8",
+			"MATQ +30",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117281,14 +119309,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310577] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Critical) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Critical) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Critico +15",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117296,14 +119326,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310578] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Guide Attack) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Guide Attack) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Precisao +30",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117311,14 +119343,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310579] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Above All) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Above All) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano recebido de monstros comuns -3%",
+			"Dano recebido de chefes -3%",
+			"Dano recebido de Jogadores Humanos +3%",
+			"Dano recebido de Jogadores Doram +3%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117326,14 +119363,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310580] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Above All) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Above All) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano recebido de monstros comuns -5%",
+			"Dano recebido de chefes -5%",
+			"Dano recebido de Jogadores Humanos +5%",
+			"Dano recebido de Jogadores Doram +5%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117341,14 +119383,19 @@ tbl_extra = {
 		costume = false
 	},
 	[310581] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Above All) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Above All) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano recebido de monstros comuns -7%",
+			"Dano recebido de chefes -7%",
+			"Dano recebido de Jogadores Humanos +7%",
+			"Dano recebido de Jogadores Doram +7%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117356,14 +119403,23 @@ tbl_extra = {
 		costume = false
 	},
 	[310582] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Powerful) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Powerful) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +2",
+			"Dano corpo a corpo % +2",
+			"Dano a distancia % +2",
+			"Dano corpo a corpo % +2",
+			"Dano a distancia % +2",
+			"Dano corpo a corpo % +2",
+			"Dano a distancia % +2",
+			"Dano corpo a corpo % +2",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117371,14 +119427,23 @@ tbl_extra = {
 		costume = false
 	},
 	[310583] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Powerful) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Powerful) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +2",
+			"Dano corpo a corpo % +2",
+			"Dano a distancia % +2",
+			"Dano corpo a corpo % +2",
+			"Dano a distancia % +3",
+			"Dano corpo a corpo % +3",
+			"Dano a distancia % +3",
+			"Dano corpo a corpo % +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117386,14 +119451,23 @@ tbl_extra = {
 		costume = false
 	},
 	[310584] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Powerful) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Powerful) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +3",
+			"Dano corpo a corpo % +3",
+			"Dano a distancia % +3",
+			"Dano corpo a corpo % +3",
+			"Dano a distancia % +3",
+			"Dano corpo a corpo % +3",
+			"Dano a distancia % +3",
+			"Dano corpo a corpo % +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117401,14 +119475,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310585] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Mirror Counter) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Mirror Counter) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117416,14 +119490,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310586] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Mirror Counter) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Mirror Counter) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117431,14 +119505,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310587] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Mirror Counter) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Mirror Counter) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117446,14 +119520,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310588] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Vital) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Vital) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +5",
+			"HP Max. +1500",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117461,14 +119538,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310589] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Mental) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Mental) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"SP Max. % +5",
+			"SP Max. +300",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117476,14 +119556,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310590] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Heal) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Heal) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Poder de cura % +3",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117491,14 +119573,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310591] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Vital) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Vital) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +5",
+			"HP Max. +2000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117506,14 +119591,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310592] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Mental) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Mental) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"SP Max. % +5",
+			"SP Max. +400",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117521,14 +119609,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310593] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Heal) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Heal) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Poder de cura % +5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117536,14 +119626,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310594] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Vital) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Vital) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +5",
+			"HP Max. +2500",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117551,14 +119644,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310595] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Mental) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Mental) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"SP Max. % +5",
+			"SP Max. +450",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117566,14 +119662,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310596] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Heal) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Heal) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Poder de cura % +5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117581,14 +119679,22 @@ tbl_extra = {
 		costume = false
 	},
 	[310597] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Robust) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Robust) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +5",
+			"SP Max. % +5",
+			"HP Max. +1200",
+			"SP Max. +250",
+			"SP Max. % +1",
+			"SP Max. % +2",
+			"SP Max. % +2",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117596,14 +119702,22 @@ tbl_extra = {
 		costume = false
 	},
 	[310598] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Robust) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Robust) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +5",
+			"SP Max. % +5",
+			"HP Max. +1500",
+			"SP Max. +300",
+			"SP Max. % +2",
+			"SP Max. % +3",
+			"SP Max. % +4",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117611,14 +119725,22 @@ tbl_extra = {
 		costume = false
 	},
 	[310599] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Robust) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Robust) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"HP Max. % +5",
+			"SP Max. % +5",
+			"HP Max. +2000",
+			"SP Max. +350",
+			"SP Max. % +3",
+			"SP Max. % +4",
+			"SP Max. % +5",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117626,14 +119748,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310600] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Fixed Casting) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Fixed Casting) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Conjuracao fixa (s) -500",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117641,14 +119765,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310601] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Fixed Casting) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Fixed Casting) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Conjuracao fixa (s) -700",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117656,14 +119782,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310602] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Fixed Casting) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Fixed Casting) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Conjuracao fixa (s) -1000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117671,14 +119799,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310603] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Magical Force) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Magical Force) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano magico contra tamanho Todos os tamanhos +2%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117686,14 +119816,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310604] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Physical Force) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Physical Force) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra tamanho Todos os tamanhos +2%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117701,14 +119833,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310605] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Magical Force) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Magical Force) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano magico contra tamanho Todos os tamanhos +3%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117716,14 +119850,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310606] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Physical Force) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Physical Force) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra tamanho Todos os tamanhos +3%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117731,14 +119867,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310607] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Magical Force) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Magical Force) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano magico contra tamanho Todos os tamanhos +4%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117746,14 +119884,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310608] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Physical Force) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Physical Force) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano fisico contra tamanho Todos os tamanhos +4%",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117761,14 +119901,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310609] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Unlimited Vital)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Unlimited Vital)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"VIT +50",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117776,14 +119918,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310610] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Spell Buster)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Spell Buster)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"INT +50",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117791,14 +119935,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310611] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Firing Shot)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Firing Shot)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"DEX +50",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117806,14 +119952,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310612] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Overpower)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Overpower)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"STR +50",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117821,14 +119969,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310613] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Fatal Flash)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Fatal Flash)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"AGI +50",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117836,14 +119986,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310614] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Lucky Strike)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Lucky Strike)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"LUK +50",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117851,14 +120003,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310615] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Delay After Attack) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Delay After Attack) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ASPD % +4",
+			"ATQ +18",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117866,14 +120021,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310616] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Expert Archer) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Expert Archer) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +4",
+			"Precisao +8",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117881,14 +120039,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310617] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Fatal) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Fatal) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +6",
+			"Critico +6",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117896,14 +120057,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310618] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Fighting Spirit) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Fighting Spirit) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano corpo a corpo % +4",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117911,14 +120074,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310619] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Spell) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Spell) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Tempo de conjuracao variavel % -4",
+			"MATQ +18",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117926,14 +120092,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310620] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Delay After Attack) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Delay After Attack) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ASPD % +6",
+			"ATQ +22",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117941,14 +120110,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310621] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Expert Archer) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Expert Archer) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +6",
+			"Precisao +12",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117956,14 +120128,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310622] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Fatal) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Fatal) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +8",
+			"Critico +9",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117971,14 +120146,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310623] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Fighting Spirit) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Fighting Spirit) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano corpo a corpo % +6",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -117986,14 +120163,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310624] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Spell) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Spell) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Tempo de conjuracao variavel % -6",
+			"MATQ +22",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118001,14 +120181,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310625] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Delay After Attack) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Delay After Attack) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ASPD % +8",
+			"ATQ +26",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118016,14 +120199,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310626] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Expert Archer) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Expert Archer) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +8",
+			"Precisao +16",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118031,14 +120217,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310627] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Fatal) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Fatal) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +10",
+			"Critico +12",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118046,14 +120235,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310628] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Fighting Spirit) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Fighting Spirit) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano corpo a corpo % +8",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118061,14 +120252,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310629] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Spell) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Spell) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Tempo de conjuracao variavel % -8",
+			"MATQ +26",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118076,14 +120270,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310630] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Delay After Attack) Level 4",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Delay After Attack) Level 4",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"ASPD % +10",
+			"ATQ +30",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118091,14 +120288,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310631] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Expert Archer) Level 4",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Expert Archer) Level 4",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +10",
+			"Precisao +20",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118106,14 +120306,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310632] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Fatal) Level 4",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Fatal) Level 4",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano Critico % +12",
+			"Critico +15",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118121,14 +120324,16 @@ tbl_extra = {
 		costume = false
 	},
 	[310633] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Fighting Spirit) Level 4",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Fighting Spirit) Level 4",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano corpo a corpo % +10",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118136,14 +120341,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310634] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Spell) Level 4",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Spell) Level 4",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Tempo de conjuracao variavel % -10",
+			"MATQ +30",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118151,14 +120359,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310635] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (HP Recovery) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (HP Recovery) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118166,14 +120374,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310636] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (SP Recovery) Level 1",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (SP Recovery) Level 1",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118181,14 +120389,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310637] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (HP Recovery) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (HP Recovery) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118196,14 +120404,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310638] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (SP Recovery) Level 2",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (SP Recovery) Level 2",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118211,14 +120419,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310639] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (HP Recovery) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (HP Recovery) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118226,14 +120434,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310640] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (SP Recovery) Level 3",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (SP Recovery) Level 3",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118241,14 +120449,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310641] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (HP Recovery) Level 4",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (HP Recovery) Level 4",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118256,14 +120464,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310642] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (SP Recovery) Level 4",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (SP Recovery) Level 4",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118271,14 +120479,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310643] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Drain Life)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Drain Life)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118286,14 +120494,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310644] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Drain Soul)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Drain Soul)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118301,14 +120509,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310645] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Magic Healing)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Magic Healing)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118316,14 +120524,14 @@ tbl_extra = {
 		costume = false
 	},
 	[310646] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (Magic Soul)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (Magic Soul)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,
@@ -118331,14 +120539,17 @@ tbl_extra = {
 		costume = false
 	},
 	[310647] = {
-		unidentifiedDisplayName = "?",
-		unidentifiedResourceName = "젤로피",
+		unidentifiedDisplayName = "Wolf Orb (All Force)",
+		unidentifiedResourceName = "이름없는카드",
 		unidentifiedDescriptionName = { "..." },
-		identifiedDisplayName = "?",
-		identifiedResourceName = "젤로피",
+		identifiedDisplayName = "Wolf Orb (All Force)",
+		identifiedResourceName = "이름없는카드",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
-			"Tipo:^0000FF Item Variado^000000",
+			"Tipo:^0000FF Carta^000000",
+			"^FFFFFF_^000000",
+			"Dano a distancia % +7",
+			"Dano corpo a corpo % +7",
 			"Peso:^009900 0^000000"
 		},
 		slotCount = 0,

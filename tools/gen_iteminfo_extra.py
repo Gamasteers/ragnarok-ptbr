@@ -16,7 +16,8 @@ items={}
 for f in sorted(glob.glob(db+'/item_db_*.yml'))+[ov+'/db/import/item_db.yml']:
     if not os.path.exists(f): continue
     for m in (yaml.safe_load(open(f,encoding='utf8',errors='ignore')) or {}).get('Body',[]) or []:
-        if 'Id' in m: items[m['Id']]=m
+        # o import do servidor so sobrescreve alguns campos (ex.: Flags das cartas): junta, nao substitui
+        if 'Id' in m: items[m['Id']]={**items.get(m['Id'],{}),**m}
 def kind(m):
     t=m.get('Type','Etc')
     if t=='Weapon': return 'weapon'
