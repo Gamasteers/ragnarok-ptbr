@@ -1713,11 +1713,17 @@ sub holyEnd {
 	configModify($_, $holyOld{$_}, 1) for keys %holyOld;
 	setIf('buyAuto_6', ''); $holyTrip = 0; $::holyTrip = 0;
 }
+# o dono so segura a Irene se estiver na party DELA (o radar do servidor mostra ele mesmo fora da party)
+sub ownerInParty {
+	my $dono = $config{humano_dono} || 'Gamasteers';
+	return 0 unless $char->{party} && $char->{party}{users};
+	return scalar grep { ($_->{name} || '') eq $dono && $_->{online} } values %{ $char->{party}{users} };
+}
 sub shopTripTick {
 	my ($now) = @_;
 	return 0 unless $config{smartLoot_owner} && $char && $field && $char->inventory && $char->inventory->isReady;
 	if (!$shopTrip) {
-		return 0 if $now < $shopCool || $holyTrip || partyMember('Gamasteers') && partyMember('Gamasteers')->{online};
+		return 0 if $now < $shopCool || $holyTrip || ownerInParty();
 		return 0 if ($char->{equipment}{leftHand} && $char->{equipment}{shoes}) || ($char->{zeny} || 0) < 5000;
 		$shopTrip = $now; $::holyTrip = 1;
 		%holyOld = map { $_ => $config{$_} } qw(follow lockMap attackAuto route_randomWalk humano_town);
@@ -1757,7 +1763,7 @@ sub holyTick {
 		return 1;
 	}
 	if (!$holyTrip) {
-		return 0 if $water || $now < $holyCool || partyMember('Gamasteers') && partyMember('Gamasteers')->{online};
+		return 0 if $water || $now < $holyCool || ownerInParty();
 		$holyTrip = 1; $::holyTrip = 1; $holyStart = $now;
 		%holyOld = map { $_ => $config{$_} } qw(follow lockMap attackAuto route_randomWalk);
 		configModify('follow', 0, 1); configModify('lockMap', '', 1); configModify('route_randomWalk', 0, 1);
