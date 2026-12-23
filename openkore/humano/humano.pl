@@ -64,6 +64,7 @@ my %npcLeilao = (prontera => [146, 94], payon => [163, 99]);
 my %parties;              # grupo => [membros]
 my ($easyUntil, $easyMap) = (0, '');   # mapa mais facil depois de morrer muito
 my ($lastParty, $followSet) = (0, 0);
+my ($errandUntil, $errandCool) = (0, 0);
 
 # comportamentos ligados/desligados pelo painel (/cfg/bots.cfg: "chave=1" geral, "Nome.chave=0" so um bot)
 my (%flagTbl, $flagAt);
@@ -403,6 +404,7 @@ sub partyTravelTick {
 	my ($now) = @_;
 	my $leader = $config{humano_leader} or return;
 	return if $leader eq $char->{name} || $config{smartLoot_owner};
+	return if $errandUntil > $now;                  # resolvendo coisas na cidade: nao puxa pro lider
 	return if $now - $lastPt < 1;
 	$lastPt = $now;
 	my $want = 0;
@@ -589,7 +591,7 @@ sub stuckTick {
 	return unless $char && $char->{pos_to} && $field && !$config{smartLoot_owner};
 	my $p = $field->baseName . ':' . $char->{pos_to}{x} . ',' . $char->{pos_to}{y};
 	if ($p ne $stuckPos || !AI::inQueue('route', 'mapRoute')) { $stuckPos = $p; $stuckSince = $now; return; }
-	return if $now - $stuckSince < 45 || $now - $stuckTp < 90;
+	return if $now - $stuckSince < 45 || $now - $stuckTp < 90 || $errandUntil > $now;
 	$stuckTp = $now;
 	message "[humano] Preso em $p ha 45 s: saindo\n";
 	AI::clear('route', 'mapRoute', 'move');
@@ -628,6 +630,35 @@ sub identTick {
 	return if busy();
 	Commands::run('is ' . $lupa->{binID}) if $lupa && $sem;
 }
+
+# --- cidade: o bot nao precisa seguir o lider enquanto resolve as coisas dele (identificar, comprar equipamento, Leiloeiro)
+sub errandTick {
+	my ($now) = @_;
+	return if $config{smartLoot_owner} || !$followSet;
+	return unless $char && $field && $char->inventory && $char->inventory->isReady;
+	if ($errandUntil) {
+		my $acabou = $now >= $errandUntil || !inTown() || !errandPending();
+		return unless $acabou;
+		$errandUntil = 0; $errandCool = $now + 600;
+		configModify('follow', 1, 1);
+		message "[humano] Tarefas da cidade feitas: voltando a seguir o lider\n";
+		return;
+	}
+	return if $now < $errandCool || !inTown() || busy();
+	return unless errandPending();
+	$errandUntil = $now + 240;
+	AI::clear('follow');
+	configModify('follow', 0, 1);
+	message "[humano] Na cidade: resolvendo identificar/equipamento/leilao antes de seguir o lider\n";
+}
+sub errandPending {
+	return 1 if gearPending() || @::identifyID;
+	my $sem = 0;
+	for my $it (@{ $char->inventory->getItems }) { $sem++ if !$it->{identified} && !$it->{equipped} && ($it->{type} == 4 || $it->{type} == 5); }
+	return 1 if $sem;
+	return 1 if $npcLeilao{$field->baseName} && leilaoItems();
+	return 0;
+}
 sub noTpTick {
 	my ($now) = @_;
 	return if $now < $noTpNext;
@@ -641,6 +672,7 @@ sub tick {
 	noTpTick($now);
 	stuckTick($now);
 	identTick($now) unless $config{smartLoot_owner};
+	errandTick($now);
 	while (@queue && $queue[0][0] <= $now) {
 		my $q = shift @queue;
 		# cooldown: no maximo 1 fala a cada 3 min e 1 emote por minuto
