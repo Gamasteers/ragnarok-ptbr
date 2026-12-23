@@ -124,6 +124,7 @@ sub loadBotTable {
 	configModify('humano_bots', join(',', @names), 1) if @names;
 }
 
+my @pegarIds;      # todos os ids de equipamento/carta; o filtro por classe/nivel/valor roda no lootFilter
 my %questIds;      # materiais de quest de classe: so sao pegos durante a quest
 sub init {
 	loadBotTable();
@@ -143,7 +144,10 @@ sub init {
 		close $fh;
 	}
 	$items_control{$_} = $keep for keys %leilao;
-	$items_control{$_} = $keep for (501 .. 699, 4001 .. 4499, 1750 .. 1775, 601, 602);
+	$items_control{$_} = $keep for (4001 .. 4499, 1750 .. 1775, 523, 610, 611);
+	# consumivel/comida/erva que sobra e vendido; asas: guarda ate 15 de cada, o excesso vende
+	$items_control{$_} = { keep => 0, storage => 0, sell => 1 } for (501 .. 522, 524 .. 599, 603 .. 609, 612 .. 699);
+	$items_control{$_} = { keep => 15, storage => 0, sell => 1 } for (601, 602);
 	# bau (Kafra): carta e equipamento bom vao pro armazem quando a bolsa enche; o servidor anuncia de la no Leiloeiro
 	if ($config{humano_bau}) {
 		my $bau = { keep => 0, storage => 1, sell => 0 };
@@ -182,11 +186,11 @@ sub init {
 		for my $f ('humano_pegar.txt', 'humano_quest.txt') {
 			my $fn = Settings::getControlFilename($f);
 			next unless $fn && open my $lx, '<', $fn;
-			while (<$lx>) { next if /^\s*#/; my ($id) = split; next unless $id; if ($f eq 'humano_quest.txt') { $questIds{$id} = 1; } else { $pickupitems{$id} = 1; $n++; } }
+			while (<$lx>) { next if /^\s*#/; my ($id) = split; next unless $id; if ($f eq 'humano_quest.txt') { $questIds{$id} = 1; $items_control{$id} = { keep => 99999, storage => 0, sell => 0 }; } else { push @pegarIds, $id; $n++; } }
 			close $lx;
 		}
 		$pickupitems{$_} = 1 for (505, 510, 514, 526, 533);
-		message "[humano] loot: $n ids liberados (equip/cartas); quest so na quest de classe\n";
+		message "[humano] loot: $n ids de equip/cartas candidatos; pega so upgrade da classe, item de valor, BIS e cartas\n";
 	}
 	message "[humano] ligado\n";
 }
@@ -723,6 +727,7 @@ sub capTick {
 	if ($job =~ /Acolyte|Priest|Bishop/) { $cap{717} = 30; $cap{523} = 10; }       # Blue Gemstone: Sanctuary/Magnus/Resurrection; Holy Water: Aspersio
 	elsif ($job =~ /Mage|Wizard|Warlock|Sage/) { $cap{717} = 15; }                 # Blue Gemstone: Fire Pillar/Safety Wall
 	$pickupitems{$_} = (($classeOn || $jobOn) ? 1 : 0) for keys %questIds;
+	lootFilter();
 	for my $id (601, 602, 715, 716, 717, 523) { $pickupitems{$id} = (($n{$id} || 0) < ($cap{$id} || 0)) ? 1 : 0; }
 }
 
@@ -863,7 +868,7 @@ sub healTick {
 		next if ($fraco{$id} // -1) == $f;
 		$fraco{$id} = $f;
 		$pickupitems{$id} = $f ? 0 : 1 if exists $pickupitems{$id} || $f;
-		$items_control{$id} = $f ? { keep => 0, storage => 0, sell => 1 } : { keep => 99999, storage => 0, sell => 0 };
+		$items_control{$id} = $f ? { keep => 0, storage => 0, sell => 1 } : { keep => 30, storage => 0, sell => 1 };    # estoque alvo ate ~15; passou de 30 vende o excesso
 	}
 	my $pts = 0;
 	for my $it (@{ $char->inventory->getItems }) {
@@ -1001,6 +1006,35 @@ sub archerNoMelee {
 	return 0 unless ($job // '') =~ /Archer|Hunter|Ranger/;
 	return (grep({ $_ eq 'rightHand' } @{ $g->[0] }) && $g->[7] !~ /Bow/) ? 1 : 0;
 }
+
+# equipamento: so pega upgrade possivel (da minha classe, ate 10 niveis acima), item de valor (leilao), BIS e cartas; arqueiro pega flechas
+my (%bisIds, $lootKey);
+sub lootFilter {
+	return unless $char && $char->{jobID} && @pegarIds;
+	my $job = $jobName{$char->{jobID}} // return;
+	my $lv = $char->{lv} || 1;
+	my $key = "$job:" . int($lv / 5);
+	return if defined $lootKey && $lootKey eq $key;
+	$lootKey = $key;
+	loadGear() unless %gear;
+	unless (%bisIds) {
+		if (my $bf = Settings::getControlFilename('humano_bis.txt')) {
+			if (open my $fh, '<', $bf) { while (<$fh>) { next if /^\s*#/; my ($id) = split; $bisIds{$id} = 1 if $id; } close $fh; }
+		}
+		$bisIds{0} = 1 unless %bisIds;
+	}
+	my ($on, $off) = (0, 0);
+	for my $id (@pegarIds) {
+		my $g = $gear{$id};
+		my $ok = ($id >= 4001 && $id <= 4499) || $leilao{$id} || $bisIds{$id}
+		      || ($g && $g->[6]{$job} && $g->[5] <= $lv + 10 && !archerNoMelee($g, $job))
+		      || ($id >= 1750 && $id <= 1775 && $job =~ /Archer|Hunter|Ranger/);
+		$pickupitems{$id} = $ok ? 1 : 0;
+		$ok ? $on++ : $off++;
+	}
+	message "[humano] loot de equipamento ($job, nv $lv): $on liberados, $off ignorados\n";
+}
+
 sub canWear {
 	my ($it) = @_;
 	my $g = $gear{$it->{nameID}} or return 0;
