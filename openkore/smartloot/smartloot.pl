@@ -202,7 +202,7 @@ sub grupoTp {
 	my ($now) = @_;
 	my ($u) = grep { ($_->{name} // '') eq $grupo && $_->{online} } values %{ $char->{party}{users} };
 	(my $m = $u ? $u->{map} // '' : '') =~ s/\.gat$//;
-	if (!$m || $m eq $field->baseName || $m =~ /^(prontera|prt_in)$/ || AI::inQueue('sellAuto', 'buyAuto', 'storageAuto', 'NPC', 'deal')) { $grupoLonge = 0; return; }
+	if (!$m || $m eq $field->baseName || $m =~ /^(prontera|prt_in|job_|prt_cas|prt_church)/ || AI::inQueue('sellAuto', 'buyAuto', 'storageAuto', 'NPC', 'deal')) { $grupoLonge = 0; return; }
 	$grupoLonge ||= $now;
 	return if $now - $grupoLonge < 15 || $now - $grupoTpLast < 60;
 	$grupoTpLast = $now;

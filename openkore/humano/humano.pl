@@ -13,7 +13,7 @@ our %radar;
 our $classeOn = 0;   # fazendo a quest de 2a classe   # posicoes vindas do servidor (#pos)
 use strict;
 use Plugins;
-use Globals qw($char %config $field $accountID %items_control %pickupitems $playersList $messageSender %talk %mon_control %items_lut);
+use Globals qw($char %config $field $accountID %items_control %pickupitems $playersList $messageSender %talk %mon_control %items_lut $questList);
 use Utils qw(distance);
 use Log qw(message);
 use Time::HiRes qw(time);
@@ -438,6 +438,38 @@ sub partyMember {
 	for my $u (values %{ $char->{party}{users} }) { return $u if ($u->{name} || '') eq $name; }
 	return;
 }
+my ($awaySince, $backSince, $solo) = (0, 0, 0);
+sub leaderAway {
+	my ($now, $u) = @_;
+	(my $m = $u && $u->{online} ? $u->{map} // '' : '') =~ s/\.gat$//;
+	my %caca = map { (split /:/)[1] => 1 } split /,/, ($config{humano_maps} || '');
+	my $fora = $m && !$caca{$m} && $m !~ /^(prontera|prt_in|gef_fild00|geffen|aldebaran|mjolnir_)/;
+	if ($fora) { $awaySince ||= $now; $backSince = 0; } else { $backSince ||= $now; $awaySince = 0; }
+	if (!$solo && $awaySince && $now - $awaySince >= 45) {
+		$solo = 1;
+		if ($ptTravel) { configModify($_, $ptSave{$_}, 1) for keys %ptSave; $ptTravel = 0; }
+		configModify('follow', 0, 1); AI::clear('follow');
+		configModify('attackAuto', 2, 1);
+		message "[humano] Lider fora da caca ($m): cacando sem ele\n";
+	} elsif ($solo && $backSince && $now - $backSince >= 10) {
+		$solo = 0;
+		configModify('follow', 1, 1); configModify('lockMap', '', 1); configModify('route_randomWalk', 0, 1);
+		message "[humano] Lider voltou: seguindo de novo\n";
+	}
+	setIf('follow', 0) if $solo;
+	if ($solo && !$noArrow && !$farShop) {
+		my $w = mapForLevel() || '';
+		if ($w) {
+			configModify('lockMap', $w, 1) if ($config{lockMap} || '') ne $w;
+			configModify('route_randomWalk', 1, 1) unless $config{route_randomWalk};
+			if ($field->baseName ne $w && $now - $mapTpLast >= 120 && !AI::inQueue('sellAuto', 'buyAuto', 'storageAuto', 'NPC', 'deal')) {
+				$mapTpLast = $now; AI::clear('route', 'mapRoute', 'move');
+				Commands::run("c \@ireneparty mapa $w");
+			}
+		}
+	}
+	return $solo;
+}
 sub partyTravelTick {
 	my ($now) = @_;
 	my $leader = $config{humano_leader} or return;
@@ -447,6 +479,7 @@ sub partyTravelTick {
 	$lastPt = $now;
 	my $want = 0;
 	my $u = partyMember($leader);
+	return if leaderAway($now, $u);
 	if ($u && $u->{online}) {
 		(my $m = $u->{map} // '') =~ s/\.gat$//;
 		if ($m ne $field->baseName) { $want = 1; }
@@ -629,7 +662,7 @@ my @noTpKeys = qw(teleportAuto_hp teleportAuto_deadly teleportAuto_maxDmg telepo
 my ($stuckPos, $stuckSince, $stuckTp) = ('', 0, 0);
 sub stuckTick {
 	my ($now) = @_;
-	return unless $char && $char->{pos_to} && $field && !$config{smartLoot_owner};
+	return unless $char && $char->{pos_to} && $field && !$config{smartLoot_owner} && !$classeOn;
 	my $p = $field->baseName . ':' . $char->{pos_to}{x} . ',' . $char->{pos_to}{y};
 	if ($p ne $stuckPos || !AI::inQueue('route', 'mapRoute')) { $stuckPos = $p; $stuckSince = $now; return; }
 	return if $now - $stuckSince < 45 || $now - $stuckTp < 90 || $errandUntil > $now;
@@ -637,7 +670,8 @@ sub stuckTick {
 	message "[humano] Preso em $p ha 45 s: saindo\n";
 	AI::clear('route', 'mapRoute', 'move');
 	my $leader = $config{humano_leader};
-	if ($leader && $leader ne $char->{name}) { Commands::run("c \@ireneparty lider $leader"); }
+	if ($solo) { Commands::run("c \@ireneparty mapa " . $field->baseName); }
+	elsif ($leader && $leader ne $char->{name}) { Commands::run("c \@ireneparty lider $leader"); }
 	else { $char->useTeleport(1); }
 }
 
@@ -702,7 +736,7 @@ sub errandPending {
 }
 # o OpenKore para de varrer buyAuto_N no primeiro indice que nao existe: garante 0..5 existindo (vazio = desligado)
 sub buyIdxTick {
-	for my $i (0 .. 5) { configModify("buyAuto_$i", '', 1) unless exists $config{"buyAuto_$i"}; }
+	for my $i (0 .. 6) { configModify("buyAuto_$i", '', 1) unless exists $config{"buyAuto_$i"}; }
 }
 sub noTpTick {
 	my ($now) = @_;
@@ -1493,6 +1527,7 @@ sub classeTick {
 		for my $f (@{ $s->{fail} }) { if ($field->baseName eq $f->[0]) { message "[classe] Fora do teste ($f->[0]): recomecando da etapa $f->[1]\n"; cGo($f->[1]); return 1; } }
 	}
 	if (cDone($s->{done})) { cGo($cStep + 1 > $#$steps ? $#$steps : $cStep + 1); return 1; }
+	return $s->{run}->($now) if $s->{run};
 	cFightMode($s->{fight} // 1);
 	# monstros: so ataca os do nome certo (teste do cacador)
 	if ($s->{only}) { %mon_control = (all => { attack_auto => 0 }, map { lc($_) => { attack_auto => 1 } } @{ $s->{only} }); }
@@ -1530,6 +1565,94 @@ sub classeTick {
 	}
 	if (my $its = $s->{items}) { return itemsStep($now, $its); }
 	return 1;
+}
+
+# --- Templario: a etapa e decidida pela quest que esta no log (sobrevive a reinicio)
+my @cruSet = ([957, 959, 1099, 901], [932, 1043, 1098, 1094], [958, 930, 1041, 1062]);
+my %cruMapa = (957 => 'pay_dun00', 959 => 'beach_dun3', 1099 => 'cmd_fild03', 901 => 'pay_dun02', 932 => 'pay_dun01', 1043 => 'orcsdun01', 1098 => 'xmas_dun02', 1094 => 'pay_dun02', 958 => 'ayo_dun01', 930 => 'moc_pryd03', 1041 => 'mjo_dun03', 1062 => 'gef_dun01');
+my ($cruWarp, $cruLog, $cruLast) = (0, 0, '');
+sub cTem { my ($id) = @_; return $questList && $questList->{$id}; }
+sub cWarp {
+	my ($now, $map) = @_;
+	return if $now - $cruWarp < 40;
+	$cruWarp = $now;
+	AI::clear('route', 'mapRoute', 'move', 'attack', 'skill_use');
+	message "[classe] NPC-teleporte para $map\n";
+	Commands::run("c \@ireneparty mapa $map");
+}
+sub cTalkAt {
+	my ($now, $map, $x, $y) = @_;
+	return cWarp($now, $map) || 1 if $field->baseName ne $map;
+	if (!cNear($x, $y, 4)) {
+		if (!AI::inQueue('route', 'mapRoute', 'move') && $now - $cMove > 8) { $cMove = $now; Commands::run("move $x $y"); }
+		return 1;
+	}
+	if ($now - $cTalk > 12) { $cTalk = $now; Commands::run("talknpc $x $y"); }
+	return 1;
+}
+sub cruStep {
+	my ($now) = @_;
+	my $m = $field->baseName;
+	my $et = cTem(3015) ? 'final' : cTem(3013) || cTem(3014) ? 'purif' : cTem(3011) || cTem(3012) ? 'quiz' : cTem(3010) ? 'resist' : cTem(3009) ? 'anguish' : cTem(3006) ? 'itens0' : cTem(3007) ? 'itens1' : cTem(3008) ? 'itens2' : 'aceitar';
+	if ($et ne $cruLast || $now - $cruLog > 300) { $cruLog = $now; $cruLast = $et; message "[classe] Templario: $et (nv $char->{lv}, mapa $m)\n"; }
+	delete $mon_control{all};
+	if ($et =~ /^itens(\d)/) {
+		my @falta = grep { cHave($_) < 10 } @{ $cruSet[$1] };
+		return cFightMode(1) || cTalkAt($now, 'prt_cas', 251, 75) unless @falta;
+		my ($id) = @falta; my $mp = $cruMapa{$id};
+		$pickupitems{$id} = 2;
+		$items_control{$_} = { keep => 99999, storage => 0, sell => 0 } for @{ $cruSet[$1] };
+		configModify('lockMap', $mp, 1) if ($config{lockMap} || '') ne $mp;
+		configModify('attackAuto', 2, 1) if ($config{attackAuto} || 0) != 2;
+		configModify('route_randomWalk', 1, 1) unless $config{route_randomWalk};
+		$cFight = -1;
+		cWarp($now, $mp) if $m ne $mp && !AI::inQueue('sellAuto', 'buyAuto', 'storageAuto', 'NPC', 'deal');
+		return 0;                                  # cacando: o resto do bot (pocao, venda) segue normal
+	}
+	# Rosary (vendido pela freira da igreja) equipado para os testes
+	if ($et eq 'anguish' || $et eq 'resist' || $et eq 'purif') {
+		my ($ros) = grep { $_->{nameID} == 2608 } @{ $char->inventory->getItems };
+		if (!$ros) {
+			if ($m ne 'prt_church') { cWarp($now, 'prt_church'); return 1; }
+			cFightMode(1);
+			setIf('buyAuto_6', 'Rosary'); setIf('buyAuto_6_npc', 'prt_church 108 124');
+			setIf('buyAuto_6_minAmount', 0); setIf('buyAuto_6_maxAmount', 1);
+			return 0;
+		}
+		setIf('buyAuto_6', '');
+		if (!$ros->{equipped}) { if ($now - $cTalk > 5) { $cTalk = $now; Commands::run("eq $ros->{binID}"); } return 1; }
+	}
+	if ($m eq 'job_cru') {
+		my $p = $char->position || {};
+		if (($p->{x} // 0) >= 150) {               # purificacao: pisa nos gatilhos e mata os mortos-vivos
+			cFightMode(2);
+			return 1 if AI::inQueue('attack', 'skill_use');
+			my @w = ([168, 45], [168, 80], [168, 115], [168, 150], [168, 178]);
+			$cWay = $#w if $cWay > $#w;
+			my ($x, $y) = cWalkable(@{ $w[$cWay] });
+			if (cNear($x, $y, 2)) { if ($cWay < $#w && $now - $cMove > 6) { $cWay++; $cMove = 0; } return 1; }
+			if (!AI::inQueue('route', 'move') && $now - $cMove > 4) { $cMove = $now; Commands::run("move $x $y"); }
+			return 1;
+		}
+		cFightMode(0);
+		$mon_control{all} = { attack_auto => 0 };    # matar um bicho aqui reprova
+		if (($p->{x} // 0) < 60 && ($p->{y} // 0) > 120) {   # sala de espera
+			if (!cNear(24, 187, 3)) { if (!AI::inQueue('route', 'move') && $now - $cMove > 6) { $cMove = $now; Commands::run("move 24 185"); } }
+			elsif ($now - $cTalk > 10) { $cTalk = $now; Commands::run('chat join 0'); }
+			$cWay = 0;
+			return 1;
+		}
+		if (!AI::inQueue('route', 'move') && $now - $cMove > 4) { $cMove = $now; Commands::run("move 98 105"); }
+		return 1;
+	}
+	cFightMode(1);
+	return cTalkAt($now, 'prt_church', 95, 127) if $et eq 'quiz';
+	return cTalkAt($now, 'prt_cas', 238, 94) if $et eq 'anguish' || $et eq 'resist';
+	if ($et eq 'purif') {
+		if (!cHave(523)) { if ($now - $cItemSaid > 900) { $cItemSaid = $now; cSay('preciso de 1 Holy Water pra terminar a quest'); } return 1; }
+		return cTalkAt($now, 'prt_cas', 261, 101);
+	}
+	return cTalkAt($now, 'prt_cas', 251, 75);          # aceitar a quest / trocar de classe
 }
 
 # --- juntar itens cacando (so o que da pra cacar no nivel atual; o resto espera upar)
@@ -1587,6 +1710,10 @@ sub classeMenu {
 sub pickResp { my ($i, $t) = @_; message "[classe] Respondendo '$t'\n"; Commands::run("talk resp $i"); return 1; }
 
 %QD = (
+	Crusader => { from => 1, to => 14, fala => 'vou fazer a quest de templario, ja volto', pronto => 'virei templario!',
+		skills => 'CR_TRUST 5, KN_SPEARMASTERY 5, CR_AUTOGUARD 5, CR_SHIELDCHARGE 3, CR_SHIELDBOOMERANG 3, CR_REFLECTSHIELD 3, CR_HOLYCROSS 10, CR_GRANDCROSS 5, CR_DEFENDER 3, CR_PROVIDENCE 5, CR_SPEARQUICKEN 10, CR_AUTOGUARD 10, AL_CURE 1, CR_REFLECTSHIELD 10, CR_DEVOTION 5',
+		want => [qr/^I want to prepare/, qr/^Yes, I do/, qr/^I'd like to take the Crusader test/, qr/^Let me retake/, qr/^I would like to begin/],
+		steps => [ { run => \&cruStep, done => { job => 14 } } ] },
 	Priest => { from => 4, to => 8, fala => 'vou fazer a quest de sacerdotisa, ja volto', pronto => 'virei sacerdotisa!',
 		skills => 'MG_SRECOVERY 4, PR_STRECOVERY 1, ALL_RESURRECTION 4, AL_DP 3, AL_ANGELUS 2, PR_KYRIE 10, PR_MAGNIFICAT 5, PR_GLORIA 5, PR_IMPOSITIO 5, PR_SUFFRAGIUM 3, AL_HEAL 1, PR_SANCTUARY 7, MG_SRECOVERY 10, AL_HOLYWATER 1, PR_ASPERSIO 5',
 		want => [qr/^I want to be a Priest/, qr/^Yes, I do/, qr/^I am ready|^I'm ready|^I'll try again/, qr/^Out of my sight|^No deal|^I'll never listen|^God will protect|^Begone|^No, Baphomet|^Silence/],
