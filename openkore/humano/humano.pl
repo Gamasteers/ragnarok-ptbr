@@ -174,13 +174,18 @@ sub init {
 	configModify('useSelf_item_3_sp', '< 15%', 1);
 	configModify('useSelf_item_3_onAction', 'attack,skill_use', 1);
 	$pickupitems{$_} = 1 for (505, 510, 514, 526, 533);
-	# loot lixo: ETC barato sem uso em quest/classe nao e pego do chao (enche a bolsa e manda o grupo vender na cidade)
-	my $nf = Settings::getControlFilename('humano_lixo.txt');
-	if (!$config{smartLoot_owner} && $nf && open my $lx, '<', $nf) {
+	# loot: so equipamento (arma/armadura/acessorio), cartas, materiais de quest de classe, asas e gemas da classe; o resto fica no chao
+	if (!$config{smartLoot_owner}) {
+		$pickupitems{all} = 0;
 		my $n = 0;
-		while (<$lx>) { next if /^\s*#/; my ($id) = split; next unless $id; $pickupitems{$id} = 0; $n++; }
-		close $lx;
-		message "[humano] loot: $n itens lixo ignorados\n";
+		for my $f ('humano_pegar.txt', 'humano_quest.txt') {
+			my $fn = Settings::getControlFilename($f);
+			next unless $fn && open my $lx, '<', $fn;
+			while (<$lx>) { next if /^\s*#/; my ($id) = split; next unless $id; $pickupitems{$id} = 1; $n++; }
+			close $lx;
+		}
+		$pickupitems{$_} = 1 for (505, 510, 514, 526, 533);
+		message "[humano] loot: $n ids liberados (equip/cartas/quest); resto ignorado\n";
 	}
 	message "[humano] ligado\n";
 }
@@ -702,12 +707,29 @@ sub pesoTick {
 	message sprintf("[humano] peso %.0f%%: %s\n", $w, join(', ', map { "$_->[0] ($_->[1])" } grep { $_ } @l[0 .. ($#l < 7 ? $#l : 7)]));
 }
 
+# teto de asas (15 de cada) e gemas conforme a classe (so pega enquanto estiver abaixo do teto)
+my $capNext = 0;
+sub capTick {
+	my ($now) = @_;
+	return if $now < $capNext || $config{smartLoot_owner};
+	$capNext = $now + 5;
+	return unless $char && $char->inventory && $char->inventory->isReady;
+	my %n;
+	$n{$_->{nameID}} += $_->{amount} for @{ $char->inventory->getItems };
+	my $job = $jobName{$char->{jobID}} // '';
+	my %cap = (601 => 15, 602 => 15);
+	if ($job =~ /Acolyte|Priest|Bishop/) { $cap{717} = 30; $cap{523} = 10; }       # Blue Gemstone: Sanctuary/Magnus/Resurrection; Holy Water: Aspersio
+	elsif ($job =~ /Mage|Wizard|Warlock|Sage/) { $cap{717} = 15; }                 # Blue Gemstone: Fire Pillar/Safety Wall
+	for my $id (601, 602, 715, 716, 717, 523) { $pickupitems{$id} = (($n{$id} || 0) < ($cap{$id} || 0)) ? 1 : 0; }
+}
+
 sub tick {
 	return unless $config{humano} && $char && $field;
 	my $now = time;
 	noTpTick($now);
 	stuckTick($now);
 	pesoTick($now);
+	capTick($now);
 	buyIdxTick();
 	identTick($now) unless $config{smartLoot_owner};
 	errandTick($now);
