@@ -190,6 +190,7 @@ sub mapForLevel {
 	return $best;
 }
 
+my ($awayMapSince, $mapTpLast) = (0, 0);
 sub mapTick {
 	my ($now) = @_;
 	return if $now - $lastMapCheck < 30;
@@ -206,6 +207,16 @@ sub mapTick {
 		configModify('lockMap', $want, 1);
 	}
 	$baseMap = $want;
+	# longe do mapa de caca (rota comprida): o lider usa o NPC de teleporte, como um Kafra
+	if (($config{lockMap} || '') eq $want && $field->baseName ne $want && !inTown()) {
+		$awayMapSince ||= $now;
+		if ($now - $awayMapSince >= 25 && $now - $mapTpLast >= 120) {
+			$mapTpLast = $now;
+			message "[humano] Indo de NPC-teleporte para $want\n";
+			AI::clear('route', 'mapRoute', 'move');
+			Commands::run("c \@ireneparty mapa $want");
+		}
+	} else { $awayMapSince = 0; }
 }
 
 # --- 3) passear na cidade depois de vender/comprar ou de renascer
