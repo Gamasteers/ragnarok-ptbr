@@ -804,7 +804,7 @@ sub tick {
 	}
 	@queue = sort { $a->[0] <=> $b->[0] } @queue;
 	reviveTick($now) if flagOn('revive');
-	if (classeTick($now)) { healTick($now); if (flagOn('equip')) { gearTick($now); gearBuyTick($now); } return; }
+	if (classeTick($now)) { healTick($now); if (flagOn('equip')) { gearTick($now); gearBuyTick($now) unless $::classeSemLoja; } return; }
 	if (jobTick($now)) { healTick($now); return; }   # fazendo a quest de classe: o resto espera
 	partyTick($now);
 	farTick($now);
@@ -1621,6 +1621,7 @@ sub cruStep {
 	my $m = $field->baseName;
 	my $et = cTem(3015) ? 'final' : cTem(3013) || cTem(3014) ? 'purif' : cTem(3011) || cTem(3012) ? 'quiz' : cTem(3010) ? 'resist' : cTem(3009) ? 'anguish' : cTem(3006) ? 'itens0' : cTem(3007) ? 'itens1' : cTem(3008) ? 'itens2' : 'aceitar';
 	if ($et ne $cruLast || $now - $cruLog > 300) { $cruLog = $now; $cruLast = $et; my $tem = $et =~ /^itens(\d)/ ? join(', ', map { "$_=" . cHave($_) } @{ $cruSet[$1] }) : ''; message "[classe] Templario: $et (nv $char->{lv}, mapa $m) $tem\n"; }
+	$::classeSemLoja = $et !~ /^itens/;           # nas etapas de NPC/teste, ir comprar equipamento puxa pra longe
 	delete $mon_control{all};
 	if ($et =~ /^itens(\d)/) {
 		my $arma = $char->{equipment}{rightHand};
