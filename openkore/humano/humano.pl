@@ -807,6 +807,8 @@ sub arrowTick {
 	}
 	Commands::run("eq $best->{binID}") if $best && !$eq;
 	my ($shopNpc) = nearShop();
+	# nem toda loja vende flecha (Aldebaran, Morroc, Yuno nao vendem): nesses casos compra em Prontera
+	$shopNpc = 'prt_in 126 76' unless $shopNpc =~ /^(prt_in|geffen_in|payon_in01|izlude_in|alberta_in) /;
 	setIf('buyAuto_1', 'Arrow');
 	setIf('buyAuto_1_npc', $shopNpc) unless AI::inQueue('buyAuto');
 	setIf('buyAuto_1_minAmount', 150);
