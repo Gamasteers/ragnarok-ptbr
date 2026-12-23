@@ -60,6 +60,7 @@ my %bots;
 my %leilao;               # ids que valem leilao
 my ($nextLeilao, $nextMail, $talkAt) = (0, 0, 0);
 my $waitUntil = 0;
+my ($noArrow, $arrowTp) = (0, 0);   # sem flecha: vai de teleporte comprar e o lider nao puxa de volta
 my %npcLeilao = (prontera => [146, 94], payon => [163, 99]);
 my %parties;              # grupo => [membros]
 my ($easyUntil, $easyMap) = (0, '');   # mapa mais facil depois de morrer muito
@@ -453,6 +454,7 @@ sub partyTravelTick {
 			$want = $d > 14 ? 1 : ($d <= 8 ? 0 : $ptTravel);
 		}
 	}
+	$want = 0 if $noArrow;                          # indo comprar flecha: nao puxa de volta
 	# longe do lider ha mais de 20 s: teleporta ate ele (como a Irene faz com o dono)
 	if ($want && $ptTravel) {
 		$ptFarSince ||= $now;
@@ -486,6 +488,7 @@ sub leaderWaitTick {
 		my $u = partyMember($n) or next;
 		next unless $u->{online};
 		(my $m = $u->{map} // '') =~ s/\.gat$//;
+		next if $m =~ /^(prontera|prt_in)$/ && !inTown();   # fazendo compras: nao para o grupo por isso
 		push @longe, $n if $m && $m ne $field->baseName;
 	}
 	if (@longe && !$waitUntil && !busy()) {
@@ -790,7 +793,7 @@ sub flyHome {
 }
 
 # --- arqueiro: equipa flecha, compra quando acaba e nao fica atirando sem flecha
-my ($lastArrow, $noArrow) = (0, 0);
+my $lastArrow = 0;
 my $inTownNow = sub { my (undef, $t) = nearShop(); my %c = map { $_ => 1 } split /,/, $t; return $c{$field->baseName}; };
 sub arrowTick {
 	my ($now) = @_;
@@ -811,11 +814,18 @@ sub arrowTick {
 	$shopNpc = 'prt_in 126 76' unless $shopNpc =~ /^(prt_in|geffen_in|payon_in01|izlude_in|alberta_in) /;
 	setIf('buyAuto_1', 'Arrow');
 	setIf('buyAuto_1_npc', $shopNpc) unless AI::inQueue('buyAuto');
-	setIf('buyAuto_1_minAmount', 150);
+	setIf('buyAuto_1_minAmount', 0);
 	setIf('buyAuto_1_maxAmount', 1500);
 	setIf('buyAuto_1_zeny', '> 500');
-	flyHome($now) if !$n && !following() && !$inTownNow->();
+	# sem flecha: NPC-teleporte ate Prontera (como um Kafra) se o mapa atual nao tem loja que venda flecha
+	if (!$n && !following() && $now - $arrowTp >= 60 && $field->baseName !~ /^(prontera|prt_in|geffen|geffen_in|izlude|izlude_in|payon|payon_in01|alberta|alberta_in)$/) {
+		$arrowTp = $now;
+		AI::clear('route', 'mapRoute', 'move', 'attack', 'skill_use');
+		message "[humano] Sem flecha: indo de NPC-teleporte pra Prontera\n";
+		Commands::run("c \@ireneparty mapa prontera");
+	}
 	if (!$n && !$noArrow) { $noArrow = 1; configModify('attackAuto', 0, 1); AI::clear('attack', 'skill_use'); message "[humano] Sem flecha: indo comprar\n"; }
+	elsif (!$n) { setIf('attackAuto', 0); }
 	elsif ($n && $noArrow) { $noArrow = 0; configModify('attackAuto', following() ? 2 : 2, 1); message "[humano] Flechas compradas\n"; }
 }
 
