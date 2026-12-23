@@ -1529,6 +1529,11 @@ sub classeTick {
 		cSay($q->{fala}) unless $cSaid++;
 		AI::clear('route', 'move', 'attack', 'follow');
 	}
+	# o teste do templario abre conversa sozinho (entra na fila NPC) e prende o personagem
+	if ($field && $field->baseName eq 'job_cru' && ($talk{ID} || AI::inQueue('NPC'))) {
+		if ($now - $cTalk > 3) { $cTalk = $now; Commands::run('talk cont'); }
+		return 1;
+	}
 	return 1 if AI::inQueue('NPC');
 	my $steps = $q->{steps};
 	$cStep = 0 if $cStep > $#$steps;
@@ -1655,8 +1660,6 @@ sub cruStep {
 		if (!$ros->{equipped}) { if ($now - $cTalk > 5) { $cTalk = $now; Commands::run("eq $ros->{binID}"); } return 1; }
 	}
 	if ($m eq 'job_cru') {
-		# o teste abre conversas sozinho: enquanto nao continuar, o personagem fica parado
-		if ($talk{ID}) { if ($now - $cTalk > 3) { $cTalk = $now; Commands::run('talk cont'); } return 1; }
 		my $p = $char->position || {};
 		if (($p->{x} // 0) >= 150) {               # purificacao: pisa nos gatilhos e mata os mortos-vivos
 			cFightMode(2);
