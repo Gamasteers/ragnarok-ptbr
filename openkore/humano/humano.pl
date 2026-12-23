@@ -689,11 +689,25 @@ sub noTpTick {
 	for my $k (@noTpKeys) { configModify($k, 0, 1) if $config{$k}; }
 }
 
+# diagnostico: bolsa pesada -> mostra os itens que mais pesam (a cada 5 min)
+my $pesoNext = 0;
+sub pesoTick {
+	my ($now) = @_;
+	return if $now < $pesoNext;
+	$pesoNext = $now + 300;
+	return unless $char && $char->{weight_max} && $char->inventory && $char->inventory->isReady;
+	my $w = 100 * $char->{weight} / $char->{weight_max};
+	return if $w < 70;
+	my @l = sort { $b->[1] <=> $a->[1] } map { [ $_->{name} . ' x' . $_->{amount}, ($_->{weight} || 0) * $_->{amount} ] } @{ $char->inventory->getItems };
+	message sprintf("[humano] peso %.0f%%: %s\n", $w, join(', ', map { "$_->[0] ($_->[1])" } grep { $_ } @l[0 .. ($#l < 7 ? $#l : 7)]));
+}
+
 sub tick {
 	return unless $config{humano} && $char && $field;
 	my $now = time;
 	noTpTick($now);
 	stuckTick($now);
+	pesoTick($now);
 	buyIdxTick();
 	identTick($now) unless $config{smartLoot_owner};
 	errandTick($now);
