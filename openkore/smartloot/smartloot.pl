@@ -388,28 +388,7 @@ sub tick {
 	heavyTick();
 	sellTick($now);
 
-	# 1) equipar o que for melhor
-	if ($now - $lastEquip >= 5) {
-		$lastEquip = $now;
-		my @items = @{ $char->inventory->getItems };
-		for my $it (@items) {
-			my $t = $tbl{$it->{nameID}} or next;
-			next if $it->{equipped} || !$it->{identified} || !$it->{type_equip};
-			next if $t->[0] > $char->{lv};
-			my $cur = 0;
-			for my $e (@items) {
-				next unless $e->{equipped} && ($e->{equipped} & $it->{type_equip});
-				my $s = score($e->{nameID});
-				$cur = $s if $s > $cur;
-			}
-			if ($t->[1] > $cur) {
-				message "[smartloot] Equipando $it->{name}\n";
-				wsp("equipei $it->{name}");
-				$it->equip;
-				last;
-			}
-		}
-	}
+	# 1) equipar: agora quem veste e compra e o humano.pl (tabela completa por classe e nivel)
 
 	# 2) entregar presentes ao dono (a cada 90s no maximo, fora de combate, com ele perto)
 	return unless $config{smartLoot_owner};

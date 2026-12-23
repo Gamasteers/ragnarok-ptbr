@@ -1142,7 +1142,6 @@ sub twoHander {
 }
 sub gearTick {
 	my ($now) = @_;
-	return if $config{smartLoot_owner};            # suporte do dono usa a tabela do smartloot
 	return if $now - $lastGear < 20;
 	$lastGear = $now;
 	return if busy() || $char->{dead} || !$char->inventory || !$char->inventory->isReady;
@@ -1184,7 +1183,6 @@ sub loadBuyData {
 }
 sub gearBuyTick {
 	my ($now) = @_;
-	return if $config{smartLoot_owner};
 	return if $now - ($lastBuyGear // 0) < 90;
 	$lastBuyGear = $now;
 	return unless inTown() && !busy() && !$char->{dead} && $char->inventory && $char->inventory->isReady;
