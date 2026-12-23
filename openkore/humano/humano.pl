@@ -668,13 +668,15 @@ my @noTpKeys = qw(teleportAuto_hp teleportAuto_deadly teleportAuto_maxDmg telepo
 my ($stuckPos, $stuckSince, $stuckTp) = ('', 0, 0);
 sub stuckTick {
 	my ($now) = @_;
-	return unless $char && $char->{pos_to} && $field && !$config{smartLoot_owner} && !$classeOn;
+	return unless $char && $char->{pos_to} && $field && !$classeOn;
 	my $p = $field->baseName . ':' . $char->{pos_to}{x} . ',' . $char->{pos_to}{y};
 	if ($p ne $stuckPos || !AI::inQueue('route', 'mapRoute')) { $stuckPos = $p; $stuckSince = $now; return; }
 	return if $now - $stuckSince < 45 || $now - $stuckTp < 90 || $errandUntil > $now;
 	$stuckTp = $now;
 	message "[humano] Preso em $p ha 45 s: saindo\n";
 	AI::clear('route', 'mapRoute', 'move');
+	# suporte nao pode usar o NPC-teleporte: celula onde o servidor nao deixa andar (Morroc) so sai com @warp
+	if ($config{smartLoot_owner}) { Commands::run('c @warp prontera 146 89'); return; }
 	my $leader = $config{humano_leader};
 	if ($solo) { Commands::run("c \@ireneparty mapa " . $field->baseName); }
 	elsif ($leader && $leader ne $char->{name}) { Commands::run("c \@ireneparty lider $leader"); }
