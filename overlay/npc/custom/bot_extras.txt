@@ -148,6 +148,9 @@ OnCmd:
 	end;
 
 OnPCLoginEvent:
+	// bots salvam em Prontera (Butterfly Wing leva pra la, nao pro deserto de Morroc)
+	.@n$ = strcharinfo(0);
+	if (.@n$ == "Kael" || .@n$ == "Tavi" || .@n$ == "Lyra" || .@n$ == "Selene" || .@n$ == "Bruno" || .@n$ == "Irene") savepoint "prontera", 156, 191;
 	if (strcharinfo(0) == "Lyra" && !lyra_reset_tk) {
 		resetstatus;
 		resetskill;
