@@ -219,22 +219,29 @@ sub mapTick {
 		return;                                  # o smartloot decide quando usar esse mapa
 	}
 	return if following() || $config{humano_leader} && $config{humano_leader} ne $char->{name};
-	return if $lingerUntil || $waitUntil;                    # passeando na cidade
+	return if $lingerUntil;                                  # passeando na cidade
+	# longe do mapa de caca: o lider usa o NPC de teleporte (como um Kafra) antes de esperar o grupo,
+	# senao ele anda o caminho todo matando bicho fraco. No meio de compra/venda/bau nao teleporta.
+	if ($field->baseName ne $want && !AI::inQueue('sellAuto', 'buyAuto', 'storageAuto', 'NPC', 'deal')) {
+		$awayMapSince ||= $now;
+		if ($now - $awayMapSince >= 25 && $now - $mapTpLast >= 120) {
+			$mapTpLast = $now;
+			$waitUntil = 0;
+			$baseMap = $want;
+			configModify('lockMap', $want, 1);
+			configModify('route_randomWalk', 1, 1);
+			message "[humano] Indo de NPC-teleporte para $want\n";
+			AI::clear('route', 'mapRoute', 'move');
+			Commands::run("c \@ireneparty mapa $want");
+			return;
+		}
+	} else { $awayMapSince = 0; }
+	return if $waitUntil;                                    # esperando o grupo
 	if (($config{lockMap} || '') ne $want) {
 		message "[humano] Nivel $char->{lv}: indo cacar em $want\n";
 		configModify('lockMap', $want, 1);
 	}
 	$baseMap = $want;
-	# longe do mapa de caca (rota comprida): o lider usa o NPC de teleporte, como um Kafra
-	if (($config{lockMap} || '') eq $want && $field->baseName ne $want && !inTown()) {
-		$awayMapSince ||= $now;
-		if ($now - $awayMapSince >= 25 && $now - $mapTpLast >= 120) {
-			$mapTpLast = $now;
-			message "[humano] Indo de NPC-teleporte para $want\n";
-			AI::clear('route', 'mapRoute', 'move');
-			Commands::run("c \@ireneparty mapa $want");
-		}
-	} else { $awayMapSince = 0; }
 }
 
 # --- 3) passear na cidade depois de vender/comprar ou de renascer
