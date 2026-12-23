@@ -843,11 +843,11 @@ sub potTier {
 	return ['Yellow Potion', 13, 8000, 503] if $lv <= 75;
 	return ['White Potion', 15, 20000, 504];
 }
-# estoque alvo: ate 250 pocoes, usando no maximo 25% da carga (margem grande como a do dono)
+# estoque alvo: ate 125 pocoes, usando no maximo 25% da carga (margem grande como a do dono)
 sub potTarget {
 	my ($peso) = @_;
 	my $cap = int(($char->{weight_max} || 2000) * 0.25 / $peso);
-	$cap = 250 if $cap > 250;
+	$cap = 125 if $cap > 125;
 	return $cap < 20 ? 20 : $cap;
 }
 
@@ -868,7 +868,7 @@ sub healTick {
 		next if ($fraco{$id} // -1) == $f;
 		$fraco{$id} = $f;
 		$pickupitems{$id} = $f ? 0 : 1 if exists $pickupitems{$id} || $f;
-		$items_control{$id} = $f ? { keep => 0, storage => 0, sell => 1 } : { keep => 30, storage => 0, sell => 1 };    # estoque alvo ate ~15; passou de 30 vende o excesso
+		$items_control{$id} = $f ? { keep => 0, storage => 0, sell => 1 } : { keep => 125, storage => 0, sell => 1 };    # estoque maximo 125; passou disso vende o excesso
 	}
 	my $pts = 0;
 	for my $it (@{ $char->inventory->getItems }) {
