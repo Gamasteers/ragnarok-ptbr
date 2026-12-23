@@ -946,6 +946,16 @@ sub canWear {
 	return 0 if grep({ $_ eq 'leftHand' } @{ $g->[0] }) && grep({ $_ eq 'rightHand' } @{ $g->[0] }) && $g->[7] !~ /Bow|Staff/;
 	return 1;
 }
+# arco/cajado de duas maos ocupa as duas maos: escudo desequiparia a arma
+sub twoHander {
+	for my $k ('rightHand', 'leftHand') {
+		my $e = $char->{equipment}{$k} or next;
+		my $g = $gear{$e->{nameID}} or next;
+		return 1 if $g->[7] =~ /Bow/ && grep({ $_ eq 'leftHand' } @{ $g->[0] });
+		return 1 if grep({ $_ eq 'leftHand' } @{ $g->[0] }) && grep({ $_ eq 'rightHand' } @{ $g->[0] });
+	}
+	return 0;
+}
 sub gearTick {
 	my ($now) = @_;
 	return if $config{smartLoot_owner};            # suporte do dono usa a tabela do smartloot
@@ -957,6 +967,7 @@ sub gearTick {
 	for my $it (@{ $char->inventory->getItems }) {
 		next if $it->{equipped} || !canWear($it);
 		my $g = $gear{$it->{nameID}};
+		next if twoHander() && grep({ $_ eq 'leftHand' } @{ $g->[0] }) && !grep({ $_ eq 'rightHand' } @{ $g->[0] });   # escudo com arco/arma de 2 maos
 		my @keys = map { @{ $slotKey{$_} || [$_] } } @{ $g->[0] };
 		my ($cur, %vi) = (0);
 		if ($g->[0][0] eq 'acc') {        # acessorio: compara com o pior dos dois
@@ -1007,6 +1018,7 @@ sub gearBuyTick {
 		my @sl = @{ $g->[0] };
 		next if grep { $_ eq 'acc' || $_ eq 'robe' || $_ eq 'lowHead' || $_ eq 'midHead' } @sl;          # so arma, escudo, capacete, armadura, calcado
 		next if grep({ $_ eq 'leftHand' } @sl) && grep({ $_ eq 'rightHand' } @sl) && $g->[7] !~ /Bow|Staff/;
+		next if twoHander() && grep({ $_ eq 'leftHand' } @sl) && !grep({ $_ eq 'rightHand' } @sl);
 		my $p = $preco{$id}; next unless $p > 0 && $p <= $zeny - 2500;                                  # sobra pra pocao
 		# vendido nesta cidade?
 		my $where; for my $w (split /;/, ($lojaEq{$id} || '')) { my ($m) = split / /, $w; if ($town{$m}) { $where = $w; last; } }
