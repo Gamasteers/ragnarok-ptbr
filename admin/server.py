@@ -227,6 +227,30 @@ def zeny_bots(amount):
     sql("UPDATE `char` SET zeny = zeny + %d WHERE name IN (%s)" % (amount, nomes))
     return True
 
+def buy_bots(pedido):
+    # compra de equipamento pros bots parados: cobra o preco de NPC e ja deixa vestido
+    plano = []
+    for bot, itens in (pedido or {}).items():
+        if bot not in BOTS: raise ValueError('so bots')
+        itens = [(int(i), int(pos), int(preco)) for i, pos, preco in itens]
+        if any(not 500 < i < 30000 or not 0 < pos < 1024 or preco < 0 for i, pos, preco in itens): raise ValueError('item invalido')
+        row = sql("SELECT char_id, zeny, online FROM `char` WHERE name='%s'" % valid_name(bot)).split()
+        cid, zeny, online = int(row[0]), int(row[1]), int(row[2])
+        total = sum(p for _, _, p in itens)
+        if online: raise ValueError('pare os bots antes: ' + bot)
+        if zeny < total: raise ValueError('zeny insuficiente: ' + bot)
+        plano.append((cid, itens, total))
+    for cid, itens, total in plano:
+        q = ['START TRANSACTION']
+        for i, pos, _ in itens:
+            q.append("UPDATE inventory SET equip=0 WHERE char_id=%d AND (equip & %d)<>0" % (cid, pos))
+        for i, pos, _ in itens:
+            q.append("INSERT INTO inventory (char_id, nameid, amount, equip, identify) VALUES (%d, %d, 1, %d, 1)" % (cid, i, pos))
+        q.append("UPDATE `char` SET zeny = zeny - %d WHERE char_id=%d" % (total, cid))
+        q.append('COMMIT')
+        sql('; '.join(q))
+    return {b: sum(int(x[2]) for x in it) for b, it in pedido.items()}
+
 def containers():
     st, body = docker('GET', '/containers/json?all=1')
     out = {}
@@ -300,6 +324,7 @@ class H(BaseHTTPRequestHandler):
             elif u.path == '/api/flags': write_flags(data); self.send_json(flags_view())
             elif u.path == '/api/cash': cash_give(data.get('name'), data.get('amount')); self.send_json({'ok': True})
             elif u.path == '/api/zeny': zeny_bots(data.get('amount')); self.send_json({'ok': True})
+            elif u.path == '/api/buy': self.send_json({'ok': True, 'gasto': buy_bots(data.get('pedido'))})
             elif u.path == '/api/act': act(data.get('target'), data.get('action')); self.send_json({'ok': True})
             else: self.send_json({'erro': 'nao encontrado'}, 404)
         except Exception as e: self.send_json({'erro': str(e)}, 400)
