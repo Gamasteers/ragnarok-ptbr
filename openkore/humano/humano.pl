@@ -1655,6 +1655,8 @@ sub cruStep {
 		if (!$ros->{equipped}) { if ($now - $cTalk > 5) { $cTalk = $now; Commands::run("eq $ros->{binID}"); } return 1; }
 	}
 	if ($m eq 'job_cru') {
+		# o teste abre conversas sozinho: enquanto nao continuar, o personagem fica parado
+		if ($talk{ID}) { if ($now - $cTalk > 3) { $cTalk = $now; Commands::run('talk cont'); } return 1; }
 		my $p = $char->position || {};
 		if (($p->{x} // 0) >= 150) {               # purificacao: pisa nos gatilhos e mata os mortos-vivos
 			cFightMode(2);
@@ -1677,7 +1679,8 @@ sub cruStep {
 		if (!AI::inQueue('route', 'move') && $now - $cMove > 4) { $cMove = $now; Commands::run("move 98 105"); }
 		return 1;
 	}
-	cFightMode(1);
+	# ja entra no teste de paciencia sem atacar: matar qualquer bicho reprova
+	if ($et eq 'resist') { cFightMode(0); $mon_control{all} = { attack_auto => 0 }; } else { cFightMode(1); }
 	return cTalkAt($now, 'prt_church', 95, 127) if $et eq 'quiz';
 	return cTalkAt($now, 'prt_cas', 238, 94) if $et eq 'anguish' || $et eq 'resist';
 	if ($et eq 'purif') {
