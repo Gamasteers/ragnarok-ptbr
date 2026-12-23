@@ -447,7 +447,10 @@ sub leaderAway {
 	(my $m = $u && $u->{online} ? $u->{map} // '' : '') =~ s/\.gat$//;
 	my %caca = map { (split /:/)[1] => 1 } split /,/, ($config{humano_maps} || '');
 	my $fora = $m && !$caca{$m} && $m !~ /^(prontera|prt_in|gef_fild00|geffen|aldebaran|mjolnir_)/;
-	if ($fora) { $awaySince ||= $now; $backSince = 0; } else { $backSince ||= $now; $awaySince = 0; }
+	if ($fora) { $awaySince ||= $now; $backSince = 0; }
+	# ja cacando sozinho: passar por Prontera nao conta como voltar (lider em quest ou compra)
+	elsif (!$solo || !$m || $caca{$m} || $m =~ /^mjolnir_/) { $backSince ||= $now; $awaySince = 0; }
+	else { $backSince = 0; }
 	if (!$solo && $awaySince && $now - $awaySince >= 45) {
 		$solo = 1;
 		if ($ptTravel) { configModify($_, $ptSave{$_}, 1) for keys %ptSave; $ptTravel = 0; }
