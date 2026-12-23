@@ -1628,6 +1628,7 @@ sub cruStep {
 		my @falta = grep { cHave($_) < 10 } @{ $cruSet[$1] };
 		return cFightMode(1) || cTalkAt($now, 'prt_cas', 251, 75) unless @falta;
 		my ($id) = @falta; my $mp = $cruMapa{$id};
+		$mon_control{$_} = { attack_auto => 0 } for $mp eq 'pay_dun02' ? ('hydra', 'mandragora', 'red plant') : ();   # nao largam o item e tomam o tempo
 		$pickupitems{$id} = 2;
 		$items_control{$_} = { keep => 99999, storage => 0, sell => 0 } for @{ $cruSet[$1] };
 		configModify('lockMap', $mp, 1) if ($config{lockMap} || '') ne $mp;
