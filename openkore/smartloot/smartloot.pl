@@ -190,6 +190,7 @@ sub modeTick {
 	if ($mode eq 'hunt' && ($config{lockMap} || '') ne ($config{smartLoot_huntMap} || '')) {
 		configModify('lockMap', $config{smartLoot_huntMap} || '', 1);
 	}
+	return if $::holyTrip;
 	if (soltaGet()) { $stay = 0; setMode(partyHas($grupo) ? 'grupo' : 'hunt'); return; }   # dono mandou tchau
 	if (ownerOnline()) { setMode($stay ? 'stay' : 'follow'); }          # dono online E na party dela
 	elsif (partyHas($grupo)) { $stay = 0; setMode('grupo'); grupoTp($now); }   # sem o dono continua upando, mesmo acima do nivel dele

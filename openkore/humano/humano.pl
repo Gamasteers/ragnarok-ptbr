@@ -13,7 +13,7 @@ our %radar;
 our $classeOn = 0;   # fazendo a quest de 2a classe   # posicoes vindas do servidor (#pos)
 use strict;
 use Plugins;
-use Globals qw($char %config $field $accountID %items_control %pickupitems $playersList $messageSender %talk %mon_control %items_lut $questList);
+use Globals qw($char %config $field $accountID %items_control %pickupitems $playersList $messageSender %talk %mon_control %items_lut $questList $itemsList);
 use Utils qw(distance);
 use Log qw(message);
 use Time::HiRes qw(time);
@@ -42,6 +42,7 @@ my $hooks = Plugins::addHooks(
 	['packet_sysMsg', \&onClasseSys],
 	['item_gathered', \&onGathered],
 	['complete_deal', \&onDealComplete],
+	['packet_partyMsg', \&onHolyAsk],
 	['cancelled_deal', sub { $dealGave = 0; }],
 	['deal_you_added', sub { $dealGave = 1; }],
 	['rodex_mail_list', \&onMailList],
@@ -784,6 +785,7 @@ sub tick {
 	stuckTick($now);
 	pesoTick($now);
 	capTick($now);
+	return if holyTick($now);
 	buyIdxTick();
 	identTick($now) unless $config{smartLoot_owner};
 	errandTick($now);
@@ -1658,10 +1660,74 @@ sub cruStep {
 	return cTalkAt($now, 'prt_church', 95, 127) if $et eq 'quiz';
 	return cTalkAt($now, 'prt_cas', 238, 94) if $et eq 'anguish' || $et eq 'resist';
 	if ($et eq 'purif') {
+		if (!cHave(523)) {
+			my ($g) = grep { $_->{nameID} == 523 } @{ $itemsList->getItems };
+			if ($g) { if ($now - $cTalk > 3) { $cTalk = $now; Commands::run("take $g->{binID}"); } return 1; }
+		}
 		if (!cHave(523)) { if ($now - $cItemSaid > 900) { $cItemSaid = $now; cSay('preciso de 1 Holy Water pra terminar a quest'); } return 1; }
 		return cTalkAt($now, 'prt_cas', 261, 101);
 	}
 	return cTalkAt($now, 'prt_cas', 251, 75);          # aceitar a quest / trocar de classe
+}
+
+# --- Holy Water: a Irene (quem tem Aqua Benedicta) faz nas ruinas de Morroc e entrega pro Kael quando ele pede
+my ($holyAsk, $holyTrip, $holyAct, $holyCool, $holyStart) = (0, 0, 0, 0, 0);
+my %holyOld;
+sub onHolyAsk {
+	my (undef, $a) = @_;
+	$holyAsk = time if ($a->{Msg} // '') =~ /preciso de 1 Holy Water/ && ($a->{MsgUser} // '') ne ($char->{name} // '');
+}
+sub holyEnd {
+	configModify($_, $holyOld{$_}, 1) for keys %holyOld;
+	setIf('buyAuto_6', ''); $holyTrip = 0; $::holyTrip = 0;
+}
+sub holyTick {
+	my ($now) = @_;
+	return 0 unless $char && $field && $char->{skills}{AL_HOLYWATER} && $char->inventory && $char->inventory->isReady;
+	my ($water) = grep { $_->{nameID} == 523 } @{ $char->inventory->getItems };
+	if ($water && $holyAsk && $now - $holyAsk < 600) {      # entrega: vai ate o lider e larga no chao
+		my $leader = $config{humano_leader} || $config{smartLoot_leader} || 'Kael';
+		my ($p) = grep { ($_->{name} // '') eq 'Kael' } @{ $playersList->getItems };
+		$::holyTrip = 1;
+		if ($p && abs($p->{pos_to}{x} - $char->{pos_to}{x}) <= 3 && abs($p->{pos_to}{y} - $char->{pos_to}{y}) <= 3) {
+			Commands::run("drop $water->{binID} 1");
+			message "[holy] Holy Water entregue pro Kael\n";
+			$holyAsk = 0; $::holyTrip = 0;
+		} elsif ($now - $holyAct > 20) {
+			$holyAct = $now;
+			if ($p) { Commands::run("move $p->{pos_to}{x} $p->{pos_to}{y}"); }
+			else { AI::clear('route', 'mapRoute', 'move', 'follow'); Commands::run('c @ireneparty lider Kael'); }
+		}
+		return 1;
+	}
+	if (!$holyTrip) {
+		return 0 if $water || $now < $holyCool || partyMember('Gamasteers') && partyMember('Gamasteers')->{online};
+		$holyTrip = 1; $::holyTrip = 1; $holyStart = $now;
+		%holyOld = map { $_ => $config{$_} } qw(follow lockMap attackAuto route_randomWalk);
+		configModify('follow', 0, 1); configModify('lockMap', '', 1); configModify('route_randomWalk', 0, 1);
+		AI::clear('follow', 'route', 'mapRoute', 'move');
+		message "[holy] Indo fazer Holy Water nas ruinas de Morroc\n";
+	}
+	if ($water || $now - $holyStart > 900) {
+		message $water ? "[holy] Holy Water pronta\n" : "[holy] Nao consegui fazer, tento de novo mais tarde\n";
+		$holyCool = $now + 1800;
+		holyEnd();
+		return 0;
+	}
+	configModify('follow', 0, 1) if $config{follow};
+	if (!cHave(713)) {
+		setIf('buyAuto_6', 'Empty Bottle'); setIf('buyAuto_6_npc', 'moc_ruins 91 128');
+		setIf('buyAuto_6_minAmount', 0); setIf('buyAuto_6_maxAmount', 2);
+		return 0;                              # o buyAuto do OpenKore faz a viagem e a compra
+	}
+	setIf('buyAuto_6', '');
+	return 0 if AI::inQueue('route', 'mapRoute', 'move', 'sellAuto', 'buyAuto', 'skill_use', 'NPC');
+	if ($now - $holyAct > 6) {
+		$holyAct = $now;
+		if ($field->baseName eq 'moc_ruins' && cNear(100, 136, 0)) { Commands::run('ss 31 1'); }
+		else { Commands::run('move moc_ruins 100 136'); }
+	}
+	return 0;
 }
 
 # --- juntar itens cacando (so o que da pra cacar no nivel atual; o resto espera upar)
