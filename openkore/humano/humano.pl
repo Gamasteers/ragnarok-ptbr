@@ -1512,6 +1512,7 @@ sub classeTick {
 		if ($classeOn) {
 			$classeOn = 0; $cq = ''; $cStep = 0; cSave();
 			configModify('skillsAddAuto_list', $q->{skills}, 1);
+			configModify('sellAuto', 1, 1);
 			configModify('attackAuto', 2, 1);
 			configModify('follow', $config{humano_leader} && $config{humano_leader} ne $char->{name} ? 1 : 0, 1);
 			$mon_control{all} = undef;
@@ -1622,6 +1623,9 @@ sub cruStep {
 	my $et = cTem(3015) ? 'final' : cTem(3013) || cTem(3014) ? 'purif' : cTem(3011) || cTem(3012) ? 'quiz' : cTem(3010) ? 'resist' : cTem(3009) ? 'anguish' : cTem(3006) ? 'itens0' : cTem(3007) ? 'itens1' : cTem(3008) ? 'itens2' : 'aceitar';
 	if ($et ne $cruLast || $now - $cruLog > 300) { $cruLog = $now; $cruLast = $et; my $tem = $et =~ /^itens(\d)/ ? join(', ', map { "$_=" . cHave($_) } @{ $cruSet[$1] }) : ''; message "[classe] Templario: $et (nv $char->{lv}, mapa $m) $tem\n"; }
 	$::classeSemLoja = $et !~ /^itens/;           # nas etapas de NPC/teste, ir comprar equipamento puxa pra longe
+	# fora da coleta de itens nao vende: o sellAuto puxa pra loja no meio do caminho (e trava o ataque no teste)
+	setIf('sellAuto', $::classeSemLoja ? 0 : 1);
+	AI::clear('sellAuto') if $::classeSemLoja && AI::inQueue('sellAuto');
 	delete $mon_control{all};
 	if ($et =~ /^itens(\d)/) {
 		my $arma = $char->{equipment}{rightHand};
@@ -1661,9 +1665,7 @@ sub cruStep {
 		if (!$ros->{equipped}) { if ($now - $cTalk > 5) { $cTalk = $now; Commands::run("eq $ros->{binID}"); } return 1; }
 	}
 	# dentro do teste nao da pra vender: o sellAuto fica tentando rota e trava o ataque (estoura os 4 min)
-	setIf('sellAuto', $m eq 'job_cru' ? 0 : 1);
 	if ($m eq 'job_cru') {
-		AI::clear('sellAuto') if AI::inQueue('sellAuto');
 		my $p = $char->position || {};
 		if (($p->{x} // 0) >= 150) {               # purificacao: pisa nos gatilhos e mata os mortos-vivos
 			cFightMode(2);
