@@ -1,7 +1,7 @@
 # usuario|mapas por nivel|NPC de utilidades (mapa x y)|mapas da cidade|grupo|lider
-bot_lyra|1:prt_fild08,12:prt_fild05,16:prt_fild07,22:prt_fild02,28:prt_fild10,36:prt_fild03,45:mjolnir_10,52:prt_fild09|prt_in 126 76|prontera,prt_in|Bravos de Prontera|Kael
-bot_kael|1:prt_fild08,12:prt_fild05,16:prt_fild07,22:prt_fild02,28:prt_fild10,36:prt_fild03,45:mjolnir_10,52:prt_fild09|prt_in 126 76|prontera,prt_in|Bravos de Prontera|Kael
-bot_bruno|1:prt_fild08,12:prt_fild05,16:prt_fild07,22:prt_fild02,28:prt_fild10,36:prt_fild03,45:mjolnir_10,52:prt_fild09|prt_in 126 76|prontera,prt_in|Bravos de Prontera|Kael
-bot_tavi|1:pay_fild01,14:pay_fild02,20:pay_fild07,25:pay_dun00,30:pay_fild09,38:pay_dun01,45:pay_dun02,55:pay_fild10|payon_in01 5 49|payon,payon_in01,payon_in02,pay_arche|Trilha de Payon|Tavi
-bot_irene|1:pay_fild01,14:pay_fild02,20:pay_fild07,25:pay_dun00,30:pay_fild09,38:pay_dun01,45:pay_dun02,55:pay_fild10|payon_in01 5 49|payon,payon_in01,payon_in02,pay_arche||
-bot_selene|1:pay_fild01,14:pay_fild02,20:pay_fild07,25:pay_dun00,30:pay_fild09,38:pay_dun01,45:pay_dun02,55:pay_fild10|payon_in01 5 49|payon,payon_in01,payon_in02,pay_arche|Trilha de Payon|Tavi
+bot_lyra|1:prt_fild08,12:prt_fild05,16:prt_fild07,22:prt_fild02,28:prt_fild10,36:prt_fild03,43:mjolnir_10,46:prt_fild09|prt_in 126 76|prontera,prt_in|Bravos de Prontera|Kael
+bot_kael|1:prt_fild08,12:prt_fild05,16:prt_fild07,22:prt_fild02,28:prt_fild10,36:prt_fild03,43:mjolnir_10,46:prt_fild09|prt_in 126 76|prontera,prt_in|Bravos de Prontera|Kael
+bot_bruno|1:prt_fild08,12:prt_fild05,16:prt_fild07,22:prt_fild02,28:prt_fild10,36:prt_fild03,43:mjolnir_10,46:prt_fild09|prt_in 126 76|prontera,prt_in|Bravos de Prontera|Kael
+bot_tavi|1:prt_fild08,12:prt_fild05,16:prt_fild07,22:prt_fild02,28:prt_fild10,36:prt_fild03,43:mjolnir_10,46:prt_fild09|prt_in 126 76|prontera,prt_in|Bravos de Prontera|Kael
+bot_irene|1:prt_fild08,12:prt_fild05,16:prt_fild07,22:prt_fild02,28:prt_fild10,36:prt_fild03,43:mjolnir_10,46:prt_fild09|payon_in01 5 49|payon,payon_in01,payon_in02,pay_arche||
+bot_selene|1:prt_fild08,12:prt_fild05,16:prt_fild07,22:prt_fild02,28:prt_fild10,36:prt_fild03,43:mjolnir_10,46:prt_fild09|prt_in 126 76|prontera,prt_in|Bravos de Prontera|Kael
