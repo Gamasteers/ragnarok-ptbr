@@ -838,10 +838,12 @@ sub nearShop {
 # [nome, peso, zeny minimo, id] da pocao da faixa de nivel
 sub potTier {
 	my $lv = $char->{lv} || 1;
-	return ['Red Potion', 7, 1500, 501]     if $lv < 40;
-	return ['Orange Potion', 10, 8000, 502] if $lv < 60;
-	return ['Yellow Potion', 13, 8000, 503] if $lv <= 75;
-	return ['White Potion', 15, 20000, 504];
+	my @t = (['Red Potion', 7, 1500, 501], ['Orange Potion', 10, 8000, 502], ['Yellow Potion', 13, 8000, 503], ['White Potion', 15, 20000, 504]);
+	my $i = $lv < 40 ? 0 : $lv < 60 ? 1 : $lv <= 75 ? 2 : 3;
+	# nunca compra cura fraca demais pro HP (menos de 5% do HP maximo): o proprio bot a vende de volta e fica em loop
+	my $min = ($char->{hp_max} || 0) * 0.05;
+	$i++ while $i < 3 && ($healPts{ $t[$i][3] } // 0) < $min;
+	return $t[$i];
 }
 # estoque alvo: ate 125 pocoes, usando no maximo 25% da carga (margem grande como a do dono)
 sub potTarget {
