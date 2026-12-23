@@ -670,7 +670,7 @@ sub stuckTick {
 	my ($now) = @_;
 	return unless $char && $char->{pos_to} && $field && !$classeOn;
 	my $p = $field->baseName . ':' . $char->{pos_to}{x} . ',' . $char->{pos_to}{y};
-	if ($p ne $stuckPos || !AI::inQueue('route', 'mapRoute')) { $stuckPos = $p; $stuckSince = $now; return; }
+	if ($p ne $stuckPos || !AI::inQueue('route', 'mapRoute', $config{smartLoot_owner} ? 'sellAuto' : ())) { $stuckPos = $p; $stuckSince = $now; return; }
 	return if $now - $stuckSince < 45 || $now - $stuckTp < 90 || $errandUntil > $now;
 	$stuckTp = $now;
 	message "[humano] Preso em $p ha 45 s: saindo\n";
