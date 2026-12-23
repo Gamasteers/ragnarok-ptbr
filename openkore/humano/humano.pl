@@ -845,6 +845,7 @@ sub healTick {
 	setIf('buyAuto_2', $low ? 'Butterfly Wing' : '');
 	setIf('buyAuto_2_npc', $shopNpc) unless AI::inQueue('buyAuto');
 	setIf('buyAuto_2_minAmount', 3); setIf('buyAuto_2_maxAmount', 15);
+	setIf('buyAuto_2_zeny', '> 4600');    # sem dinheiro pro lote cheio o servidor recusa e o bot fica em loop na loja
 	flyHome($now) if $low && $pts == 0 && !following() && !$shopMap;
 	AI::clear('buyAuto') if !$low && AI::inQueue('buyAuto') && following() && !gearPending() && !$config{buyAuto_5};
 	# vender: seguindo o dono, so quando estiver na cidade da loja (nunca larga ele no mapa)
