@@ -788,6 +788,10 @@ sub capTick {
 sub tick {
 	return unless $config{humano} && $char && $field;
 	my $now = time;
+	# peso que nao da pra vender (Kael 55%) passava do gatilho de 48% e virava venda sem fim;
+	# e o portalRecord aprendia portal errado na porta das lojas (vai e volta)
+	setIf('itemsMaxWeight_sellOrStore', 68);
+	setIf('portalRecord', 0);
 	noTpTick($now);
 	stuckTick($now);
 	pesoTick($now);
