@@ -10,6 +10,7 @@ OnNPCKillEvent:
 		.@z = .@lv * rand(100, 300);
 	else
 		.@z = .@lv * rand(3, 6);
+	.@z = .@z * 3 / 2;   // +50%
 	Zeny += .@z;
 	end;
 }
