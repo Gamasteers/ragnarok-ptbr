@@ -192,8 +192,23 @@ sub modeTick {
 	}
 	if (soltaGet()) { $stay = 0; setMode(partyHas($grupo) ? 'grupo' : 'hunt'); return; }   # dono mandou tchau
 	if (ownerOnline()) { setMode($stay ? 'stay' : 'follow'); }          # dono online E na party dela
-	elsif (partyHas($grupo)) { $stay = 0; setMode('grupo'); }   # sem o dono continua upando, mesmo acima do nivel dele
+	elsif (partyHas($grupo)) { $stay = 0; setMode('grupo'); grupoTp($now); }   # sem o dono continua upando, mesmo acima do nivel dele
 	else { $stay = 0; setMode('hunt'); }
+}
+
+# no modo grupo, se o lider esta em outro mapa: vai pelo NPC de teleporte em vez de andar o caminho todo
+my ($grupoLonge, $grupoTpLast) = (0, 0);
+sub grupoTp {
+	my ($now) = @_;
+	my ($u) = grep { ($_->{name} // '') eq $grupo && $_->{online} } values %{ $char->{party}{users} };
+	(my $m = $u ? $u->{map} // '' : '') =~ s/\.gat$//;
+	if (!$m || $m eq $field->baseName || $m =~ /^(prontera|prt_in)$/ || AI::inQueue('sellAuto', 'buyAuto', 'storageAuto', 'NPC', 'deal')) { $grupoLonge = 0; return; }
+	$grupoLonge ||= $now;
+	return if $now - $grupoLonge < 15 || $now - $grupoTpLast < 60;
+	$grupoTpLast = $now;
+	AI::clear('route', 'mapRoute', 'move');
+	Commands::run("c \@ireneparty lider $grupo");
+	message "[smartloot] $grupo em outro mapa: indo de NPC-teleporte\n";
 }
 
 
