@@ -60,3 +60,20 @@ with open(out,'wb') as o:
         n+=1
     o.write(b'}\r\n')
 print('itens cadastrados:',n,'ja conhecidos:',len(known))
+
+# cartas que o cliente conhece mas sem descricao: sobrescreve so a descricao
+def bloco_sem_desc(items):
+    out=[b'tbl_desc = {\r\n']
+    for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'cartas_sem_desc.txt')):
+        if not l.strip().isdigit(): continue
+        m=items.get(int(l))
+        if not m or m.get('Type')!='Card': continue
+        loc=', '.join(x.replace('_',' ') for x in (m.get('Locations') or {}))
+        lines=(item_desc.describe(m.get('Script')) or ['Sem efeito programado no servidor.'])+['^FFFFFF_^000000','Tipo:^0000FF Carta^000000','Encaixa em:^777777 %s^000000'%loc,'Peso:^009900 %d^000000'%(int(m.get('Weight',0))//10)]
+        out.append(b'\t['+l.strip().encode()+b'] = { '+b', '.join(b'"'+x.encode('latin1','replace').replace(b'\\',b'').replace(b'"',b"'")+b'"' for x in lines)+b' },\r\n')
+    out.append(b'}\r\nfor id,l in pairs(tbl_desc) do if tbl and tbl[id] then tbl[id].identifiedDescriptionName = l end end\r\n')
+    return b''.join(out),len(out)-2
+
+blk,nd=bloco_sem_desc(items)
+open(out,'ab').write(blk)
+print('cartas sem descricao preenchidas:',nd)
