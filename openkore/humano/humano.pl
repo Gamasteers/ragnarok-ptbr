@@ -529,6 +529,9 @@ sub partyTick {
 			Commands::run("party request $m");
 			last;
 		}
+	} elsif ($char->{party} && $char->{party}{joined} && ($char->{party}{name} // '') ne $party) {
+		message "[humano] Saindo do grupo antigo '$char->{party}{name}' pra entrar em $party\n";
+		Commands::run('party leave');
 	} elsif (!$followSet) {
 		$followSet = 1;
 		configModify('follow', 1, 1);
