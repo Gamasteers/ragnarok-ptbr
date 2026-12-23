@@ -174,6 +174,13 @@ sub init {
 	configModify('useSelf_item_3_sp', '< 15%', 1);
 	configModify('useSelf_item_3_onAction', 'attack,skill_use', 1);
 	$pickupitems{$_} = 1 for (505, 510, 514, 526, 533);
+	# loot lixo: ETC barato sem uso em quest/classe nao e pego do chao (enche a bolsa e manda o grupo vender na cidade)
+	if (!$config{smartLoot_owner} && (my $nf = Settings::getControlFilename('humano_lixo.txt')) && open my $lx, '<', $nf) {
+		my $n = 0;
+		while (<$lx>) { next if /^\s*#/; my ($id) = split; next unless $id; $pickupitems{$id} = 0; $n++; }
+		close $lx;
+		message "[humano] loot: $n itens lixo ignorados\n";
+	}
 	message "[humano] ligado\n";
 }
 
