@@ -659,6 +659,10 @@ sub errandPending {
 	return 1 if $npcLeilao{$field->baseName} && leilaoItems();
 	return 0;
 }
+# o OpenKore para de varrer buyAuto_N no primeiro indice que nao existe: garante 0..5 existindo (vazio = desligado)
+sub buyIdxTick {
+	for my $i (0 .. 5) { configModify("buyAuto_$i", '', 1) unless exists $config{"buyAuto_$i"}; }
+}
 sub noTpTick {
 	my ($now) = @_;
 	return if $now < $noTpNext;
@@ -671,6 +675,7 @@ sub tick {
 	my $now = time;
 	noTpTick($now);
 	stuckTick($now);
+	buyIdxTick();
 	identTick($now) unless $config{smartLoot_owner};
 	errandTick($now);
 	while (@queue && $queue[0][0] <= $now) {
