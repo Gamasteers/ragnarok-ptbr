@@ -1672,7 +1672,9 @@ sub cruStep {
 			return 1;
 		}
 		cFightMode(0);
-		$mon_control{all} = { attack_auto => 0 };    # matar um bicho aqui reprova
+		setIf('attackAuto', -1);                     # -1 = nem revida; matar um bicho aqui reprova
+		$mon_control{all} = { attack_auto => -1 };
+		AI::clear('attack', 'skill_use') if AI::inQueue('attack', 'skill_use');
 		if (($p->{x} // 0) < 60 && ($p->{y} // 0) > 120) {   # sala de espera
 			if (!cNear(24, 187, 3)) { if (!AI::inQueue('route', 'move') && $now - $cMove > 6) { $cMove = $now; Commands::run("move 24 185"); } }
 			elsif ($now - $cTalk > 10) { $cTalk = $now; Commands::run('chat join 0'); }
@@ -1683,7 +1685,7 @@ sub cruStep {
 		return 1;
 	}
 	# ja entra no teste de paciencia sem atacar: matar qualquer bicho reprova
-	if ($et eq 'resist') { cFightMode(0); $mon_control{all} = { attack_auto => 0 }; } else { cFightMode(1); }
+	if ($et eq 'resist') { cFightMode(0); setIf('attackAuto', -1); $mon_control{all} = { attack_auto => -1 }; } else { cFightMode(1); }
 	return cTalkAt($now, 'prt_church', 95, 127) if $et eq 'quiz';
 	return cTalkAt($now, 'prt_cas', 238, 94) if $et eq 'anguish' || $et eq 'resist';
 	if ($et eq 'purif') {
