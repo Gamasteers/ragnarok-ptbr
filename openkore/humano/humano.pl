@@ -1039,6 +1039,7 @@ sub gearBuyTick {
 	}
 	return unless $melhor;
 	my $nome = Misc::itemNameSimple($melhor);
+	$nome .= " [$gear{$melhor}[4]]" if ($gear{$melhor}[4] || 0) > 0;     # a loja lista itens com slot como 'Bow [3]'
 	message "[humano] Vou comprar equipamento: $nome ($preco{$melhor}z, ganho $ganho) em $npc\n";
 	$items_control{lc $nome} = { keep => 1, storage => 0, sell => 0 };   # a chave do OpenKore e o nome em minusculo, nao o id
 	$buyGearId = $melhor;
