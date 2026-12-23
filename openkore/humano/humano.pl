@@ -1665,10 +1665,11 @@ sub cruStep {
 		if (($p->{x} // 0) >= 150) {               # purificacao: pisa nos gatilhos e mata os mortos-vivos
 			cFightMode(2);
 			return 1 if AI::inQueue('attack', 'skill_use');
-			my @w = ([168, 45], [168, 80], [168, 115], [168, 150], [168, 178]);
-			$cWay = $#w if $cWay > $#w;
+			# vai e volta pelas ondas sem pisar na saida (168,180): so sai depois dos 10 mortos
+			my @w = $et eq 'final' ? ([168, 180]) : ([168, 45], [168, 80], [168, 115], [168, 150], [168, 115], [168, 80]);
+			$cWay = 0 if $cWay > $#w;
 			my ($x, $y) = cWalkable(@{ $w[$cWay] });
-			if (cNear($x, $y, 2)) { if ($cWay < $#w && $now - $cMove > 6) { $cWay++; $cMove = 0; } return 1; }
+			if (cNear($x, $y, 2)) { if ($now - $cMove > 6) { $cWay = ($cWay + 1) % @w; $cMove = 0; } return 1; }
 			if (!AI::inQueue('route', 'move') && $now - $cMove > 4) { $cMove = $now; Commands::run("move $x $y"); }
 			return 1;
 		}
