@@ -1660,7 +1660,10 @@ sub cruStep {
 		setIf('buyAuto_6', '');
 		if (!$ros->{equipped}) { if ($now - $cTalk > 5) { $cTalk = $now; Commands::run("eq $ros->{binID}"); } return 1; }
 	}
+	# dentro do teste nao da pra vender: o sellAuto fica tentando rota e trava o ataque (estoura os 4 min)
+	setIf('sellAuto', $m eq 'job_cru' ? 0 : 1);
 	if ($m eq 'job_cru') {
+		AI::clear('sellAuto') if AI::inQueue('sellAuto');
 		my $p = $char->position || {};
 		if (($p->{x} // 0) >= 150) {               # purificacao: pisa nos gatilhos e mata os mortos-vivos
 			cFightMode(2);
