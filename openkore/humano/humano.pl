@@ -1580,11 +1580,20 @@ sub cWarp {
 	message "[classe] NPC-teleporte para $map\n";
 	Commands::run("c \@ireneparty mapa $map");
 }
+# o NPC-teleporte pra prt_cas cai num patio sem saida: entra sempre por Prontera, a pe
+sub cViaProntera {
+	my ($now) = @_;
+	my $m = $field->baseName; my $p = $char->position || {};
+	my $preso = $m eq 'prt_cas' && ($p->{x} // 0) >= 60 && $p->{x} <= 100 && ($p->{y} // 0) < 60;
+	return 0 if !$preso && $m =~ /^(prontera|prt_in|prt_church|prt_cas|job_cru)$/;
+	cWarp($now, 'prontera');
+	return 1;
+}
 sub cTalkAt {
 	my ($now, $map, $x, $y) = @_;
-	return cWarp($now, $map) || 1 if $field->baseName ne $map;
-	if (!cNear($x, $y, 4)) {
-		if (!AI::inQueue('route', 'mapRoute', 'move') && $now - $cMove > 8) { $cMove = $now; Commands::run("move $x $y"); }
+	return 1 if cViaProntera($now);
+	if ($field->baseName ne $map || !cNear($x, $y, 4)) {
+		if (!AI::inQueue('route', 'mapRoute', 'move') && $now - $cMove > 8) { $cMove = $now; Commands::run("move $map $x $y"); }
 		return 1;
 	}
 	if ($now - $cTalk > 12) { $cTalk = $now; Commands::run("talknpc $x $y"); }
@@ -1613,7 +1622,7 @@ sub cruStep {
 	if ($et eq 'anguish' || $et eq 'resist' || $et eq 'purif') {
 		my ($ros) = grep { $_->{nameID} == 2608 } @{ $char->inventory->getItems };
 		if (!$ros) {
-			if ($m ne 'prt_church') { cWarp($now, 'prt_church'); return 1; }
+			return 1 if cViaProntera($now);
 			cFightMode(1);
 			setIf('buyAuto_6', 'Rosary'); setIf('buyAuto_6_npc', 'prt_church 108 124');
 			setIf('buyAuto_6_minAmount', 0); setIf('buyAuto_6_maxAmount', 1);
