@@ -951,11 +951,11 @@ sub gearBuyTick {
 	message "[humano] Vou comprar equipamento: $nome ($preco{$melhor}z, ganho $ganho) em $npc\n";
 	$items_control{$melhor} = { keep => 1, storage => 0, sell => 0 };
 	$buyGearId = $melhor;
-	configModify('buyAuto_3', $nome, 1);
-	configModify('buyAuto_3_npc', $npc, 1);
-	configModify('buyAuto_3_minAmount', 0, 1);
-	configModify('buyAuto_3_maxAmount', 1, 1);
-	configModify('buyAuto_3_zeny', '> ' . ($preco{$melhor} + 500), 1);
+	configModify('buyAuto_4', $nome, 1);
+	configModify('buyAuto_4_npc', $npc, 1);
+	configModify('buyAuto_4_minAmount', 0, 1);
+	configModify('buyAuto_4_maxAmount', 1, 1);
+	configModify('buyAuto_4_zeny', '> ' . ($preco{$melhor} + 500), 1);
 }
 
 
