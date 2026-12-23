@@ -130,7 +130,7 @@ sub giftList {
 
 
 # modo do bot: dono online e na party -> segue, ataca o que ele ataca e da buff/cura.
-# dono offline ou fora da party -> joga como os outros bots (humano: mapa por nivel, cidade, pausas) ate o nivel do dono; depois espera.
+# dono offline ou fora da party -> joga como os outros bots (humano: mapa por nivel, cidade, pausas), sem limite de nivel.
 sub ownerOnline {
 	my $name = $config{smartLoot_owner} or return 0;
 	return 0 unless $char->{party} && $char->{party}{users};
@@ -169,7 +169,7 @@ sub setMode {
 		configModify('follow', 0, 1); configModify('attackAuto', 2, 1); configModify('attackAuto_party', 1, 1);
 		configModify('lockMap', $config{smartLoot_huntMap} || '', 1); configModify('route_randomWalk', 1, 1);
 		# nunca se teleporta (humano.pl noTpTick)
-		message "[smartloot] Dono offline ou fora da party: jogando sozinha (ate o nivel $config{smartLoot_ownerLevel})\n";
+		message "[smartloot] Dono offline ou fora da party: jogando sozinha\n";
 	} else {
 		configModify('follow', 0, 1); configModify('attackAuto', 1, 1);
 		configModify('lockMap', $config{smartLoot_waitMap} || 'payon', 1); configModify('route_randomWalk', 0, 1);
@@ -192,9 +192,8 @@ sub modeTick {
 	}
 	if (soltaGet()) { $stay = 0; setMode(partyHas($grupo) ? 'grupo' : 'hunt'); return; }   # dono mandou tchau
 	if (ownerOnline()) { setMode($stay ? 'stay' : 'follow'); }          # dono online E na party dela
-	elsif ($char->{lv} < ($config{smartLoot_ownerLevel} || 0) && partyHas($grupo)) { $stay = 0; setMode('grupo'); }
-	elsif ($char->{lv} < ($config{smartLoot_ownerLevel} || 0)) { $stay = 0; setMode('hunt'); }
-	else { setMode('idle'); }
+	elsif (partyHas($grupo)) { $stay = 0; setMode('grupo'); }   # sem o dono continua upando, mesmo acima do nivel dele
+	else { $stay = 0; setMode('hunt'); }
 }
 
 
