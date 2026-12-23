@@ -60,7 +60,8 @@ my %bots;
 my %leilao;               # ids que valem leilao
 my ($nextLeilao, $nextMail, $talkAt) = (0, 0, 0);
 my $waitUntil = 0;
-my ($noArrow, $arrowTp) = (0, 0);   # sem flecha: vai de teleporte comprar e o lider nao puxa de volta
+my ($noArrow, $arrowTp) = (0, 0);
+my ($farShop, $farFollow) = (0, 0);   # sem flecha: vai de teleporte comprar e o lider nao puxa de volta
 my %npcLeilao = (prontera => [146, 94], payon => [163, 99]);
 my %parties;              # grupo => [membros]
 my ($easyUntil, $easyMap) = (0, '');   # mapa mais facil depois de morrer muito
@@ -454,7 +455,7 @@ sub partyTravelTick {
 			$want = $d > 14 ? 1 : ($d <= 8 ? 0 : $ptTravel);
 		}
 	}
-	$want = 0 if $noArrow;                          # indo comprar flecha: nao puxa de volta
+	$want = 0 if $noArrow || $farShop;             # indo comprar: nao puxa de volta
 	# longe do lider ha mais de 20 s: teleporta ate ele (como a Irene faz com o dono)
 	if ($want && $ptTravel) {
 		$ptFarSince ||= $now;
@@ -488,6 +489,7 @@ sub leaderWaitTick {
 		my $u = partyMember($n) or next;
 		next unless $u->{online};
 		(my $m = $u->{map} // '') =~ s/\.gat$//;
+		next if $m =~ /^(job_|gef_tower|geffen$|prt_church)/;   # fazendo quest de classe: nao segura o grupo
 		next if $m =~ /^(prontera|prt_in|izlude|izlude_in)$/ && !inTown();   # fazendo compras: nao para o grupo por isso
 		push @longe, $n if $m && $m ne $field->baseName;
 	}
@@ -763,6 +765,7 @@ sub tick {
 	if (classeTick($now)) { healTick($now); return; }
 	if (jobTick($now)) { healTick($now); return; }   # fazendo a quest de classe: o resto espera
 	partyTick($now);
+	farTick($now);
 	partyTravelTick($now);
 	leaderWaitTick($now);
 	mapTick($now);
@@ -841,6 +844,8 @@ sub setIf { my ($k, $v) = @_; configModify($k, $v, 1) if ($config{$k} // '') ne 
 
 # loja de pocao/venda da cidade mais perto do mapa atual: [npc, mapas que contam como "essa cidade"]
 my @shops = (
+	# mapas longe de cidade com loja (a de Yuno foi removida do servidor): compra no Consumiveis de Prontera
+	[qr/^(yuno_fild|ein_fild)/,                             'prontera 146 104',   'prontera,prt_in'],
 	[qr/^(prt_|prontera|mjolnir_0[1-4]|prt_sewb|prt_maze)/, 'prt_in 126 76',      'prontera,prt_in'],
 	[qr/^(izlu|iz_dun|izlude)/,                             'izlude_in 57 110',   'izlude,izlude_in'],
 	[qr/^(pay_|payon)/,                                     'payon_in01 5 49',       'payon,payon_in01,payon_in02,pay_arche'],
@@ -850,6 +855,24 @@ my @shops = (
 	[qr/^(mjolnir|aldeba|alde_|c_tower)/,                   'aldeba_in 94 56',    'aldebaran,aldeba_in'],
 	[qr/^(yuno|juno)/,                                      'yuno 218 97',        'yuno,yuno_in01'],
 );
+# mapa longe: quando vai comprar/vender, vai de NPC-teleporte pra Prontera (a volta e o teleporte do lider/seguidor)
+sub farTick {
+	my ($now) = @_;
+	return if $config{smartLoot_owner} || !$field;
+	my $indo = AI::inQueue('sellAuto', 'buyAuto');
+	if (!$farShop) {
+		return unless $indo && $field->baseName =~ /^(yuno_fild|ein_fild)/;
+		$farShop = $now;
+		if ($config{follow}) { $farFollow = 1; configModify('follow', 0, 1); AI::clear('follow'); }
+		AI::clear('route', 'mapRoute', 'move', 'attack', 'skill_use');
+		message "[humano] Compras: indo de NPC-teleporte pra Prontera\n";
+		Commands::run("c \@ireneparty mapa prontera");
+	} elsif ($now - $farShop > 300 || ($now - $farShop > 20 && !$indo)) {
+		$farShop = 0;
+		if ($farFollow) { $farFollow = 0; configModify('follow', 1, 1); }
+	}
+}
+
 sub nearShop {
 	my $m = $field->baseName;
 	for my $s (@shops) { return ($s->[1], $s->[2]) if $m =~ $s->[0]; }
