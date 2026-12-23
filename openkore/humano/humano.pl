@@ -223,6 +223,7 @@ sub mapTick {
 	}
 	return if following() || $config{humano_leader} && $config{humano_leader} ne $char->{name};
 	return if $lingerUntil;                                  # passeando na cidade
+	return if $classeOn;                                     # fazendo quest de classe
 	# longe do mapa de caca: o lider usa o NPC de teleporte (como um Kafra) antes de esperar o grupo,
 	# senao ele anda o caminho todo matando bicho fraco. No meio de compra/venda/bau nao teleporta.
 	if ($field->baseName ne $want && !AI::inQueue('sellAuto', 'buyAuto', 'storageAuto', 'NPC', 'deal')) {
@@ -785,7 +786,8 @@ sub tick {
 	stuckTick($now);
 	pesoTick($now);
 	capTick($now);
-	return if holyTick($now);
+	shopTripTick($now);
+	return if !$shopTrip && holyTick($now);
 	buyIdxTick();
 	identTick($now) unless $config{smartLoot_owner};
 	errandTick($now);
@@ -1678,6 +1680,28 @@ sub onHolyAsk {
 sub holyEnd {
 	configModify($_, $holyOld{$_}, 1) for keys %holyOld;
 	setIf('buyAuto_6', ''); $holyTrip = 0; $::holyTrip = 0;
+}
+my ($shopTrip, $shopCool) = (0, 0);
+sub shopTripTick {
+	my ($now) = @_;
+	return 0 unless $config{smartLoot_owner} && $char && $field && $char->inventory && $char->inventory->isReady;
+	if (!$shopTrip) {
+		return 0 if $now < $shopCool || $holyTrip || partyMember('Gamasteers') && partyMember('Gamasteers')->{online};
+		return 0 if ($char->{equipment}{leftHand} && $char->{equipment}{shoes}) || ($char->{zeny} || 0) < 5000;
+		$shopTrip = $now; $::holyTrip = 1;
+		%holyOld = map { $_ => $config{$_} } qw(follow lockMap attackAuto route_randomWalk);
+		configModify('follow', 0, 1); configModify('lockMap', 'prontera', 1); configModify('route_randomWalk', 1, 1);
+		AI::clear('follow', 'route', 'mapRoute', 'move');
+		message "[compras] Indo a Prontera comprar equipamento\n";
+	}
+	if ($now - $shopTrip > 600) {
+		$shopTrip = 0; $shopCool = $now + 3600;
+		holyEnd();
+		return 0;
+	}
+	configModify('follow', 0, 1) if $config{follow};
+	configModify('lockMap', 'prontera', 1) if ($config{lockMap} || '') ne 'prontera';
+	return 0;
 }
 sub holyTick {
 	my ($now) = @_;
