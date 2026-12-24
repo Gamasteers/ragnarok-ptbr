@@ -1004,8 +1004,15 @@ sub potTarget {
 	return $cap < 20 ? 20 : $cap;
 }
 
+my $kaahiT = 0;
 sub healTick {
 	my ($now) = @_;
+	# Soul Linker: Kaahi cura sozinho quando apanha, economiza pocao (caiu na morte ou em 5 min: recasta)
+	$kaahiT = 0 if $char && $char->{dead};
+	if ($char && ($char->{jobID} // -1) == 4049 && !$char->{dead} && !$char->{sitting} && $now - $kaahiT > 300 && $char->{skills}{SL_KAAHI} && $char->{skills}{SL_KAAHI}{lv}
+		&& ($char->{sp} || 0) > 200 && $field && $field->baseName !~ /^(prontera|prt_in)$/ && !AI::inQueue('NPC', 'deal', 'storageAuto', 'buyAuto')) {
+		$kaahiT = $now; Commands::run("ss SL_KAAHI $char->{skills}{SL_KAAHI}{lv}");
+	}
 	return if $now - $lastHeal < 2;
 	$lastHeal = $now;
 	return unless $char->inventory && $char->inventory->isReady;
