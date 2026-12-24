@@ -1545,7 +1545,7 @@ sub dangerTick {
 #     espera o nivel de classe 50 (quests mais curtas) e todos os pontos de skill gastos
 # =====================================================================
 
-my %segunda = (Irene => 'Priest', Kael => 'Crusader', Tavi => 'Hunter', Selene => 'Wizard', Lyra => 'SoulLinker', Clint => 'Gunslinger');
+my %segunda = (Irene => 'Priest', Kael => 'RoyalGuard', Tavi => 'Hunter', Selene => 'Wizard', Lyra => 'SoulLinker', Clint => 'Gunslinger');
 my %QD;
 my ($cq, $cStep, $cStart, $cTalk, $cMove, $cLog, $cTalked, $cSaid, $cWay, $cFight, $cItemSaid) = ('', 0, 0, 0, 0, '', 0, 0, 0, -1, 0);
 my (@quiz, %drops);
@@ -2064,6 +2064,49 @@ sub slStep {
 	return 1;
 }
 
+# --- Royal Guard (Kael): Heinrich em prt_cas -> 100 Burning Heart -> pano na igreja -> Schmidtz. Sem combate em sala
+my ($rgLast, $rgLog, $rgTrace, $rgClicks) = ('', 0, 0, 0);
+my @rgTraces = ([173,88], [158,103], [139,90], [126,62], [148,5], [185,72], [211,94], [185,125], [143,125], [105,115]);
+sub rgTalk {
+	my ($now, $map, $x, $y) = @_;
+	if ($map eq 'prt_cas') { return cTalkAt($now, $map, $x, $y); }
+	if ($field->baseName ne $map) { cWarp($now, $map) if !AI::inQueue('NPC', 'deal'); return 1; }
+	if (!cNear($x, $y, 4)) {
+		if (!AI::inQueue('route', 'mapRoute', 'move') && $now - $cMove > 8) { $cMove = $now; Commands::run("move $map $x $y"); }
+		return 1;
+	}
+	if ($now - $cTalk > 12) { $cTalk = $now; $rgClicks++; Commands::run("talknpc $x $y"); }
+	return 1;
+}
+sub royalStep {
+	my ($now) = @_;
+	my $m = $field->baseName;
+	my $et = cTem(12094) ? 12094 : cTem(12093) ? 12093 : cTem(12092) ? 12092 : cTem(12091) ? 12091 : cTem(12090) ? 12090 : 'nova';
+	my $falta = $et eq '12091' && cHave(7097) < 100;
+	if ($et ne $rgLast || $now - $rgLog > 300) { $rgLast = $et; $rgLog = $now; message "[classe] RoyalGuard: etapa $et (mapa $m) coracoes=" . cHave(7097) . " pano=" . cHave(6274) . "\n"; }
+	$::classeSemLoja = !$falta;
+	setIf('sellAuto', 0);
+	AI::clear('sellAuto') if AI::inQueue('sellAuto');
+	setIf('follow', 0);
+	AI::clear('follow') if AI::inQueue('follow');
+	delete $mon_control{all};
+	$pickupitems{7097} = 2; $items_control{7097} = { keep => 99999, storage => 0, sell => 0 };
+	$items_control{$_} = { keep => 99999, storage => 0, sell => 0 } for 6274, 6275;
+	if (AI::inQueue('buyAuto')) {
+		if ($m !~ /^(prontera|prt_in)$/) { AI::clear('buyAuto', 'route', 'mapRoute', 'move'); cWarp($now, 'prontera'); }
+		return 1;
+	}
+	if ($falta) { setIf('itemsTakeAuto', 2) unless $config{itemsTakeAuto}; return gsCaca($now, 'mag_dun02'); }
+	configModify('lockMap', '', 1) if $config{lockMap};
+	setIf('route_randomWalk', 0); setIf('attackAuto', 1);
+	if ($et eq '12093' && !cHave(6274)) {
+		if ($rgClicks >= 3) { $rgClicks = 0; $rgTrace = ($rgTrace + 1) % @rgTraces; }   # vestigio some depois de desabar
+		return rgTalk($now, 'gl_church', @{ $rgTraces[$rgTrace] });
+	}
+	return rgTalk($now, 'glast_01', 240, 366) if $et eq '12094';
+	return rgTalk($now, 'prt_cas', 172, 275);
+}
+
 # --- Alchemist (Bruno): taxa + 1a tarefa -> Fastidious (job 50 pula a prova) -> Studying Man -> Illusion Flower -> Mestre
 my ($alLast, $alLog, $alPos, $alPosT) = ('', 0, '', 0);
 sub alcCaca {
@@ -2285,6 +2328,10 @@ sub pickResp { my ($i, $t) = @_; $hExit = time if $t eq 'Escape'; message "[clas
 		gasta => 'MC_VENDING 10',
 		want => [qr/^I want to become an Alchemist/, qr/^I would like to apply/, qr/^Bruno$/, qr/^I want to learn how/, qr/^I brought it/],
 		steps => [ { run => \&alcStep, done => { job => 18 } } ] },
+	RoyalGuard => { from => 14, to => 4066, fala => 'vou fazer a quest de royal guard, ja volto', pronto => 'virei royal guard!',
+		skills => 'LG_SHIELDPRESS 10, LG_PIETY 5, LG_TRAMPLE 3, LG_PRESTIGE 5, LG_FORCEOFVANGUARD 5, LG_RAGEBURST 1',
+		want => [qr/^I haven't seen you/, qr/^You don't look like/, qr/^Just looking around/, qr/^Not really/, qr/^Schmidzt's trace/, qr/^Royal Guard\?/, qr/^Can't you tell me/, qr/^I want to know more/, qr/^If you can't trust/, qr/^I'm serious/, qr/^Decision and Bravery/, qr/^What can I do/, qr/^I will try/, qr/^Ok tell me/, qr/^Are there still/, qr/^So the reason/, qr/^How much progress/, qr/^The rest of/, qr/^Interesting\. Can I go/, qr/^I'm not kidding/, qr/^Sure it's wasn't/, qr/^Can I keep/, qr/^I brought a relic/, qr/^Do you know Heinrich/, qr/^How has he/, qr/^What's the meaning/, qr/^So what now/, qr/^Sure, of course/, qr/^Great\./],
+		steps => [ { run => \&royalStep, done => { job => 4066 } } ] },
 	Crusader => { from => 1, to => 14, fala => 'vou fazer a quest de templario, ja volto', pronto => 'virei templario!',
 		skills => 'CR_TRUST 10, CR_AUTOGUARD 10, CR_SHIELDCHARGE 3, CR_SHIELDBOOMERANG 3, CR_REFLECTSHIELD 10, CR_HOLYCROSS 10, CR_GRANDCROSS 10, CR_DEFENDER 5, KN_SPEARMASTERY 10, CR_SPEARQUICKEN 10, AL_CURE 1, AL_DP 5, AL_DEMONBANE 5, AL_HEAL 10, CR_PROVIDENCE 5, CR_DEVOTION 5',
 		want => [qr/^I want to prepare/, qr/^Yes, I do/, qr/^I'd like to take the Crusader test/, qr/^Let me retake/, qr/^I would like to begin/],
