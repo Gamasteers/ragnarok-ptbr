@@ -833,6 +833,7 @@ sub tick {
 	}
 	@queue = sort { $a->[0] <=> $b->[0] } @queue;
 	reviveTick($now) if flagOn('revive');
+	prtInTick($now);
 	if (classeTick($now)) { healTick($now); if (flagOn('equip')) { gearTick($now); gearBuyTick($now) unless $::classeSemLoja; } arrowTick($now) unless $::classeSemLoja; return; }
 	# de Einbroch o bot nao chega a pe na loja de Prontera: vai pelo NPC-teleporte
 	if (!$config{smartLoot_owner} && AI::inQueue('sellAuto', 'buyAuto') && $field->baseName =~ /^(einbroch|ein_in01|ein_fild08)$/) { cWarp($now, 'prontera'); }
@@ -1697,6 +1698,17 @@ my %cruMapa = (957 => 'pay_dun00', 959 => 'beach_dun3', 1099 => 'cmd_fild03', 90
 my ($cruWarp, $cruLog, $cruLast) = (0, 0, '');
 my ($cruLoja, $cruLojaCool) = (0, 0);
 sub cTem { my ($id) = @_; return $questList && $questList->{$id}; }
+# preso numa sala do prt_in sem rota ate a loja: parado 45 s comprando/vendendo, sai pra Prontera
+my ($prtPos, $prtSince) = ('', 0);
+sub prtInTick {
+	my ($now) = @_;
+	return if $config{smartLoot_owner} || !$field || !$char || !$char->{pos_to};
+	my $p = $field->baseName eq 'prt_in' ? "$char->{pos_to}{x},$char->{pos_to}{y}" : '';
+	if (!$p || $p ne $prtPos || !AI::inQueue('buyAuto', 'sellAuto')) { $prtPos = $p; $prtSince = $now; return; }
+	return if $now - $prtSince < 45;
+	$prtSince = $now;
+	cWarp($now, 'prontera');
+}
 sub cWarp {
 	my ($now, $map) = @_;
 	return if $now - $cruWarp < 40;
