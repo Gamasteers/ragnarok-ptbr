@@ -1553,7 +1553,7 @@ sub dangerTick {
 #     espera o nivel de classe 50 (quests mais curtas) e todos os pontos de skill gastos
 # =====================================================================
 
-my %segunda = (Irene => 'Priest', Kael => 'RoyalGuard', Tavi => 'Hunter', Selene => 'Warlock', Lyra => 'SoulLinker', Clint => 'Gunslinger');
+my %segunda = (Irene => 'Priest', Kael => 'RoyalGuard', Tavi => 'Hunter', Selene => 'Wizard', Lyra => 'SoulLinker', Clint => 'Gunslinger');
 my %QD;
 my ($cq, $cStep, $cStart, $cTalk, $cMove, $cLog, $cTalked, $cSaid, $cWay, $cFight, $cItemSaid) = ('', 0, 0, 0, 0, '', 0, 0, 0, -1, 0);
 my (@quiz, %drops);
@@ -1609,6 +1609,7 @@ sub cFightMode {
 
 sub classeTick {
 	my ($now) = @_;
+	if ($char->{name} eq 'Selene') { $items_control{$_} = { keep => 99999, sell => 0, storage => 0 } for (2796, 2797, 6151, 6152); }   # aneis da quest de warlock (pausada)
 	my $qn = $segunda{$char->{name}} or return 0;
 	my $q = $QD{$qn} or return 0;
 	cLoad() unless @quiz || %drops;
