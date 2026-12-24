@@ -30214,10 +30214,10 @@ tbl_extra = {
 	},
 	[20525] = {
 		unidentifiedDisplayName = "Costume Crimson Wings",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "c_bloody_wing",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume Crimson Wings",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "c_bloody_wing",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -30230,10 +30230,10 @@ tbl_extra = {
 	},
 	[20526] = {
 		unidentifiedDisplayName = "Costume Brilliant Blue Angel Wings",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "c_blueangeling_wing",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume Brilliant Blue Angel Wings",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "c_blueangeling_wing",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -30246,10 +30246,10 @@ tbl_extra = {
 	},
 	[20527] = {
 		unidentifiedDisplayName = "Costume Pink Butterfly Wing",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "c_pinkbutterfly_wing",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume Pink Butterfly Wing",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "c_pinkbutterfly_wing",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -30262,10 +30262,10 @@ tbl_extra = {
 	},
 	[20528] = {
 		unidentifiedDisplayName = "Costume Golden Butterfly Wings",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "c_goldbutterfly_wing",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume Golden Butterfly Wings",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "c_goldbutterfly_wing",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -30294,10 +30294,10 @@ tbl_extra = {
 	},
 	[20530] = {
 		unidentifiedDisplayName = "Costume Wings of Gabriel",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "c_wings_of_gabriel",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume Wings of Gabriel",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "c_wings_of_gabriel",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -30397,10 +30397,10 @@ tbl_extra = {
 	},
 	[20536] = {
 		unidentifiedDisplayName = "Costume Violet Halo",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "violet_halo",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume Violet Halo",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "violet_halo",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -30485,10 +30485,10 @@ tbl_extra = {
 	},
 	[20541] = {
 		unidentifiedDisplayName = "Costume Angel's Ribboned Wings",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "angelribbonwing",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume Angel's Ribboned Wings",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "angelribbonwing",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -31005,10 +31005,10 @@ tbl_extra = {
 	},
 	[20571] = {
 		unidentifiedDisplayName = "Costume Valkyrie Wings",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "c_valkyrie_wing",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume Valkyrie Wings",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "c_valkyrie_wing",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -31023,10 +31023,10 @@ tbl_extra = {
 	},
 	[20572] = {
 		unidentifiedDisplayName = "Costume WingOfHeart",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "wingofheart",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume WingOfHeart",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "wingofheart",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -31074,10 +31074,10 @@ tbl_extra = {
 	},
 	[20577] = {
 		unidentifiedDisplayName = "Costume Balloon Wing",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "balloon_wing",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume Balloon Wing",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "balloon_wing",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -31090,10 +31090,10 @@ tbl_extra = {
 	},
 	[20578] = {
 		unidentifiedDisplayName = "Costume Raguel's Wings",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "wings_of_raguel",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume Raguel's Wings",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "wings_of_raguel",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -31106,10 +31106,10 @@ tbl_extra = {
 	},
 	[20579] = {
 		unidentifiedDisplayName = "Costume Raphael's Wings",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "wings_of_raphael",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume Raphael's Wings",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "wings_of_raphael",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -31221,10 +31221,10 @@ tbl_extra = {
 	},
 	[20587] = {
 		unidentifiedDisplayName = "Wings of Light and Darkness",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "light_darkness_wing",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Wings of Light and Darkness",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "light_darkness_wing",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -31366,10 +31366,10 @@ tbl_extra = {
 	},
 	[20599] = {
 		unidentifiedDisplayName = "Costume: Sakura Wings",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "c_sakura_wing",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume: Sakura Wings",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "c_sakura_wing",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -31435,10 +31435,10 @@ tbl_extra = {
 	},
 	[20603] = {
 		unidentifiedDisplayName = "Costume Ulysses Wings",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "c_papilio_ulysses_feather",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume Ulysses Wings",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "c_papilio_ulysses_feather",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -33905,10 +33905,10 @@ tbl_extra = {
 	},
 	[20988] = {
 		unidentifiedDisplayName = "Costume: Mechanical Butterfly",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "c_mechanical_butterfly",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume: Mechanical Butterfly",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "c_mechanical_butterfly",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -33989,10 +33989,10 @@ tbl_extra = {
 	},
 	[20992] = {
 		unidentifiedDisplayName = "Costume Fairy of Eden",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "fairy_of_eden",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume Fairy of Eden",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "fairy_of_eden",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -77169,10 +77169,10 @@ tbl_extra = {
 	},
 	[31737] = {
 		unidentifiedDisplayName = "Costume Lucifer's Wings",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "wings_of_lucifer",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume Lucifer's Wings",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "wings_of_lucifer",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -236656,10 +236656,10 @@ tbl_extra = {
 	},
 	[480069] = {
 		unidentifiedDisplayName = "Costume Heavenly Angel Wings",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "c_shining_angel_wing",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume Heavenly Angel Wings",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "c_shining_angel_wing",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -236834,10 +236834,10 @@ tbl_extra = {
 	},
 	[480082] = {
 		unidentifiedDisplayName = "Costume Sandalphon Wings",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "c_sandalphon_wing_tw",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume Sandalphon Wings",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "c_sandalphon_wing_tw",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -239230,10 +239230,10 @@ tbl_extra = {
 	},
 	[480221] = {
 		unidentifiedDisplayName = "Costume Nine Tailed Fox Tail",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "c_ninetail_tail",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume Nine Tailed Fox Tail",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "c_ninetail_tail",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -239586,10 +239586,10 @@ tbl_extra = {
 	},
 	[480235] = {
 		unidentifiedDisplayName = "Costume Diabolic Friend",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "c_diabolic_friend",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume Diabolic Friend",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "c_diabolic_friend",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -239829,10 +239829,10 @@ tbl_extra = {
 	},
 	[480247] = {
 		unidentifiedDisplayName = "Costume Giant Angeling",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "c_giant_angeling",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume Giant Angeling",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "c_giant_angeling",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
@@ -239948,10 +239948,10 @@ tbl_extra = {
 	},
 	[480252] = {
 		unidentifiedDisplayName = "Costume Mystery Wing",
-		unidentifiedResourceName = "内瓢寂明",
+		unidentifiedResourceName = "c_mystical_wing",
 		unidentifiedDescriptionName = { "..." },
 		identifiedDisplayName = "Costume Mystery Wing",
-		identifiedResourceName = "内瓢寂明",
+		identifiedResourceName = "c_mystical_wing",
 		identifiedDescriptionName = {
 			"^FFFFFF_^000000",
 			"Tipo:^0000FF Armadura^000000",
