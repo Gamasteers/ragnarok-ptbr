@@ -2084,7 +2084,7 @@ sub slStep {
 }
 
 # --- Royal Guard (Kael): Heinrich em prt_cas -> 100 Burning Heart -> pano na igreja -> Schmidtz. Sem combate em sala
-my ($rgLast, $rgLog, $rgTrace, $rgClicks) = ('', 0, 0, 0);
+my ($rgLast, $rgLog, $rgTrace, $rgClicks) = ('', 0, -1, 0);
 my @rgTraces = ([173,88], [158,103], [139,90], [126,62], [148,5], [185,72], [211,94], [185,125], [143,125], [105,115]);
 sub rgTalk {
 	my ($now, $map, $x, $y) = @_;
@@ -2094,7 +2094,7 @@ sub rgTalk {
 		if (!AI::inQueue('route', 'mapRoute', 'move') && $now - $cMove > 8) { $cMove = $now; Commands::run("move $map $x $y"); }
 		return 1;
 	}
-	if ($now - $cTalk > 12) { $cTalk = $now; $rgClicks++; Commands::run("talknpc $x $y"); }
+	if ($now - $cTalk > ($map eq 'gl_church' ? 7 : 12)) { $cTalk = $now; $rgClicks++; Commands::run("talknpc $x $y"); }
 	return 1;
 }
 sub royalStep {
@@ -2119,8 +2119,17 @@ sub royalStep {
 	configModify('lockMap', '', 1) if $config{lockMap};
 	setIf('route_randomWalk', 0); setIf('attackAuto', 1);
 	if ($et eq '12093' && !cHave(6274)) {
-		if ($rgClicks >= 3) { $rgClicks = 0; $rgTrace = ($rgTrace + 1) % @rgTraces; }   # vestigio some depois de desabar
-		return rgTalk($now, 'gl_church', @{ $rgTraces[$rgTrace] });
+		# cada clique sorteia de novo: fica no mesmo vestigio; troca pro mais perto apos 12 (se desabou, some por 60 s)
+		if ($field->baseName ne 'gl_church') { $rgTrace = -1; $rgClicks = 0; }
+		elsif ($rgTrace < 0 || $rgClicks >= 12) {
+			my $p = $char->{pos_to} || {}; my ($best, $bd) = (0, 1e9);
+			for my $i (0 .. $#rgTraces) {
+				my $d = abs($rgTraces[$i][0] - ($p->{x} // 0)) + abs($rgTraces[$i][1] - ($p->{y} // 0));
+				($best, $bd) = ($i, $d) if $i != $rgTrace && $d < $bd && $d > ($rgClicks >= 12 ? 3 : -1);
+			}
+			$rgTrace = $best; $rgClicks = 0;
+		}
+		return rgTalk($now, 'gl_church', @{ $rgTraces[$rgTrace < 0 ? 0 : $rgTrace] });
 	}
 	return rgTalk($now, 'glast_01', 240, 366) if $et eq '12094';
 	return rgTalk($now, 'prt_cas', 172, 275);
