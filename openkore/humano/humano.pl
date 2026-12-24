@@ -836,7 +836,7 @@ sub tick {
 	prtInTick($now);
 	if (classeTick($now)) { healTick($now); if (flagOn('equip')) { gearTick($now); gearBuyTick($now) unless $::classeSemLoja; } arrowTick($now) unless $::classeSemLoja; return; }
 	# de Einbroch o bot nao chega a pe na loja de Prontera: vai pelo NPC-teleporte
-	if (!$config{smartLoot_owner} && AI::inQueue('sellAuto', 'buyAuto') && $field->baseName =~ /^(einbroch|ein_in01|ein_fild08)$/) { cWarp($now, 'prontera'); }
+	if (!$config{smartLoot_owner} && AI::inQueue('sellAuto', 'buyAuto', 'storageAuto') && $field->baseName =~ /^(einbroch|ein_in01|ein_fild\d+|yuno_fild0\d)$/) { cWarp($now, 'prontera'); }
 	return if kafraTick($now);
 	if (jobTick($now)) { healTick($now); return; }   # fazendo a quest de classe: o resto espera
 	partyTick($now);
