@@ -816,7 +816,7 @@ sub tick {
 	}
 	@queue = sort { $a->[0] <=> $b->[0] } @queue;
 	reviveTick($now) if flagOn('revive');
-	if (classeTick($now)) { healTick($now); if (flagOn('equip')) { gearTick($now); gearBuyTick($now) unless $::classeSemLoja; } return; }
+	if (classeTick($now)) { healTick($now); if (flagOn('equip')) { gearTick($now); gearBuyTick($now) unless $::classeSemLoja; } arrowTick($now) unless $::classeSemLoja; return; }
 	if (jobTick($now)) { healTick($now); return; }   # fazendo a quest de classe: o resto espera
 	partyTick($now);
 	farTick($now);
@@ -1841,6 +1841,7 @@ sub huntStep {
 		my ($i) = @{ $falta[0] }; my $mp = $hMapa{$i};
 		for (@{ $hItens{$it} }) { $pickupitems{$_->[0]} = 2; $items_control{$_->[0]} = { keep => 99999, storage => 0, sell => 0 }; }
 		configModify('lockMap', $mp, 1) if ($config{lockMap} || '') ne $mp;
+		return 1 if $noArrow;   # sem flecha: o arrowTick leva pra comprar
 		configModify('attackAuto', 2, 1) if ($config{attackAuto} || 0) != 2;
 		configModify('route_randomWalk', 1, 1) unless $config{route_randomWalk};
 		cWarp($now, $mp) if $m ne $mp && !AI::inQueue('sellAuto', 'buyAuto', 'storageAuto', 'NPC', 'deal');
