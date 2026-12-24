@@ -536,6 +536,7 @@ sub leaderWaitTick {
 		next if $m =~ /^(prontera|prt_in|izlude|izlude_in)$/ && !inTown();   # fazendo compras: nao para o grupo por isso
 		push @longe, $n if $m && $caca{$m} && $m ne $field->baseName;   # fora da rota de caca = quest: nao segura
 	}
+	@longe = () if ($char->{lv} || 0) >= 99;   # lider no nivel maximo nao precisa esperar ninguem
 	if (@longe && !$waitUntil && $now >= $waitCool && !busy()) {
 		$waitUntil = $now + 300;   # espera no maximo 5 min
 		$waitSave = $config{lockMap};
