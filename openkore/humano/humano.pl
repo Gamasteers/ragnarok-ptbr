@@ -415,7 +415,8 @@ sub jobTick {
 }
 sub onJobMenu {
 	my (undef, $a) = @_;
-	return classeMenu($a->{responses} || []) if $classeOn;
+	# a conversa da compra/armazem (Kafra, teleporte) e do OpenKore: a quest nao responde por cima
+	return classeMenu($a->{responses} || []) if $classeOn && !AI::inQueue('buyAuto', 'storageAuto', 'sellAuto');
 	# conversa que o NPC puxou sozinho (pisou perto, tipo o Busy Boy de Prontera): sai dela
 	if (!$config{jobQuest} && AI::is('NPC')) {
 		my $t = AI::args();
@@ -2094,16 +2095,10 @@ sub alcStep {
 		setIf('buyAuto_6_minAmount', 99); setIf('buyAuto_6_maxAmount', 100); setIf('buyAuto_6_zeny', '> 100');
 		configModify('lockMap', '', 1) if $config{lockMap};
 		setIf('route_randomWalk', 0); setIf('attackAuto', 1);
-		cWarp($now, 'prontera') if $field->baseName !~ /^(prontera|prt_in)$/;
+		cWarp($now, 'prontera') if $field->baseName !~ /^(prontera|prt_in)$/ && !AI::inQueue('buyAuto');
 		return 1;
 	}
-	if (AI::inQueue('buyAuto')) {   # pocao: compra em Prontera em vez de brigar com o teleporte da quest
-		if (($char->{zeny} || 0) < 3000) { AI::clear('buyAuto', 'route', 'mapRoute', 'move'); }
-		else {
-			if ($field->baseName !~ /^(prontera|prt_in)$/) { AI::clear('buyAuto', 'route', 'mapRoute', 'move'); cWarp($now, 'prontera'); }
-			return 1;
-		}
-	}
+	return 1 if AI::inQueue('buyAuto');   # deixa o OpenKore terminar a compra (teleportar no meio virava laco)
 	return alcCaca($now, cHave(1006) ? 'moc_pryd05' : 'c_tower1', 1005, 1006) if $et eq 'livro' && $caca;
 	return alcCaca($now, 'mosk_dun03', 710) if $caca;
 	return alcFala($now, 101, 184) if $et eq 'mestre';
