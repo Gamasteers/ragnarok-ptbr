@@ -13,15 +13,27 @@ our %radar;
 my ($shopTrip, $shopCool) = (0, 0);
 my %atributos = (Irene => '99 int, 70 vit, 70 dex', Kael => '90 str, 90 vit, 70 dex, 60 agi', Tavi => '99 dex, 99 agi, 50 vit',
 	Bruno => '99 str, 70 dex, 70 agi, 80 vit', Selene => '99 int, 90 dex, 60 vit', Lyra => '99 int, 90 dex, 60 vit');
+# conta nova sem personagem: cria o Aprendiz sozinho (so pro Clint, uma vez)
+my $criouChar = 0;
+sub onCharScreen {
+	my (undef, $args) = @_;
+	return if $criouChar || grep { $_ } @chars;
+	return unless ($config{username} || '') =~ /^bot_clint(_M)?$/;
+	$criouChar = 1;
+	configModify('char', 0, 1);
+	message "[humano] Conta sem personagem: criando Clint\n";
+	$args->{return} = 2 if createCharacter(0, 'Clint', 1, 0, 'male');
+}
+
 our $classeOn = 0;   # fazendo a quest de 2a classe   # posicoes vindas do servidor (#pos)
 use strict;
 use Plugins;
-use Globals qw($char %config $field $accountID %items_control %pickupitems $playersList $messageSender %talk %mon_control %items_lut $questList $itemsList $storeList $npcsList $monstersList $portalsList);
+use Globals qw($char %config $field $accountID %items_control %pickupitems $playersList $messageSender %talk %mon_control %items_lut $questList $itemsList $storeList $npcsList $monstersList $portalsList @chars);
 use Utils qw(distance);
 use Log qw(message);
 use Time::HiRes qw(time);
 use AI;
-use Misc qw(configModify);
+use Misc qw(configModify createCharacter);
 use Settings;
 use Skill;
 
@@ -31,6 +43,7 @@ my @gathered;
 my ($dealGave, $giftWin, $giftFrom, $mailGo, $mailNext, $mailOwner, $mailAt) = (0, 0, 0, 0, 0, 0, 0);
 my $hooks = Plugins::addHooks(
 	['start3', \&init],
+	['charSelectScreen', \&onCharScreen],
 	['AI_pre', \&tick],
 	['AI_pre/manual', \&wakeTick],   # acorda da pausa (AI_pre nao roda em manual)
 	['player_exist', \&onPlayer],
