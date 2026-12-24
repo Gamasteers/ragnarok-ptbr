@@ -14,7 +14,7 @@ my ($shopTrip, $shopCool) = (0, 0);
 our $classeOn = 0;   # fazendo a quest de 2a classe   # posicoes vindas do servidor (#pos)
 use strict;
 use Plugins;
-use Globals qw($char %config $field $accountID %items_control %pickupitems $playersList $messageSender %talk %mon_control %items_lut $questList $itemsList $storeList);
+use Globals qw($char %config $field $accountID %items_control %pickupitems $playersList $messageSender %talk %mon_control %items_lut $questList $itemsList $storeList $npcsList $monstersList);
 use Utils qw(distance);
 use Log qw(message);
 use Time::HiRes qw(time);
@@ -518,10 +518,12 @@ sub partyTravelTick {
 		message "[humano] Junto do lider de novo\n";
 	}
 }
+my $waitCool = 0;
 sub leaderWaitTick {
 	my ($now) = @_;
 	my $party = $config{humano_party} or return;
 	return unless ($config{humano_leader} || '') eq $char->{name};
+	my %caca = map { (split /:/)[1] => 1 } split /\s*,\s*/, ($config{humano_maps} || '');
 	my @longe;
 	for my $n (@{ $parties{$party} || [] }) {
 		next if $n eq $char->{name};
@@ -530,15 +532,16 @@ sub leaderWaitTick {
 		(my $m = $u->{map} // '') =~ s/\.gat$//;
 		next if $m =~ /^(job_|gef_tower|geffen$|prt_church)/;   # fazendo quest de classe: nao segura o grupo
 		next if $m =~ /^(prontera|prt_in|izlude|izlude_in)$/ && !inTown();   # fazendo compras: nao para o grupo por isso
-		push @longe, $n if $m && $m ne $field->baseName;
+		push @longe, $n if $m && $caca{$m} && $m ne $field->baseName;   # fora da rota de caca = quest: nao segura
 	}
-	if (@longe && !$waitUntil && !busy()) {
+	if (@longe && !$waitUntil && $now >= $waitCool && !busy()) {
 		$waitUntil = $now + 300;   # espera no maximo 5 min
 		$waitSave = $config{lockMap};
 		configModify('lockMap', '', 1); configModify('route_randomWalk', 0, 1);
 		AI::clear('route', 'move');
 		message "[humano] Esperando @longe chegar\n";
 	} elsif ($waitUntil && (!@longe || $now >= $waitUntil)) {
+		$waitCool = $now + 1800 if @longe;    # estourou o prazo: segue a vida por 30 min
 		$waitUntil = 0;
 		configModify('lockMap', $waitSave || $baseMap || mapForLevel() || '', 1); configModify('route_randomWalk', 1, 1);
 		message "[humano] Grupo reunido, voltando a cacar\n";
@@ -788,6 +791,7 @@ sub capTick {
 sub tick {
 	return unless $config{humano} && $char && $field;
 	my $now = time;
+	if (my $a = $atributos{$char->{name} // ''}) { setIf('statsAddAuto', 1); setIf('statsAddAuto_list', $a); }   # pontos parados nao ajudam ninguem
 	# peso que nao da pra vender (Kael 55%) passava do gatilho de 48% e virava venda sem fim;
 	# e o portalRecord aprendia portal errado na porta das lojas (vai e volta)
 	setIf('itemsMaxWeight_sellOrStore', 68);
@@ -1455,6 +1459,8 @@ sub dangerTick {
 #     espera o nivel de classe 50 (quests mais curtas) e todos os pontos de skill gastos
 # =====================================================================
 
+my %atributos = (Irene => '99 int, 70 vit, 70 dex', Kael => '90 str, 90 vit, 70 dex, 60 agi', Tavi => '99 dex, 99 agi, 50 vit',
+	Bruno => '99 str, 70 dex, 70 agi, 80 vit', Selene => '99 int, 90 dex, 60 vit', Lyra => '99 int, 90 dex, 60 vit');
 my %segunda = (Irene => 'Priest', Kael => 'Crusader', Tavi => 'Hunter', Bruno => 'Alchemist', Selene => 'Wizard', Lyra => 'SoulLinker');
 my %QD;
 my ($cq, $cStep, $cStart, $cTalk, $cMove, $cLog, $cTalked, $cSaid, $cWay, $cFight, $cItemSaid) = ('', 0, 0, 0, 0, '', 0, 0, 0, -1, 0);
@@ -1537,7 +1543,7 @@ sub classeTick {
 		AI::clear('route', 'move', 'attack', 'follow');
 	}
 	# o teste do templario abre conversa sozinho (entra na fila NPC) e prende o personagem
-	if ($field && $field->baseName eq 'job_cru' && ($talk{ID} || AI::inQueue('NPC'))) {
+	if ($field && $field->baseName =~ /^(job_cru|job_hunte)$/ && ($talk{ID} || AI::inQueue('NPC'))) {
 		if ($now - $cTalk > 3) { $cTalk = $now; Commands::run('talk cont'); }
 		return 1;
 	}
@@ -1712,6 +1718,143 @@ sub cruStep {
 	return cTalkAt($now, 'prt_cas', 251, 75);          # aceitar a quest / trocar de classe
 }
 
+# --- Cacador: etapa decidida pela quest do log (sobrevive a reinicio)
+my @hTraps = ([53,140,0,1], [54,141,0,0], [55,141,0,0], [55,140,0,0], [54,140,0,0], [52,138,0,0], [53,138,0,0], [62,140,0,1], [63,140,0,1], [64,140,0,0], [64,141,0,0], [65,140,0,0], [65,141,0,0], [62,138,0,0], [63,138,0,0], [72,140,0,1], [73,140,0,1], [72,138,0,0], [72,138,0,0], [78,140,0,0], [78,141,0,0], [79,140,0,0], [79,141,0,0], [82,138,0,0], [82,139,0,0], [83,138,0,0], [83,139,0,0], [99,138,1,0], [99,139,1,0], [101,138,0,0], [101,139,0,0], [106,140,0,1], [107,140,0,1], [106,138,0,0], [107,138,0,0], [112,140,0,0], [112,141,0,0], [113,140,0,0], [113,141,0,0], [116,140,0,0], [116,141,0,0], [117,140,0,0], [117,141,0,0], [120,138,0,0], [120,139,0,0], [121,138,0,0], [121,139,0,0], [126,139,0,2], [127,139,0,2], [126,136,0,0], [127,136,0,0], [52,134,0,1], [53,134,0,1], [52,132,0,0], [53,132,0,0], [124,130,0,0], [124,131,0,0], [125,130,0,0], [125,131,0,0], [64,128,0,0], [64,129,0,0], [65,128,0,0], [65,129,0,0], [68,126,0,0], [68,127,0,0], [69,126,0,0], [69,127,0,0], [75,128,1,0], [75,129,1,0], [77,128,0,0], [77,129,0,0], [82,126,0,0], [82,127,0,0], [83,126,0,0], [83,127,0,0], [96,128,0,0], [96,129,0,0], [97,128,0,0], [97,129,0,0], [100,126,0,0], [100,127,0,0], [101,126,0,0], [101,127,0,0], [106,128,0,0], [106,129,0,0], [107,128,0,0], [107,129,0,0], [112,126,0,0], [112,127,0,0], [113,126,0,0], [113,127,0,0], [126,126,0,0], [126,127,0,0], [127,126,0,0], [127,127,0,0], [52,122,0,1], [52,122,0,1], [53,120,1,0], [54,121,0,0], [55,121,0,0], [55,120,0,0], [66,120,0,0], [66,121,0,0], [67,120,0,0], [67,121,0,0], [114,118,0,0], [114,119,0,0], [115,118,0,0], [115,119,0,0], [124,120,0,1], [125,120,0,1], [124,118,0,0], [125,118,0,0], [66,116,0,0], [66,117,0,0], [67,116,0,0], [67,117,0,0], [76,114,0,0], [76,115,0,0], [77,114,0,0], [77,115,0,0], [82,116,0,0], [82,117,0,0], [83,116,0,0], [83,117,0,0], [86,114,0,0], [86,115,0,0], [87,114,0,0], [87,115,0,0], [92,115,1,0], [92,114,1,0], [90,115,0,0], [102,116,0,0], [102,117,0,0], [103,116,0,0], [103,117,0,0], [114,114,0,0], [114,115,0,0], [115,114,0,0], [115,115,0,0], [54,110,0,1], [55,110,0,1], [54,108,0,0], [55,108,0,0], [64,112,0,0], [64,113,0,0], [65,112,0,0], [65,113,0,0], [80,110,0,0], [80,111,0,0], [81,110,0,0], [81,111,0,0], [90,108,0,6], [91,108,0,5], [91,102,0,0], [98,109,0,2], [99,109,0,2], [103,109,3,0], [103,108,3,0], [97,106,2,0], [96,107,1,0], [94,108,0,1], [95,109,0,0], [95,108,0,0], [94,106,0,0], [96,102,0,3], [97,102,0,3], [95,98,2,0], [94,99,1,0], [92,98,0,0], [112,110,0,0], [112,111,0,0], [113,110,0,0], [113,111,0,0], [126,108,0,1], [127,108,0,1], [126,106,0,0], [126,106,0,0], [53,102,1,1], [55,102,0,1], [53,100,1,0], [55,100,0,0], [64,106,0,0], [64,107,0,0], [65,106,0,0], [65,107,0,0], [66,100,0,0], [66,101,0,0], [67,100,0,0], [67,101,0,0], [86,106,0,1], [87,106,0,1], [82,104,5,0], [81,105,4,0], [76,105,0,0], [76,104,0,0], [78,101,0,2], [79,101,0,2], [76,99,1,0], [77,98,2,0], [74,99,0,0], [74,98,0,0], [82,100,0,0], [82,101,0,0], [83,100,0,0], [83,101,0,0], [106,104,0,0], [106,105,0,0], [107,104,0,0], [107,105,0,0], [112,104,0,1], [113,104,0,1], [112,102,0,0], [113,102,0,0], [54,92,0,0], [54,93,0,0], [55,92,0,0], [55,93,0,0], [52,90,0,0], [52,91,0,0], [53,90,0,0], [53,91,0,0], [64,92,0,0], [64,93,0,0], [65,92,0,0], [76,94,0,0], [76,95,0,0], [77,94,0,0], [77,95,0,0], [78,92,0,0], [78,93,0,0], [79,92,0,0], [79,93,0,0], [86,92,0,0], [86,93,0,0], [87,92,0,0], [87,93,0,0], [90,96,0,0], [90,97,0,0], [91,96,0,0], [91,97,0,0], [99,95,1,0], [99,94,1,0], [101,94,0,1], [100,93,0,0], [100,92,0,0], [101,92,0,0], [102,98,0,0], [102,99,0,0], [103,98,0,0], [103,99,0,0], [102,90,0,0], [102,91,0,0], [103,90,0,0], [103,91,0,0], [114,96,0,0], [114,97,0,0], [115,96,0,0], [115,97,0,0], [112,90,0,0], [112,91,0,0], [113,90,0,0], [113,91,0,0], [125,97,1,0], [125,96,1,0], [127,96,0,0], [127,97,0,0], [52,86,0,0], [52,87,0,0], [53,86,0,0], [53,87,0,0], [66,88,0,0], [66,89,0,0], [67,88,0,0], [67,89,0,0], [114,84,0,0], [114,85,0,0], [115,84,0,0], [115,85,0,0], [126,86,0,0], [126,87,0,0], [127,86,0,0], [127,87,0,0], [54,80,0,1], [55,80,0,1], [55,80,0,0], [55,78,0,0], [64,82,0,1], [65,82,0,1], [64,80,0,0], [65,80,0,0], [66,78,0,0], [66,79,0,0], [67,78,0,0], [67,79,0,0], [74,78,0,0], [74,79,0,0], [75,78,0,0], [75,79,0,0], [78,80,0,0], [78,81,0,0], [79,80,0,0], [79,81,0,0], [82,78,0,0], [82,79,0,0], [83,78,0,0], [83,79,0,0], [94,78,0,0], [94,79,0,0], [95,78,0,0], [95,79,0,0], [101,80,1,0], [101,81,1,0], [103,81,0,0], [103,80,0,0], [104,78,0,0], [104,79,0,0], [105,78,0,0], [105,79,0,0], [110,78,0,0], [110,79,0,0], [111,78,0,0], [111,79,0,0], [114,80,0,0], [114,81,0,0], [115,80,0,0], [115,81,0,0], [124,78,0,0], [124,79,0,0], [125,78,0,0], [125,79,0,0], [126,82,0,0], [126,83,0,0], [127,82,0,0], [127,83,0,0], [52,68,0,1], [53,68,0,1], [52,66,0,0], [53,66,0,0], [54,70,0,1], [55,70,0,1], [54,68,0,0], [55,68,0,0], [59,66,1,0], [59,67,1,0], [61,67,0,0], [61,66,0,0], [68,68,0,1], [69,68,0,1], [68,66,0,0], [69,66,0,0], [76,66,0,0], [76,67,0,0], [77,66,0,0], [77,67,0,0], [82,68,0,0], [82,69,0,0], [83,68,0,0], [83,69,0,0], [96,66,0,0], [96,67,0,0], [97,66,0,0], [97,67,0,0], [100,68,0,0], [100,69,0,0], [101,68,0,0], [101,69,0,0], [107,66,1,0], [107,67,1,0], [109,67,0,0], [109,66,0,0], [117,69,1,0], [117,68,1,0], [119,69,0,0], [119,68,0,0], [124,66,0,0], [124,67,0,0], [125,66,0,0], [125,67,0,0], [126,70,0,0], [126,71,0,0], [127,70,0,0], [127,71,0,0]);
+my %hItens = (4002 => [[928, 5], [1019, 5], [509, 3]], 4003 => [[925, 3], [932, 5], [511, 3]], 4004 => [[1013, 3], [919, 3], [507, 5]],
+	4005 => [[947, 3], [7033, 3], [914, 10]], 4006 => [[935, 9], [955, 9], [508, 9]], 4007 => [[913, 3], [938, 1], [948, 1]], 4008 => [[1027, 2], [942, 1], [1026, 1]]);
+my %hMapa = (928 => 'prt_sewb4', 1019 => 'pay_fild10', 509 => 'gef_dun03', 925 => 'moc_fild02', 932 => 'pay_dun01', 511 => 'prt_fild08',
+	1013 => 'prt_fild02', 919 => 'mjolnir_09', 507 => 'moc_fild01', 947 => 'pay_fild09', 7033 => 'mjolnir_06', 914 => 'prt_fild08',
+	935 => 'gef_fild00', 955 => 'cmd_fild08', 508 => 'cmd_fild02', 913 => 'moc_pryd01', 938 => 'pay_fild04', 948 => 'pay_fild07',
+	1027 => 'mjolnir_01', 942 => 'prt_fild03', 1026 => 'gef_fild02');
+my @hSpawn = ([67, 80], [114, 78], [90, 92], [89, 127], [53, 73], [125, 70]);
+my %hBad;
+my ($hShot, $hStep, $hSpot, $hLog, $hLast) = (0, 0, 0, 0, '');
+sub hBlocked {
+	my ($x, $y) = @_;
+	unless (%hBad) { for my $t (@hTraps) { for my $dx (-$t->[2] .. $t->[2]) { for my $dy (-$t->[3] .. $t->[3]) { $hBad{($t->[0] + $dx) . ',' . ($t->[1] + $dy)} = 1; } } } }
+	return $hBad{"$x,$y"} || !$field->isWalkable($x, $y);
+}
+sub hLine {   # linha reta livre (flecha)
+	my ($x, $y, $tx, $ty) = @_;
+	while ($x != $tx || $y != $ty) { $x += ($tx <=> $x); $y += ($ty <=> $y); return 0 unless $field->isWalkable($x, $y); }
+	return 1;
+}
+# anda por um caminho sem armadilha: busca em largura e manda so o primeiro trecho RETO (o servidor nao desvia dele)
+sub hWalk {
+	my ($now, $goal) = @_;
+	return if $now - $hStep < 0.5;
+	my $p = $char->{pos_to} or return;
+	my $me = $char->position;
+	return if $me->{x} != $p->{x} || $me->{y} != $p->{y};
+	$hStep = $now;
+	my @q = ([$p->{x}, $p->{y}]); my %prev = ("$p->{x},$p->{y}" => 0); my $fim;
+	while (@q) {
+		my $c = shift @q;
+		if ($goal->(@$c)) { $fim = $c; last; }
+		for my $d ([1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]) {
+			my ($x, $y) = ($c->[0] + $d->[0], $c->[1] + $d->[1]);
+			next if exists $prev{"$x,$y"} || hBlocked($x, $y);
+			next if $d->[0] && $d->[1] && (hBlocked($c->[0] + $d->[0], $c->[1]) || hBlocked($c->[0], $c->[1] + $d->[1]));
+			$prev{"$x,$y"} = $c; push @q, [$x, $y];
+		}
+	}
+	if (!$fim) { message "[classe] Sem caminho livre de armadilha\n" if $now - $hLog > 20 && ($hLog = $now); return; }
+	my @path; for (my $c = $fim; $c; $c = $prev{"$c->[0],$c->[1]"}) { unshift @path, $c; }
+	return if @path < 2;
+	my ($dx, $dy) = ($path[1][0] - $path[0][0], $path[1][1] - $path[0][1]);
+	my $k = 1;
+	$k++ while $k < $#path && $k < 6 && $path[$k + 1][0] - $path[$k][0] == $dx && $path[$k + 1][1] - $path[$k][1] == $dy;
+	$messageSender->sendMove($path[$k][0], $path[$k][1]);
+}
+sub hTest {
+	my ($now) = @_;
+	my $p = $char->position || {};
+	my ($x, $y) = ($p->{x} // 0, $p->{y} // 0);
+	configModify('attackAuto', -1, 1) if ($config{attackAuto} // 0) != -1;
+	configModify('route_randomWalk', 0, 1) if $config{route_randomWalk};
+	configModify('itemsTakeAuto', 0, 1) if $config{itemsTakeAuto};
+	$mon_control{all} = { attack_auto => -1 };
+	AI::clear('attack', 'skill_use', 'route', 'mapRoute', 'move', 'take', 'items_take', 'items_gather', 'follow');
+	my @fl = grep { $_->{nameID} >= 1750 && $_->{nameID} <= 1775 } @{ $char->inventory->getItems };
+	if (@fl && !(grep { $_->{equipped} } @fl) && $now - $cTalk > 3) { $cTalk = $now; Commands::run("eq $fl[0]{binID}"); }
+	if ($y < 55) {                                              # entrada: guia e sala de espera
+		if (!cNear(178, 37, 2)) { if (!AI::inQueue('route', 'move') && $now - $cMove > 5) { $cMove = $now; Commands::run("move 178 36"); } }
+		elsif ($now - $cTalk > 10) { $cTalk = $now; Commands::run('chat join 0'); }
+		$hSpot = 0;
+		return 1;
+	}
+	my @npc = @{ $npcsList->getItems };
+	if (grep { $_->{pos} && abs($_->{pos}{x} - 89) <= 1 && abs($_->{pos}{y} - 139) <= 1 } @npc) {   # saida aberta
+		hWalk($now, sub { abs($_[0] - 89) <= 1 && abs($_[1] - 139) <= 1 }); return 1;
+	}
+	if (grep { $_->{pos} && $_->{pos}{x} == 93 && $_->{pos}{y} == 101 } @npc) {                      # botao no centro
+		if (abs($x - 93) <= 1 && abs($y - 101) <= 1) {           # ja em cima: sai e pisa de novo
+			hWalk($now, sub { abs($_[0] - 93) == 3 }) if $now - $cTalk > 8 && !$talk{ID};
+		} else { hWalk($now, sub { abs($_[0] - 93) <= 1 && abs($_[1] - 101) <= 1 }); }
+		return 1;
+	}
+	my @alvo = sort { abs($a->{pos_to}{x} - $x) + abs($a->{pos_to}{y} - $y) <=> abs($b->{pos_to}{x} - $x) + abs($b->{pos_to}{y} - $y) }
+		grep { ($_->{name_given} || $_->{name} || '') =~ /^Job Change Monster$/i && !$_->{dead} } @{ $monstersList->getItems };
+	if (my $m = $alvo[0]) {
+		my ($mx, $my) = ($m->{pos_to}{x}, $m->{pos_to}{y});
+		if (abs($mx - $x) <= 7 && abs($my - $y) <= 7 && hLine($x, $y, $mx, $my)) {
+			if ($now - $hShot > 0.7) { $hShot = $now; $messageSender->sendAction($m->{ID}, 0); }   # um tiro por vez: ataque continuo persegue o bicho por cima das armadilhas
+		} else { hWalk($now, sub { abs($_[0] - $mx) <= 6 && abs($_[1] - $my) <= 6 && hLine($_[0], $_[1], $mx, $my) }); }
+		return 1;
+	}
+	$hSpot %= @hSpawn;
+	my ($sx, $sy) = @{ $hSpawn[$hSpot] };
+	if (abs($x - $sx) <= 4 && abs($y - $sy) <= 4) { $hSpot++; return 1; }
+	hWalk($now, sub { abs($_[0] - $sx) <= 4 && abs($_[1] - $sy) <= 4 });
+	return 1;
+}
+# NPC em casa fechada: NPC-teleporte pra cidade de fora e entra andando
+sub hTalk {
+	my ($now, $map, $x, $y) = @_;
+	my %cidade = (hu_in01 => 'hugel', payon_in02 => 'pay_arche', payon_in03 => 'payon');
+	my $m = $field->baseName;
+	if ($m ne $map && $m ne $cidade{$map}) { cWarp($now, $cidade{$map}); return 1; }
+	if ($m ne $map || !cNear($x, $y, 4)) {
+		if (!AI::inQueue('route', 'mapRoute', 'move') && $now - $cMove > 8) { $cMove = $now; Commands::run("move $map $x $y"); }
+		return 1;
+	}
+	if ($now - $cTalk > 12) { $cTalk = $now; Commands::run("talknpc $x $y"); }
+	return 1;
+}
+sub huntStep {
+	my ($now) = @_;
+	my $m = $field->baseName;
+	my ($it) = grep { cTem($_) } 4002 .. 4008;
+	my ($id) = grep { cTem($_) } 4000 .. 4013;
+	my $et = $id // 'nova';
+	my @falta = $it ? grep { cHave($_->[0]) < $_->[1] } @{ $hItens{$it} } : ();
+	if ($et ne $hLast || $now - $cruLog > 300) { $hLast = $et; $cruLog = $now; message "[classe] Cacador: etapa $et (mapa $m) " . join(', ', map { "$_->[0]=" . cHave($_->[0]) . "/$_->[1]" } @falta) . "\n"; }
+	$::classeSemLoja = !@falta;
+	setIf('sellAuto', @falta ? 1 : 0);
+	AI::clear('sellAuto') if !@falta && AI::inQueue('sellAuto');
+	setIf('follow', 0);
+	AI::clear('follow') if AI::inQueue('follow');
+	return hTest($now) if $m eq 'job_hunte';
+	configModify('itemsTakeAuto', 2, 1) unless $config{itemsTakeAuto};
+	delete $mon_control{all};
+	if (@falta) {                                                # caca os itens do teste
+		my ($i) = @{ $falta[0] }; my $mp = $hMapa{$i};
+		for (@{ $hItens{$it} }) { $pickupitems{$_->[0]} = 2; $items_control{$_->[0]} = { keep => 99999, storage => 0, sell => 0 }; }
+		configModify('lockMap', $mp, 1) if ($config{lockMap} || '') ne $mp;
+		configModify('attackAuto', 2, 1) if ($config{attackAuto} || 0) != 2;
+		configModify('route_randomWalk', 1, 1) unless $config{route_randomWalk};
+		cWarp($now, $mp) if $m ne $mp && !AI::inQueue('sellAuto', 'buyAuto', 'storageAuto', 'NPC', 'deal');
+		return 1;
+	}
+	configModify('lockMap', '', 1) if $config{lockMap};
+	configModify('route_randomWalk', 0, 1) if $config{route_randomWalk};
+	configModify('attackAuto', 1, 1) if ($config{attackAuto} // 0) != 1;
+	return hTalk($now, 'hu_in01', 382, 382) if $et =~ /^(4001|400[2-8])$/;
+	return hTalk($now, 'payon_in03', 131, 7) if $et eq '4009';
+	return hTalk($now, 'payon_in02', 21, 31) if $et =~ /^(4010|4011|4012)$/;
+	return hTalk($now, 'hu_in01', 386, 373);                     # entrevista e troca de classe
+}
+
 # --- Holy Water: a Irene (quem tem Aqua Benedicta) faz nas ruinas de Morroc e entrega pro Kael quando ele pede
 my ($holyAsk, $holyTrip, $holyAct, $holyCool, $holyStart) = (0, 0, 0, 0, 0);
 my %holyOld;
@@ -1874,6 +2017,12 @@ sub pickResp { my ($i, $t) = @_; message "[classe] Respondendo '$t'\n"; Commands
 		skills => 'CR_TRUST 5, KN_SPEARMASTERY 5, CR_AUTOGUARD 5, CR_SHIELDCHARGE 3, CR_SHIELDBOOMERANG 3, CR_REFLECTSHIELD 3, CR_HOLYCROSS 10, CR_GRANDCROSS 5, CR_DEFENDER 3, CR_PROVIDENCE 5, CR_SPEARQUICKEN 10, CR_AUTOGUARD 10, AL_CURE 1, CR_REFLECTSHIELD 10, CR_DEVOTION 5',
 		want => [qr/^I want to prepare/, qr/^Yes, I do/, qr/^I'd like to take the Crusader test/, qr/^Let me retake/, qr/^I would like to begin/],
 		steps => [ { run => \&cruStep, done => { job => 14 } } ] },
+	Hunter => { from => 3, to => 11, fala => 'vou fazer a quest de cacadora, ja volto', pronto => 'virei cacadora!',
+		skills => 'HT_BEASTBANE 10, HT_FALCON 1, HT_STEELCROW 10, HT_BLITZBEAT 5, HT_ANKLESNARE 1',
+		want => [qr/^Yes. That's what/, qr/^Yes~ Let's start/, qr/^Quietly ask/, qr/^Use the Kafra/, qr/^Sell items I do not/, qr/^Go back to town/,
+			qr/^Would it be possible/, qr/^Open a chatroom/, qr/^Give some of my items/, qr/^Tell them which way/, qr/^Watch, then attack/, qr/^Try to find the owner/,
+			qr/^Yes, that is correct/, qr/^Begin test/, qr/^Okay. Let's start/, qr/^Yes, let's start/, qr/^Keep trying/, qr/^Escape/],
+		steps => [ { run => \&huntStep, done => { job => 11 } } ] },
 	Priest => { from => 4, to => 8, fala => 'vou fazer a quest de sacerdotisa, ja volto', pronto => 'virei sacerdotisa!',
 		skills => 'MG_SRECOVERY 4, PR_STRECOVERY 1, ALL_RESURRECTION 4, AL_DP 3, AL_ANGELUS 2, PR_KYRIE 10, PR_MAGNIFICAT 5, PR_GLORIA 5, PR_IMPOSITIO 5, PR_SUFFRAGIUM 3, AL_HEAL 1, PR_SANCTUARY 7, MG_SRECOVERY 10, AL_HOLYWATER 1, PR_ASPERSIO 5',
 		want => [qr/^I want to be a Priest/, qr/^Yes, I do/, qr/^I am ready|^I'm ready|^I'll try again/, qr/^Out of my sight|^No deal|^I'll never listen|^God will protect|^Begone|^No, Baphomet|^Silence/],
