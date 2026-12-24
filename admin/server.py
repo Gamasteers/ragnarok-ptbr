@@ -11,7 +11,7 @@ BOT_PREFIX = os.environ.get('BOT_PREFIX', 'ragnarok-bot-')
 COMMIT = os.environ.get('RATHENA_COMMIT', '1c3305835acb7387463b9e1395c2b58082bc8a1b')
 PORT = int(os.environ.get('PORT', '8765'))
 HERE = os.path.dirname(os.path.abspath(__file__))
-BOTS = ['Lyra', 'Kael', 'Tavi', 'Selene', 'Irene', 'Bruno']
+BOTS = ['Lyra', 'Kael', 'Tavi', 'Selene', 'Irene', 'Bruno', 'Clint']
 
 # ---------- rates: /cfg/rates.env (lido pelo servidor do jogo ao iniciar) ----------
 RATE_DEFAULTS = {

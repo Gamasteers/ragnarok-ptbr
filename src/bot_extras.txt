@@ -130,7 +130,7 @@ OnCmd:
 	// lider vai pro mapa de caca por NPC (equivale a teleporte da Kafra): "@ireneparty mapa <mapa>"
 	if (.@atcmd_parameters$[0] == "mapa") {
 		.@me$ = strcharinfo(0);
-		if (.@me$ != "Kael" && .@me$ != "Tavi" && .@me$ != "Lyra" && .@me$ != "Selene" && .@me$ != "Bruno") end;
+		if (.@me$ != "Kael" && .@me$ != "Tavi" && .@me$ != "Lyra" && .@me$ != "Selene" && .@me$ != "Bruno" && .@me$ != "Clint") end;
 		.@mp$ = .@atcmd_parameters$[1];
 		if (.@mp$ == "" || getmapusers(.@mp$) < 0) end;
 		specialeffect2 EF_TELEPORTATION;
@@ -160,7 +160,7 @@ OnCmd:
 OnPCLoginEvent:
 	// bots salvam em Prontera (Butterfly Wing leva pra la, nao pro deserto de Morroc)
 	.@n$ = strcharinfo(0);
-	if (.@n$ == "Kael" || .@n$ == "Tavi" || .@n$ == "Lyra" || .@n$ == "Selene" || .@n$ == "Bruno" || .@n$ == "Irene") savepoint "prontera", 156, 191;
+	if (.@n$ == "Kael" || .@n$ == "Tavi" || .@n$ == "Lyra" || .@n$ == "Selene" || .@n$ == "Bruno" || .@n$ == "Irene" || .@n$ == "Clint") savepoint "prontera", 156, 191;
 	if (strcharinfo(0) == "Lyra" && !lyra_reset_tk) {
 		resetstatus;
 		resetskill;
