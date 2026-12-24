@@ -1544,7 +1544,7 @@ sub classeTick {
 		AI::clear('route', 'move', 'attack', 'follow');
 	}
 	# o teste do templario abre conversa sozinho (entra na fila NPC) e prende o personagem
-	if ($field && $field->baseName =~ /^(job_cru|job_hunte)$/ && ($talk{ID} || AI::inQueue('NPC'))) {
+	if ($field && $field->baseName =~ /^(job_cru|job_hunte|job_soul)$/ && ($talk{ID} || AI::inQueue('NPC'))) {
 		if ($now - $cTalk > 3) { $cTalk = $now; Commands::run('talk cont'); }
 		return 1;
 	}
@@ -1858,6 +1858,50 @@ sub huntStep {
 	return hTalk($now, 'hu_in01', 386, 373);                     # entrevista e troca de classe
 }
 
+# --- Soul Linker (Taekwon job 50): Kid em Morroc -> 3 itens -> teste em job_soul
+my ($slLast, $slLog) = ('', 0);
+my %slMapa = (929 => 'moc_pryd03', 748 => 'mosk_dun03', 732 => 'moc_pryd04');   # Verit, Mavka, Isis
+sub slStep {
+	my ($now) = @_;
+	my $m = $field->baseName;
+	my $et = cTem(6008) ? 6008 : cTem(6007) ? 6007 : cTem(6006) ? 6006 : cTem(6005) ? 6005 : 'nova';
+	my @falta = $et eq '6005' ? grep { !cHave($_) } 929, 748, 732 : ();
+	if ($et ne $slLast || $now - $slLog > 300) { $slLast = $et; $slLog = $now; message "[classe] SoulLinker: etapa $et (mapa $m) falta @falta\n"; }
+	$::classeSemLoja = !@falta;
+	setIf('sellAuto', 0);
+	AI::clear('sellAuto') if AI::inQueue('sellAuto');
+	setIf('follow', 0);
+	AI::clear('follow') if AI::inQueue('follow');
+	delete $mon_control{all};
+	if (@falta) {
+		my ($i) = @falta; my $mp = $slMapa{$i};
+		for (929, 748, 732) { $pickupitems{$_} = 2; $items_control{$_} = { keep => 99999, storage => 0, sell => 0 }; }
+		configModify('lockMap', $mp, 1) if ($config{lockMap} || '') ne $mp;
+		configModify('attackAuto', 2, 1) if ($config{attackAuto} || 0) != 2;
+		configModify('route_randomWalk', 1, 1) unless $config{route_randomWalk};
+		configModify('itemsTakeAuto', 2, 1) unless $config{itemsTakeAuto};
+		cWarp($now, $mp) if $m ne $mp && !AI::inQueue('buyAuto', 'storageAuto', 'NPC', 'deal');
+		return 1;
+	}
+	configModify('lockMap', '', 1) if $config{lockMap};
+	configModify('route_randomWalk', 0, 1) if $config{route_randomWalk};
+	configModify('attackAuto', 1, 1) if ($config{attackAuto} // 0) != 1;
+	if ($m eq 'job_soul') {
+		my ($x, $y) = $et eq '6006' ? (30, 31) : $et eq '6007' ? (30, 35) : (35, 30);
+		if (!cNear($x, $y, $et eq '6006' ? 2 : 4)) {
+			if (!AI::inQueue('route', 'move') && $now - $cMove > 6) { $cMove = $now; Commands::run("move $x $y"); }
+		} elsif ($now - $cTalk > 10) { $cTalk = $now; Commands::run($et eq '6006' ? 'move 36 36' : "talknpc $x $y"); }
+		return 1;
+	}
+	if ($m ne 'morocc_in' && $m ne 'morocc') { cWarp($now, 'morocc'); return 1; }
+	if ($m ne 'morocc_in' || !cNear(174, 30, 4)) {
+		if (!AI::inQueue('route', 'mapRoute', 'move') && $now - $cMove > 8) { $cMove = $now; Commands::run('move morocc_in 174 30'); }
+		return 1;
+	}
+	if ($now - $cTalk > 12) { $cTalk = $now; Commands::run('talknpc 174 30'); }
+	return 1;
+}
+
 # --- Holy Water: a Irene (quem tem Aqua Benedicta) faz nas ruinas de Morroc e entrega pro Kael quando ele pede
 my ($holyAsk, $holyTrip, $holyAct, $holyCool, $holyStart) = (0, 0, 0, 0, 0);
 my %holyOld;
@@ -2026,6 +2070,10 @@ sub pickResp { my ($i, $t) = @_; $hExit = time if $t eq 'Escape'; message "[clas
 			qr/^Would it be possible/, qr/^Open a chatroom/, qr/^Give some of my items/, qr/^Tell them which way/, qr/^Watch, then attack/, qr/^Try to find the owner/,
 			qr/^Yes, that is correct/, qr/^Begin test/, qr/^Okay. Let's start/, qr/^Yes, let's start/, qr/^Keep trying/, qr/^Escape/],
 		steps => [ { run => \&huntStep, done => { job => 11 } } ] },
+	SoulLinker => { from => 4046, to => 4049, fala => 'vou virar soul linker, ja volto', pronto => 'virei soul linker!',
+		skills => 'SL_MONK 1, SL_PRIEST 5, SL_SAGE 1, SL_WIZARD 5, SL_CRUSADER 5, SL_STIN 7, SL_STUN 7, SL_SMA 10, SL_KAAHI 7',
+		want => [qr/^You're awfully rude/, qr/^Soul Linker\?/, qr/^Alright\. What do I have/, qr/^There you are/, qr/^Yes$/, qr/^Become a Soul Linker/],
+		steps => [ { run => \&slStep, done => { job => 4049 } } ] },
 	Priest => { from => 4, to => 8, fala => 'vou fazer a quest de sacerdotisa, ja volto', pronto => 'virei sacerdotisa!',
 		skills => 'MG_SRECOVERY 4, PR_STRECOVERY 1, ALL_RESURRECTION 4, AL_DP 3, AL_ANGELUS 2, PR_KYRIE 10, PR_MAGNIFICAT 5, PR_GLORIA 5, PR_IMPOSITIO 5, PR_SUFFRAGIUM 3, AL_HEAL 1, PR_SANCTUARY 7, MG_SRECOVERY 10, AL_HOLYWATER 1, PR_ASPERSIO 5',
 		want => [qr/^I want to be a Priest/, qr/^Yes, I do/, qr/^I am ready|^I'm ready|^I'll try again/, qr/^Out of my sight|^No deal|^I'll never listen|^God will protect|^Begone|^No, Baphomet|^Silence/],
