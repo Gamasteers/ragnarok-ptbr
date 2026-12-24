@@ -818,6 +818,7 @@ sub tick {
 	@queue = sort { $a->[0] <=> $b->[0] } @queue;
 	reviveTick($now) if flagOn('revive');
 	if (classeTick($now)) { healTick($now); if (flagOn('equip')) { gearTick($now); gearBuyTick($now) unless $::classeSemLoja; } arrowTick($now) unless $::classeSemLoja; return; }
+	return if kafraTick($now);
 	if (jobTick($now)) { healTick($now); return; }   # fazendo a quest de classe: o resto espera
 	partyTick($now);
 	farTick($now);
@@ -1116,6 +1117,41 @@ sub archerNoMelee {
 	return (grep({ $_ eq 'rightHand' } @{ $g->[0] }) && $g->[7] !~ /Bow/) ? 1 : 0;
 }
 
+# arma so de Gunslinger/Ninja: ninguem do grupo usa
+sub semDono { my ($g) = @_; return $g && keys %{ $g->[6] } && !grep { !/Gunslinger|Ninja|Rebellion|Kagerou|Oboro/ } keys %{ $g->[6] }; }
+
+# seguidor nunca passa na cidade: pesado e com equipamento de valor parado, vai de NPC ate Prontera e guarda no Kafra
+my ($kafraAte, $kafraCool, $kafraAct) = (0, 0, 0);
+sub kafraTick {
+	my ($now) = @_;
+	return 0 if $config{smartLoot_owner} || !$field || !$char->{weight_max} || !$char->inventory->isReady;
+	my @g = grep { !$_->{equipped} && $leilao{ $_->{nameID} } && !($_->{nameID} >= 4001 && $_->{nameID} <= 4499) } @{ $char->inventory->getItems };
+	if (!$kafraAte) {
+		return 0 unless $now >= $kafraCool && @g >= 3 && 100 * $char->{weight} / $char->{weight_max} >= 80 && following();
+		$kafraAte = $now + 240;
+		message "[humano] Pesado: levando " . scalar(@g) . " item(ns) pro Kafra de Prontera\n";
+		AI::clear('follow', 'route', 'mapRoute', 'move', 'attack');
+	}
+	if (!@g || $now >= $kafraAte) {
+		Commands::run('storage close') if $char->storage && $char->storage->isReady;
+		$kafraAte = 0; $kafraCool = $now + 1800;
+		configModify('follow', 1, 1); configModify('attackAuto', 2, 1);
+		message "[humano] Kafra: feito, voltando pro grupo\n";
+		return 0;
+	}
+	setIf('follow', 0); setIf('attackAuto', 0);
+	AI::clear('follow') if AI::inQueue('follow');
+	if ($field->baseName ne 'prontera') { cWarp($now, 'prontera'); return 1; }
+	return 1 if $now - $kafraAct < 3;
+	if ($char->storage && $char->storage->isReady) {
+		$kafraAct = $now;
+		Commands::run("storage add $g[0]{binID}");
+	} elsif (!cNear(146, 89, 3)) {
+		if (!AI::inQueue('route', 'move')) { $kafraAct = $now; Commands::run('move prontera 146 89'); }
+	} elsif (!AI::inQueue('NPC')) { $kafraAct = $now + 8; Commands::run('talknpc 146 89 c r1'); }
+	return 1;
+}
+
 # equipamento: so pega upgrade possivel (da minha classe, ate 10 niveis acima), item de valor (leilao), BIS e cartas; arqueiro pega flechas
 my (%bisIds, $lootKey);
 sub lootFilter {
@@ -1135,7 +1171,7 @@ sub lootFilter {
 	my ($on, $off) = (0, 0);
 	for my $id (@pegarIds) {
 		my $g = $gear{$id};
-		my $ok = ($id >= 4001 && $id <= 4499) || $leilao{$id} || $bisIds{$id}
+		my $ok = ($id >= 4001 && $id <= 4499) || ($leilao{$id} && !semDono($g)) || $bisIds{$id}
 		      || ($g && $g->[6]{$job} && $g->[5] <= $lv + 10 && !archerNoMelee($g, $job))
 		      || ($id >= 1750 && $id <= 1775 && $job =~ /Archer|Hunter|Ranger/);
 		$pickupitems{$id} = $ok ? 1 : 0;
@@ -1872,6 +1908,8 @@ sub slStep {
 	AI::clear('sellAuto') if AI::inQueue('sellAuto');
 	setIf('follow', 0);
 	AI::clear('follow') if AI::inQueue('follow');
+	if (AI::inQueue('buyAuto') && $m !~ /^(prontera|prt_in)$/) { AI::clear('buyAuto', 'route', 'mapRoute', 'move'); cWarp($now, 'prontera'); return 1; }
+	return 1 if AI::inQueue('buyAuto');
 	delete $mon_control{all};
 	if (@falta) {
 		my ($i) = @falta; my $mp = $slMapa{$i};
