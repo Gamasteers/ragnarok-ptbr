@@ -1968,6 +1968,14 @@ sub gsStep {
 	setIf('follow', 0);
 	delete $mon_control{all};
 	setIf('itemsTakeAuto', 2) unless $config{itemsTakeAuto};
+	# compra de pocao disputava o teleporte da quest: sem dinheiro cancela; com dinheiro vai comprar em Prontera
+	if (AI::inQueue('buyAuto')) {
+		if (($char->{zeny} || 0) < 3000) { AI::clear('buyAuto', 'route', 'mapRoute', 'move'); }
+		else {
+			if ($field->baseName !~ /^(prontera|prt_in|alberta|alberta_in)$/) { AI::clear('buyAuto', 'route', 'mapRoute', 'move'); cWarp($now, 'prontera'); }
+			return 1;
+		}
+	}
 	if (@falta) {
 		for (@gsItens, [519, 1]) { $pickupitems{$_->[0]} = 2; $items_control{$_->[0]} = { keep => 99999, storage => 0, sell => 0 }; }
 		return gsCaca($now, $falta[0][2]);
