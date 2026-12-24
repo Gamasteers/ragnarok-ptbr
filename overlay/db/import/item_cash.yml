@@ -46,6 +46,28 @@ Body:
         Price: 150
   - Tab: Consumables
     Items:
+      - Item: Blessing_10_Scroll
+        Price: 40
+      - Item: Inc_Agi_10_Scroll
+        Price: 40
+      - Item: Assumptio_5_Scroll
+        Price: 60
+      - Item: Abrasive
+        Price: 60
+      - Item: Small_Life_Potion
+        Price: 40
+      - Item: Med_Life_Potion
+        Price: 80
+      - Item: Speed_Up_Potion
+        Price: 30
+      - Item: Resist_Fire
+        Price: 20
+      - Item: Resist_Water
+        Price: 20
+      - Item: Resist_Earth
+        Price: 20
+      - Item: Resist_Wind
+        Price: 20
       - Item: Wing_Of_Fly
         Price: 15
       - Item: Wing_Of_Butterfly
@@ -116,27 +138,3 @@ Body:
         Price: 250
       - Item: C_Wings_of_Michael
         Price: 350
-  - Tab: Scroll
-    Items:
-      - Item: Blessing_10_Scroll
-        Price: 40
-      - Item: Inc_Agi_10_Scroll
-        Price: 40
-      - Item: Assumptio_5_Scroll
-        Price: 60
-      - Item: Abrasive
-        Price: 60
-      - Item: Small_Life_Potion
-        Price: 40
-      - Item: Med_Life_Potion
-        Price: 80
-      - Item: Speed_Up_Potion
-        Price: 30
-      - Item: Resist_Fire
-        Price: 20
-      - Item: Resist_Water
-        Price: 20
-      - Item: Resist_Earth
-        Price: 20
-      - Item: Resist_Wind
-        Price: 20
