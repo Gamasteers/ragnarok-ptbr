@@ -651,7 +651,7 @@ sub leilaoTick {
 	return if following() && ($config{smartLoot_owner} || !inTown());   # quem segue o lider vai quando o grupo passa na cidade
 	my $npc = $npcLeilao{$field->baseName} or return;
 	# (o correio agora e aberto pelo mailTick, em qualquer lugar)
-	return if $now < $nextLeilao && !inTown();           # na cidade: posta toda vez que passa
+	return if $now < $nextLeilao;                       # sem intervalo ficava falando com o Leiloeiro sem parar
 	my @l = leilaoItems() or return;
 	my $pos = $char->position;
 	my $d = abs($pos->{x} - $npc->[0]) + abs($pos->{y} - $npc->[1]);
@@ -1127,7 +1127,7 @@ sub kafraTick {
 	return 0 if $config{smartLoot_owner} || !$field || !$char->{weight_max} || !$char->inventory->isReady;
 	my @g = grep { !$_->{equipped} && $leilao{ $_->{nameID} } && !($_->{nameID} >= 4001 && $_->{nameID} <= 4499) } @{ $char->inventory->getItems };
 	if (!$kafraAte) {
-		return 0 unless $now >= $kafraCool && @g >= 3 && 100 * $char->{weight} / $char->{weight_max} >= 80 && following();
+		return 0 unless $now >= $kafraCool && @g >= 3 && (100 * $char->{weight} / $char->{weight_max} >= 80 || $field->baseName eq 'prontera') && following();
 		$kafraAte = $now + 240;
 		message "[humano] Pesado: levando " . scalar(@g) . " item(ns) pro Kafra de Prontera\n";
 		AI::clear('follow', 'route', 'mapRoute', 'move', 'attack');
