@@ -2096,7 +2096,7 @@ sub royalStep {
 		if ($m !~ /^(prontera|prt_in)$/) { AI::clear('buyAuto', 'route', 'mapRoute', 'move'); cWarp($now, 'prontera'); }
 		return 1;
 	}
-	if ($falta) { setIf('itemsTakeAuto', 2) unless $config{itemsTakeAuto}; return gsCaca($now, 'mag_dun02'); }
+	if ($falta) { setIf('itemsTakeAuto', 2) unless $config{itemsTakeAuto}; return gsCaca($now, 'mag_dun01'); }
 	configModify('lockMap', '', 1) if $config{lockMap};
 	setIf('route_randomWalk', 0); setIf('attackAuto', 1);
 	if ($et eq '12093' && !cHave(6274)) {
