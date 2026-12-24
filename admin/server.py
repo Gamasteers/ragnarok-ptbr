@@ -306,6 +306,11 @@ class H(BaseHTTPRequestHandler):
             elif u.path == '/api/zeny':
                 out = sql("SELECT name,zeny FROM `char` ORDER BY name")
                 self.send_json({'rows': [l.split('\t') for l in out.strip().split('\n') if l]})
+            elif u.path == '/api/inventory':
+                n = q.get('name', [''])[0]
+                if not valid_name(n): raise ValueError('param')
+                out = sql("SELECT nameid,amount,equip FROM inventory WHERE char_id=(SELECT char_id FROM `char` WHERE name='%s') ORDER BY nameid" % n)
+                self.send_json({'rows': [l.split('\t') for l in out.strip().split('\n') if l]})
             elif u.path == '/api/vars':
                 n = q.get('name', [''])[0]; pre = q.get('prefix', [''])[0]
                 if not valid_name(n) or not re.fullmatch(r'[A-Za-z0-9_#]{1,30}', pre or 'x'): raise ValueError('param')
