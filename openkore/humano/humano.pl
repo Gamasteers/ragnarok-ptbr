@@ -1542,7 +1542,7 @@ sub dangerTick {
 #     espera o nivel de classe 50 (quests mais curtas) e todos os pontos de skill gastos
 # =====================================================================
 
-my %segunda = (Irene => 'Priest', Kael => 'Crusader', Tavi => 'Hunter', Bruno => 'Alchemist', Selene => 'Wizard', Lyra => 'SoulLinker', Clint => 'Gunslinger');
+my %segunda = (Irene => 'Priest', Kael => 'Crusader', Tavi => 'Hunter', Selene => 'Wizard', Lyra => 'SoulLinker', Clint => 'Gunslinger');
 my %QD;
 my ($cq, $cStep, $cStart, $cTalk, $cMove, $cLog, $cTalked, $cSaid, $cWay, $cFight, $cItemSaid) = ('', 0, 0, 0, 0, '', 0, 0, 0, -1, 0);
 my (@quiz, %drops);
