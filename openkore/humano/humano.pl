@@ -1978,7 +1978,9 @@ sub gsStep {
 	}
 	if (@falta) {
 		for (@gsItens, [519, 1]) { $pickupitems{$_->[0]} = 2; $items_control{$_->[0]} = { keep => 99999, storage => 0, sell => 0 }; }
-		return gsCaca($now, $falta[0][2]);
+		# Stainer e companhia matam o aprendiz fraco: antes do 30 so pega item facil, depois upa ate aguentar
+		my ($facil) = grep { $char->{lv} >= 30 || $_->[0] == 914 || $_->[0] == 511 || $_->[0] == 935 || $_->[0] == 519 } @falta;
+		return gsCaca($now, $facil ? $facil->[2] : 'moc_fild11');
 	}
 	configModify('lockMap', '', 1) if $config{lockMap};
 	setIf('route_randomWalk', 0); setIf('attackAuto', 1);
