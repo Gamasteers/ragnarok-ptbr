@@ -834,7 +834,7 @@ sub tick {
 	@queue = sort { $a->[0] <=> $b->[0] } @queue;
 	reviveTick($now) if flagOn('revive');
 	prtInTick($now);
-	if (classeTick($now)) { healTick($now); if (flagOn('equip')) { gearTick($now); gearBuyTick($now) unless $::classeSemLoja; } arrowTick($now) unless $::classeSemLoja; return; }
+	if (classeTick($now)) { healTick($now); if (flagOn('equip')) { gearTick($now) unless $::wlAneis; gearBuyTick($now) unless $::wlAneis || $::classeSemLoja; } arrowTick($now) unless $::classeSemLoja; return; }
 	# de Einbroch o bot nao chega a pe na loja de Prontera: vai pelo NPC-teleporte
 	if (!$config{smartLoot_owner} && AI::inQueue('sellAuto', 'buyAuto', 'storageAuto') && $field->baseName =~ /^(einbroch|ein_in01|ein_fild\d+|yuno_fild0\d)$/) { cWarp($now, 'prontera'); }
 	return if kafraTick($now);
@@ -1553,7 +1553,7 @@ sub dangerTick {
 #     espera o nivel de classe 50 (quests mais curtas) e todos os pontos de skill gastos
 # =====================================================================
 
-my %segunda = (Irene => 'Priest', Kael => 'RoyalGuard', Tavi => 'Hunter', Selene => 'Wizard', Lyra => 'SoulLinker', Clint => 'Gunslinger');
+my %segunda = (Irene => 'Priest', Kael => 'RoyalGuard', Tavi => 'Hunter', Selene => 'Warlock', Lyra => 'SoulLinker', Clint => 'Gunslinger');
 my %QD;
 my ($cq, $cStep, $cStart, $cTalk, $cMove, $cLog, $cTalked, $cSaid, $cWay, $cFight, $cItemSaid) = ('', 0, 0, 0, 0, '', 0, 0, 0, -1, 0);
 my (@quiz, %drops);
@@ -1639,7 +1639,8 @@ sub classeTick {
 		AI::clear('route', 'move', 'attack', 'follow');
 	}
 	# o teste do templario abre conversa sozinho (entra na fila NPC) e prende o personagem
-	if ($field && $field->baseName =~ /^(job_cru|job_hunte|job_soul)$/ && ($talk{ID} || AI::inQueue('NPC'))) {
+	if ($field && $field->baseName =~ /^(job_cru|job_hunte|job_soul)$/ && ($talk{ID} || AI::inQueue('NPC'))
+		|| $qn eq 'Warlock' && $field && $field->baseName eq 'splendide' && $talk{ID} && !AI::inQueue('NPC')) {
 		if ($now - $cTalk > 3) { $cTalk = $now; Commands::run('talk cont'); }
 		return 1;
 	}
@@ -2097,6 +2098,87 @@ sub rgTalk {
 	if ($now - $cTalk > ($map eq 'gl_church' ? 7 : 12)) { $cTalk = $now; $rgClicks++; Commands::run("talknpc $x $y"); }
 	return 1;
 }
+# --- Warlock (Selene): espaco distorcido em morocc -> aneis do Yoop -> Naga/Bradium Golem em spl_fild02 (so conta o ultimo golpe: vai sozinha)
+# -> Yoop -> Mestre -> camara magica (3 ondas + Hollow Stone) -> Mestre
+my ($wlLast, $wlLog, $wlEq) = ('', 0, 0);
+sub wlSala {   # salas fechadas do spl_in02: a do Mestre so pelo espaco distorcido (splendide 141,284); a do Yoop pelo portal de splendide
+	my ($now, $x, $y) = @_;
+	my $m = $field->baseName; my $p = $char->position or return 1;
+	my $yoop = $x < 70;
+	my $dentro = $m eq 'spl_in02' && ($yoop ? ($p->{x} < 75 && $p->{y} > 210) : ($p->{x} > 62 && $p->{x} < 98 && $p->{y} > 90 && $p->{y} < 125));
+	if ($dentro) {
+		if (!cNear($x, $y, 4)) {
+			if (!AI::inQueue('route', 'mapRoute', 'move') && $now - $cMove > 8) { $cMove = $now; Commands::run("move spl_in02 $x $y"); }
+			return 1;
+		}
+		if ($now - $cTalk > 12) { $cTalk = $now; Commands::run("talknpc $x $y"); }
+		return 1;
+	}
+	return 1 if AI::inQueue('NPC');
+	if ($m ne 'splendide') { cWarp($now, 'splendide'); return 1; }
+	if (!AI::inQueue('route', 'mapRoute', 'move') && $now - $cMove > 8) {
+		$cMove = $now;
+		if ($yoop) { Commands::run("move spl_in02 $x $y"); }
+		else { $wlEq ^= 2; Commands::run(cNear(141, 284, 1) || ($wlEq & 2) ? "move 141 280" : "move 141 284"); }   # pisa no gatilho; se nao disparou, sai e pisa de novo
+	}
+	return 1;
+}
+sub wlStep {
+	my ($now) = @_;
+	my $m = $field->baseName;
+	my $et = cTem(11112) ? 'fim' : cTem(11111) ? 'pedra' : cTem(11110) ? 'camara' : cTem(11109) ? 'rubis' : cTem(11108) ? 'mestre'
+		: cTem(11107) ? 'caca' : cTem(11106) ? 'prova' : 'nova';
+	my $pronto = cHave(6151) && cHave(6152);
+	if ($et ne $wlLast || $now - $wlLog > 300) { $wlLast = $et; $wlLog = $now; message "[classe] Warlock: etapa $et (mapa $m) bradium=" . cHave(6151) . " cristal=" . cHave(6152) . "\n"; }
+	my $caca = $et eq 'caca' && !$pronto;
+	$::classeSemLoja = !$caca;
+	$::wlAneis = $et eq 'caca';                    # o gearTick nao troca os aneis da quest
+	setIf('sellAuto', 0);
+	AI::clear('sellAuto') if AI::inQueue('sellAuto');
+	setIf('follow', 0);
+	AI::clear('follow') if AI::inQueue('follow');
+	%mon_control = ();
+	if (!$caca) { setIf('attackAuto', 2); setIf('route_randomWalk', 0); }
+	configModify('lockMap', '', 1) if $config{lockMap} && !$caca;
+	$pickupitems{$_} = 2 for (6151, 6152);
+	$items_control{$_} = { keep => 99999, storage => 0, sell => 0 } for (2796, 2797, 6151, 6152, 12384, 12385, 12386, 12387);
+	my @aneis = grep { $_->{nameID} == 2796 || $_->{nameID} == 2797 } @{ $char->inventory->getItems };
+	if (AI::inQueue('buyAuto')) {
+		if ($m =~ /^job3_war/) { AI::clear('buyAuto'); }   # no teste nao sai pra comprar
+		elsif ($m !~ /^(prontera|prt_in)$/) { AI::clear('buyAuto', 'route', 'mapRoute', 'move'); cWarp($now, 'prontera'); }
+		return 1;
+	}
+	if ($caca) {
+		for my $it (@aneis) {
+			next if $it->{equipped} || $now - $wlEq < 4;
+			$wlEq = $now; Commands::run("eq " . ($it->{nameID} == 2796 ? 'leftAccessory' : 'rightAccessory') . " $it->{binID}"); return 1;
+		}
+		setIf('itemsTakeAuto', 2) unless $config{itemsTakeAuto};
+		# so ataca o que ainda falta; o resto so se atacar primeiro
+		%mon_control = (all => { attack_auto => 0 }, (cHave(6152) ? () : ('naga' => { attack_auto => 1 })), (cHave(6151) ? () : ('bradium golem' => { attack_auto => 1 })));
+		return gsCaca($now, 'spl_fild02');
+	}
+	if ($et eq 'caca') {                           # tem os dois: o Yoop quer os aneis desequipados
+		for my $it (grep { $_->{equipped} } @aneis) { if ($now - $cTalk > 4) { $cTalk = $now; Commands::run("uneq $it->{binID}"); } return 1; }
+		return wlSala($now, 60, 231);
+	}
+	return wlSala($now, 77, 107) if $et eq 'nova' || $et eq 'prova';
+	return wlSala($now, 80, 108) if $et eq 'mestre' || $et eq 'fim';
+	if ($et eq 'camara' && $m eq 'job3_war01') {   # sala de espera: entrar no chat comeca o teste
+		if (!cNear(29, 25, 3)) { if (!AI::inQueue('route', 'move') && $now - $cMove > 6) { $cMove = $now; Commands::run("move 29 25"); } return 1; }
+		if ($now - $cTalk > 10) { $cTalk = $now; Commands::run('chat join 0'); }
+		return 1;
+	}
+	return 1 if $et eq 'camara' && $m eq 'job3_war02';   # luta: o attackAuto cuida
+	if ($m eq 'job3_war02') { return 1; }          # depois da pedra o servidor devolve pra spl_in02
+	if ($m eq 'job3_war01') {                      # sair da camara
+		if (!cNear(29, 25, 3)) { if (!AI::inQueue('route', 'move') && $now - $cMove > 6) { $cMove = $now; Commands::run("move 29 25"); } return 1; }
+		if ($now - $cTalk > 12) { $cTalk = $now; Commands::run('talknpc 29 25'); }
+		return 1;
+	}
+	return wlSala($now, 84, 103);                  # rubis / entregar a pedra
+}
+
 sub royalStep {
 	my ($now) = @_;
 	my $m = $field->baseName;
@@ -2356,6 +2438,10 @@ sub pickResp { my ($i, $t) = @_; $hExit = time if $t eq 'Escape'; message "[clas
 		gasta => 'MC_VENDING 10',
 		want => [qr/^I want to become an Alchemist/, qr/^I would like to apply/, qr/^Bruno$/, qr/^I want to learn how/, qr/^I brought it/],
 		steps => [ { run => \&alcStep, done => { job => 18 } } ] },
+	Warlock => { from => 9, to => 4055, fala => 'vou fazer a quest de warlock, ja volto', pronto => 'virei warlock!',
+		skills => 'WL_SUMMONFB 1, WL_CRIMSONROCK 5, WL_RADIUS 3, WL_DRAINLIFE 1, WL_SOULEXPANSION 3, WL_WHITEIMPRISON 5, WL_SOULEXPANSION 5, WL_HELLINFERNO 5, WL_COMET 5, WL_SUMMONWB 1, WL_FROSTMISTY 5, WL_JACKFROST 5, WL_SUMMONBL 1, WL_CHAINLIGHTNING 5, WL_SUMMONSTONE 1, WL_SIENNAEXECRATE 2, WL_EARTHSTRAIN 5, WL_STASIS 1',
+		want => [qr/^Search the area/, qr/^Extend (arm|your hand)/, qr/^I'm not sure/, qr/^What is a/, qr/^Could I become/, qr/^What do I need/, qr/^How can I be/, qr/^I brought the materials/, qr/^Go outside/],
+		steps => [ { run => \&wlStep, done => { job => 4055 } } ] },
 	RoyalGuard => { from => 14, to => 4066, fala => 'vou fazer a quest de royal guard, ja volto', pronto => 'virei royal guard!',
 		skills => 'LG_SHIELDPRESS 10, LG_PIETY 5, LG_TRAMPLE 3, LG_PRESTIGE 5, LG_FORCEOFVANGUARD 5, LG_RAGEBURST 1',
 		want => [qr/^I haven't seen you/, qr/^You don't look like/, qr/^Just looking around/, qr/^Not really/, qr/^Schmidzt's trace/, qr/^Royal Guard\?/, qr/^Can't you tell me/, qr/^I want to know more/, qr/^If you can't trust/, qr/^I'm serious/, qr/^Decision and Bravery/, qr/^What can I do/, qr/^I will try/, qr/^Ok tell me/, qr/^Are there still/, qr/^So the reason/, qr/^How much progress/, qr/^The rest of/, qr/^Interesting\. Can I go/, qr/^I'm not kidding/, qr/^Sure it's wasn't/, qr/^Can I keep/, qr/^I brought a relic/, qr/^Do you know Heinrich/, qr/^How has he/, qr/^What's the meaning/, qr/^So what now/, qr/^Sure, of course/, qr/^Great\./],
