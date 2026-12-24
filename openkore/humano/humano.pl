@@ -2023,8 +2023,9 @@ sub slStep {
 		if (!cNear($x, $y, $et eq '6006' ? 2 : 4)) {
 			# o NPC ocupa a celula: anda ate duas casas antes dele
 			my ($ax, $ay) = $et eq '6006' ? (30, 30) : $et eq '6007' ? (30, 33) : (33, 30);
-			if (!AI::inQueue('route', 'move') && $now - $cMove > 6) { $cMove = $now; Commands::run("move $ax $ay"); }
-		} elsif ($now - $cTalk > 10) { $cTalk = $now; Commands::run($et eq '6006' ? 'move 36 36' : "talknpc $x $y"); }
+			# o .fld do job_soul nao tem celula andavel: manda o passo direto pro servidor, sem rota
+			if ($now - $cMove > 3) { $cMove = $now; AI::clear('route', 'mapRoute', 'move'); $messageSender->sendMove($ax, $ay); }
+		} elsif ($now - $cTalk > 10) { $cTalk = $now; if ($et eq '6006') { $messageSender->sendMove(36, 36); } else { Commands::run("talknpc $x $y"); } }
 		return 1;
 	}
 	if ($m ne 'morocc_in' && $m ne 'morocc') { cWarp($now, 'morocc'); return 1; }
