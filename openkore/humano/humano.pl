@@ -871,6 +871,7 @@ sub arrowTick {
 	my ($now) = @_;
 	return if $now - $lastArrow < 3;
 	$lastArrow = $now;
+	return gsAmmo($now) if ($char->{jobID} // -1) == 24;
 	return unless $char->getSkillLevel(Skill->new(handle => 'AC_DOUBLE')) || ($char->{jobID} // -1) == 3;
 	return unless $char->inventory && $char->inventory->isReady;
 	my ($eq, $best, $n) = (undef, undef, 0);
@@ -909,6 +910,33 @@ my %healPts = (501 => 55, 502 => 120, 503 => 210, 504 => 375, 512 => 18, 515 => 
 my %healName = (501 => 'Red Potion', 502 => 'Orange Potion', 503 => 'Yellow Potion', 504 => 'White Potion', 512 => 'Apple', 515 => 'Carrot', 517 => 'Meat', 507 => 'Red Herb', 508 => 'Yellow Herb', 509 => 'White Herb');
 my ($lastHeal, %fraco) = (0);
 
+# gunslinger: arma na mao, Bullet equipada; estojo da quest primeiro, depois compra em Alberta
+sub gsAmmo {
+	my ($now) = @_;
+	return unless $char->inventory && $char->inventory->isReady;
+	my ($eq, $bala, $estojo, $rifle, $arma, $n) = (undef, undef, undef, undef, 0, 0);
+	for my $it (@{ $char->inventory->getItems }) {
+		my $id = $it->{nameID};
+		if ($id == 13200) { $n += $it->{amount}; $bala = $it; $eq = $it if $it->{equipped}; }
+		$estojo = $it if $id == 12149;
+		$rifle = $it if $id == 13180;
+		$arma = 1 if $id >= 13100 && $id <= 13199 && $it->{equipped};
+	}
+	if (!$arma && $rifle) { Commands::run("eq $rifle->{binID}"); return; }
+	if ($bala && !$eq) { Commands::run("eq $bala->{binID}"); return; }
+	if ($n < 50 && $estojo) { Commands::run("is $estojo->{binID}"); return; }
+	setIf('buyAuto_1', 'Bullet');
+	setIf('buyAuto_1_npc', 'alberta_in 176 81') unless AI::inQueue('buyAuto');
+	setIf('buyAuto_1_minAmount', 50);
+	setIf('buyAuto_1_maxAmount', 1500);
+	setIf('buyAuto_1_zeny', '> 500');
+	if (!$n && $now - $arrowTp >= 60 && $field->baseName !~ /^alberta/) {
+		$arrowTp = $now;
+		AI::clear('route', 'mapRoute', 'move', 'attack', 'skill_use');
+		message "[humano] Sem municao: indo comprar em Alberta\n";
+		Commands::run("c \@ireneparty mapa alberta_in");
+	}
+}
 sub setIf { my ($k, $v) = @_; configModify($k, $v, 1) if ($config{$k} // '') ne $v; }
 
 # loja de pocao/venda da cidade mais perto do mapa atual: [npc, mapas que contam como "essa cidade"]
@@ -1511,7 +1539,7 @@ sub dangerTick {
 #     espera o nivel de classe 50 (quests mais curtas) e todos os pontos de skill gastos
 # =====================================================================
 
-my %segunda = (Irene => 'Priest', Kael => 'Crusader', Tavi => 'Hunter', Bruno => 'Alchemist', Selene => 'Wizard', Lyra => 'SoulLinker');
+my %segunda = (Irene => 'Priest', Kael => 'Crusader', Tavi => 'Hunter', Bruno => 'Alchemist', Selene => 'Wizard', Lyra => 'SoulLinker', Clint => 'Gunslinger');
 my %QD;
 my ($cq, $cStep, $cStart, $cTalk, $cMove, $cLog, $cTalked, $cSaid, $cWay, $cFight, $cItemSaid) = ('', 0, 0, 0, 0, '', 0, 0, 0, -1, 0);
 my (@quiz, %drops);
@@ -1583,7 +1611,7 @@ sub classeTick {
 		}
 		return 0;
 	}
-	return 0 unless ($char->{jobID} // -1) == $q->{from} && ($char->{lv_job} || 0) >= 50;
+	return 0 unless ($char->{jobID} // -1) == $q->{from} && ($char->{lv_job} || 0) >= ($q->{min} || 50);
 	return 0 if ($char->{points_skill} || 0) > 0;           # a quest exige todos os pontos gastos
 	if (!$classeOn) {
 		$classeOn = 1;
@@ -1907,6 +1935,49 @@ sub huntStep {
 	return hTalk($now, 'hu_in01', 386, 373);                     # entrevista e troca de classe
 }
 
+# --- Gunslinger (Aprendiz job 10): Miller em que_ng -> Wise Bull Horn em Payon -> itens cacados -> leite
+my ($gsLast, $gsLog) = ('', 0);
+my @gsItens = ([914, 3, 'prt_fild06'], [511, 3, 'prt_fild06'], [935, 10, 'gef_fild00'], [1013, 3, 'prt_fild02'], [1019, 1, 'pay_fild01'], [912, 3, 'cmd_fild02']);
+sub gsMiller {
+	my ($now) = @_;
+	my $m = $field->baseName;
+	if ($m ne 'que_ng' && $m ne 'einbroch') { cWarp($now, 'einbroch'); return 1; }
+	if ($m ne 'que_ng' || !cNear(152, 167, 4)) {
+		if (!AI::inQueue('route', 'mapRoute', 'move') && $now - $cMove > 8) { $cMove = $now; Commands::run('move que_ng 152 167'); }
+		return 1;
+	}
+	if ($now - $cTalk > 12) { $cTalk = $now; Commands::run('talknpc 152 167'); }
+	return 1;
+}
+sub gsCaca {
+	my ($now, $mp) = @_;
+	configModify('lockMap', $mp, 1) if ($config{lockMap} || '') ne $mp;
+	setIf('attackAuto', 2); setIf('route_randomWalk', 1);
+	cWarp($now, $mp) if $field->baseName ne $mp && !AI::inQueue('NPC', 'deal');
+	return 1;
+}
+sub gsStep {
+	my ($now) = @_;
+	my ($id) = grep { cTem($_) } 6020 .. 6024;
+	my $et = $id // 'nova';
+	my @falta = $et eq '6021' ? grep { cHave($_->[0]) < $_->[1] } @gsItens : $et eq '6023' ? grep { !cHave($_->[0]) } ([519, 1, 'moc_fild12']) : ();
+	if ($et ne $gsLast || $now - $gsLog > 300) { $gsLast = $et; $gsLog = $now; message "[classe] Gunslinger: etapa $et (mapa " . $field->baseName . ") " . join(', ', map { "$_->[0]=" . cHave($_->[0]) . "/$_->[1]" } @falta) . "\n"; }
+	$::classeSemLoja = !@falta;
+	setIf('sellAuto', 0);
+	AI::clear('sellAuto') if AI::inQueue('sellAuto');
+	setIf('follow', 0);
+	delete $mon_control{all};
+	setIf('itemsTakeAuto', 2) unless $config{itemsTakeAuto};
+	if (@falta) {
+		for (@gsItens, [519, 1]) { $pickupitems{$_->[0]} = 2; $items_control{$_->[0]} = { keep => 99999, storage => 0, sell => 0 }; }
+		return gsCaca($now, $falta[0][2]);
+	}
+	configModify('lockMap', '', 1) if $config{lockMap};
+	setIf('route_randomWalk', 0); setIf('attackAuto', 1);
+	return gsMiller($now) if $et eq 'nova' || $et eq '6024';
+	return hTalk($now, 'payon', 184, 65);
+}
+
 # --- Soul Linker (Taekwon job 50): Kid em Morroc -> 3 itens -> teste em job_soul
 my ($slLast, $slLog) = ('', 0);
 my %slMapa = (929 => 'moc_pryd03', 748 => 'mosk_dun03', 732 => 'moc_pryd04');   # Verit, Mavka, Isis
@@ -2125,6 +2196,10 @@ sub pickResp { my ($i, $t) = @_; $hExit = time if $t eq 'Escape'; message "[clas
 		skills => 'SL_MONK 1, SL_PRIEST 5, SL_SAGE 1, SL_WIZARD 5, SL_CRUSADER 5, SL_STIN 7, SL_STUN 7, SL_SMA 10, SL_KAAHI 7',
 		want => [qr/^You're awfully rude/, qr/^Soul Linker\?/, qr/^Alright\. What do I have/, qr/^There you are/, qr/^Yes$/, qr/^Become a Soul Linker/],
 		steps => [ { run => \&slStep, done => { job => 4049 } } ] },
+	Gunslinger => { from => 0, to => 24, min => 10, fala => 'vou virar gunslinger, ja volto', pronto => 'virei gunslinger!',
+		skills => 'GS_GLITTERING 5, GS_SINGLEACTION 10, GS_SNAKEEYE 10, GS_CHAINACTION 10, GS_RAPIDSHOWER 10',
+		want => [qr/^I want to become a Gunslinger/, qr/^Sure/],
+		steps => [ { run => \&gunsStep, done => { job => 24 } } ] },
 	Priest => { from => 4, to => 8, fala => 'vou fazer a quest de sacerdotisa, ja volto', pronto => 'virei sacerdotisa!',
 		skills => 'MG_SRECOVERY 4, PR_STRECOVERY 1, ALL_RESURRECTION 4, AL_DP 3, AL_ANGELUS 2, PR_KYRIE 10, PR_MAGNIFICAT 5, PR_GLORIA 5, PR_IMPOSITIO 5, PR_SUFFRAGIUM 3, AL_HEAL 1, PR_SANCTUARY 7, MG_SRECOVERY 10, AL_HOLYWATER 1, PR_ASPERSIO 5',
 		want => [qr/^I want to be a Priest/, qr/^Yes, I do/, qr/^I am ready|^I'm ready|^I'll try again/, qr/^Out of my sight|^No deal|^I'll never listen|^God will protect|^Begone|^No, Baphomet|^Silence/],
