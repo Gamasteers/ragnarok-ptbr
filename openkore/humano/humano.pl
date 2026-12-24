@@ -797,7 +797,7 @@ sub tick {
 	if (my $a = $atributos{$char->{name} // ''}) { setIf('statsAddAuto', 1); setIf('statsAddAuto_list', $a); }   # pontos parados nao ajudam ninguem
 	# peso que nao da pra vender (Kael 55%) passava do gatilho de 48% e virava venda sem fim;
 	# e o portalRecord aprendia portal errado na porta das lojas (vai e volta)
-	setIf('itemsMaxWeight_sellOrStore', 68);
+	setIf('itemsMaxWeight_sellOrStore', ($char->{jobID} // 0) == 3 ? 89 : 68);   # arqueiro na quest: nao fica tentando vender
 	setIf('portalRecord', 0);
 	noTpTick($now);
 	stuckTick($now);
@@ -1779,7 +1779,7 @@ sub hTest {
 	my @fl = grep { $_->{nameID} >= 1750 && $_->{nameID} <= 1775 } @{ $char->inventory->getItems };
 	if (@fl && !(grep { $_->{equipped} } @fl) && $now - $cTalk > 3) { $cTalk = $now; Commands::run("eq $fl[0]{binID}"); }
 	if ($y < 55) {                                              # entrada: guia e sala de espera
-		if (!cNear(178, 37, 2)) { if (!AI::inQueue('route', 'move') && $now - $cMove > 5) { $cMove = $now; Commands::run("move 178 36"); } }
+		if (!cNear(178, 37, 2)) { hWalk($now, sub { abs($_[0] - 178) <= 1 && abs($_[1] - 36) <= 1 }); }   # passo direto: a rota do OpenKore era apagada a cada tick
 		elsif ($now - $cTalk > 10) { $cTalk = $now; Commands::run('chat join 0'); }
 		$hSpot = 0;
 		return 1;
