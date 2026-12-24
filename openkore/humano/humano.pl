@@ -1830,8 +1830,8 @@ sub huntStep {
 	my @falta = $it ? grep { cHave($_->[0]) < $_->[1] } @{ $hItens{$it} } : ();
 	if ($et ne $hLast || $now - $cruLog > 300) { $hLast = $et; $cruLog = $now; message "[classe] Cacador: etapa $et (mapa $m) " . join(', ', map { "$_->[0]=" . cHave($_->[0]) . "/$_->[1]" } @falta) . "\n"; }
 	$::classeSemLoja = !@falta;
-	setIf('sellAuto', @falta ? 1 : 0);
-	AI::clear('sellAuto') if !@falta && AI::inQueue('sellAuto');
+	setIf('sellAuto', 0);   # vender no meio da coleta prende no portal (yuno_fild11)
+	AI::clear('sellAuto') if AI::inQueue('sellAuto');
 	setIf('follow', 0);
 	AI::clear('follow') if AI::inQueue('follow');
 	return hTest($now) if $m eq 'job_hunte';
