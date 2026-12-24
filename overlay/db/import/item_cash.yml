@@ -100,6 +100,92 @@ Body:
         Price: 90
   - Tab: Permanent
     Items:
+      - Item: C_Light_Darkness_Wing
+        Price: 350
+      - Item: C_Bloody_Wing
+        Price: 350
+      - Item: C_BlueAngeling_Wing
+        Price: 350
+      - Item: C_PinkButterfly_Wing
+        Price: 350
+      - Item: C_GoldButterfly_Wing
+        Price: 350
+      - Item: C_Wings_of_Gabriel
+        Price: 350
+      - Item: C_Violet_Halo
+        Price: 350
+      - Item: C_AngelRibbonWing_TW
+        Price: 350
+      - Item: C_Valkyrie_Wing
+        Price: 350
+      - Item: C_WingOfHeart
+        Price: 350
+      - Item: C_Balloon_Wing
+        Price: 350
+      - Item: C_Wings_Of_Lucifer
+        Price: 350
+      - Item: C_Wings_Of_Raguel
+        Price: 350
+      - Item: C_Wings_Of_Raphael
+        Price: 350
+      - Item: C_Wing_Of_Angel_Move
+        Price: 350
+      - Item: C_Wing_Of_Angel_Move_RD
+        Price: 350
+      - Item: C_Wing_Of_Angel_Move_BK
+        Price: 350
+      - Item: C_Wing_Of_Angel_Move_GD
+        Price: 350
+      - Item: C_Wing_Of_Angel_Move_GR
+        Price: 350
+      - Item: C_Ice_Wing
+        Price: 350
+      - Item: C_Sakura_Wing
+        Price: 350
+      - Item: C_Seraphim_Wing_TW
+        Price: 350
+      - Item: C_P_Ulysses_Feather
+        Price: 350
+      - Item: C_Fairy_Of_Eden
+        Price: 350
+      - Item: C_Sandalphon_Wing_TW
+        Price: 350
+      - Item: C_Baldr_Wing_TW
+        Price: 350
+      - Item: C_Mechanical_Butterfly
+        Price: 350
+      - Item: C_Flower_Wing
+        Price: 350
+      - Item: C_Melody_Wing
+        Price: 350
+      - Item: C_20th_Anniversary_Wing
+        Price: 350
+      - Item: C_Guardian_Angelwing
+        Price: 350
+      - Item: C_Guardian_Wingdeco
+        Price: 350
+      - Item: C_Guardian_Butterwing
+        Price: 350
+      - Item: C_Diabolic_Friend
+        Price: 350
+      - Item: C_Valkyrie_Spear
+        Price: 350
+      - Item: C_Giant_Angeling
+        Price: 350
+      - Item: C_Mystical_Wing
+        Price: 350
+      - Item: C_Dark_Lord_Cloak
+        Price: 350
+      - Item: C_Divine_Phoenix
+        Price: 350
+      - Item: C_Ninetail_Tail
+        Price: 350
+      - Item: C_Ninetail_Tail_WH
+        Price: 350
+      - Item: C_Wing_Of_Spider
+        Price: 350
+      - Item: C_Wing_Of_Eutaxy
+        Price: 350
       - Item: C_Valkyrie_Circlet
         Price: 250
       - Item: C_Imperial_Feather
