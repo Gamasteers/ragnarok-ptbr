@@ -1890,7 +1890,7 @@ sub hTest {
 # NPC em casa fechada: NPC-teleporte pra cidade de fora e entra andando
 sub hTalk {
 	my ($now, $map, $x, $y) = @_;
-	my %cidade = (hu_in01 => 'hugel', payon_in02 => 'pay_arche', payon_in03 => 'payon');
+	my %cidade = (payon => 'payon', hu_in01 => 'hugel', payon_in02 => 'pay_arche', payon_in03 => 'payon');
 	my $m = $field->baseName;
 	if ($m ne $map && $m ne $cidade{$map}) { cWarp($now, $cidade{$map}); return 1; }
 	if ($m ne $map || !cNear($x, $y, 4)) {
