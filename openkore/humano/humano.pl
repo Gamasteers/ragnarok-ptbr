@@ -13,18 +13,6 @@ our %radar;
 my ($shopTrip, $shopCool) = (0, 0);
 my %atributos = (Irene => '99 int, 70 vit, 70 dex', Kael => '90 str, 90 vit, 70 dex, 60 agi', Tavi => '99 dex, 99 agi, 50 vit',
 	Bruno => '99 str, 70 dex, 70 agi, 80 vit', Selene => '99 int, 90 dex, 60 vit', Lyra => '99 int, 90 dex, 60 vit');
-# conta nova sem personagem: cria o Aprendiz sozinho (so pro Clint, uma vez)
-my $criouChar = 0;
-sub onCharScreen {
-	my (undef, $args) = @_;
-	return if $criouChar || grep { $_ } @chars;
-	return unless ($config{username} || '') =~ /^bot_clint(_M)?$/;
-	$criouChar = 1;
-	configModify('char', 0, 1);
-	message "[humano] Conta sem personagem: criando Clint\n";
-	$args->{return} = 2 if createCharacter(0, 'Clint', 1, 0, 'male');
-}
-
 our $classeOn = 0;   # fazendo a quest de 2a classe   # posicoes vindas do servidor (#pos)
 use strict;
 use Plugins;
@@ -65,6 +53,18 @@ my $hooks = Plugins::addHooks(
 	['packet_privMsg', \&onOwnerPM],
 	['rodex_unread_mail', sub { $mailGo = time; }],     # o servidor avisa o bot quando chega carta nova (ou ao logar com carta pendente)
 );
+# conta nova sem personagem: cria o Aprendiz sozinho (so pro Clint, uma vez)
+my $criouChar = 0;
+sub onCharScreen {
+	my (undef, $args) = @_;
+	return if $criouChar || grep { $_ } @chars;
+	return unless ($config{username} || '') =~ /^bot_clint(_M)?$/;
+	$criouChar = 1;
+	configModify('char', 0, 1);
+	message "[humano] Conta sem personagem: criando Clint\n";
+	$args->{return} = 2 if createCharacter(0, 'Clint', 1, 0, 'male');
+}
+
 sub unload { Plugins::delHooks($hooks); }
 
 my @queue;               # [hora, comando]
