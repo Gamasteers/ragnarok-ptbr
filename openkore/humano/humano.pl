@@ -2199,7 +2199,7 @@ sub pickResp { my ($i, $t) = @_; $hExit = time if $t eq 'Escape'; message "[clas
 	Gunslinger => { from => 0, to => 24, min => 10, fala => 'vou virar gunslinger, ja volto', pronto => 'virei gunslinger!',
 		skills => 'GS_GLITTERING 5, GS_SINGLEACTION 10, GS_SNAKEEYE 10, GS_CHAINACTION 10, GS_RAPIDSHOWER 10',
 		want => [qr/^I want to become a Gunslinger/, qr/^Sure/],
-		steps => [ { run => \&gunsStep, done => { job => 24 } } ] },
+		steps => [ { run => \&gsStep, done => { job => 24 } } ] },
 	Priest => { from => 4, to => 8, fala => 'vou fazer a quest de sacerdotisa, ja volto', pronto => 'virei sacerdotisa!',
 		skills => 'MG_SRECOVERY 4, PR_STRECOVERY 1, ALL_RESURRECTION 4, AL_DP 3, AL_ANGELUS 2, PR_KYRIE 10, PR_MAGNIFICAT 5, PR_GLORIA 5, PR_IMPOSITIO 5, PR_SUFFRAGIUM 3, AL_HEAL 1, PR_SANCTUARY 7, MG_SRECOVERY 10, AL_HOLYWATER 1, PR_ASPERSIO 5',
 		want => [qr/^I want to be a Priest/, qr/^Yes, I do/, qr/^I am ready|^I'm ready|^I'll try again/, qr/^Out of my sight|^No deal|^I'll never listen|^God will protect|^Begone|^No, Baphomet|^Silence/],
