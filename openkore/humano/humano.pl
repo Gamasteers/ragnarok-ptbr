@@ -416,7 +416,8 @@ sub jobTick {
 sub onJobMenu {
 	my (undef, $a) = @_;
 	# a conversa da compra/armazem (Kafra, teleporte) e do OpenKore: a quest nao responde por cima
-	my $kafra = grep { /->\s*[\d,]+ z|^Use Storage|^Save$/ } @{ $a->{responses} || [] };
+	my $npc = $a->{ID} && $::npcsList ? $::npcsList->getByID($a->{ID}) : undef;
+	my $kafra = ($npc && ($npc->{name} // '') =~ /Kafra/i) || grep { /->\s*[\d,]+ z|^Use Storage|^Save$/ } @{ $a->{responses} || [] };
 	return classeMenu($a->{responses} || []) if $classeOn && !$kafra;
 	# conversa que o NPC puxou sozinho (pisou perto, tipo o Busy Boy de Prontera): sai dela
 	if (!$config{jobQuest} && AI::is('NPC')) {
@@ -1956,6 +1957,13 @@ sub gsMiller {
 }
 sub gsCaca {
 	my ($now, $mp) = @_;
+	if ($field->baseName ne $mp) {   # fora do mapa: so NPC-teleporte, sem rota a pe (passava por mapa perigoso)
+		configModify('lockMap', '', 1) if $config{lockMap};
+		setIf('route_randomWalk', 0); setIf('attackAuto', 1);
+		AI::clear('route', 'mapRoute', 'move') if AI::inQueue('route', 'mapRoute') && !AI::inQueue('NPC', 'deal', 'buyAuto');
+		cWarp($now, $mp) if !AI::inQueue('NPC', 'deal');
+		return 1;
+	}
 	configModify('lockMap', $mp, 1) if ($config{lockMap} || '') ne $mp;
 	setIf('attackAuto', 2); setIf('route_randomWalk', 1);
 	cWarp($now, $mp) if $field->baseName ne $mp && !AI::inQueue('NPC', 'deal');
@@ -2100,6 +2108,7 @@ sub alcStep {
 		return 1;
 	}
 	AI::clear('storageAuto') if AI::inQueue('storageAuto') && $field->baseName eq 'alde_alche';   # travava a conversa da guilda
+	if (AI::inQueue('buyAuto') && $field->baseName =~ /^(mosk_dun03|c_tower1|moc_pryd05)$/) { cWarp($now, 'prontera'); return 1; }   # nao acha saida a pe
 	return 1 if AI::inQueue('buyAuto');   # deixa o OpenKore terminar a compra (teleportar no meio virava laco)
 	return alcCaca($now, cHave(1006) ? 'moc_pryd05' : 'c_tower1', 1005, 1006) if $et eq 'livro' && $caca;
 	return alcCaca($now, 'mosk_dun03', 710) if $caca;
