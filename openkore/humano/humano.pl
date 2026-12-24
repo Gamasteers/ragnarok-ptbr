@@ -16,7 +16,7 @@ my %atributos = (Irene => '99 int, 70 vit, 70 dex', Kael => '90 str, 90 vit, 70 
 our $classeOn = 0;   # fazendo a quest de 2a classe   # posicoes vindas do servidor (#pos)
 use strict;
 use Plugins;
-use Globals qw($char %config $field $accountID %items_control %pickupitems $playersList $messageSender %talk %mon_control %items_lut $questList $itemsList $storeList $npcsList $monstersList);
+use Globals qw($char %config $field $accountID %items_control %pickupitems $playersList $messageSender %talk %mon_control %items_lut $questList $itemsList $storeList $npcsList $monstersList $portalsList);
 use Utils qw(distance);
 use Log qw(message);
 use Time::HiRes qw(time);
@@ -1785,7 +1785,7 @@ sub hTest {
 		return 1;
 	}
 	my @npc = @{ $npcsList->getItems };
-	if (grep { $_->{pos} && abs($_->{pos}{x} - 89) <= 1 && abs($_->{pos}{y} - 139) <= 1 } @npc) {   # saida aberta
+	if (grep { $_->{pos} && abs($_->{pos}{x} - 89) <= 1 && abs($_->{pos}{y} - 139) <= 1 } @npc, @{ $portalsList->getItems }) {   # saida aberta
 		hWalk($now, sub { abs($_[0] - 89) <= 1 && abs($_[1] - 139) <= 1 }); return 1;
 	}
 	if (grep { $_->{pos} && $_->{pos}{x} == 93 && $_->{pos}{y} == 101 } @npc) {                      # botao no centro
