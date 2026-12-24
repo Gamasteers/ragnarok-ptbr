@@ -2021,7 +2021,9 @@ sub slStep {
 	if ($m eq 'job_soul') {
 		my ($x, $y) = $et eq '6006' ? (30, 31) : $et eq '6007' ? (30, 35) : (35, 30);
 		if (!cNear($x, $y, $et eq '6006' ? 2 : 4)) {
-			if (!AI::inQueue('route', 'move') && $now - $cMove > 6) { $cMove = $now; Commands::run("move $x $y"); }
+			# o NPC ocupa a celula: anda ate duas casas antes dele
+			my ($ax, $ay) = $et eq '6006' ? (30, 30) : $et eq '6007' ? (30, 33) : (33, 30);
+			if (!AI::inQueue('route', 'move') && $now - $cMove > 6) { $cMove = $now; Commands::run("move $ax $ay"); }
 		} elsif ($now - $cTalk > 10) { $cTalk = $now; Commands::run($et eq '6006' ? 'move 36 36' : "talknpc $x $y"); }
 		return 1;
 	}
