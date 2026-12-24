@@ -1978,6 +1978,9 @@ sub gsStep {
 	}
 	if (@falta) {
 		for (@gsItens, [519, 1]) { $pickupitems{$_->[0]} = 2; $items_control{$_->[0]} = { keep => 99999, storage => 0, sell => 0 }; }
+		# Seal (Zargon) bate forte: o aprendiz so vai nele a partir do 45
+		@falta = grep { $_->[0] != 912 || $char->{lv} >= 45 } @falta;
+		return gsCaca($now, $char->{lv} < 40 ? 'prt_fild07' : 'prt_fild02') unless @falta;
 		# Stainer e companhia matam o aprendiz fraco: antes do 30 so pega item facil, depois upa ate aguentar
 		my ($facil) = grep { $char->{lv} >= 30 || $_->[0] == 914 || $_->[0] == 511 || $_->[0] == 935 || $_->[0] == 519 } @falta;
 		return gsCaca($now, $facil ? $facil->[2] : 'moc_fild11');
@@ -2020,7 +2023,8 @@ sub slStep {
 	configModify('attackAuto', 1, 1) if ($config{attackAuto} // 0) != 1;
 	if ($m eq 'job_soul') {
 		my ($x, $y) = $et eq '6006' ? (30, 31) : $et eq '6007' ? (30, 35) : (35, 30);
-		if (!cNear($x, $y, $et eq '6006' ? 2 : 4)) {
+		# 6007/6008: o servidor deixa clicar no NPC de longe, nao precisa chegar perto
+		if ($et eq '6006' && !cNear($x, $y, 2)) {
 			# o NPC ocupa a celula: anda ate duas casas antes dele
 			my ($ax, $ay) = $et eq '6006' ? (30, 30) : $et eq '6007' ? (30, 33) : (33, 30);
 			# o .fld do job_soul nao tem celula andavel: manda o passo direto pro servidor, sem rota
