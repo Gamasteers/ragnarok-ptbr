@@ -512,7 +512,7 @@ sub partyTravelTick {
 			$want = $d > 14 ? 1 : ($d <= 8 ? 0 : $ptTravel);
 		}
 	}
-	$want = 0 if $noArrow || $farShop;             # indo comprar: nao puxa de volta
+	$want = 0 if $noArrow || $farShop || AI::inQueue('storageAuto', 'buyAuto');   # indo comprar/guardar: nao puxa de volta (virava laco)
 	# longe do lider ha mais de 20 s: teleporta ate ele (como a Irene faz com o dono)
 	if ($want && $ptTravel) {
 		$ptFarSince ||= $now;
@@ -925,19 +925,20 @@ sub gsAmmo {
 		$rifle = $it if $id == 13180;
 		$arma = 1 if $id >= 13100 && $id <= 13199 && $it->{equipped};
 	}
+	setIf('attackDistance', 5); setIf('attackMaxDistance', 9);   # atira de longe em vez de encostar
 	if (!$arma && $rifle) { Commands::run("eq $rifle->{binID}"); return; }
 	if ($bala && !$eq) { Commands::run("eq $bala->{binID}"); return; }
 	if ($n < 50 && $estojo) { Commands::run("is $estojo->{binID}"); return; }
 	setIf('buyAuto_1', 'Bullet');
-	setIf('buyAuto_1_npc', 'alberta_in 176 81') unless AI::inQueue('buyAuto');
+	setIf('buyAuto_1_npc', 'prontera 146 104') unless AI::inQueue('buyAuto');
 	setIf('buyAuto_1_minAmount', 50);
 	setIf('buyAuto_1_maxAmount', 1500);
 	setIf('buyAuto_1_zeny', '> 500');
-	if (!$n && $now - $arrowTp >= 60 && $field->baseName !~ /^alberta/) {
+	if (!$n && $now - $arrowTp >= 60 && $field->baseName ne 'prontera') {
 		$arrowTp = $now;
 		AI::clear('route', 'mapRoute', 'move', 'attack', 'skill_use');
-		message "[humano] Sem municao: indo comprar em Alberta\n";
-		Commands::run("c \@ireneparty mapa alberta_in");
+		message "[humano] Sem municao: indo comprar em Prontera\n";
+		Commands::run("c \@ireneparty mapa prontera");
 	}
 }
 sub setIf { my ($k, $v) = @_; configModify($k, $v, 1) if ($config{$k} // '') ne $v; }
@@ -1602,6 +1603,7 @@ sub classeTick {
 	my $q = $QD{$qn} or return 0;
 	cLoad() unless @quiz || %drops;
 	if (($char->{jobID} // -1) == $q->{to}) {                  # virou!
+		if (($char->{points_skill} || 0) > 0 && ($config{skillsAddAuto_list} || '') ne $q->{skills}) { configModify('skillsAddAuto_list', $q->{skills}, 1); configModify('skillsAddAuto', 1, 1); }
 		if ($classeOn) {
 			$classeOn = 0; $cq = ''; $cStep = 0; cSave();
 			configModify('skillsAddAuto_list', $q->{skills}, 1);
