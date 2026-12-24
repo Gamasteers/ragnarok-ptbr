@@ -834,6 +834,8 @@ sub tick {
 	@queue = sort { $a->[0] <=> $b->[0] } @queue;
 	reviveTick($now) if flagOn('revive');
 	if (classeTick($now)) { healTick($now); if (flagOn('equip')) { gearTick($now); gearBuyTick($now) unless $::classeSemLoja; } arrowTick($now) unless $::classeSemLoja; return; }
+	# de Einbroch o bot nao chega a pe na loja de Prontera: vai pelo NPC-teleporte
+	if (!$config{smartLoot_owner} && AI::inQueue('sellAuto', 'buyAuto') && $field->baseName =~ /^(einbroch|ein_in01|ein_fild08)$/) { cWarp($now, 'prontera'); }
 	return if kafraTick($now);
 	if (jobTick($now)) { healTick($now); return; }   # fazendo a quest de classe: o resto espera
 	partyTick($now);
@@ -2284,17 +2286,17 @@ sub pickResp { my ($i, $t) = @_; $hExit = time if $t eq 'Escape'; message "[clas
 		want => [qr/^I want to become an Alchemist/, qr/^I would like to apply/, qr/^Bruno$/, qr/^I want to learn how/, qr/^I brought it/],
 		steps => [ { run => \&alcStep, done => { job => 18 } } ] },
 	Crusader => { from => 1, to => 14, fala => 'vou fazer a quest de templario, ja volto', pronto => 'virei templario!',
-		skills => 'CR_TRUST 5, KN_SPEARMASTERY 5, CR_AUTOGUARD 5, CR_SHIELDCHARGE 3, CR_SHIELDBOOMERANG 3, CR_REFLECTSHIELD 3, CR_HOLYCROSS 10, CR_GRANDCROSS 5, CR_DEFENDER 3, CR_PROVIDENCE 5, CR_SPEARQUICKEN 10, CR_AUTOGUARD 10, AL_CURE 1, CR_REFLECTSHIELD 10, CR_DEVOTION 5, CR_TRUST 10, AL_DP 5, AL_DEMONBANE 5, AL_HEAL 10, KN_SPEARMASTERY 10, CR_SHIELDCHARGE 5, CR_SHIELDBOOMERANG 5, CR_GRANDCROSS 10, CR_DEFENDER 5, KN_RIDING 1, KN_CAVALIERMASTERY 5',
+		skills => 'CR_TRUST 10, CR_AUTOGUARD 10, CR_SHIELDCHARGE 3, CR_SHIELDBOOMERANG 3, CR_REFLECTSHIELD 10, CR_HOLYCROSS 10, CR_GRANDCROSS 10, CR_DEFENDER 5, KN_SPEARMASTERY 10, CR_SPEARQUICKEN 10, AL_CURE 1, AL_DP 5, AL_DEMONBANE 5, AL_HEAL 10, CR_PROVIDENCE 5, CR_DEVOTION 5',
 		want => [qr/^I want to prepare/, qr/^Yes, I do/, qr/^I'd like to take the Crusader test/, qr/^Let me retake/, qr/^I would like to begin/],
 		steps => [ { run => \&cruStep, done => { job => 14 } } ] },
 	Hunter => { from => 3, to => 11, fala => 'vou fazer a quest de cacadora, ja volto', pronto => 'virei cacadora!',
-		skills => 'AC_OWL 10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 10, HT_BEASTBANE 10, HT_FALCON 1, HT_BLITZBEAT 5, HT_STEELCROW 10, HT_SKIDTRAP 1, HT_ANKLESNARE 5, HT_DETECTING 4, HT_SKIDTRAP 5, HT_LANDMINE 5, HT_SANDMAN 5, HT_FREEZINGTRAP 5',
+		skills => 'AC_OWL 10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_DOUBLE 10, HT_BEASTBANE 10, HT_FALCON 1, HT_BLITZBEAT 5, HT_STEELCROW 10, HT_SKIDTRAP 5, HT_ANKLESNARE 5, HT_FLASHER 1, HT_SANDMAN 5, HT_FREEZINGTRAP 5, HT_DETECTING 4, HT_LANDMINE 5',
 		want => [qr/^Yes. That's what/, qr/^Yes~ Let's start/, qr/^Quietly ask/, qr/^Use the Kafra/, qr/^Sell items I do not/, qr/^Go back to town/,
 			qr/^Would it be possible/, qr/^Open a chatroom/, qr/^Give some of my items/, qr/^Tell them which way/, qr/^Watch, then attack/, qr/^Try to find the owner/,
 			qr/^Yes, that is correct/, qr/^Begin test/, qr/^Okay. Let's start/, qr/^Yes, let's start/, qr/^Keep trying/, qr/^Escape/],
 		steps => [ { run => \&huntStep, done => { job => 11 } } ] },
 	SoulLinker => { from => 4046, to => 4049, fala => 'vou virar soul linker, ja volto', pronto => 'virei soul linker!',
-		skills => 'SL_MONK 1, SL_PRIEST 5, SL_SAGE 1, SL_WIZARD 5, SL_CRUSADER 5, SL_STIN 7, SL_STUN 7, SL_SMA 10, SL_KAAHI 7, SL_KAITE 7, SL_KAIZEL 7, SL_KAUPE 3, SL_KAINA 7, SL_SWOO 7, SL_SKE 3, SL_SKA 3, SL_ALCHEMIST 5, SL_KNIGHT 5, SL_HUNTER 5',
+		skills => 'SL_MONK 1, SL_PRIEST 5, SL_SAGE 1, SL_WIZARD 5, SL_CRUSADER 5, SL_STIN 7, SL_STUN 7, SL_SMA 10, SL_KAAHI 7, SL_KAITE 7, SL_KAIZEL 7, SL_ASSASIN 1, SL_ROGUE 1, SL_KAUPE 3, SL_SWOO 7, SL_SKA 3, SL_KNIGHT 1, SL_SKE 3, SL_ALCHEMIST 5, SL_BARDDANCER 1, SL_HUNTER 1',
 		want => [qr/^You're awfully rude/, qr/^Soul Linker\?/, qr/^Alright\. What do I have/, qr/^There you are/, qr/^Yes$/, qr/^Become a Soul Linker/],
 		steps => [ { run => \&slStep, done => { job => 4049 } } ] },
 	Gunslinger => { from => 0, to => 24, min => 10, fala => 'vou virar gunslinger, ja volto', pronto => 'virei gunslinger!',
