@@ -1730,6 +1730,7 @@ my %hMapa = (928 => 'prt_sewb4', 1019 => 'pay_fild10', 509 => 'gef_dun03', 925 =
 my @hSpawn = ([67, 80], [114, 78], [90, 92], [89, 127], [53, 73], [125, 70]);
 my %hBad;
 my ($hShot, $hStep, $hSpot, $hLog, $hLast) = (0, 0, 0, 0, '');
+my $hExit = 0;   # hora em que o botao de saida foi ativado (o portal fica fora da visao)
 sub hBlocked {
 	my ($x, $y) = @_;
 	unless (%hBad) { for my $t (@hTraps) { for my $dx (-$t->[2] .. $t->[2]) { for my $dy (-$t->[3] .. $t->[3]) { $hBad{($t->[0] + $dx) . ',' . ($t->[1] + $dy)} = 1; } } } }
@@ -1781,11 +1782,11 @@ sub hTest {
 	if ($y < 55) {                                              # entrada: guia e sala de espera
 		if (!cNear(178, 37, 2)) { hWalk($now, sub { abs($_[0] - 178) <= 1 && abs($_[1] - 36) <= 1 }); }   # passo direto: a rota do OpenKore era apagada a cada tick
 		elsif ($now - $cTalk > 10) { $cTalk = $now; Commands::run('chat join 0'); }
-		$hSpot = 0;
+		$hSpot = 0; $hExit = 0;
 		return 1;
 	}
 	my @npc = @{ $npcsList->getItems };
-	if (grep { $_->{pos} && abs($_->{pos}{x} - 89) <= 1 && abs($_->{pos}{y} - 139) <= 1 } @npc, @{ $portalsList->getItems }) {   # saida aberta
+	if ($now - $hExit < 100 || grep { $_->{pos} && abs($_->{pos}{x} - 89) <= 1 && abs($_->{pos}{y} - 139) <= 1 } @npc, @{ $portalsList->getItems }) {   # saida aberta
 		hWalk($now, sub { abs($_[0] - 89) <= 1 && abs($_[1] - 139) <= 1 }); return 1;
 	}
 	if (grep { $_->{pos} && $_->{pos}{x} == 93 && $_->{pos}{y} == 101 } @npc) {                      # botao no centro
@@ -2012,7 +2013,7 @@ sub classeMenu {
 	}
 	return pickResp($#r, $r[-1]);                               # desconhecido: sai
 }
-sub pickResp { my ($i, $t) = @_; message "[classe] Respondendo '$t'\n"; Commands::run("talk resp $i"); return 1; }
+sub pickResp { my ($i, $t) = @_; $hExit = time if $t eq 'Escape'; message "[classe] Respondendo '$t'\n"; Commands::run("talk resp $i"); return 1; }
 
 %QD = (
 	Crusader => { from => 1, to => 14, fala => 'vou fazer a quest de templario, ja volto', pronto => 'virei templario!',
