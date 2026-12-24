@@ -2030,7 +2030,7 @@ sub slStep {
 			my ($ax, $ay) = $et eq '6006' ? (30, 30) : $et eq '6007' ? (30, 33) : (33, 30);
 			# o .fld do job_soul nao tem celula andavel: manda o passo direto pro servidor, sem rota
 			if ($now - $cMove > 3) { $cMove = $now; AI::clear('route', 'mapRoute', 'move'); $messageSender->sendMove($ax, $ay); }
-		} elsif ($now - $cTalk > 10) { $cTalk = $now; if ($et eq '6006') { $messageSender->sendMove(36, 36); } else { if ($soulNpc) { $messageSender->sendTalkCancel($soulNpc); undef $soulNpc; $cTalk = $now - 8; } else { Commands::run("talknpc $x $y"); } } }
+		} elsif ($now - $cTalk > 10) { $cTalk = $now; if ($et eq '6006') { $messageSender->sendMove(36, 36); } else { if ($soulNpc) { message "[classe] Fechando conversa aberta no teste\n"; $messageSender->sendTalkCancel($soulNpc); undef $soulNpc; $cTalk = $now - 8; } else { Commands::run("talknpc $x $y"); } } }
 		return 1;
 	}
 	if ($m ne 'morocc_in' && $m ne 'morocc') { cWarp($now, 'morocc'); return 1; }
@@ -2173,8 +2173,7 @@ sub itemsStep {
 sub itemName { my ($id) = @_; return $items_lut{$id} || "item $id"; }
 
 # --- menus da quest: quiz oficial (pergunta + opcoes), regras por contexto, preferencias
-sub onNpcTalk { my (undef, $a) = @_; $cLog .= "\n" . ($a->{msg} // '') if $classeOn; $cLog = substr($cLog, -4000) if length $cLog > 4000; }
-	$soulNpc = $_[1]{ID} if $classeOn && $field && $field->baseName eq 'job_soul' && $_[1]{ID};
+sub onNpcTalk { my (undef, $a) = @_; $soulNpc = $a->{ID} if $classeOn && $field && $field->baseName eq 'job_soul' && $a->{ID}; $cLog .= "\n" . ($a->{msg} // '') if $classeOn; $cLog = substr($cLog, -4000) if length $cLog > 4000; }
 sub onNpcDone { $cTalked++ if $classeOn; }
 sub onClasseSys { my (undef, $a) = @_; $cLog .= "\n" . ($a->{Msg} // '') if $classeOn; }
 sub classeMenu {
