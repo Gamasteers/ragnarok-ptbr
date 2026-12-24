@@ -1612,7 +1612,10 @@ sub classeTick {
 		return 0;
 	}
 	return 0 unless ($char->{jobID} // -1) == $q->{from} && ($char->{lv_job} || 0) >= ($q->{min} || 50);
-	return 0 if ($char->{points_skill} || 0) > 0;           # a quest exige todos os pontos gastos
+	if (($char->{points_skill} || 0) > 0) {                   # a quest exige todos os pontos gastos
+		if ($q->{gasta} && ($config{skillsAddAuto_list} || '') ne $q->{gasta}) { configModify('skillsAddAuto_list', $q->{gasta}, 1); configModify('skillsAddAuto', 1, 1); }
+		return 0;
+	}
 	if (!$classeOn) {
 		$classeOn = 1;
 		($cq, $cStep) = ($qn, 0) if $cq ne $qn;
@@ -2047,6 +2050,68 @@ sub slStep {
 	return 1;
 }
 
+# --- Alchemist (Bruno): taxa + 1a tarefa -> Fastidious (job 50 pula a prova) -> Studying Man -> Illusion Flower -> Mestre
+my ($alLast, $alLog, $alPos, $alPosT) = ('', 0, '', 0);
+sub alcCaca {
+	my ($now, $mp, @its) = @_;
+	for (@its) { $pickupitems{$_} = 2; $items_control{$_} = { keep => 99999, storage => 0, sell => 0 }; }
+	setIf('itemsTakeAuto', 2) unless $config{itemsTakeAuto};
+	return gsCaca($now, $mp);
+}
+sub alcFala {   # NPCs da guilda em alde_alche (salas ligadas por portais)
+	my ($now, $x, $y) = @_;
+	configModify('lockMap', '', 1) if $config{lockMap};
+	setIf('route_randomWalk', 0); setIf('attackAuto', 1);
+	my $m = $field->baseName;
+	my $pp = $char->{pos_to} || {}; my $k = "$m " . ($pp->{x} // 0) . ' ' . ($pp->{y} // 0);
+	if ($k ne $alPos) { $alPos = $k; $alPosT = $now; }
+	my $perto = $m eq 'alde_alche' && cNear($x, $y, 4);
+	if ($m ne 'alde_alche' || (!$perto && $now - $alPosT > 30)) { $alPosT = $now; cWarp($now, 'alde_alche'); return 1; }
+	if (!$perto) {
+		if (!AI::inQueue('route', 'mapRoute', 'move') && $now - $cMove > 8) { $cMove = $now; Commands::run("move alde_alche $x $y"); }
+		return 1;
+	}
+	if ($now - $cTalk > 12) { $cTalk = $now; Commands::run("talknpc $x $y"); }
+	return 1;
+}
+sub alcStep {
+	my ($now) = @_;
+	my $et = (grep { cTem($_) } 2034, 2039, 2040) ? 'mestre' : cTem(2033) ? 'flor' : cTem(2032) ? 'estudo' : cTem(2031) ? 'chato'
+		: cTem(2029) ? 'fornalha' : (cTem(2028) || cTem(2030)) ? 'livro' : 'nova';
+	if ($et ne $alLast || $now - $alLog > 300) { $alLast = $et; $alLog = $now; message "[classe] Alchemist: etapa $et (mapa " . $field->baseName . ") flor=" . cHave(710) . " livro=" . cHave(1006) . " martelo=" . cHave(1005) . " fornalha=" . cHave(612) . "\n"; }
+	my $compra = $et eq 'fornalha' && cHave(612) < 100 && !(cHave(1005) && cHave(1006));
+	my $caca = ($et eq 'flor' && !cHave(710)) || ($et eq 'livro' && !(cHave(1005) && cHave(1006)));
+	$::classeSemLoja = !($caca || $compra);
+	setIf('sellAuto', 0);
+	AI::clear('sellAuto') if AI::inQueue('sellAuto');
+	setIf('follow', 0);
+	AI::clear('follow') if AI::inQueue('follow');
+	delete $mon_control{all};
+	$items_control{$_} = { keep => 99999, storage => 0, sell => 0 } for (612, 710, 1005, 1006);
+	setIf('buyAuto_6', $compra ? 'Mini Furnace' : '');
+	if ($compra) {
+		setIf('buyAuto_6_npc', 'prontera 146 104') unless AI::inQueue('buyAuto');
+		setIf('buyAuto_6_minAmount', 99); setIf('buyAuto_6_maxAmount', 100); setIf('buyAuto_6_zeny', '> 100');
+		configModify('lockMap', '', 1) if $config{lockMap};
+		setIf('route_randomWalk', 0); setIf('attackAuto', 1);
+		cWarp($now, 'prontera') if $field->baseName !~ /^(prontera|prt_in)$/;
+		return 1;
+	}
+	if (AI::inQueue('buyAuto')) {   # pocao: compra em Prontera em vez de brigar com o teleporte da quest
+		if (($char->{zeny} || 0) < 3000) { AI::clear('buyAuto', 'route', 'mapRoute', 'move'); }
+		else {
+			if ($field->baseName !~ /^(prontera|prt_in)$/) { AI::clear('buyAuto', 'route', 'mapRoute', 'move'); cWarp($now, 'prontera'); }
+			return 1;
+		}
+	}
+	return alcCaca($now, cHave(1006) ? 'moc_pryd05' : 'c_tower1', 1005, 1006) if $et eq 'livro' && $caca;
+	return alcCaca($now, 'mosk_dun03', 710) if $caca;
+	return alcFala($now, 101, 184) if $et eq 'mestre';
+	return alcFala($now, 175, 107) if $et eq 'chato';
+	return alcFala($now, 13, 15) if $et eq 'estudo' || $et eq 'flor';
+	return alcFala($now, 27, 185);
+}
+
 # --- Holy Water: a Irene (quem tem Aqua Benedicta) faz nas ruinas de Morroc e entrega pro Kael quando ele pede
 my ($holyAsk, $holyTrip, $holyAct, $holyCool, $holyStart) = (0, 0, 0, 0, 0);
 my %holyOld;
@@ -2205,6 +2270,11 @@ sub classeMenu {
 sub pickResp { my ($i, $t) = @_; $hExit = time if $t eq 'Escape'; message "[classe] Respondendo '$t'\n"; Commands::run("talk resp $i"); return 1; }
 
 %QD = (
+	Alchemist => { from => 5, to => 18, min => 40, fala => 'vou fazer a quest de alquimista, ja volto', pronto => 'virei alquimista!',
+		skills => 'AM_AXEMASTERY 10, AM_LEARNINGPOTION 10, AM_PHARMACY 5, AM_POTIONPITCHER 5, AM_CP_WEAPON 5, AM_CP_SHIELD 3, AM_CP_ARMOR 3, AM_CP_HELM 3',
+		gasta => 'MC_VENDING 10',
+		want => [qr/^I want to become an Alchemist/, qr/^I would like to apply/, qr/^Bruno$/, qr/^I want to learn how/, qr/^I brought it/],
+		steps => [ { run => \&alcStep, done => { job => 18 } } ] },
 	Crusader => { from => 1, to => 14, fala => 'vou fazer a quest de templario, ja volto', pronto => 'virei templario!',
 		skills => 'CR_TRUST 5, KN_SPEARMASTERY 5, CR_AUTOGUARD 5, CR_SHIELDCHARGE 3, CR_SHIELDBOOMERANG 3, CR_REFLECTSHIELD 3, CR_HOLYCROSS 10, CR_GRANDCROSS 5, CR_DEFENDER 3, CR_PROVIDENCE 5, CR_SPEARQUICKEN 10, CR_AUTOGUARD 10, AL_CURE 1, CR_REFLECTSHIELD 10, CR_DEVOTION 5',
 		want => [qr/^I want to prepare/, qr/^Yes, I do/, qr/^I'd like to take the Crusader test/, qr/^Let me retake/, qr/^I would like to begin/],
