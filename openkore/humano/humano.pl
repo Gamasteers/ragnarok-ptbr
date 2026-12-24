@@ -1993,6 +1993,7 @@ sub gsStep {
 
 # --- Soul Linker (Taekwon job 50): Kid em Morroc -> 3 itens -> teste em job_soul
 my ($slLast, $slLog) = ('', 0);
+my ($slPos, $slPosT) = ('', 0);
 my $soulNpc;   # ultima conversa no job_soul (pra fechar antes de falar com outro)
 my %slMapa = (929 => 'moc_pryd03', 748 => 'mosk_dun03', 732 => 'moc_pryd04');   # Verit, Mavka, Isis
 sub slStep {
@@ -2034,6 +2035,10 @@ sub slStep {
 		return 1;
 	}
 	if ($m ne 'morocc_in' && $m ne 'morocc') { cWarp($now, 'morocc'); return 1; }
+	# o NPC-teleporte e aleatorio e as vezes cai num bolso sem caminho: parado 30s = teleporta de novo
+	my $pp = $char->{pos_to} || {}; my $k = "$m " . ($pp->{x} // 0) . ' ' . ($pp->{y} // 0);
+	if ($k ne $slPos) { $slPos = $k; $slPosT = $now; }
+	if (!($m eq 'morocc_in' && cNear(174, 30, 4)) && $now - $slPosT > 30) { $slPosT = $now; cWarp($now, 'morocc'); return 1; }
 	if ($m ne 'morocc_in' || !cNear(174, 30, 4)) {
 		if (!AI::inQueue('route', 'mapRoute', 'move') && $now - $cMove > 8) { $cMove = $now; Commands::run('move morocc_in 174 30'); }
 		return 1;
