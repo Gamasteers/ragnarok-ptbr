@@ -416,7 +416,8 @@ sub jobTick {
 sub onJobMenu {
 	my (undef, $a) = @_;
 	# a conversa da compra/armazem (Kafra, teleporte) e do OpenKore: a quest nao responde por cima
-	return classeMenu($a->{responses} || []) if $classeOn && !AI::inQueue('buyAuto', 'storageAuto', 'sellAuto');
+	my $kafra = grep { /->\s*[\d,]+ z|^Use Storage|^Save$/ } @{ $a->{responses} || [] };
+	return classeMenu($a->{responses} || []) if $classeOn && !$kafra;
 	# conversa que o NPC puxou sozinho (pisou perto, tipo o Busy Boy de Prontera): sai dela
 	if (!$config{jobQuest} && AI::is('NPC')) {
 		my $t = AI::args();
@@ -1941,7 +1942,7 @@ sub huntStep {
 
 # --- Gunslinger (Aprendiz job 10): Miller em que_ng -> Wise Bull Horn em Payon -> itens cacados -> leite
 my ($gsLast, $gsLog) = ('', 0);
-my @gsItens = ([914, 3, 'prt_fild06'], [511, 3, 'prt_fild06'], [935, 10, 'gef_fild00'], [1013, 3, 'prt_fild02'], [1019, 1, 'pay_fild01'], [912, 3, 'cmd_fild02']);
+my @gsItens = ([914, 3, 'prt_fild06'], [511, 3, 'prt_fild06'], [935, 10, 'gef_fild00'], [1013, 3, 'prt_fild02'], [1019, 1, 'pay_fild01'], [912, 3, 'xmas_dun01']);
 sub gsMiller {
 	my ($now) = @_;
 	my $m = $field->baseName;
@@ -2098,6 +2099,7 @@ sub alcStep {
 		cWarp($now, 'prontera') if $field->baseName !~ /^(prontera|prt_in)$/ && !AI::inQueue('buyAuto');
 		return 1;
 	}
+	AI::clear('storageAuto') if AI::inQueue('storageAuto') && $field->baseName eq 'alde_alche';   # travava a conversa da guilda
 	return 1 if AI::inQueue('buyAuto');   # deixa o OpenKore terminar a compra (teleportar no meio virava laco)
 	return alcCaca($now, cHave(1006) ? 'moc_pryd05' : 'c_tower1', 1005, 1006) if $et eq 'livro' && $caca;
 	return alcCaca($now, 'mosk_dun03', 710) if $caca;
