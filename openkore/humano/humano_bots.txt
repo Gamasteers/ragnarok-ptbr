@@ -5,4 +5,4 @@ bot_bruno|1:prt_fild08,12:prt_fild05,16:prt_fild07,22:prt_fild02,28:prt_fild10,3
 bot_tavi|1:prt_fild08,12:prt_fild05,16:prt_fild07,22:prt_fild02,28:prt_fild10,36:prt_fild03,43:mjolnir_10,46:prt_fild09,58:mjolnir_07,62:mjolnir_04,72:yuno_fild11,95:ein_fild08|prt_in 126 76|prontera,prt_in|Bravos de Prontera|Kael
 bot_irene|1:prt_fild08,12:prt_fild05,16:prt_fild07,22:prt_fild02,28:pay_dun00,55:pay_dun01,90:yuno_fild11,95:ein_fild08|payon_in01 5 49|payon,payon_in01,payon_in02,pay_arche||
 bot_selene|1:prt_fild08,12:prt_fild05,16:prt_fild07,22:prt_fild02,28:prt_fild10,36:prt_fild03,43:mjolnir_10,46:prt_fild09,58:mjolnir_07,62:mjolnir_04,72:yuno_fild11,95:ein_fild08|prt_in 126 76|prontera,prt_in|Bravos de Prontera|Kael
-bot_clint|1:prt_fild08,8:moc_fild11,30:prt_fild07,40:prt_fild02,70:ein_fild08|prt_in 126 76|prontera,prt_in||
+bot_clint|1:prt_fild08,8:moc_fild11,30:prt_fild07,40:prt_fild02,60:c_tower1,70:ein_fild08|prt_in 126 76|prontera,prt_in||
