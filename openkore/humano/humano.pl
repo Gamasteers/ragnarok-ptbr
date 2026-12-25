@@ -936,8 +936,10 @@ sub gsAmmo {
 	setIf('buyAuto_1', 'Bullet');
 	setIf('buyAuto_1_npc', 'prontera 146 104') unless AI::inQueue('buyAuto');
 	setIf('buyAuto_1_minAmount', 50);
-	setIf('buyAuto_1_maxAmount', 1500);
-	setIf('buyAuto_1_zeny', '> 500');
+	# pede so o que o zeny paga (Bullet 1z): pedir 1500 sem dinheiro dava 'insufficient zeny' em loop
+	my $lote = 100 * int(($char->{zeny} || 0) * 0.8 / 100); $lote = 1500 if $lote > 1500; $lote = 100 if $lote < 100;
+	setIf('buyAuto_1_maxAmount', $lote);
+	setIf('buyAuto_1_zeny', '> 100');
 	if (!$n && $now - $arrowTp >= 60 && $field->baseName ne 'prontera') {
 		$arrowTp = $now;
 		AI::clear('route', 'mapRoute', 'move', 'attack', 'skill_use');
