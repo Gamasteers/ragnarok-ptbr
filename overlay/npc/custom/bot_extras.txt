@@ -33,6 +33,16 @@ OnTimer8000:
 	query_sql "SELECT account_id, char_id FROM `char` WHERE name='Irene'", .@ia, .@ic;
 	query_sql "SELECT account_id, char_id FROM `char` WHERE name='Gamasteers'", .@da, .@dc;
 	query_sql "SELECT account_id, char_id FROM `char` WHERE name='Kael'", .@ka, .@kc;
+	// renascimento dos bots: mesmo efeito da Valkyrie (sem taxa); High 1a no job 10 e 2a transcendida no job 50
+	setarray .@rb$[0], "Irene", "Selene", "Tavi", "Bruno";
+	for (.@k = 0; .@k < getarraysize(.@rb$); .@k++) {
+		.@ra = 0;
+		query_sql "SELECT account_id, char_id FROM `char` WHERE online=1 AND name='" + .@rb$[.@k] + "'", .@ra, .@rc;
+		if (.@ra && isloggedin(.@ra, .@rc) && attachrid(.@ra)) {
+			if (getcharid(0) == .@rc) callsub S_Renasce;
+			detachrid;
+		}
+	}
 	// taxa do renascimento: completa o zeny do Gamasteers (uma vez so) quando ele entra na Academia de Juno
 	if (.@da && isloggedin(.@da, .@dc) && attachrid(.@da)) {
 		if (getcharid(0) == .@dc && !zeny_renasc && !valkyrie_Q && strcharinfo(3) == "yuno_in02") {
@@ -177,4 +187,29 @@ OnPCLoginEvent:
 		lyra_reset_tk = 1;
 	}
 	end;
+
+S_Renasce:
+	if (!bot_renasceu) {
+		if (Hp <= 0 || BaseLevel < 99 || JobLevel < 50) return;
+		if (Class != Job_Priest && Class != Job_Wizard && Class != Job_Hunter && Class != Job_Alchemist) return;
+		set ADVJOB, Class + Job_Novice_High;
+		set bot_renasceu, 1;
+		nude;
+		if (checkcart()) setcart 0;
+		if (checkfalcon()) setfalcon 0;
+		jobchange Job_Novice_High;
+		resetlvl 1;
+		skill "NV_FIRSTAID", 1, SKILL_PERM;
+		getitem 1202, 1;
+		getitem 2302, 1;
+		warp "prontera", 156, 191;
+	} else if (Class == Job_Novice_High && JobLevel >= 10) {
+		if (ADVJOB == Job_High_Priest) jobchange Job_Acolyte_High;
+		else if (ADVJOB == Job_High_Wizard) jobchange Job_Mage_High;
+		else if (ADVJOB == Job_Sniper) jobchange Job_Archer_High;
+		else if (ADVJOB == Job_Creator) jobchange Job_Merchant_High;
+	} else if (JobLevel >= 50 && (Class == Job_Acolyte_High || Class == Job_Mage_High || Class == Job_Archer_High || Class == Job_Merchant_High)) {
+		jobchange ADVJOB;
+	}
+	return;
 }

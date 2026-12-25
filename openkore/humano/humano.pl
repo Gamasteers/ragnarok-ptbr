@@ -834,6 +834,7 @@ sub tick {
 	@queue = sort { $a->[0] <=> $b->[0] } @queue;
 	reviveTick($now) if flagOn('revive');
 	prtInTick($now);
+	rebirthTick($now);
 	if (classeTick($now)) { healTick($now); if (flagOn('equip')) { gearTick($now) unless $::wlAneis; gearBuyTick($now) unless $::wlAneis || $::classeSemLoja; } arrowTick($now) unless $::classeSemLoja; return; }
 	# de Einbroch o bot nao chega a pe na loja de Prontera: vai pelo NPC-teleporte
 	if (!$config{smartLoot_owner} && AI::inQueue('sellAuto', 'buyAuto', 'storageAuto') && $field->baseName =~ /^(einbroch|ein_in01|ein_fild\d+|yuno_fild0\d)$/) { cWarp($now, 'prontera'); }
@@ -1142,7 +1143,11 @@ sub reviveTick {
 %jobName = (0 => 'Novice', 1 => 'Swordman', 2 => 'Mage', 3 => 'Archer', 4 => 'Acolyte', 5 => 'Merchant', 6 => 'Thief',
 	7 => 'Knight', 8 => 'Priest', 9 => 'Wizard', 10 => 'Blacksmith', 11 => 'Hunter', 12 => 'Assassin', 14 => 'Crusader',
 	15 => 'Monk', 16 => 'Sage', 17 => 'Rogue', 18 => 'Alchemist', 19 => 'BardDancer', 20 => 'BardDancer', 23 => 'SuperNovice',
-	4046 => 'Taekwon', 4047 => 'StarGladiator', 4049 => 'SoulLinker', 24 => 'Gunslinger', 25 => 'Ninja');
+	4046 => 'Taekwon', 4047 => 'StarGladiator', 4049 => 'SoulLinker', 24 => 'Gunslinger', 25 => 'Ninja',
+	# renascidos usam a mesma tabela de equipamento da classe base
+	4001 => 'Novice', 4002 => 'Swordman', 4003 => 'Mage', 4004 => 'Archer', 4005 => 'Acolyte', 4006 => 'Merchant', 4007 => 'Thief',
+	4008 => 'Knight', 4009 => 'Priest', 4010 => 'Wizard', 4011 => 'Blacksmith', 4012 => 'Hunter', 4013 => 'Assassin', 4015 => 'Crusader',
+	4016 => 'Monk', 4017 => 'Sage', 4018 => 'Rogue', 4019 => 'Alchemist', 4020 => 'BardDancer', 4021 => 'BardDancer');
 my %gear;   # id => [slots, atk, matk, def, cartas, nivel, {classes}, tipo]
 my $lastGear = 0;
 sub loadGear {
@@ -1605,6 +1610,48 @@ sub cFightMode {
 	configModify('route_randomWalk', 0, 1);
 	configModify('lockMap', '', 1);
 	configModify('follow', 0, 1);
+}
+
+# --- renascimento: o servidor faz a troca (bot_extras.txt); aqui o bot se ajusta ao nivel baixo
+my %rbSkills = (
+	Irene => 'AL_HOLYWATER 1, AL_DP 5, AL_HEAL 3, AL_BLESSING 5, AL_INCAGI 5, AL_HEAL 10, AL_BLESSING 10, AL_INCAGI 10, AL_ANGELUS 5, AL_RUWACH 1, AL_TELEPORT 2, AL_WARP 4, AL_PNEUMA 1, AL_DP 10, AL_ANGELUS 10, MG_SRECOVERY 4, PR_STRECOVERY 1, ALL_RESURRECTION 4, PR_KYRIE 10, PR_MAGNIFICAT 5, PR_GLORIA 5, PR_IMPOSITIO 5, PR_SUFFRAGIUM 3, AL_HEAL 10, PR_SANCTUARY 7, MG_SRECOVERY 10, PR_ASPERSIO 5, PR_LEXDIVINA 5, PR_TURNUNDEAD 5, PR_LEXAETERNA 1, PR_BENEDICTIO 5, PR_MAGNUS 10, PR_SANCTUARY 10',
+	Selene => 'MG_COLDBOLT 5, MG_FIREBOLT 5, MG_SRECOVERY 5, MG_COLDBOLT 10, MG_FIREBOLT 10, MG_LIGHTNINGBOLT 10, MG_NAPALMBEAT 4, MG_SOULSTRIKE 5, MG_SIGHT 1, MG_FROSTDIVER 10, MG_FIREBALL 5, MG_FIREWALL 5, MG_SRECOVERY 10, MG_STONECURSE 1, WZ_EARTHSPIKE 5, WZ_HEAVENDRIVE 5, MG_NAPALMBEAT 1, MG_LIGHTNINGBOLT 1, WZ_JUPITEL 10, MG_SIGHT 1, WZ_SIGHTRASHER 10, MG_LIGHTNINGBOLT 4, MG_THUNDERSTORM 1, WZ_METEOR 10, MG_COLDBOLT 5, MG_FROSTDIVER 1, WZ_STORMGUST 10, WZ_ICEWALL 1, WZ_FROSTNOVA 5, WZ_QUAGMIRE 5',
+	Tavi => 'AC_OWL 5, AC_DOUBLE 10, AC_VULTURE 10, AC_CONCENTRATION 10, AC_SHOWER 10, AC_OWL 10',
+);
+my ($rbLast, %rbAtk, %rbKeep) = (0);
+sub rebirthTick {
+	my ($now) = @_;
+	my $id = $char->{jobID} // 0;
+	return unless $id >= 4001 && $id <= 4021 && $now - $rbLast >= 5;
+	$rbLast = $now;
+	my $job = $jobName{$id} // '';
+	# pontos de skill: AL/MG/AC primeiro, depois as da 2a classe
+	my $list = $rbSkills{$char->{name}} // '';
+	my $q = $job eq 'Hunter' ? $QD{Hunter} : $job eq 'Wizard' ? $QD{Wizard} : undef;
+	$list .= ", $q->{skills}" if $q && $q->{skills};
+	if ($list && ($config{skillsAddAuto_list} || '') ne $list) { configModify('skillsAddAuto_list', $list, 1); configModify('skillsAddAuto', 1, 1); }
+	# equipamento antigo que ainda nao pode usar: vai pro armazem (nunca vende)
+	for my $it (@{ $char->inventory->getItems }) {
+		next if $it->{equipped} || !$gear{ $it->{nameID} } || $rbKeep{ $it->{nameID} }++;
+		$items_control{ $it->{nameID} } = { keep => 0, storage => 1, sell => 0 };
+	}
+	setIf('storageAuto', 1);
+	setIf('storageAuto_npc', $config{humano_bau_npc} || 'prontera 146 89');
+	setIf('storageAuto_npc_type', 3);
+	setIf('storageAuto_npc_steps', 'c r1');
+	# nivel baixo nao acompanha o lider: caca sozinho no mapa do proprio nivel
+	if (($char->{lv} || 1) < 90 && ($config{humano_leader} || '') ne '') {
+		configModify('humano_leader', '', 1);
+		configModify('follow', 0, 1) if ($config{followTarget} || '') ne ($config{humano_dono} || 'Gamasteers');
+		AI::clear('follow', 'route', 'mapRoute', 'move');
+	}
+	# sem arco/sem magia ainda, bate de perto (faca do renascimento)
+	if (!$config{smartLoot_owner}) {
+		%rbAtk = map { $_ => ($config{$_} || 1) } qw(attackDistance attackMaxDistance) unless %rbAtk;
+		my $perto = $job eq 'Novice' || ($job eq 'Archer' || $job eq 'Hunter') && !twoHander() || $id == 4003 && ($char->{lv_job} || 1) < 5;
+		setIf('attackDistance', $perto ? 1 : $rbAtk{attackDistance});
+		setIf('attackMaxDistance', $perto ? 2 : $rbAtk{attackMaxDistance});
+	}
 }
 
 sub classeTick {
