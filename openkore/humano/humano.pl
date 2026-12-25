@@ -2100,6 +2100,11 @@ my @abRota1 = ([94, 123], [154, 211], [255, 268], [203, 286], [113, 322]);
 my @abRota2 = ([207, 279], [278, 234], [190, 146], [206, 113], [244, 50]);
 sub abIr {
 	my ($now, $map, $x, $y) = @_;
+	# yggdrasil01: a tabela de portais aponta 27,195, mas o warp do servidor fica em 26,193
+	if ($field->baseName eq 'yggdrasil01' && cNear(27, 195, 3)) {
+		if ($now - $cMove > 3) { $cMove = $now; AI::clear('route', 'mapRoute', 'move'); Commands::run('move 26 193'); }
+		return 0;
+	}
 	my $porta = $map eq 'prt_church' ? 'prontera' : $map eq 'hu_in01' ? 'hugel' : $map;   # entra a pe pelo mapa de fora
 	if ($field->baseName ne $map && $field->baseName ne $porta) { cWarp($now, $porta); return 0; }
 	if ($field->baseName ne $map || !cNear($x, $y, 3)) {
