@@ -8933,3 +8933,260 @@ Body:
   - Id: 20516
     Script: |
       bonus bAddMaxWeight,100000;
+  # Itens de domar pet: mesmo pilar de luz roxo e aviso das cartas
+  - Id: 619
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 620
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 621
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 622
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 623
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 624
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 625
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 626
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 627
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 628
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 629
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 630
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 631
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 632
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 633
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 634
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 635
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 636
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 637
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 638
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 639
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 640
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 641
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 642
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 659
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 660
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 661
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12225
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12340
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12357
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12358
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12359
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12360
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12361
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12362
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12363
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12364
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12365
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12366
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12367
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12368
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12369
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12370
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12371
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12372
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12373
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12374
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12395
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12408
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12699
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12789
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 12846
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 14569
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 14570
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 14571
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 14572
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 14573
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 14574
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 23187
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 23188
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 23189
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 23256
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 100796
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
+  - Id: 101331
+    Flags:
+      DropAnnounce: true
+      DropEffect: PURPLE_PILLAR
