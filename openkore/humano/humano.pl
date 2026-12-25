@@ -2114,7 +2114,7 @@ sub abIr {
 	return 1;
 }
 sub abFala { my ($now, $map, $x, $y) = @_; if (abIr($now, $map, $x, $y) && $now - $cTalk > 12) { $cTalk = $now; Commands::run("talknpc $x $y"); } return 1; }
-sub abNpcEm { my ($x, $y) = @_; return scalar grep { abs($_->{pos}{x} - $x) <= 1 && abs($_->{pos}{y} - $y) <= 1 } @{ $npcsList->getItems }; }
+sub abNpcEm { my ($x, $y) = @_; return scalar grep { !(grep { /BURROW|HIDE|HIDING|CLOAK|INVISIBLE/ } keys %{ $_->{statuses} || {} }) && abs($_->{pos}{x} - $x) <= 1 && abs($_->{pos}{y} - $y) <= 1 } @{ $npcsList->getItems }; }
 sub abItem { my ($id) = @_; my ($i) = grep { $_->{nameID} == $id } @{ $char->inventory->getItems }; return $i; }
 sub abStep {
 	my ($now) = @_;
