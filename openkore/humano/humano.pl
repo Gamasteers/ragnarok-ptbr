@@ -1059,6 +1059,8 @@ sub healTick {
 	my $low = $pts < ($inTown0{$field->baseName} ? 0.8 : 0.3) * $max * $healPts{$id};
 	# sem dinheiro pra repor mais que ~2 poções: nao compra (senao compra 1 por vez em loop ate zerar o zeny); so compra se estiver sem cura nenhuma
 	$low = 0 if $low && $max <= $tem + 2 && $pts > 0;
+	# quebrado longe da cidade: nao viaja pra comprar 1 ou 2 pocoes (fica cacando, senta pra curar e junta zeny dos mobs)
+	$low = 0 if $low && ($char->{zeny} || 0) < 3000 && !$inTown0{$field->baseName};
 	unless (AI::inQueue('buyAuto', 'sellAuto')) {        # nao troca de loja no meio do caminho
 		setIf('sellAuto_npc', $shopNpc);
 		setIf('buyAuto_0_npc', $shopNpc);
