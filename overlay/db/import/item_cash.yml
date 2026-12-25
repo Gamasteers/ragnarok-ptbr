@@ -74,6 +74,8 @@ Body:
         Price: 30
       - Item: Leaf_Of_Yggdrasil
         Price: 80
+      - Item: Yggdrasilberry
+        Price: 150
       - Item: Awakening_Potion
         Price: 50
       - Item: Berserk_Potion
