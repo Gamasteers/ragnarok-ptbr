@@ -16,7 +16,7 @@ my %atributos = (Irene => '99 int, 82 vit, 70 dex', Kael => '90 str, 90 vit, 70 
 our $classeOn = 0;   # fazendo a quest de 2a classe   # posicoes vindas do servidor (#pos)
 use strict;
 use Plugins;
-use Globals qw($char %config $field $accountID %items_control %pickupitems $playersList $messageSender %talk %mon_control %items_lut $questList $itemsList $storeList $npcsList $monstersList $portalsList @chars);
+use Globals qw($char %config $field $accountID %items_control %pickupitems $playersList $messageSender %talk %ai_v %mon_control %items_lut $questList $itemsList $storeList $npcsList $monstersList $portalsList @chars);
 use Utils qw(distance);
 use Log qw(message);
 use Time::HiRes qw(time);
@@ -1641,7 +1641,7 @@ sub classeTick {
 		AI::clear('route', 'move', 'attack', 'follow');
 	}
 	# Arch Bishop tem duas perguntas de digitar (senha da peregrinacao e a confissao)
-	if ($qn eq 'ArchBishop' && $field && ($::ai_v{'npc_talk'}{'talk'} // '') eq 'text') {
+	if ($qn eq 'ArchBishop' && $field && ($ai_v{'npc_talk'}{'talk'} // '') eq 'text') {
 		if ($now - $cTalk > 3) { $cTalk = $now; Commands::run('talk text ' . ($field->baseName eq 'umbala' ? "I'm here for the Holy Pilgrimage" : 'forgive me')); }
 		return 1;
 	}
