@@ -1645,18 +1645,31 @@ sub rebirthTick {
 		configModify('follow', 0, 1) if ($config{followTarget} || '') ne ($config{humano_dono} || 'Gamasteers');
 		AI::clear('follow', 'route', 'mapRoute', 'move');
 	}
+	# Sacerdotisa renascida nao acerta com arma: usa Heal como ataque nos mortos-vivos
+	if (($id == 4005 || $id == 4009) && !exists $config{attackSkillSlot_0}) {
+		my %h = (lvl => 10, sp => '> 20', dist => 7, maxDist => 8, monsters => 'Zombie, Skeleton, Soldier Skeleton, Archer Skeleton');
+		configModify('attackSkillSlot_0', 'Heal', 1);
+		configModify("attackSkillSlot_0_$_", $h{$_}, 1) for keys %h;
+	}
+	my $temMagia = 0;
 	# magia de ataque ainda nao aprendida trava o ataque (nem usa a arma): desliga o bloco ate aprender
 	for (my $i = 0; exists $config{"attackSkillSlot_$i"}; $i++) {
 		my $nome = $config{"attackSkillSlot_$i"} or next;
 		my $sk = eval { Skill->new(auto => $nome) } or next;
-		setIf("attackSkillSlot_${i}_disabled", $char->getSkillLevel($sk) ? 0 : 1);
+		my $sabe = $char->getSkillLevel($sk) ? 1 : 0;
+		$temMagia ||= $sabe;
+		setIf("attackSkillSlot_${i}_disabled", $sabe ? 0 : 1);
 	}
 	# sem arco/sem magia ainda, bate de perto (faca do renascimento)
 	if (!$config{smartLoot_owner}) {
-		%rbAtk = map { $_ => ($config{$_} || 1) } qw(attackDistance attackMaxDistance) unless %rbAtk;
-		my $perto = $job eq 'Novice' || ($job eq 'Archer' || $job eq 'Hunter') && !twoHander() || $id == 4003 && ($char->{lv_job} || 1) < 5;
+		%rbAtk = map { $_ => ($config{$_} // 1) } qw(attackDistance attackMaxDistance attackUseWeapon) unless %rbAtk;
+		$rbAtk{runFromTarget} //= $config{runFromTarget} // 0;
+		my $perto = $job eq 'Novice' || ($job eq 'Archer' || $job eq 'Hunter') && !twoHander() || ($id == 4003 || $job eq 'Wizard') && !$temMagia;
 		setIf('attackDistance', $perto ? 1 : $rbAtk{attackDistance});
 		setIf('attackMaxDistance', $perto ? 2 : $rbAtk{attackMaxDistance});
+		# mago sem magia aprendida: sem isso nao ataca nada (config de mago desliga a arma e foge do alvo)
+		setIf('attackUseWeapon', $perto ? 1 : $rbAtk{attackUseWeapon});
+		setIf('runFromTarget', $perto ? 0 : $rbAtk{runFromTarget});
 	}
 }
 
