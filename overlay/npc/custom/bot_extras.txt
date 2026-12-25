@@ -191,6 +191,23 @@ OnPCLoginEvent:
 S_Renasce:
 	// sem Basic Skill o renascido nao senta, nao usa o armazem da Kafra nem troca
 	if (bot_renasceu && getskilllv("NV_BASIC") < 9) skill "NV_BASIC", 9, SKILL_PERM;
+	// High Novice ainda no 99: o nivel 1 nao foi salvo (disco cheio em 25/12). Zera de novo.
+	if (Class == Job_Novice_High && BaseLevel >= 99) {
+		set bot_renasceu, 1;
+		if (!ADVJOB) {
+			if (strcharinfo(0) == "Irene") set ADVJOB, Job_High_Priest;
+			else if (strcharinfo(0) == "Selene") set ADVJOB, Job_High_Wizard;
+			else if (strcharinfo(0) == "Tavi") set ADVJOB, Job_Sniper;
+			else if (strcharinfo(0) == "Bruno") set ADVJOB, Job_Creator;
+		}
+		nude;
+		resetlvl 1;
+		skill "NV_FIRSTAID", 1, SKILL_PERM;
+		skill "NV_BASIC", 9, SKILL_PERM;
+		if (!countitem(1202)) getitem 1202, 1;
+		if (!countitem(2302)) getitem 2302, 1;
+		return;
+	}
 	if (!bot_renasceu) {
 		if (Hp <= 0 || BaseLevel < 99 || JobLevel < 50) return;
 		if (Class != Job_Priest && Class != Job_Wizard && Class != Job_Hunter && Class != Job_Alchemist) return;
