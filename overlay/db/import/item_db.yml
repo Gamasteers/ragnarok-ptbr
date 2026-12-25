@@ -8821,3 +8821,115 @@ Body:
     Flags:
       DropAnnounce: true
       DropEffect: PURPLE_PILLAR
+  - Id: 20587
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20525
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20526
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20527
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20528
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20530
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20536
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20541
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20571
+    Script: |
+      hateffect HAT_EF_C_VALKYRIE_WING,true;
+      bonus bAddMaxWeight,100000;
+  - Id: 20572
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20577
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 31737
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20578
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20579
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 480069
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20599
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20603
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20992
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 480082
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20988
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 480235
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 480247
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 480252
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 480221
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20765
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20764
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20727
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20737
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20746
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20761
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20762
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20502
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20504
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20509
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20510
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20511
+    Script: |
+      bonus bAddMaxWeight,100000;
+  - Id: 20516
+    Script: |
+      bonus bAddMaxWeight,100000;
