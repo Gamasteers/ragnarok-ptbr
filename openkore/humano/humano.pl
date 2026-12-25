@@ -2095,6 +2095,7 @@ sub slStep {
 # --- Arch Bishop (Irene). DESLIGADA: pra ligar, Irene => 'ArchBishop' no %segunda (e reiniciar o servidor por causa do @ireneparty mapa).
 # Etapa decidida pela quest do log: 2187 peregrinacao, 2188 Yggdrasil, 2189 freira de Hugel, 2190/2191 arena.
 # Na arena o pergaminho chama uma Valkyrie mercenaria, que e quem luta.
+my %abSit;
 my ($abLast, $abLog, $abFase, $abWay, $abPadre, $abAct) = ('', 0, 1, 0, 0, 0);
 my @abRota1 = ([94, 123], [154, 211], [255, 268], [203, 286], [113, 322]);
 my @abRota2 = ([207, 279], [278, 234], [190, 146], [206, 113], [244, 50]);
@@ -2139,6 +2140,7 @@ sub abStep {
 	}
 	# arena
 	if ($m eq 'job3_arch02') { abArena($now); return 1; }
+	if (%abSit) { configModify($_, $abSit{$_}, 1) for keys %abSit; %abSit = (); }
 	($abFase, $abWay) = (1, 0);
 	if ($m eq 'job3_arch01') {
 		if ($char->has_mercenary) { if ($now - $abAct > 5) { $abAct = $now; Commands::run('merc fire'); } return 1; }
@@ -2150,6 +2152,10 @@ sub abStep {
 sub abArena {
 	my ($now) = @_;
 	setIf('mercenary_attackAuto', 2); setIf('attackAuto', 1);
+	# sentar para recuperar cancela a caminhada na arena: desliga enquanto estiver la
+	if (!%abSit) { %abSit = map { $_ => ($config{$_} // 0) } qw(sitAuto_hp_lower sitAuto_sp_lower); }
+	setIf($_, 0) for qw(sitAuto_hp_lower sitAuto_sp_lower);
+	if ($char->{sitting}) { AI::clear('sitAuto'); Commands::run('stand'); }
 	my ($pa, $pb) = (abItem(12381), abItem(12382));
 	$abFase = 3 if cHave(6154) >= 2;
 	$abFase = 2, $abWay = 0 if $pb && $abFase < 2;
