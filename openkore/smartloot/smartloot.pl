@@ -193,7 +193,7 @@ sub modeTick {
 	return if $::holyTrip;
 	if (soltaGet()) { $stay = 0; setMode(partyHas($grupo) ? 'grupo' : 'hunt'); return; }   # dono mandou tchau
 	if (ownerOnline()) { setMode($stay ? 'stay' : 'follow'); }          # dono online E na party dela
-	elsif (partyHas($grupo)) { $stay = 0; setMode('grupo'); grupoTp($now); }   # sem o dono continua upando, mesmo acima do nivel dele
+	elsif (partyHas($grupo) && !(($char->{jobID} // 0) >= 4001 && ($char->{jobID} // 0) <= 4021 && ($char->{lv} || 1) < 90)) { $stay = 0; setMode('grupo'); grupoTp($now); }   # sem o dono continua upando, mesmo acima do nivel dele
 	else { $stay = 0; setMode('hunt'); }
 }
 
