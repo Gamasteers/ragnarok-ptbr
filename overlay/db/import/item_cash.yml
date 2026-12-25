@@ -44,6 +44,16 @@ Body:
         Price: 500
       - Item: Gift_Box_1
         Price: 150
+      - Item: Upg_Katar
+        Price: 1500
+      - Item: Kafra_Suit_ROC
+        Price: 2000
+      - Item: Ghostring_Balloon
+        Price: 1500
+      - Item: Medal_Thief
+        Price: 2500
+      - Item: Alice_Doll
+        Price: 1000
   - Tab: Consumables
     Items:
       - Item: Blessing_10_Scroll
@@ -84,6 +94,40 @@ Body:
         Price: 40
       - Item: White_Potion
         Price: 30
+      - Item: Seed_Of_Yggdrasil
+        Price: 80
+      - Item: Almighty
+        Price: 150
+      - Item: Insurance
+        Price: 80
+      - Item: Holy_Armor_S
+        Price: 60
+      - Item: Shadow_Armor_S
+        Price: 60
+      - Item: STR_Biscuit_Stick
+        Price: 60
+      - Item: AGI_Biscuit_Stick
+        Price: 60
+      - Item: VIT_Biscuit_Stick
+        Price: 60
+      - Item: INT_Biscuit_Stick
+        Price: 60
+      - Item: DEX_Biscuit_Stick
+        Price: 60
+      - Item: LUK_Biscuit_Stick
+        Price: 60
+      - Item: Minus_Str
+        Price: 50
+      - Item: Minus_Agi
+        Price: 50
+      - Item: Minus_Vit
+        Price: 50
+      - Item: Minus_Int
+        Price: 50
+      - Item: Minus_Dex
+        Price: 50
+      - Item: Minus_Luk
+        Price: 50
   - Tab: Other
     Items:
       - Item: Blacksmith_Blessing
