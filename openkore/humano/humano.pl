@@ -1616,6 +1616,7 @@ sub classeTick {
 	if (($char->{jobID} // -1) == $q->{to}) {                  # virou!
 		if (($char->{points_skill} || 0) > 0 && ($config{skillsAddAuto_list} || '') ne $q->{skills}) { configModify('skillsAddAuto_list', $q->{skills}, 1); configModify('skillsAddAuto', 1, 1); }
 		if ($classeOn) {
+			if ($qn eq 'ArchBishop') { $::abAtiva = 0; $::abSemAgua = 0; $::holyTrip = 0; }
 			$classeOn = 0; $cq = ''; $cStep = 0; cSave();
 			configModify('skillsAddAuto_list', $q->{skills}, 1);
 			configModify('sellAuto', 1, 1);
@@ -1639,9 +1640,15 @@ sub classeTick {
 		cSay($q->{fala}) unless $cSaid++;
 		AI::clear('route', 'move', 'attack', 'follow');
 	}
+	# Arch Bishop tem duas perguntas de digitar (senha da peregrinacao e a confissao)
+	if ($qn eq 'ArchBishop' && $field && ($::ai_v{'npc_talk'}{'talk'} // '') eq 'text') {
+		if ($now - $cTalk > 3) { $cTalk = $now; Commands::run('talk text ' . ($field->baseName eq 'umbala' ? "I'm here for the Holy Pilgrimage" : 'forgive me')); }
+		return 1;
+	}
 	# o teste do templario abre conversa sozinho (entra na fila NPC) e prende o personagem
 	if ($field && $field->baseName =~ /^(job_cru|job_hunte|job_soul)$/ && ($talk{ID} || AI::inQueue('NPC'))
-		|| $qn eq 'Warlock' && $field && $field->baseName eq 'splendide' && $talk{ID} && !AI::inQueue('NPC')) {
+		|| $qn eq 'Warlock' && $field && $field->baseName eq 'splendide' && $talk{ID} && !AI::inQueue('NPC')
+		|| $qn eq 'ArchBishop' && $field && $field->baseName =~ /^(yggdrasil01|job3_arch02)$/ && $talk{ID} && !AI::inQueue('NPC')) {
 		if ($now - $cTalk > 3) { $cTalk = $now; Commands::run('talk cont'); }
 		return 1;
 	}
@@ -2085,6 +2092,83 @@ sub slStep {
 	return 1;
 }
 
+# --- Arch Bishop (Irene). DESLIGADA: pra ligar, Irene => 'ArchBishop' no %segunda (e reiniciar o servidor por causa do @ireneparty mapa).
+# Etapa decidida pela quest do log: 2187 peregrinacao, 2188 Yggdrasil, 2189 freira de Hugel, 2190/2191 arena.
+# Na arena o pergaminho chama uma Valkyrie mercenaria, que e quem luta.
+my ($abLast, $abLog, $abFase, $abWay, $abPadre, $abAct) = ('', 0, 1, 0, 0, 0);
+my @abRota1 = ([94, 123], [154, 211], [255, 268], [203, 286], [113, 322]);
+my @abRota2 = ([207, 279], [278, 234], [190, 146], [206, 113], [244, 50]);
+sub abIr {
+	my ($now, $map, $x, $y) = @_;
+	my $porta = $map eq 'prt_church' ? 'prontera' : $map eq 'hu_in01' ? 'hugel' : $map;   # entra a pe pelo mapa de fora
+	if ($field->baseName ne $map && $field->baseName ne $porta) { cWarp($now, $porta); return 0; }
+	if ($field->baseName ne $map || !cNear($x, $y, 3)) {
+		if (!AI::inQueue('route', 'mapRoute', 'move') && $now - $cMove > 8) { $cMove = $now; Commands::run("move $map $x $y"); }
+		return 0;
+	}
+	return 1;
+}
+sub abFala { my ($now, $map, $x, $y) = @_; if (abIr($now, $map, $x, $y) && $now - $cTalk > 12) { $cTalk = $now; Commands::run("talknpc $x $y"); } return 1; }
+sub abNpcEm { my ($x, $y) = @_; return scalar grep { abs($_->{pos}{x} - $x) <= 1 && abs($_->{pos}{y} - $y) <= 1 } @{ $::npcsList->getItems }; }
+sub abItem { my ($id) = @_; my ($i) = grep { $_->{nameID} == $id } @{ $char->inventory->getItems }; return $i; }
+sub abStep {
+	my ($now) = @_;
+	return 0 if ($char->{lv} || 0) < 99;
+	my $m = $field->baseName;
+	my $et = cTem(2191) || cTem(2190) ? 'arena' : cTem(2189) ? 'freira' : cTem(2188) ? 'yggdrasil' : cTem(2187) ? 'peregrino' : 'aceitar';
+	if ($et ne $abLast || $now - $abLog > 300) { $abLast = $et; $abLog = $now; message "[classe] ArchBishop: etapa $et (mapa $m)\n"; }
+	$::classeSemLoja = 1; $::abAtiva = 1; $::holyTrip = 1;          # holyTrip: o smartloot para de seguir o dono
+	$::abSemAgua = $et eq 'freira' || $et eq 'arena';
+	setIf('sellAuto', 0); AI::clear('sellAuto') if AI::inQueue('sellAuto');
+	setIf('follow', 0); AI::clear('follow') if AI::inQueue('follow');
+	configModify('lockMap', '', 1) if $config{lockMap};
+	setIf('route_randomWalk', 0); setIf('route_maxWarpFee', 10000);
+	return abFala($now, 'prt_church', 103, 88) if $et eq 'aceitar';
+	return abFala($now, 'umbala', 137, 227) if $et eq 'peregrino';
+	return abFala($now, 'hu_in01', 205, 204) if $et eq 'freira';
+	if ($et eq 'yggdrasil') {
+		# depois de rezar o NPC devolve pra Umbala: fala com o padre uma vez antes de (re)ir a Yggdrasil
+		if ($m eq 'yggdrasil01') { $abPadre = 0; abIr($now, 'yggdrasil01', 220, 47); return 1; }
+		if ($m eq 'umbala' && !$abPadre) { abFala($now, 'umbala', 137, 227); $abPadre = 1 if $cTalk == $now; return 1; }
+		abIr($now, 'yggdrasil01', 220, 47); return 1;
+	}
+	# arena
+	if ($m eq 'job3_arch02') { abArena($now); return 1; }
+	($abFase, $abWay) = (1, 0);
+	if ($m eq 'job3_arch01') {
+		if ($char->has_mercenary) { if ($now - $abAct > 5) { $abAct = $now; Commands::run('merc fire'); } return 1; }
+		return abFala($now, 'job3_arch01', 29, 34);
+	}
+	if (abNpcEm(281, 275)) { return abFala($now, 'odin_tem02', 281, 275); }
+	abIr($now, 'odin_tem02', 282, 263); return 1;
+}
+sub abArena {
+	my ($now) = @_;
+	setIf('mercenary_attackAuto', 2); setIf('attackAuto', 1);
+	my ($pa, $pb) = (abItem(12381), abItem(12382));
+	$abFase = 3 if cHave(6154) >= 2;
+	$abFase = 2, $abWay = 0 if $pb && $abFase < 2;
+	my $scroll = $abFase == 1 ? $pa : $abFase == 2 ? $pb : undef;
+	if ($scroll) {                                      # sem a Valkyrie o primeiro gatilho expulsa: usa antes de andar
+		if ($now - $abAct > 3) { $abAct = $now; Commands::run("is $scroll->{binID}"); }
+		return;
+	}
+	if ($abFase == 1 && abNpcEm(113, 327)) {             # venceu o 1o pesadelo: dispensa a mercenaria e fala
+		if ($char->has_mercenary) { if ($now - $abAct > 3) { $abAct = $now; Commands::run('merc fire'); } return; }
+		abFala($now, 'job3_arch02', 113, 327); return;
+	}
+	if ($abFase == 2 && abNpcEm(244, 46)) { abFala($now, 'job3_arch02', 244, 46); return; }
+	if ($abFase == 3) { abIr($now, 'job3_arch02', 279, 234); return; }
+	# pesadelo (morto-vivo) a vista: Heal da dano nele
+	my ($boss) = grep { ($_->{nameID} || 0) == 2036 } @{ $::monstersList->getItems };
+	if ($boss && $now - $abAct > 2 && !AI::inQueue('skill_use')) { $abAct = $now; Commands::run("sm 28 $boss->{binID} 10"); return; }
+	my @r = $abFase == 1 ? @abRota1 : @abRota2;
+	$abWay = $#r if $abWay > $#r;
+	my ($x, $y) = cWalkable(@{ $r[$abWay] });
+	if (cNear($x, $y, 3)) { $abWay++ if $abWay < $#r; return; }
+	if (!AI::inQueue('route', 'move') && $now - $cMove > 4) { $cMove = $now; Commands::run("move $x $y"); }
+}
+
 # --- Royal Guard (Kael): Heinrich em prt_cas -> 100 Burning Heart -> pano na igreja -> Schmidtz. Sem combate em sala
 my ($rgLast, $rgLog, $rgTrace, $rgClicks) = ('', 0, -1, 0);
 my @rgTraces = ([173,88], [158,103], [139,90], [126,62], [148,5], [185,72], [211,94], [185,125], [143,125], [105,115]);
@@ -2296,7 +2380,7 @@ sub ownerInParty {
 }
 sub shopTripTick {
 	my ($now) = @_;
-	return 0 unless $config{smartLoot_owner} && $char && $field && $char->inventory && $char->inventory->isReady;
+	return 0 unless $config{smartLoot_owner} && $char && $field && $char->inventory && $char->inventory->isReady && !$::abAtiva;
 	if (!$shopTrip) {
 		return 0 if $now < $shopCool || $holyTrip || ownerInParty();
 		return 0 if ($char->{equipment}{leftHand} && $char->{equipment}{shoes}) || ($char->{zeny} || 0) < 5000;
@@ -2320,7 +2404,7 @@ sub shopTripTick {
 }
 sub holyTick {
 	my ($now) = @_;
-	return 0 unless $char && $field && $char->inventory && $char->inventory->isReady && $char->getSkillLevel(Skill->new(handle => 'AL_HOLYWATER'));
+	return 0 unless $char && $field && $char->inventory && $char->inventory->isReady && $char->getSkillLevel(Skill->new(handle => 'AL_HOLYWATER')) && !$::abSemAgua;
 	my ($water) = grep { $_->{nameID} == 523 } @{ $char->inventory->getItems };
 	if ($water && $holyAsk && $now - $holyAsk < 600) {      # entrega: vai ate o lider e larga no chao
 		my $leader = $config{humano_leader} || $config{smartLoot_leader} || 'Kael';
@@ -2434,6 +2518,10 @@ sub classeMenu {
 sub pickResp { my ($i, $t) = @_; $hExit = time if $t eq 'Escape'; message "[classe] Respondendo '$t'\n"; Commands::run("talk resp $i"); return 1; }
 
 %QD = (
+	ArchBishop => { from => 8, to => 4057, fala => 'vou fazer a quest de arch bishop, ja volto', pronto => 'virei arch bishop!',
+		skills => 'AB_JUDEX 5, AB_CLEMENTIA 3, AB_CANTO 3, AB_ANCILLA 1, AB_ADORAMUS 10, AB_CHEAL 3, AB_RENOVATIO 1, AB_HIGHNESSHEAL 5, AB_PRAEFATIO 10, AB_EPICLESIS 5, AB_LAUDAAGNUS 3',
+		want => [qr/^How do I become like that/, qr/^Yes I want to/, qr/^Talk to her/, qr/^A dream\?/, qr/^I'll inves?t?gate/, qr/^The way of meditation/, qr/^Touch Valkyrie/, qr/^Yes$/, qr/^How can I do that/],
+		steps => [ { run => \&abStep, done => { job => 4057 } } ] },
 	Alchemist => { from => 5, to => 18, min => 40, fala => 'vou fazer a quest de alquimista, ja volto', pronto => 'virei alquimista!',
 		skills => 'AM_AXEMASTERY 10, AM_LEARNINGPOTION 10, AM_PHARMACY 5, AM_POTIONPITCHER 5, AM_CP_WEAPON 5, AM_CP_SHIELD 3, AM_CP_ARMOR 3, AM_CP_HELM 3',
 		gasta => 'MC_VENDING 10',
