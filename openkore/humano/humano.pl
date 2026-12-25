@@ -1647,7 +1647,8 @@ sub rebirthTick {
 	}
 	# magia de ataque ainda nao aprendida trava o ataque (nem usa a arma): desliga o bloco ate aprender
 	for (my $i = 0; exists $config{"attackSkillSlot_$i"}; $i++) {
-		my $sk = Skill->new(auto => $config{"attackSkillSlot_$i"});
+		my $nome = $config{"attackSkillSlot_$i"} or next;
+		my $sk = eval { Skill->new(auto => $nome) } or next;
 		setIf("attackSkillSlot_${i}_disabled", $char->getSkillLevel($sk) ? 0 : 1);
 	}
 	# sem arco/sem magia ainda, bate de perto (faca do renascimento)
