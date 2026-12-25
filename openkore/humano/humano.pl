@@ -2124,12 +2124,12 @@ sub abStep {
 	configModify('lockMap', '', 1) if $config{lockMap};
 	setIf('route_randomWalk', 0); setIf('route_maxWarpFee', 10000);
 	return abFala($now, 'prt_church', 103, 88) if $et eq 'aceitar';
-	return abFala($now, 'umbala', 137, 227) if $et eq 'peregrino';
+	return abFala($now, 'umbala', 139, 227) if $et eq 'peregrino';
 	return abFala($now, 'hu_in01', 205, 204) if $et eq 'freira';
 	if ($et eq 'yggdrasil') {
 		# depois de rezar o NPC devolve pra Umbala: fala com o padre uma vez antes de (re)ir a Yggdrasil
 		if ($m eq 'yggdrasil01') { $abPadre = 0; abIr($now, 'yggdrasil01', 220, 47); return 1; }
-		if ($m eq 'umbala' && !$abPadre) { abFala($now, 'umbala', 137, 227); $abPadre = 1 if $cTalk == $now; return 1; }
+		if ($m eq 'umbala' && !$abPadre) { abFala($now, 'umbala', 139, 227); $abPadre = 1 if $cTalk == $now; return 1; }
 		abIr($now, 'yggdrasil01', 220, 47); return 1;
 	}
 	# arena
