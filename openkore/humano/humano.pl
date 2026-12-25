@@ -1251,7 +1251,7 @@ sub canWear {
 	return 0 unless $it->{identified} && $g->[6]{$job} && ($char->{lv} || 1) >= $g->[5];
 	return 0 if archerNoMelee($g, $job);
 	# duas maos: so arco (arqueiro) e cajado (mago); o resto prefere escudo
-	return 0 if grep({ $_ eq 'leftHand' } @{ $g->[0] }) && grep({ $_ eq 'rightHand' } @{ $g->[0] }) && $g->[7] !~ /Bow|Staff/;
+	return 0 if grep({ $_ eq 'leftHand' } @{ $g->[0] }) && grep({ $_ eq 'rightHand' } @{ $g->[0] }) && $g->[7] !~ /Bow|Staff|Revolver/;
 	return 1;
 }
 # arco/cajado de duas maos ocupa as duas maos: escudo desequiparia a arma
