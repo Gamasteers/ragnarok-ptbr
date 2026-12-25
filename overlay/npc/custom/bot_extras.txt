@@ -33,6 +33,14 @@ OnTimer8000:
 	query_sql "SELECT account_id, char_id FROM `char` WHERE name='Irene'", .@ia, .@ic;
 	query_sql "SELECT account_id, char_id FROM `char` WHERE name='Gamasteers'", .@da, .@dc;
 	query_sql "SELECT account_id, char_id FROM `char` WHERE name='Kael'", .@ka, .@kc;
+	// taxa do renascimento: completa o zeny do Gamasteers (uma vez so) quando ele entra na Academia de Juno
+	if (.@da && isloggedin(.@da, .@dc) && attachrid(.@da)) {
+		if (getcharid(0) == .@dc && !zeny_renasc && !valkyrie_Q && strcharinfo(3) == "yuno_in02") {
+			if (Zeny < 1285000) set Zeny, 1285000;
+			set zeny_renasc, 1;
+		}
+		detachrid;
+	}
 	if (.@ia && isloggedin(.@ia, .@ic)) {
 		.@ipt = getcharid(1, "Irene");
 		.@alvo = 0;
