@@ -334,7 +334,10 @@ yuno_in02,93,207,1	script	Book of Ymir	111,{
 			mes "Deixem os heróis viverem novas vidas";
 			mes "para que protejam o mundo";
 			mes "do perigo. E então...";
-			close;
+			close2;
+			if (Zeny > 0) { set zeny_guardado, zeny_guardado + Zeny; set Zeny, 0; }
+			warp "valkyrie",48,8;
+			end;
 		}
 		mes "[The Book of Ymir]";
 		mes "...";

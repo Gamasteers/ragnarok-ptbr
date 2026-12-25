@@ -10,6 +10,17 @@ OnInit:
 	bindatcmd "ireneparty", strnpcinfo(3) + "::OnCmd", 0, 99;
 	bindatcmd "grupo", strnpcinfo(3) + "::OnGrupo", 0, 99;
 	query_sql "CREATE TABLE IF NOT EXISTS ptbr_cash_queue (id INT AUTO_INCREMENT PRIMARY KEY, char_name VARCHAR(30) NOT NULL, amount INT NOT NULL, done TINYINT NOT NULL DEFAULT 0, created TIMESTAMP DEFAULT CURRENT_TIMESTAMP)";
+	// renascimento do Gamasteers: passa o inventario pro armazem (uma vez, no boot, com todos offline)
+	if (!$gama_guardou) {
+		query_sql "SELECT account_id, char_id FROM `char` WHERE name='Gamasteers' AND online=0", .@ga, .@gc;
+		if (.@ga) {
+			.@cols$ = "nameid,amount,identify,refine,attribute,card0,card1,card2,card3,option_id0,option_val0,option_parm0,option_id1,option_val1,option_parm1,option_id2,option_val2,option_parm2,option_id3,option_val3,option_parm3,option_id4,option_val4,option_parm4,expire_time,bound,unique_id,enchantgrade";
+			query_sql "INSERT INTO storage (account_id," + .@cols$ + ") SELECT " + .@ga + "," + .@cols$ + " FROM inventory WHERE char_id=" + .@gc;
+			query_sql "DELETE FROM inventory WHERE char_id=" + .@gc;
+			query_sql "UPDATE `char` SET weapon=0, shield=0, head_top=0, head_mid=0, head_bottom=0, robe=0 WHERE char_id=" + .@gc;
+			set $gama_guardou, 1;
+		}
+	}
 	initnpctimer;
 	end;
 
@@ -49,6 +60,7 @@ OnTimer8000:
 			if (Zeny < 1285000) set Zeny, 1285000;
 			set zeny_renasc, 1;
 		}
+		if (getcharid(0) == .@dc && zeny_guardado && Upper == 1) { set Zeny, Zeny + zeny_guardado; set zeny_guardado, 0; }
 		detachrid;
 	}
 	if (.@ia && isloggedin(.@ia, .@ic)) {
