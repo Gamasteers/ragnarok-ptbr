@@ -189,6 +189,8 @@ OnPCLoginEvent:
 	end;
 
 S_Renasce:
+	// sem Basic Skill o renascido nao senta, nao usa o armazem da Kafra nem troca
+	if (bot_renasceu && getskilllv("NV_BASIC") < 9) skill "NV_BASIC", 9, SKILL_PERM;
 	if (!bot_renasceu) {
 		if (Hp <= 0 || BaseLevel < 99 || JobLevel < 50) return;
 		if (Class != Job_Priest && Class != Job_Wizard && Class != Job_Hunter && Class != Job_Alchemist) return;
