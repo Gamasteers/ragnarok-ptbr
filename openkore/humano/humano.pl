@@ -416,7 +416,7 @@ sub jobTick {
 sub onJobMenu {
 	my (undef, $a) = @_;
 	# a conversa da compra/armazem (Kafra, teleporte) e do OpenKore: a quest nao responde por cima
-	my $npc = $a->{ID} && $::npcsList ? $::npcsList->getByID($a->{ID}) : undef;
+	my $npc = $a->{ID} && $npcsList ? $npcsList->getByID($a->{ID}) : undef;
 	my $kafra = ($npc && ($npc->{name} // '') =~ /Kafra/i) || grep { /->\s*[\d,]+ z|^Use Storage|^Save$/ } @{ $a->{responses} || [] };
 	return classeMenu($a->{responses} || []) if $classeOn && !$kafra;
 	# conversa que o NPC puxou sozinho (pisou perto, tipo o Busy Boy de Prontera): sai dela
@@ -2114,7 +2114,7 @@ sub abIr {
 	return 1;
 }
 sub abFala { my ($now, $map, $x, $y) = @_; if (abIr($now, $map, $x, $y) && $now - $cTalk > 12) { $cTalk = $now; Commands::run("talknpc $x $y"); } return 1; }
-sub abNpcEm { my ($x, $y) = @_; return scalar grep { abs($_->{pos}{x} - $x) <= 1 && abs($_->{pos}{y} - $y) <= 1 } @{ $::npcsList->getItems }; }
+sub abNpcEm { my ($x, $y) = @_; return scalar grep { abs($_->{pos}{x} - $x) <= 1 && abs($_->{pos}{y} - $y) <= 1 } @{ $npcsList->getItems }; }
 sub abItem { my ($id) = @_; my ($i) = grep { $_->{nameID} == $id } @{ $char->inventory->getItems }; return $i; }
 sub abStep {
 	my ($now) = @_;
@@ -2165,7 +2165,7 @@ sub abArena {
 	if ($abFase == 2 && abNpcEm(244, 46)) { abFala($now, 'job3_arch02', 244, 46); return; }
 	if ($abFase == 3) { abIr($now, 'job3_arch02', 279, 234); return; }
 	# pesadelo (morto-vivo) a vista: Heal da dano nele
-	my ($boss) = grep { ($_->{nameID} || 0) == 2036 } @{ $::monstersList->getItems };
+	my ($boss) = grep { ($_->{nameID} || 0) == 2036 } @{ $monstersList->getItems };
 	if ($boss && $now - $abAct > 2 && !AI::inQueue('skill_use')) { $abAct = $now; Commands::run("sm 28 $boss->{binID} 10"); return; }
 	my @r = $abFase == 1 ? @abRota1 : @abRota2;
 	$abWay = $#r if $abWay > $#r;
