@@ -1645,6 +1645,11 @@ sub rebirthTick {
 		configModify('follow', 0, 1) if ($config{followTarget} || '') ne ($config{humano_dono} || 'Gamasteers');
 		AI::clear('follow', 'route', 'mapRoute', 'move');
 	}
+	# magia de ataque ainda nao aprendida trava o ataque (nem usa a arma): desliga o bloco ate aprender
+	for (my $i = 0; exists $config{"attackSkillSlot_$i"}; $i++) {
+		my $sk = Skill->new(auto => $config{"attackSkillSlot_$i"});
+		setIf("attackSkillSlot_${i}_disabled", $char->getSkillLevel($sk) ? 0 : 1);
+	}
 	# sem arco/sem magia ainda, bate de perto (faca do renascimento)
 	if (!$config{smartLoot_owner}) {
 		%rbAtk = map { $_ => ($config{$_} || 1) } qw(attackDistance attackMaxDistance) unless %rbAtk;
