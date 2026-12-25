@@ -1700,12 +1700,12 @@ my %cruMapa = (957 => 'pay_dun00', 959 => 'beach_dun3', 1099 => 'cmd_fild03', 90
 my ($cruWarp, $cruLog, $cruLast) = (0, 0, '');
 my ($cruLoja, $cruLojaCool) = (0, 0);
 sub cTem { my ($id) = @_; return $questList && $questList->{$id}; }
-# preso numa sala do prt_in sem rota ate a loja: parado 45 s comprando/vendendo, sai pra Prontera
+# preso numa sala do prt_in/prt_cas sem rota ate a loja: parado 45 s comprando/vendendo, sai pra Prontera
 my ($prtPos, $prtSince) = ('', 0);
 sub prtInTick {
 	my ($now) = @_;
 	return if $config{smartLoot_owner} || !$field || !$char || !$char->{pos_to};
-	my $p = $field->baseName eq 'prt_in' ? "$char->{pos_to}{x},$char->{pos_to}{y}" : '';
+	my $p = $field->baseName =~ /^(prt_in|prt_cas)$/ ? "$char->{pos_to}{x},$char->{pos_to}{y}" : '';
 	if (!$p || $p ne $prtPos || !AI::inQueue('buyAuto', 'sellAuto')) { $prtPos = $p; $prtSince = $now; return; }
 	return if $now - $prtSince < 45;
 	$prtSince = $now;
