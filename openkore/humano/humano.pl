@@ -11,7 +11,7 @@
 package humano;
 our %radar;
 my ($shopTrip, $shopCool) = (0, 0);
-my %atributos = (Irene => '99 int, 82 vit, 70 dex', Kael => '90 str, 90 vit, 70 dex, 60 agi', Tavi => '99 dex, 99 agi, 50 vit',
+my %atributos = (Irene => '86 int, 40 vit, 30 dex, 99 int, 82 vit, 70 dex', Kael => '90 str, 90 vit, 70 dex, 60 agi', Tavi => '99 dex, 99 agi, 50 vit',
 	Bruno => '99 str, 70 dex, 70 agi, 80 vit', Selene => '99 int, 90 dex, 60 vit', Lyra => '99 int, 90 dex, 60 vit');
 our $classeOn = 0;   # fazendo a quest de 2a classe   # posicoes vindas do servidor (#pos)
 use strict;
