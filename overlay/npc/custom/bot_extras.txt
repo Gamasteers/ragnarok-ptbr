@@ -134,6 +134,8 @@ OnCmd:
 		.@mp$ = .@atcmd_parameters$[1];
 		if (.@mp$ == "" || getmapusers(.@mp$) < 0) end;
 		specialeffect2 EF_TELEPORTATION;
+		// quest de Arch Bishop: a Irene (Priest) morre andando pelo templo, entra ja perto do gatilho
+		if (.@me$ == "Irene" && .@mp$ == "odin_tem02" && Class == Job_Priest) { warp .@mp$, 282, 258; end; }
 		warp .@mp$, 0, 0;
 		end;
 	}
