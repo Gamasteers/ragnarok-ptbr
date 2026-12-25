@@ -1642,7 +1642,7 @@ sub classeTick {
 	}
 	# Arch Bishop tem duas perguntas de digitar (senha da peregrinacao e a confissao)
 	if ($qn eq 'ArchBishop' && $field && ($ai_v{'npc_talk'}{'talk'} // '') eq 'text') {
-		if ($now - $cTalk > 3) { $cTalk = $now; Commands::run('talk text ' . ($field->baseName eq 'umbala' ? "I'm here for the Holy Pilgrimage" : 'forgive me')); }
+		if ($now - $cTalk > 3) { $cTalk = $now; Commands::run('talk text "' . ($field->baseName eq 'umbala' ? "I'm here for the Holy Pilgrimage" : 'forgive me') . '"'); }
 		return 1;
 	}
 	# o teste do templario abre conversa sozinho (entra na fila NPC) e prende o personagem
