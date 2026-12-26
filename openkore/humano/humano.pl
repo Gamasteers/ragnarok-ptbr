@@ -1049,6 +1049,8 @@ sub healTick {
 	my $tem = 0; for my $it (@{ $char->inventory->getItems }) { $tem += $it->{amount} if $it->{nameID} == $id; }
 	my $pode = $tem + int(($char->{zeny} || 0) * 0.6 / $preco{$id});
 	$max = $pode if $pode < $max;
+	# nao pede mais do que cabe na bolsa: o servidor recusa o lote inteiro e o bot fica em loop na loja
+	if ($char->{weight_max}) { my $cabe = $tem + int(($char->{weight_max} * 0.88 - $char->{weight}) / $peso); $max = $cabe if $cabe < $max; }
 	$max = $tem + 1 if $max <= $tem;
 	setIf('buyAuto_0_maxAmount', $max);
 	setIf('buyAuto_0_zeny', "> " . $preco{$id} * 2);
