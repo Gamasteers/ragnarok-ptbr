@@ -1082,7 +1082,8 @@ sub healTick {
 	flyHome($now) if $low && $pts == 0 && !following() && !$shopMap;
 	AI::clear('buyAuto') if !$low && AI::inQueue('buyAuto') && following() && !gearPending() && !$config{buyAuto_5};
 	# vender: seguindo o dono, so quando estiver na cidade da loja (nunca larga ele no mapa)
-	my $canSell = !(following() && $field->baseName ne $shopMap);
+	# pesado (>=85%) vende mesmo seguindo o lider, senao trava nos 90% sem atacar
+	my $canSell = !(following() && $field->baseName ne $shopMap) || ($char->{weight_max} && $char->{weight} * 100 >= $char->{weight_max} * 85);
 	setIf('sellAuto', $canSell ? 1 : 0);
 	AI::clear('sellAuto') if !$canSell && AI::inQueue('sellAuto');
 
