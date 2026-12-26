@@ -1088,6 +1088,14 @@ sub healTick {
 	# pesado (>=85%) vende mesmo seguindo o lider, senao trava nos 90% sem atacar
 	my $canSell = !(following() && $field->baseName ne $shopMap) || ($char->{weight_max} && $char->{weight} * 100 >= $char->{weight_max} * 85);
 	setIf('sellAuto', $canSell ? 1 : 0);
+	# pesado e ja na cidade: a compra nao deixava a venda rodar, entao forca o autosell
+	our $vendaForcada;
+	if ($shopMap && $char->{weight_max} && $char->{weight} * 100 >= $char->{weight_max} * 85 && $now - ($vendaForcada || 0) >= 120 && !AI::inQueue('sellAuto', 'NPC', 'deal', 'storageAuto')) {
+		$vendaForcada = $now;
+		AI::clear('buyAuto', 'route', 'mapRoute', 'move');
+		message "[humano] Pesado na cidade: vendendo antes de comprar\n";
+		Commands::run('autosell');
+	}
 	AI::clear('sellAuto') if !$canSell && AI::inQueue('sellAuto');
 
 }
