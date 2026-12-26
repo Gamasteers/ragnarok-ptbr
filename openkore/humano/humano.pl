@@ -1396,7 +1396,8 @@ sub bisTick {
 		message "[humano] BIS: caçando item $best em $bm (monstro $bn)\n";
 	}
 	$bisMap = $best ? $bm : ''; $bisId = $best;
-	$items_control{$best} = { keep => 1, storage => 0, sell => 0 } if $best;
+	# item BIS ja equipado: as copias na bolsa sao lixo e podem ser vendidas (senao acumulam ate travar por peso)
+	$items_control{$best} = (grep { $_->{equipped} && $_->{nameID} == $best } @{ $char->inventory->getItems }) ? { keep => 0, storage => 0, sell => 1 } : { keep => 1, storage => 0, sell => 0 } if $best;
 }
 
 # --- 6) cartas: encaixa nos equipamentos as cartas mais baratas (as caras vao pro Leiloeiro)
