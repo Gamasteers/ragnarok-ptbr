@@ -1094,6 +1094,8 @@ sub healTick {
 		$vendaForcada = $now;
 		AI::clear('buyAuto', 'route', 'mapRoute', 'move');
 		message "[humano] Pesado na cidade: vendendo antes de comprar\n";
+		# revolver/adaga repetidos estao na lista de leilao (nunca vendiam) e e o que trava o peso; o equipado nao e vendido
+		$items_control{$_} = { keep => 0, storage => 0, sell => 1 } for (13127, 28705);
 		Commands::run('autosell');
 	}
 	AI::clear('sellAuto') if !$canSell && AI::inQueue('sellAuto');
