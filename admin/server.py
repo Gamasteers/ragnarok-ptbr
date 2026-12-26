@@ -251,6 +251,14 @@ def buy_bots(pedido):
         sql('; '.join(q))
     return {b: sum(int(x[2]) for x in it) for b, it in pedido.items()}
 
+def quest_skip(name, quest):
+    # vence o cronometro de uma quest ativa; o personagem tem que estar fora do jogo (senao o save sobrescreve)
+    n = valid_name(name); q = int(quest)
+    row = sql("SELECT char_id, online FROM `char` WHERE name='%s'" % n).split()
+    if not row: raise ValueError('personagem nao existe')
+    if row[1] != '0': raise ValueError('saia do personagem antes')
+    sql("UPDATE quest SET `time`=UNIX_TIMESTAMP()-60 WHERE char_id=%d AND quest_id=%d AND state='1' AND `time`>0" % (int(row[0]), q))
+
 def containers():
     st, body = docker('GET', '/containers/json?all=1')
     out = {}
@@ -334,6 +342,7 @@ class H(BaseHTTPRequestHandler):
             elif u.path == '/api/cash': cash_give(data.get('name'), data.get('amount')); self.send_json({'ok': True})
             elif u.path == '/api/zeny': zeny_bots(data.get('amount')); self.send_json({'ok': True})
             elif u.path == '/api/buy': self.send_json({'ok': True, 'gasto': buy_bots(data.get('pedido'))})
+            elif u.path == '/api/quest_skip': quest_skip(data.get('name'), data.get('quest')); self.send_json({'ok': True})
             elif u.path == '/api/act': act(data.get('target'), data.get('action')); self.send_json({'ok': True})
             else: self.send_json({'erro': 'nao encontrado'}, 404)
         except Exception as e: self.send_json({'erro': str(e)}, 400)
