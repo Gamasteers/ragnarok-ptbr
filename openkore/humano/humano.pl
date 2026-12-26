@@ -164,6 +164,7 @@ sub init {
 	}
 	$items_control{$_} = $keep for keys %leilao;
 	$items_control{$_} = $keep for (4001 .. 4499, 1750 .. 1775, 523, 610, 611);
+	$items_control{$_} = $keep for (13200 .. 13299);   # balas e granadas: sem isto vendia a municao recem comprada, em loop
 	# consumivel/comida/erva que sobra e vendido; asas: guarda ate 15 de cada, o excesso vende
 	$items_control{$_} = { keep => 0, storage => 0, sell => 1 } for (501 .. 522, 524 .. 599, 603 .. 609, 612 .. 699);
 	$items_control{$_} = { keep => 15, storage => 0, sell => 1 } for (601, 602);
