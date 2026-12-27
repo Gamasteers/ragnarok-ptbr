@@ -1,0 +1,82 @@
+diff --git a/src/config/core.hpp b/src/config/core.hpp
+index ab75a99..7fbb89e 100644
+--- a/src/config/core.hpp
++++ b/src/config/core.hpp
+@@ -97,7 +97,7 @@
+ //#define DEPRECATED_COMPILER_SUPPORT
+ 
+ /// Uncomment for use with Nemo patch ExtendCashShopPreview
+-//#define ENABLE_CASHSHOP_PREVIEW_PATCH
++#define ENABLE_CASHSHOP_PREVIEW_PATCH
+ 
+ /// Uncomment for use with Nemo patch ExtendOldCashShopPreview
+ //#define ENABLE_OLD_CASHSHOP_PREVIEW_PATCH
+diff --git a/src/map/pc.cpp b/src/map/pc.cpp
+index e486325..d5a48db 100755
+--- a/src/map/pc.cpp
++++ b/src/map/pc.cpp
+@@ -1847,6 +1847,13 @@ static bool pc_isItemClass ( const map_session_data* sd, const item_data* item )
+  * @param n Item index in inventory
+  * @return ITEM_EQUIP_ACK_OK(0) if can be equipped, or ITEM_EQUIP_ACK_FAIL(1)/ITEM_EQUIP_ACK_FAILLEVEL(2) if can't
+  *------------------------------------------------*/
++uint8 pc_isequip( const map_session_data* sd, int32 n );
++
++bool pc_canuseitemclass( const map_session_data* sd, item_data* item )
++{
++	return pc_job_can_use_item(sd, item) && pc_isItemClass(sd, item);
++}
++
+ uint8 pc_isequip( const map_session_data* sd, int32 n )
+ {
+ 	const item_data* item;
+diff --git a/src/map/pc.hpp b/src/map/pc.hpp
+index 405e374..22293dd 100644
+--- a/src/map/pc.hpp
++++ b/src/map/pc.hpp
+@@ -1398,6 +1398,7 @@ TIMER_FUNC(pc_close_npc_timer);
+ 
+ void pc_setequipindex( map_session_data *sd );
+ uint8 pc_isequip( const map_session_data* sd, int32 n );
++bool pc_canuseitemclass( const map_session_data* sd, item_data* item );
+ int32 pc_equippoint( const map_session_data* sd, int32 n );
+ int32 pc_equippoint_sub( const map_session_data* sd, const item_data* id );
+ void pc_setinventorydata( map_session_data& sd );
+diff --git a/src/map/script.cpp b/src/map/script.cpp
+index c05f24b..35a60f7 100644
+--- a/src/map/script.cpp
++++ b/src/map/script.cpp
+@@ -14758,6 +14758,24 @@ BUILDIN_FUNC(getitemslots)
+  * Returns some values of an item [Lupus]
+  * Price, Weight, etc...
+  *------------------------------------------*/
++// Crafters: canwear(<item id>) = the player's job and sex can use the item (level ignored).
++BUILDIN_FUNC(canwear)
++{
++	map_session_data* sd;
++	if (!script_rid2sd(sd))
++		return SCRIPT_CMD_FAILURE;
++	std::shared_ptr<item_data> id = item_db.find(script_getnum(st, 2));
++	bool ok = id != nullptr && (id->sex == SEX_BOTH || sd->status.sex == id->sex) && pc_canuseitemclass(sd, id.get());
++	script_pushint(st, ok);
++	return SCRIPT_CMD_SUCCESS;
++}
++
++// Recipe tracker in the quest window: not implemented, scripts may still call it.
++BUILDIN_FUNC(questdisplay)
++{
++	return SCRIPT_CMD_SUCCESS;
++}
++
+ BUILDIN_FUNC(getiteminfo)
+ {
+ 	std::shared_ptr<item_data> i_data;
+@@ -28278,6 +28296,9 @@ struct script_function buildin_func[] = {
+ 	BUILDIN_DEF(setnpcdisplay,"sv??"),
+ 	BUILDIN_DEF(compare,"ss"), // Lordalfa - To bring strstr to scripting Engine.
+ 	BUILDIN_DEF(strcmp,"ss"),
++	BUILDIN_DEF(canwear,"i"),
++	BUILDIN_DEF(questdisplay,"i?"),
++	BUILDIN_DEF2(questdisplay,"questdisplay_clear",""),
+ 	BUILDIN_DEF(getiteminfo,"vi"), //[Lupus] returns Items Buy / sell Price, etc info
+ 	BUILDIN_DEF(setiteminfo,"vii"), //[Lupus] set Items Buy / sell Price, etc info
+ 	BUILDIN_DEF(getequipcardid,"ii"), //[Lupus] returns CARD ID or other info from CARD slot N of equipped item
