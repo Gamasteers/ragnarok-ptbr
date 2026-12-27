@@ -45,3 +45,6 @@ Próximo pedido do Gabriel: quests_prontera.txt (~1785) e quests_morocc.txt (~11
 - Plugins em openkore/: smartloot (Irene: equipa itens dela, entrega itens do dono por troca, divide cura; caça sozinha até o nível do dono) e humano (pausas, vende/compra na cidade, passeia, fala, mapa por nível — tabela humano_bots.txt).
 - Para atualizar plugins: push aqui + subir ARG SMART_REV e a tag da imagem no compose dos bots.
 - Leiloeiro: src/leiloeiro.txt (fonte UTF-8) -> overlay/npc/custom/leiloeiro.txt (Latin-1). Prontera 152,92 e Payon 163,99. Anúncios de 12h, lance + arremate, tudo via correio (RODEX). Bots anunciam cartas/equips bons e recolhem o correio; reanunciando, decidem se baixam o preço.
+
+## Pack extra (volume ragnarok-zephy)
+NPCs e ajustes de banco extras ficam no volume Docker `ragnarok-zephy` do servidor (fora do git) e são aplicados a cada start por `/zephy/aplicar.sh`. Para voltar atrás: compose salvo em `E:\Games\RO_PreRenewal\backup_server_2026-12-27\stack-ragnarok-antes-zephy.yml` (imagem `ptbr-72re`). Os comandos `canwear`/`questdisplay` estão em `patches/03-comandos-crafters.patch`.
